@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --border: #e5e5e5;
+  --border-hover: #a3a3a3;
+  --text: #111111;
+  --muted: #666666;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --border: #262626;
+  --border-hover: #525252;
+  --text: #fafafa;
+  --muted: #999999;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-width: 360px;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-emoji {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sharp Linear/Vercel/Notion monochrome primitives */
+@layer components {
+  .ctp-container {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ctp-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 180ms ease-out;
+  }
+
+  .ctp-card-solid {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 180ms ease-out;
+  }
+
+  .ctp-card-interactive:hover {
+    border-color: var(--text);
+  }
+
+  .ctp-btn-primary {
+    min-height: 44px;
+    padding: 10px 18px;
+    background-color: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 180ms ease-out;
+  }
+
+  .ctp-btn-primary:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+
+  .ctp-btn-primary:disabled {
+    background-color: var(--surface);
+    color: var(--muted);
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
+
+  .ctp-btn-secondary {
+    min-height: 44px;
+    padding: 10px 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 180ms ease-out;
+  }
+
+  .ctp-btn-secondary:hover:not(:disabled) {
+    border-color: var(--text);
+    background-color: var(--surface);
+  }
+
+  .ctp-btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ctp-input {
+    height: 48px;
+    padding: 0 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    transition: border-color 180ms ease-out;
+  }
+
+  .ctp-input:hover:not(:disabled) {
+    border-color: var(--border-hover);
+  }
+
+  .ctp-input:focus {
+    border-color: var(--text);
+    outline: none;
+  }
+
+  .ctp-input::placeholder {
+    color: var(--muted);
+  }
+}

@@ -1,0 +1,2108 @@
+{
+  "brands": [
+    {
+      "id": "google",
+      "name": "Google",
+      "aliases": [
+        "alphabet"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "aliases": [
+        "apple inc"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "aliases": [
+        "facebook",
+        "meta platforms"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "aliases": [
+        "geforce"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "intel",
+      "name": "Intel",
+      "aliases": [
+        "intel inside"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "amd",
+      "name": "AMD",
+      "aliases": [
+        "advanced micro devices",
+        "ryzen",
+        "radeon"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "aliases": [
+        "galaxy"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "lg",
+      "name": "LG",
+      "aliases": [
+        "life's good",
+        "lg electronics"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "dell",
+      "name": "Dell",
+      "aliases": [
+        "dell technologies"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "hp",
+      "name": "HP",
+      "aliases": [
+        "hewlett packard",
+        "hewlett-packard"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "lenovo",
+      "name": "Lenovo",
+      "aliases": [
+        "thinkpad"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "asus",
+      "name": "ASUS",
+      "aliases": [
+        "republic of gamers",
+        "rog"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "acer",
+      "name": "Acer",
+      "aliases": [
+        "predator"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "cisco",
+      "name": "Cisco",
+      "aliases": [
+        "cisco systems"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "qualcomm",
+      "name": "Qualcomm",
+      "aliases": [
+        "snapdragon"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "xiaomi",
+      "name": "Xiaomi",
+      "aliases": [
+        "mi",
+        "redmi",
+        "poco"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "oneplus",
+      "name": "OnePlus",
+      "aliases": [
+        "one plus",
+        "1+"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "aliases": [
+        "git hub"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "aliases": [
+        "git lab"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "aliases": [
+        "docker hub"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "aliases": [
+        "k8s"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "aliases": [
+        "tux"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "aliases": [
+        "canonical"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "aliases": [
+        "py"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "aliases": [
+        "claude"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "aliases": [
+        "zoom video"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "aliases": [
+        "zeit"
+      ],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "aliases": [
+        "mozilla",
+        "mozilla firefox"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "safari",
+      "name": "Safari",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "opera",
+      "name": "Opera",
+      "aliases": [
+        "opera gx"
+      ],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "aliases": [
+        "brave browser"
+      ],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "razer",
+      "name": "Razer",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 2
+    },
+    {
+      "id": "spacex",
+      "name": "SpaceX",
+      "aliases": [
+        "space x"
+      ],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 1
+    },
+    {
+      "id": "dji",
+      "name": "DJI",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "aliases": [
+        "perplexity ai"
+      ],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "aliases": [
+        "hf"
+      ],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian",
+      "aliases": [
+        "jira"
+      ],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "aliases": [],
+      "category": "Tech",
+      "difficulty": 3
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald's",
+      "aliases": [
+        "mcdonald",
+        "mcd",
+        "golden arches",
+        "maccas"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "kfc",
+      "name": "KFC",
+      "aliases": [
+        "kentucky fried chicken"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "burgerking",
+      "name": "Burger King",
+      "aliases": [
+        "bk",
+        "hungry jacks"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "aliases": [
+        "starbucks coffee"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "tacobell",
+      "name": "Taco Bell",
+      "aliases": [],
+      "category": "Food & Drink",
+      "difficulty": 2
+    },
+    {
+      "id": "cocacola",
+      "name": "Coca-Cola",
+      "aliases": [
+        "coke",
+        "coca cola"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "redbull",
+      "name": "Red Bull",
+      "aliases": [
+        "redbull"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "monster",
+      "name": "Monster Energy",
+      "aliases": [
+        "monster"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 2
+    },
+    {
+      "id": "deliveroo",
+      "name": "Deliveroo",
+      "aliases": [],
+      "category": "Food & Drink",
+      "difficulty": 2
+    },
+    {
+      "id": "doordash",
+      "name": "DoorDash",
+      "aliases": [
+        "door dash"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 2
+    },
+    {
+      "id": "ubereats",
+      "name": "Uber Eats",
+      "aliases": [
+        "ubereats"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 1
+    },
+    {
+      "id": "justeat",
+      "name": "Just Eat",
+      "aliases": [
+        "just eat"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 3
+    },
+    {
+      "id": "hellofresh",
+      "name": "HelloFresh",
+      "aliases": [
+        "hello fresh"
+      ],
+      "category": "Food & Drink",
+      "difficulty": 3
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "aliases": [
+        "swoosh",
+        "just do it"
+      ],
+      "category": "Fashion",
+      "difficulty": 1
+    },
+    {
+      "id": "adidas",
+      "name": "Adidas",
+      "aliases": [
+        "three stripes"
+      ],
+      "category": "Fashion",
+      "difficulty": 1
+    },
+    {
+      "id": "puma",
+      "name": "Puma",
+      "aliases": [],
+      "category": "Fashion",
+      "difficulty": 1
+    },
+    {
+      "id": "reebok",
+      "name": "Reebok",
+      "aliases": [],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "underarmour",
+      "name": "Under Armour",
+      "aliases": [
+        "ua",
+        "under armor"
+      ],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "newbalance",
+      "name": "New Balance",
+      "aliases": [
+        "nb"
+      ],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "fila",
+      "name": "Fila",
+      "aliases": [],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "dior",
+      "name": "Dior",
+      "aliases": [
+        "christian dior"
+      ],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "aliases": [],
+      "category": "Fashion",
+      "difficulty": 1
+    },
+    {
+      "id": "handm",
+      "name": "H&M",
+      "aliases": [
+        "hm",
+        "h and m",
+        "hennes & mauritz"
+      ],
+      "category": "Fashion",
+      "difficulty": 1
+    },
+    {
+      "id": "uniqlo",
+      "name": "Uniqlo",
+      "aliases": [],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "jordan",
+      "name": "Air Jordan",
+      "aliases": [
+        "jordan",
+        "jumpman"
+      ],
+      "category": "Fashion",
+      "difficulty": 1
+    },
+    {
+      "id": "thenorthface",
+      "name": "The North Face",
+      "aliases": [
+        "north face",
+        "tnf"
+      ],
+      "category": "Fashion",
+      "difficulty": 2
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "aliases": [
+        "tesla motors"
+      ],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "honda",
+      "name": "Honda",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "ford",
+      "name": "Ford",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "aliases": [
+        "bayerische motoren werke"
+      ],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "audi",
+      "name": "Audi",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "porsche",
+      "name": "Porsche",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "aliases": [
+        "scuderia ferrari"
+      ],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "lamborghini",
+      "name": "Lamborghini",
+      "aliases": [
+        "lambo"
+      ],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "volkswagen",
+      "name": "Volkswagen",
+      "aliases": [
+        "vw"
+      ],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "hyundai",
+      "name": "Hyundai",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "kia",
+      "name": "Kia",
+      "aliases": [
+        "kia motors"
+      ],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "nissan",
+      "name": "Nissan",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "chevrolet",
+      "name": "Chevrolet",
+      "aliases": [
+        "chevy"
+      ],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "volvo",
+      "name": "Volvo",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "jeep",
+      "name": "Jeep",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "subaru",
+      "name": "Subaru",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "mazda",
+      "name": "Mazda",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "rollsroyce",
+      "name": "Rolls-Royce",
+      "aliases": [
+        "rolls royce"
+      ],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "bentley",
+      "name": "Bentley",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "bugatti",
+      "name": "Bugatti",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "ducati",
+      "name": "Ducati",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "suzuki",
+      "name": "Suzuki",
+      "aliases": [
+        "maruti suzuki"
+      ],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "astonmartin",
+      "name": "Aston Martin",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "mclaren",
+      "name": "McLaren",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "mini",
+      "name": "MINI",
+      "aliases": [
+        "mini cooper"
+      ],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "maserati",
+      "name": "Maserati",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "fiat",
+      "name": "Fiat",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "peugeot",
+      "name": "Peugeot",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "renault",
+      "name": "Renault",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "opel",
+      "name": "Opel",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 3
+    },
+    {
+      "id": "skoda",
+      "name": "ŠKODA",
+      "aliases": [
+        "skoda"
+      ],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "citroen",
+      "name": "Citroën",
+      "aliases": [
+        "citroen"
+      ],
+      "category": "Automotive",
+      "difficulty": 3
+    },
+    {
+      "id": "infiniti",
+      "name": "INFINITI",
+      "aliases": [
+        "infiniti"
+      ],
+      "category": "Automotive",
+      "difficulty": 3
+    },
+    {
+      "id": "acura",
+      "name": "Acura",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 3
+    },
+    {
+      "id": "polestar",
+      "name": "Polestar",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 3
+    },
+    {
+      "id": "ktm",
+      "name": "KTM",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "uber",
+      "name": "Uber",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 1
+    },
+    {
+      "id": "lyft",
+      "name": "Lyft",
+      "aliases": [],
+      "category": "Automotive",
+      "difficulty": 2
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "aliases": [
+        "yt"
+      ],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "aliases": [
+        "ps",
+        "ps5",
+        "ps4"
+      ],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "epicgames",
+      "name": "Epic Games",
+      "aliases": [
+        "epic",
+        "fortnite"
+      ],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "ea",
+      "name": "EA",
+      "aliases": [
+        "electronic arts",
+        "ea sports"
+      ],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "ubisoft",
+      "name": "Ubisoft",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "imdb",
+      "name": "IMDb",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "shazam",
+      "name": "Shazam",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "rockstargames",
+      "name": "Rockstar Games",
+      "aliases": [
+        "rockstar",
+        "gta"
+      ],
+      "category": "Entertainment",
+      "difficulty": 1
+    },
+    {
+      "id": "riotgames",
+      "name": "Riot Games",
+      "aliases": [
+        "riot",
+        "valorant",
+        "league of legends"
+      ],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "valve",
+      "name": "Valve",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "aliases": [
+        "unity 3d"
+      ],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "unrealengine",
+      "name": "Unreal Engine",
+      "aliases": [
+        "unreal"
+      ],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "godotengine",
+      "name": "Godot Engine",
+      "aliases": [
+        "godot"
+      ],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "applemusic",
+      "name": "Apple Music",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "tidal",
+      "name": "TIDAL",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "vimeo",
+      "name": "Vimeo",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "roku",
+      "name": "Roku",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "obsstudio",
+      "name": "OBS Studio",
+      "aliases": [
+        "obs"
+      ],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "sega",
+      "name": "Sega",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "atari",
+      "name": "Atari",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 2
+    },
+    {
+      "id": "konami",
+      "name": "Konami",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "squareenix",
+      "name": "Square Enix",
+      "aliases": [],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "itchdotio",
+      "name": "itch.io",
+      "aliases": [
+        "itch"
+      ],
+      "category": "Entertainment",
+      "difficulty": 3
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "ikea",
+      "name": "IKEA",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "aliexpress",
+      "name": "AliExpress",
+      "aliases": [
+        "alibaba"
+      ],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "carrefour",
+      "name": "Carrefour",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 3
+    },
+    {
+      "id": "tesco",
+      "name": "Tesco",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "rakuten",
+      "name": "Rakuten",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 3
+    },
+    {
+      "id": "zalando",
+      "name": "Zalando",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 3
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "aliases": [
+        "air bnb"
+      ],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "bookingdotcom",
+      "name": "Booking.com",
+      "aliases": [
+        "booking"
+      ],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "tripadvisor",
+      "name": "Tripadvisor",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "expedia",
+      "name": "Expedia",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 3
+    },
+    {
+      "id": "fedex",
+      "name": "FedEx",
+      "aliases": [
+        "federal express"
+      ],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "ups",
+      "name": "UPS",
+      "aliases": [
+        "united parcel service"
+      ],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "dhl",
+      "name": "DHL",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 1
+    },
+    {
+      "id": "emirates",
+      "name": "Emirates",
+      "aliases": [
+        "fly emirates"
+      ],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "qatarairways",
+      "name": "Qatar Airways",
+      "aliases": [
+        "qatar"
+      ],
+      "category": "Retail",
+      "difficulty": 3
+    },
+    {
+      "id": "lufthansa",
+      "name": "Lufthansa",
+      "aliases": [],
+      "category": "Retail",
+      "difficulty": 3
+    },
+    {
+      "id": "delta",
+      "name": "Delta Air Lines",
+      "aliases": [
+        "delta"
+      ],
+      "category": "Retail",
+      "difficulty": 2
+    },
+    {
+      "id": "visa",
+      "name": "Visa",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 1
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "aliases": [
+        "master card"
+      ],
+      "category": "Finance",
+      "difficulty": 1
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "aliases": [
+        "pay pal"
+      ],
+      "category": "Finance",
+      "difficulty": 1
+    },
+    {
+      "id": "americanexpress",
+      "name": "American Express",
+      "aliases": [
+        "amex"
+      ],
+      "category": "Finance",
+      "difficulty": 1
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "aliases": [
+        "transferwise"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "venmo",
+      "name": "Venmo",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "cashapp",
+      "name": "Cash App",
+      "aliases": [
+        "cashapp"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "chase",
+      "name": "Chase",
+      "aliases": [
+        "jp morgan chase",
+        "jpmorgan"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "hsbc",
+      "name": "HSBC",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "goldmansachs",
+      "name": "Goldman Sachs",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 3
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "aliases": [
+        "bnb"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "robinhood",
+      "name": "Robinhood",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "aliases": [
+        "block"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "klarna",
+      "name": "Klarna",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 3
+    },
+    {
+      "id": "westernunion",
+      "name": "Western Union",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "bankofamerica",
+      "name": "Bank of America",
+      "aliases": [
+        "bofa"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "barclays",
+      "name": "Barclays",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 3
+    },
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "aliases": [
+        "btc"
+      ],
+      "category": "Finance",
+      "difficulty": 1
+    },
+    {
+      "id": "ethereum",
+      "name": "Ethereum",
+      "aliases": [
+        "eth"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "aliases": [
+        "sol"
+      ],
+      "category": "Finance",
+      "difficulty": 3
+    },
+    {
+      "id": "dogecoin",
+      "name": "Dogecoin",
+      "aliases": [
+        "doge"
+      ],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "monero",
+      "name": "Monero",
+      "aliases": [
+        "xmr"
+      ],
+      "category": "Finance",
+      "difficulty": 3
+    },
+    {
+      "id": "alipay",
+      "name": "Alipay",
+      "aliases": [],
+      "category": "Finance",
+      "difficulty": 2
+    },
+    {
+      "id": "nba",
+      "name": "NBA",
+      "aliases": [
+        "national basketball association"
+      ],
+      "category": "Sports",
+      "difficulty": 1
+    },
+    {
+      "id": "fifa",
+      "name": "FIFA",
+      "aliases": [],
+      "category": "Sports",
+      "difficulty": 1
+    },
+    {
+      "id": "premierleague",
+      "name": "Premier League",
+      "aliases": [
+        "epl",
+        "english premier league"
+      ],
+      "category": "Sports",
+      "difficulty": 1
+    },
+    {
+      "id": "ufc",
+      "name": "UFC",
+      "aliases": [
+        "ultimate fighting championship"
+      ],
+      "category": "Sports",
+      "difficulty": 1
+    },
+    {
+      "id": "wwe",
+      "name": "WWE",
+      "aliases": [
+        "world wrestling entertainment"
+      ],
+      "category": "Sports",
+      "difficulty": 1
+    },
+    {
+      "id": "f1",
+      "name": "Formula 1",
+      "aliases": [
+        "f1",
+        "formula one"
+      ],
+      "category": "Sports",
+      "difficulty": 1
+    },
+    {
+      "id": "nhl",
+      "name": "NHL",
+      "aliases": [
+        "national hockey league"
+      ],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "mlb",
+      "name": "MLB",
+      "aliases": [
+        "major league baseball"
+      ],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "aliases": [],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "peloton",
+      "name": "Peloton",
+      "aliases": [],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "garmin",
+      "name": "Garmin",
+      "aliases": [],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "fitbit",
+      "name": "Fitbit",
+      "aliases": [],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "faceit",
+      "name": "FACEIT",
+      "aliases": [],
+      "category": "Sports",
+      "difficulty": 3
+    },
+    {
+      "id": "chessdotcom",
+      "name": "Chess.com",
+      "aliases": [
+        "chess com",
+        "chess"
+      ],
+      "category": "Sports",
+      "difficulty": 2
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "aliases": [
+        "ig",
+        "insta"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "aliases": [
+        "tik tok",
+        "douyin"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "aliases": [
+        "twitter",
+        "x corp"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "aliases": [
+        "snap"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "aliases": [
+        "snoo"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "aliases": [
+        "whats app",
+        "wa"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "aliases": [
+        "tg"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "aliases": [
+        "fb"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "messenger",
+      "name": "Messenger",
+      "aliases": [
+        "facebook messenger"
+      ],
+      "category": "Social",
+      "difficulty": 1
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "tumblr",
+      "name": "Tumblr",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "wechat",
+      "name": "WeChat",
+      "aliases": [
+        "weixin"
+      ],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "line",
+      "name": "LINE",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "viber",
+      "name": "Viber",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 3
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "aliases": [
+        "bsky"
+      ],
+      "category": "Social",
+      "difficulty": 3
+    },
+    {
+      "id": "vk",
+      "name": "VK",
+      "aliases": [
+        "vkontakte"
+      ],
+      "category": "Social",
+      "difficulty": 3
+    },
+    {
+      "id": "quora",
+      "name": "Quora",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "substack",
+      "name": "Substack",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 3
+    },
+    {
+      "id": "patreon",
+      "name": "Patreon",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 2
+    },
+    {
+      "id": "kick",
+      "name": "Kick",
+      "aliases": [],
+      "category": "Social",
+      "difficulty": 3
+    },
+    {
+      "id": "tata",
+      "name": "Tata",
+      "aliases": [
+        "tata group",
+        "tata motors"
+      ],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "tcs",
+      "name": "Tata Consultancy Services",
+      "aliases": [
+        "tcs"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "zomato",
+      "name": "Zomato",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "swiggy",
+      "name": "Swiggy",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "jio",
+      "name": "Jio",
+      "aliases": [
+        "reliance jio"
+      ],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "infosys",
+      "name": "Infosys",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "wipro",
+      "name": "Wipro",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "airtel",
+      "name": "Airtel",
+      "aliases": [
+        "bharti airtel"
+      ],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "phonepe",
+      "name": "PhonePe",
+      "aliases": [
+        "phone pe"
+      ],
+      "category": "India",
+      "difficulty": 1
+    },
+    {
+      "id": "razorpay",
+      "name": "Razorpay",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "zerodha",
+      "name": "Zerodha",
+      "aliases": [
+        "kite"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "hdfcbank",
+      "name": "HDFC Bank",
+      "aliases": [
+        "hdfc"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "icicibank",
+      "name": "ICICI Bank",
+      "aliases": [
+        "icici"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "axisbank",
+      "name": "Axis Bank",
+      "aliases": [
+        "axis"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "mahindra",
+      "name": "Mahindra",
+      "aliases": [
+        "mahindra & mahindra",
+        "xuv"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "byjus",
+      "name": "Byju's",
+      "aliases": [
+        "byjus"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "unacademy",
+      "name": "Unacademy",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "bookmyshow",
+      "name": "BookMyShow",
+      "aliases": [
+        "book my show",
+        "bms"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "bigbasket",
+      "name": "bigbasket",
+      "aliases": [
+        "big basket"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "oyo",
+      "name": "OYO",
+      "aliases": [
+        "oyo rooms"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "boat",
+      "name": "boAt",
+      "aliases": [
+        "boat lifestyle"
+      ],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "airindia",
+      "name": "Air India",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 2
+    },
+    {
+      "id": "dunzo",
+      "name": "Dunzo",
+      "aliases": [],
+      "category": "India",
+      "difficulty": 3
+    },
+    {
+      "id": "hcl",
+      "name": "HCL",
+      "aliases": [
+        "hcltech",
+        "hcl technologies"
+      ],
+      "category": "India",
+      "difficulty": 3
+    },
+    {
+      "id": "indiansuperleague",
+      "name": "Indian Super League",
+      "aliases": [
+        "isl"
+      ],
+      "category": "India",
+      "difficulty": 3
+    }
+  ]
+}

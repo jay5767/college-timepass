@@ -1,0 +1,1506 @@
+{
+  "category": "Bollywood",
+  "region": "india",
+  "questions": [
+    {
+      "id": "bollywood-1",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played the iconic villain Gabbar Singh in the 1975 classic 'Sholay'?",
+      "options": [
+        "Dharmendra",
+        "Amjad Khan",
+        "Sanjeev Kumar",
+        "Pran"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amjad Khan immortalized Gabbar Singh with lines like 'Kitne aadmi the?'",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-2",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which film holds the famous dialogue 'Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain'?",
+      "options": [
+        "Kuch Kuch Hota Hai",
+        "Dilwale Dulhania Le Jayenge",
+        "Mohabbatein",
+        "Kabhi Khushi Kabhie Gham"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shah Rukh Khan delivered this iconic DDLJ (1995) dialogue as Raj.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-3",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played Rancho (Phunsukh Wangdu) in Rajkumar Hirani's '3 Idiots'?",
+      "options": [
+        "Sharman Joshi",
+        "R. Madhavan",
+        "Aamir Khan",
+        "Boman Irani"
+      ],
+      "answerIndex": 2,
+      "explanation": "Aamir Khan starred as the brilliant free-thinking engineering student Rancho.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-4",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actor is popularly called 'King Khan' or the 'Badshah of Bollywood'?",
+      "options": [
+        "Salman Khan",
+        "Shah Rukh Khan",
+        "Aamir Khan",
+        "Saif Ali Khan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shah Rukh Khan earned the moniker following hits like Baadshah and DDLJ.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-5",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which sport is the central focus of Aamir Khan's 2001 Oscar-nominated film 'Lagaan'?",
+      "options": [
+        "Hockey",
+        "Cricket",
+        "Wrestling",
+        "Football"
+      ],
+      "answerIndex": 1,
+      "explanation": "Villagers in Champaner defeat British officers in cricket to cancel their tax.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-6",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who sang the famous song 'Kal Ho Naa Ho' (title track)?",
+      "options": [
+        "Udit Narayan",
+        "Sonu Nigam",
+        "Kumar Sanu",
+        "Shaan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sonu Nigam won the National Award for Best Male Playback Singer for 'Kal Ho Naa Ho'.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-7",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actor played the titular character Munna Bhai in 'Munna Bhai M.B.B.S.'?",
+      "options": [
+        "Arshad Warsi",
+        "Sanjay Dutt",
+        "Anil Kapoor",
+        "Suniel Shetty"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sanjay Dutt played Murali Prasad Sharma ('Munna Bhai') alongside Arshad Warsi's Circuit.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-8",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played Geet in Imtiaz Ali's romantic comedy 'Jab We Met'?",
+      "options": [
+        "Priyanka Chopra",
+        "Kareena Kapoor",
+        "Deepika Padukone",
+        "Anushka Sharma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kareena Kapoor played the talkative Punjabi girl Geet opposite Shahid Kapoor's Aditya.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-9",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which film features the song 'Chaiyya Chaiyya' filmed atop a moving train?",
+      "options": [
+        "Dil Se..",
+        "Swades",
+        "Veer-Zaara",
+        "Taal"
+      ],
+      "answerIndex": 0,
+      "explanation": "A. R. Rahman composed 'Chaiyya Chaiyya' for Mani Ratnam's Dil Se.. (1998).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-10",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who directed the sports drama 'Dangal' starring Aamir Khan?",
+      "options": [
+        "Rajkumar Hirani",
+        "Nitesh Tiwari",
+        "Kabir Khan",
+        "Rakeysh Omprakash Mehra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nitesh Tiwari directed the 2016 wrestling biopic inspired by the Phogat family.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-11",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which iconic 1975 Amitabh Bachchan–Shashi Kapoor film gave the dialogue 'Mere paas Maa hai'?",
+      "options": [
+        "Zanjeer",
+        "Deewaar",
+        "Don",
+        "Trishul"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shashi Kapoor's Inspector Ravi delivered this legendary line in Yash Chopra's Deewaar.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-12",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played the stern college principal 'Virus' (Viru Sahastrabuddhe) in '3 Idiots'?",
+      "options": [
+        "Paresh Rawal",
+        "Anupam Kher",
+        "Boman Irani",
+        "Nasseruddin Shah"
+      ],
+      "answerIndex": 2,
+      "explanation": "Boman Irani portrayed the eccentric ICE director Viru Sahastrabuddhe.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-13",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actress made her Bollywood debut opposite Shah Rukh Khan in 'Om Shanti Om' (2007)?",
+      "options": [
+        "Anushka Sharma",
+        "Deepika Padukone",
+        "Alia Bhatt",
+        "Katrina Kaif"
+      ],
+      "answerIndex": 1,
+      "explanation": "Deepika Padukone played Shantipriya and Sandy in Farah Khan's Om Shanti Om.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-14",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played Babu Bhaiya (Baburao Ganpatrao Apte) in 'Hera Pheri'?",
+      "options": [
+        "Akshay Kumar",
+        "Suniel Shetty",
+        "Paresh Rawal",
+        "Johnny Lever"
+      ],
+      "answerIndex": 2,
+      "explanation": "Paresh Rawal played the iconic bespectacled landlord Baburao.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-15",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "In 'Zindagi Na Milegi Dobara', which country hosts the trio's road trip?",
+      "options": [
+        "Italy",
+        "France",
+        "Spain",
+        "Greece"
+      ],
+      "answerIndex": 2,
+      "explanation": "Kabir, Arjun, and Imraan travel across Spain (Tomatina festival, skydiving, San Fermin).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-16",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who composed the Academy Award–winning song 'Jai Ho' for 'Slumdog Millionaire'?",
+      "options": [
+        "Pritam",
+        "A. R. Rahman",
+        "Vishal-Shekhar",
+        "Shankar-Ehsaan-Loy"
+      ],
+      "answerIndex": 1,
+      "explanation": "A. R. Rahman won two Oscars in 2009 for Score and Song ('Jai Ho').",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-17",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actor starred as Coach Kabir Khan in 'Chak De! India'?",
+      "options": [
+        "Aamir Khan",
+        "Shah Rukh Khan",
+        "Akshay Kumar",
+        "Ajay Devgn"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shah Rukh Khan played the disgraced hockey star who coaches India's women's team to World Cup gold.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-18",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which Bollywood film features the character Bunny (Kabir Thapar) played by Ranbir Kapoor?",
+      "options": [
+        "Wake Up Sid",
+        "Yeh Jawaani Hai Deewani",
+        "Tamasha",
+        "Rockstar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ranbir Kapoor played wanderlust cameraman Bunny in Ayan Mukerji's YJHD (2013).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-19",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played 'Queen' (Rani Mehra) who goes on a solo honeymoon trip to Paris and Amsterdam?",
+      "options": [
+        "Vidya Balan",
+        "Kangana Ranaut",
+        "Taapsee Pannu",
+        "Alia Bhatt"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kangana Ranaut won the National Film Award for Best Actress in Vikas Bahl's Queen (2014).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-20",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which 2001 movie starring Hrithik Roshan, SRK, and Kajol features the Raichand family?",
+      "options": [
+        "Kal Ho Naa Ho",
+        "Kabhi Khushi Kabhie Gham",
+        "Kuch Kuch Hota Hai",
+        "Baghban"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karan Johar's K3G became a massive global family drama.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-21",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played Chulbul Pandey in 'Dabangg'?",
+      "options": [
+        "Ajay Devgn",
+        "Akshay Kumar",
+        "Salman Khan",
+        "Ranveer Singh"
+      ],
+      "answerIndex": 2,
+      "explanation": "Salman Khan played the fearless small-town cop Chulbul Pandey in 2010.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-22",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which film features the villain Mogambo saying 'Mogambo khush hua'?",
+      "options": [
+        "Shaan",
+        "Mr. India",
+        "Karma",
+        "Khalnayak"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amrish Puri played the unforgettable supervillain Mogambo in Shekhar Kapur's Mr. India (1987).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-23",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played Bajirao I in Sanjay Leela Bhansali's 'Bajirao Mastani'?",
+      "options": [
+        "Shahid Kapoor",
+        "Ranbir Kapoor",
+        "Ranveer Singh",
+        "Vicky Kaushal"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ranveer Singh starred as Peshwa Bajirao opposite Deepika Padukone and Priyanka Chopra.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-24",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which singer is widely hailed as the 'Nightingale of India' in Hindi cinema?",
+      "options": [
+        "Asha Bhosle",
+        "Lata Mangeshkar",
+        "Alka Yagnik",
+        "Shreya Ghoshal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bharat Ratna Lata Mangeshkar recorded thousands of songs across seven decades.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-25",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actor played Bajirao Singham in Rohit Shetty's 'Singham'?",
+      "options": [
+        "Akshay Kumar",
+        "Ajay Devgn",
+        "John Abraham",
+        "Sunny Deol"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ajay Devgn played the upright Inspector Bajirao Singham in 2011.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-26",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which film follows a dyslexic boy named Ishaan Awasthi helped by art teacher Nikumbh Sir?",
+      "options": [
+        "Taare Zameen Par",
+        "Stanley Ka Dabba",
+        "I Am Kalam",
+        "Chillar Party"
+      ],
+      "answerIndex": 0,
+      "explanation": "Aamir Khan directed and starred as teacher Ram Shankar Nikumbh alongside Darsheel Safary.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-27",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played the blind pianist Akash in Sriram Raghavan's thriller 'Andhadhun'?",
+      "options": [
+        "Rajkummar Rao",
+        "Ayushmann Khurrana",
+        "Vicky Kaushal",
+        "Kartik Aaryan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ayushmann Khurrana won the National Award for Best Actor for Andhadhun (2018).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-28",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who starred as MS Dhoni in the 2016 biopic 'M.S. Dhoni: The Untold Story'?",
+      "options": [
+        "Ranbir Kapoor",
+        "Sushant Singh Rajput",
+        "Varun Dhawan",
+        "Sidharth Malhotra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sushant Singh Rajput played Mahendra Singh Dhoni under Neeraj Pandey's direction.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-29",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which 1998 film starred Shah Rukh Khan, Kajol, and Rani Mukerji as college friends Rahul, Anjali, and Tina?",
+      "options": [
+        "Dil To Pagal Hai",
+        "Kuch Kuch Hota Hai",
+        "Mohabbatein",
+        "Chalte Chalte"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karan Johar made his directorial debut with Kuch Kuch Hota Hai.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-30",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which film features the song 'Tujhe Dekha To Yeh Jaana Sanam' shot in mustard fields?",
+      "options": [
+        "Veer-Zaara",
+        "Dilwale Dulhania Le Jayenge",
+        "Pardes",
+        "Hum Aapke Hain Koun..!"
+      ],
+      "answerIndex": 1,
+      "explanation": "The iconic sarson-ke-khet reunion is from DDLJ (1995).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-31",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played the title role in 'PK' (2014), an alien stranded in Rajasthan?",
+      "options": [
+        "Shah Rukh Khan",
+        "Aamir Khan",
+        "Hrithik Roshan",
+        "Ranbir Kapoor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Aamir Khan portrayed the wide-eyed extraterrestrial seeking his lost remote device.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-32",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actress played Naina Talwar in 'Yeh Jawaani Hai Deewani'?",
+      "options": [
+        "Katrina Kaif",
+        "Deepika Padukone",
+        "Alia Bhatt",
+        "Sonam Kapoor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Deepika Padukone played shy medical student Naina alongside Ranbir Kapoor.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-33",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "In 'Gully Boy', what musical art form does Murad (Ranveer Singh) pursue in Mumbai?",
+      "options": [
+        "Qawwali",
+        "Rap / Hip-hop",
+        "Classical Sitar",
+        "Playback Rock"
+      ],
+      "answerIndex": 1,
+      "explanation": "Inspired by Mumbai rappers Divine and Naezy, Murad raps 'Apna Time Aayega'.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-34",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which 2019 war drama coined the slogan 'How's the Josh?'",
+      "options": [
+        "Kesari",
+        "Uri: The Surgical Strike",
+        "Shershaah",
+        "Border"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vicky Kaushal played Major Vihaan Singh Shergill in Uri: The Surgical Strike.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-35",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who portrayed Milkha Singh in the 2013 sports biopic 'Bhaag Milkha Bhaag'?",
+      "options": [
+        "Vicky Kaushal",
+        "Farhan Akhtar",
+        "John Abraham",
+        "Randeep Hooda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Farhan Akhtar played the 'Flying Sikh' under Rakeysh Omprakash Mehra.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-36",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which 2006 film coined 'Gandhigiri' as Sanjay Dutt's character hears Gandhi's teachings?",
+      "options": [
+        "Munna Bhai M.B.B.S.",
+        "Lage Raho Munna Bhai",
+        "PK",
+        "3 Idiots"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lage Raho Munna Bhai won four National Film Awards in 2007.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-37",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which actor played the carefree Veeru alongside Amitabh Bachchan's Jai in 'Sholay'?",
+      "options": [
+        "Sanjeev Kumar",
+        "Dharmendra",
+        "Rajesh Khanna",
+        "Jeetendra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dharmendra played Veeru opposite Hema Malini's Basanti in Sholay (1975).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-38",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which Bollywood superstar made his debut as a masked superhero in 'Krrish' (building on 'Koi... Mil Gaya')?",
+      "options": [
+        "Tiger Shroff",
+        "Hrithik Roshan",
+        "Akshay Kumar",
+        "Shah Rukh Khan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hrithik Roshan played Rohit Mehra and Krishna Mehra (Krrish).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-39",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Which 1994 Rajshri family musical starring Salman Khan and Madhuri Dixit famously featured dog Tuffy?",
+      "options": [
+        "Hum Saath-Saath Hain",
+        "Hum Aapke Hain Koun..!",
+        "Maine Pyar Kiya",
+        "Vivah"
+      ],
+      "answerIndex": 1,
+      "explanation": "Prem and Nisha's family drama Hum Aapke Hain Koun..! featured Tuffy the Pomeranian.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-40",
+      "category": "Bollywood",
+      "difficulty": 1,
+      "question": "Who played Barfi, a deaf-mute young man in Darjeeling, in Anurag Basu's 2012 film 'Barfi!'?",
+      "options": [
+        "Shahid Kapoor",
+        "Ranbir Kapoor",
+        "Imran Khan",
+        "Ayushmann Khurrana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ranbir Kapoor starred alongside Priyanka Chopra and Ileana D'Cruz.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-41",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1957 Mehboob Khan epic starring Nargis became the first Indian film nominated for a Best International Feature Oscar?",
+      "options": [
+        "Do Bigha Zamin",
+        "Mother India",
+        "Pyaasa",
+        "Mughal-e-Azam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mother India lost the 1958 Oscar by a single vote to Fellini's Nights of Cabiria.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-42",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who directed the 1960 historical magnum opus 'Mughal-e-Azam' starring Dilip Kumar and Madhubala?",
+      "options": [
+        "Bimal Roy",
+        "Guru Dutt",
+        "K. Asif",
+        "Raj Kapoor"
+      ],
+      "answerIndex": 2,
+      "explanation": "Karimuddin Asif spent over a decade crafting Mughal-e-Azam.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-43",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1913 silent film by Dadasaheb Phalke is recognized as India's first full-length feature film?",
+      "options": [
+        "Alam Ara",
+        "Raja Harishchandra",
+        "Sant Tukaram",
+        "Achhut Kanya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dadasaheb Phalke released Raja Harishchandra on 3 May 1913.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-44",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1931 Ardeshir Irani film was India's first 'talkie' (sound film)?",
+      "options": [
+        "Raja Harishchandra",
+        "Alam Ara",
+        "Devdas",
+        "Kisan Kanya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Alam Ara premiered at Majestic Cinema in Bombay on 14 March 1931.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-45",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played the gentle, conflicted writer Vijay in Guru Dutt's 1957 classic 'Pyaasa'?",
+      "options": [
+        "Dev Anand",
+        "Dilip Kumar",
+        "Guru Dutt",
+        "Raj Kapoor"
+      ],
+      "answerIndex": 2,
+      "explanation": "Guru Dutt himself directed and starred as impoverished poet Vijay in Pyaasa.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-46",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who directed 'Dil Chahta Hai' (2001), widely viewed as a turning point in modern Hindi urban cinema?",
+      "options": [
+        "Zoya Akhtar",
+        "Farhan Akhtar",
+        "Karan Johar",
+        "Ayan Mukerji"
+      ],
+      "answerIndex": 1,
+      "explanation": "Farhan Akhtar made his directorial debut with Akash, Sameer, and Sid's Goa road trip.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-47",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "In 'Rang De Basanti', which real-life revolutionaries do Delhi University students portray in Sue's documentary?",
+      "options": [
+        "Maratha warriors",
+        "Chandrashekhar Azad, Bhagat Singh & Ashfaqulla Khan",
+        "1857 leaders",
+        "INA soldiers"
+      ],
+      "answerIndex": 1,
+      "explanation": "The young friends initially scoff at patriotism before stepping into the shoes of HSRA freedom fighters.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-48",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played Bhuvan in Ashutosh Gowariker's 'Lagaan' (2001)?",
+      "options": [
+        "Shah Rukh Khan",
+        "Aamir Khan",
+        "Hrithik Roshan",
+        "Ajay Devgn"
+      ],
+      "answerIndex": 1,
+      "explanation": "Aamir Khan produced and starred in Lagaan, which earned an Oscar nomination.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-49",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 2012 Anurag Kashyap crime saga spans generations in the coal-mafia town of Wasseypur?",
+      "options": [
+        "Omkara",
+        "Gangs of Wasseypur",
+        "Satya",
+        "Maqbool"
+      ],
+      "answerIndex": 1,
+      "explanation": "Manoj Bajpayee, Nawazuddin Siddiqui, and Richa Chadha led the two-part cult epic.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-50",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played the fiery gangster Bhiku Mhatre in Ram Gopal Varma's 'Satya' (1998)?",
+      "options": [
+        "J. D. Chakravarthy",
+        "Manoj Bajpayee",
+        "Saurabh Shukla",
+        "Paresh Rawal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Manoj Bajpayee's 'Mumbai ka king kaun?' made Bhiku Mhatre unforgettable.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-51",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who directed 'Swades' (2004), starring Shah Rukh Khan as NASA project manager Mohan Bhargava?",
+      "options": [
+        "Rakeysh Omprakash Mehra",
+        "Ashutosh Gowariker",
+        "Mani Ratnam",
+        "Imtiaz Ali"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ashutosh Gowariker directed Swades with music by A. R. Rahman.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-52",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which trio of music directors composed for 'Dil Chahta Hai', 'Kal Ho Naa Ho', and 'Zindagi Na Milegi Dobara'?",
+      "options": [
+        "Vishal-Shekhar",
+        "Shankar-Ehsaan-Loy",
+        "Salim-Sulaiman",
+        "Nadeem-Shravan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shankar Mahadevan, Ehsaan Noorani, and Loy Mendonsa scored all three milestones.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-53",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played the titular character Jordan (Janardhan Jakhar) in 'Rockstar' (2011)?",
+      "options": [
+        "Imran Khan",
+        "Ranbir Kapoor",
+        "Shahid Kapoor",
+        "Ranveer Singh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ranbir Kapoor starred as Janardhan in Imtiaz Ali's musical drama scored by A. R. Rahman.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-54",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1971 Hrishikesh Mukherjee film features Rajesh Khanna as a terminally ill cheerful man telling 'Babumoshai' jokes?",
+      "options": [
+        "Bawarchi",
+        "Anand",
+        "Chupke Chupke",
+        "Guddi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rajesh Khanna and Amitabh Bachchan starred together in Anand (1971).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-55",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who composed the unforgettable soundtrack of 'Sholay' including 'Yeh Dosti Hum Nahi Todenge'?",
+      "options": [
+        "Laxmikant-Pyarelal",
+        "R. D. Burman",
+        "Kalyanji-Anandji",
+        "S. D. Burman"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rahul Dev Burman ('Pancham Da') created Sholay's score and songs.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-56",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which actor starred as Captain Vikram Batra in the 2021 Kargil War biopic 'Shershaah'?",
+      "options": [
+        "Vicky Kaushal",
+        "Sidharth Malhotra",
+        "Varun Dhawan",
+        "Tiger Shroff"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sidharth Malhotra portrayed Param Vir Chakra awardee Capt. Vikram Batra (note: 2021 film factual).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-57",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played Vidya Bagchi searching for her missing husband in Sujoy Ghosh's thriller 'Kahaani'?",
+      "options": [
+        "Rani Mukerji",
+        "Tabu",
+        "Vidya Balan",
+        "Konkona Sen Sharma"
+      ],
+      "answerIndex": 2,
+      "explanation": "Vidya Balan starred in Kahaani (2012), set during Durga Puja in Kolkata.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-58",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 2013 film starred Irrfan Khan and Nimrat Kaur exchanging notes inside an errant Mumbai lunchbox?",
+      "options": [
+        "Piku",
+        "The Lunchbox",
+        "Masaan",
+        "Karwaan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ritesh Batra's The Lunchbox charmed festivals worldwide.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-59",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which Vishal Bhardwaj film adapts Shakespeare's 'Othello' into rural Uttar Pradesh?",
+      "options": [
+        "Maqbool",
+        "Omkara",
+        "Haider",
+        "Kaminey"
+      ],
+      "answerIndex": 1,
+      "explanation": "Omkara (2006) starred Ajay Devgn, Saif Ali Khan (Langda Tyagi), and Kareena Kapoor.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-60",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which Shakespeare tragedy inspired Vishal Bhardwaj's Kashmir-set film 'Haider' (2014)?",
+      "options": [
+        "Macbeth",
+        "Othello",
+        "Hamlet",
+        "King Lear"
+      ],
+      "answerIndex": 2,
+      "explanation": "Shahid Kapoor played Haider in Vishal Bhardwaj's adaptation of Hamlet.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-61",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who starred as Devdas in Bimal Roy's 1955 adaptation of Sarat Chandra Chattopadhyay's novel?",
+      "options": [
+        "Raj Kapoor",
+        "Dilip Kumar",
+        "Guru Dutt",
+        "Ashok Kumar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dilip Kumar starred alongside Vyjayanthimala and Suchitra Sen in Bimal Roy's Devdas.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-62",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played Raju, an unforgettable tour guide, in Vijay Anand's 'Guide' (1965)?",
+      "options": [
+        "Shammi Kapoor",
+        "Dev Anand",
+        "Rajendra Kumar",
+        "Dharmendra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dev Anand and Waheeda Rehman starred in Guide, adapted from R. K. Narayan's novel.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-63",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which actor played both twin sisters Anju and Manju in the 1989 comedy 'ChaalBaaz'?",
+      "options": [
+        "Madhuri Dixit",
+        "Sridevi",
+        "Juhi Chawla",
+        "Rekha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sridevi won acclaim for her slapstick and emotional double role in ChaalBaaz.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-64",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 2015 Shoojit Sircar comedy-drama features Deepika Padukone, Amitabh Bachchan, and Irrfan Khan on a road trip to Kolkata?",
+      "options": [
+        "Pink",
+        "Piku",
+        "October",
+        "Vicky Donor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amitabh Bachchan played the quirky hypochondriac father Bhaskor Banerjee in Piku.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-65",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who composed 'Aao Huzoor Tumko' and sang iconic hits, and is Lata Mangeshkar's younger sister?",
+      "options": [
+        "Usha Mangeshkar",
+        "Asha Bhosle",
+        "Meena Khadikar",
+        "Kavita Krishnamurthy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Asha Bhosle recorded thousands of songs across genres from cabaret to classical.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-66",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1995 Mani Ratnam film starring Arvind Swamy and Manisha Koirala features 'Tu Hi Re'?",
+      "options": [
+        "Roja",
+        "Bombay",
+        "Dil Se..",
+        "Guru"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bombay featured A. R. Rahman's celebrated score including 'Kehna Hi Kya' and 'Tu Hi Re'.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-67",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who wrote the iconic screenplays of 'Deewaar', 'Zanjeer', and 'Sholay' together as the duo Salim-Javed?",
+      "options": [
+        "Salim Khan and Javed Akhtar",
+        "Javed Jaffrey and Salim Merchant",
+        "Gulzar and Salim Khan",
+        "Kaifi Azmi and Javed Akhtar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Salim Khan and Javed Akhtar revolutionized Hindi screenwriting in the 1970s.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-68",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who directed 'Chupke Chupke' (1975) starring Dharmendra as botany professor Parimal Tripathi?",
+      "options": [
+        "Basu Chatterjee",
+        "Hrishikesh Mukherjee",
+        "Gulzar",
+        "Sai Paranjpye"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hrishikesh Mukherjee directed Dharmendra and Sharmila Tagore in the beloved comedy Chupke Chupke.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-69",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which Bollywood film features the character 'Circuit' whose real name is Sarkeshwar?",
+      "options": [
+        "Golmaal",
+        "Munna Bhai M.B.B.S.",
+        "Dhamaal",
+        "Welcome"
+      ],
+      "answerIndex": 1,
+      "explanation": "Arshad Warsi played Circuit in both Munna Bhai films.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-70",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 2016 film starring Alia Bhatt and Shah Rukh Khan follows cinematographer Kaira meeting therapist Dr. Jehangir Khan?",
+      "options": [
+        "Highway",
+        "Dear Zindagi",
+        "Raazi",
+        "Kapoor & Sons"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gauri Shinde directed Dear Zindagi in 2016.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-71",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "In 'Kuch Kuch Hota Hai', what is the name of the summer camp Anjali runs?",
+      "options": [
+        "Camp Friendship",
+        "Camp Sunshine",
+        "Camp Rainbow",
+        "Shimla Youth Camp"
+      ],
+      "answerIndex": 1,
+      "explanation": "Anjali teaches children at Camp Sunshine before reuniting with Rahul.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-72",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who starred as real-life hockey legend Sandeep Singh in 'Soorma' (2018)?",
+      "options": [
+        "Kartik Aaryan",
+        "Diljit Dosanjh",
+        "Vicky Kaushal",
+        "Rajkummar Rao"
+      ],
+      "answerIndex": 1,
+      "explanation": "Diljit Dosanjh played former Indian hockey captain Sandeep Singh.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-73",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1999 Sanjay Leela Bhansali hit starred Salman Khan, Ajay Devgn, and Aishwarya Rai?",
+      "options": [
+        "Devdas",
+        "Hum Dil De Chuke Sanam",
+        "Khamoshi",
+        "Black"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sameer and Nandini's romance spans Gujarat and Italy in Hum Dil De Chuke Sanam.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-74",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played gangster Langda Tyagi in 'Omkara' (2006)?",
+      "options": [
+        "Ajay Devgn",
+        "Saif Ali Khan",
+        "Vivek Oberoi",
+        "Naseeruddin Shah"
+      ],
+      "answerIndex": 1,
+      "explanation": "Saif Ali Khan earned wide praise as the scheming Langda Tyagi (Iago).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-75",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who directed the 2008 thriller 'A Wednesday!' starring Naseeruddin Shah and Anupam Kher?",
+      "options": [
+        "Sujoy Ghosh",
+        "Neeraj Pandey",
+        "Dibakar Banerjee",
+        "Tigmanshu Dhulia"
+      ],
+      "answerIndex": 1,
+      "explanation": "Neeraj Pandey made his directorial debut with the taut thriller A Wednesday!.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-76",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 1988 Amitabh Bachchan action drama gave the dialogue 'Rishte mein toh hum tumhare baap lagte hain'?",
+      "options": [
+        "Agneepath",
+        "Shahenshah",
+        "Don",
+        "Coolie"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amitabh Bachchan played the steel-armed vigilante in Tinnu Anand's Shahenshah.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-77",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played deaf-blind student Michelle McNally opposite Amitabh Bachchan in Sanjay Leela Bhansali's 'Black' (2005)?",
+      "options": [
+        "Kajol",
+        "Rani Mukerji",
+        "Tabu",
+        "Aishwarya Rai"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rani Mukerji won the Filmfare Best Actress Award for her performance in Black.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-78",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "In 'Andaz Apna Apna', who plays the comical bumbling villain 'Crime Master Gogo'?",
+      "options": [
+        "Paresh Rawal",
+        "Shakti Kapoor",
+        "Kader Khan",
+        "Gulshan Grover"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shakti Kapoor's Crime Master Gogo ('Aankhen nikal ke gotiyan khelunga') is a cult legend.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-79",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Who played Vijay Dinanath Chauhan in the original 1990 'Agneepath'?",
+      "options": [
+        "Hrithik Roshan",
+        "Amitabh Bachchan",
+        "Mithun Chakraborty",
+        "Sunny Deol"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amitabh Bachchan won the National Film Award for Best Actor for Mukul S. Anand's 1990 Agneepath.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-80",
+      "category": "Bollywood",
+      "difficulty": 2,
+      "question": "Which 2015 film directed by Neeraj Ghaywan follows lives along the ghats of Varanasi and stars Vicky Kaushal and Richa Chadha?",
+      "options": [
+        "Titli",
+        "Masaan",
+        "Aligarh",
+        "Court"
+      ],
+      "answerIndex": 1,
+      "explanation": "Masaan won two awards in the Un Certain Regard section at Cannes in 2015.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-81",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who directed the 1953 classic 'Do Bigha Zamin', starring Balraj Sahni as a rickshaw puller in Calcutta?",
+      "options": [
+        "Guru Dutt",
+        "Bimal Roy",
+        "Mehboob Khan",
+        "Chetan Anand"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bimal Roy's Do Bigha Zamin won the Prix International at the 1954 Cannes Film Festival.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-82",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which 1937 Prabhat Film Company release was India's first film to win an award at the Venice Film Festival?",
+      "options": [
+        "Achhut Kanya",
+        "Sant Tukaram",
+        "Duniya Na Mane",
+        "Devdas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Marathi-origin Prabhat production Sant Tukaram was honored at Venice in 1937.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-83",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "What was India's first indigenously made COLOR feature film (1937), directed by Moti Gidwani?",
+      "options": [
+        "Aan",
+        "Jhansi Ki Rani",
+        "Kisan Kanya",
+        "Mother India"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ardeshir Irani produced Kisan Kanya in Cinecolor in 1937.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-84",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which acclaimed 1983 Kundan Shah dark comedy features Naseeruddin Shah and Ravi Baswani as struggling photographers?",
+      "options": [
+        "Ardh Satya",
+        "Jaane Bhi Do Yaaro",
+        "Mirch Masala",
+        "Chashme Buddoor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jaane Bhi Do Yaaro climaxed in a hilarious Mahabharata stage chaos scene.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-85",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who starred as Police Inspector Anant Velankar in Govind Nihalani's 1983 drama 'Ardh Satya'?",
+      "options": [
+        "Naseeruddin Shah",
+        "Om Puri",
+        "Amrish Puri",
+        "Kulbhushan Kharbanda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Om Puri won the National Film Award for Best Actor for his intense turn in Ardh Satya.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-86",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which music director duo scored 'Bobby', 'Karz', and 'Mr. India'?",
+      "options": [
+        "Kalyanji-Anandji",
+        "Laxmikant-Pyarelal",
+        "Shankar-Jaikishan",
+        "R. D. Burman"
+      ],
+      "answerIndex": 1,
+      "explanation": "Laxmikant Kudalkar and Pyarelal Sharma composed over 600 Hindi films including Karz and Mr. India.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-87",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "In the 1955 Guru Dutt noir 'Mr. & Mrs. '55', what newspaper cartoonist role does Guru Dutt play?",
+      "options": [
+        "Reporter",
+        "Cartoonist Preetam",
+        "Lawyer",
+        "Magician"
+      ],
+      "answerIndex": 1,
+      "explanation": "Guru Dutt plays unemployed cartoonist Preetam opposite Madhubala's Anita.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-88",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which 1973 film by M. S. Sathyu depicted a Muslim shoemaker family's struggle in post-Partition Agra starring Balraj Sahni?",
+      "options": [
+        "Tamash",
+        "Garam Hawa",
+        "Mammo",
+        "Pinjar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Garam Hawa was India's official submission for the Oscars and Balraj Sahni's final screen role.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-89",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who wrote the Hindi lyrics for 'Tujhse Naraz Nahi Zindagi' in the 1983 film 'Masoom'?",
+      "options": [
+        "Javed Akhtar",
+        "Gulzar",
+        "Sahir Ludhianvi",
+        "Majrooh Sultanpuri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gulzar wrote the lyrics for Shekhar Kapur's directorial debut Masoom (music by R. D. Burman).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-90",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which character does Pankaj Kapur play in Vishal Bhardwaj's Macbeth adaptation 'Maqbool' (2003)?",
+      "options": [
+        "Inspector Pandit",
+        "Jahangir Khan (Abbaji)",
+        "Kaka",
+        "Boti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pankaj Kapur played Mumbai underworld don Jahangir Khan ('Abbaji') opposite Irrfan Khan.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-91",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who directed the 1994 acclaimed biopic 'Bandit Queen' starring Seema Biswas?",
+      "options": [
+        "Shyam Benegal",
+        "Shekhar Kapur",
+        "Ketan Mehta",
+        "Deepa Mehta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shekhar Kapur directed Bandit Queen, based on Mala Sen's biography of Phoolan Devi.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-92",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which 1946 Hindi film directed by Chetan Anand shared the Grand Prix at the inaugural Cannes Film Festival?",
+      "options": [
+        "Awara",
+        "Neecha Nagar",
+        "Dharti Ke Lal",
+        "Andaz"
+      ],
+      "answerIndex": 1,
+      "explanation": "Neecha Nagar won the Grand Prix at the first Cannes Film Festival in 1946.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-93",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who composed the score and 'Piya Tose Naina Laage Re' for the 1965 classic 'Guide'?",
+      "options": [
+        "O. P. Nayyar",
+        "S. D. Burman",
+        "Naushad",
+        "Madan Mohan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sachin Dev Burman composed the evergreen soundtrack of Guide (1965).",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-94",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "In 'Sholay', which fictional village do Jai and Veeru travel to protect from Gabbar Singh?",
+      "options": [
+        "Chandanpur",
+        "Ramgarh",
+        "Rampur",
+        "Champaner"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ramgarh was filmed among the rocky hills of Ramanagara near Bengaluru.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-95",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which 1981 comedy directed by Sai Paranjpye starred Farooq Shaikh, Deepti Naval, and 'Chamko' detergent?",
+      "options": [
+        "Gol Maal",
+        "Chashme Buddoor",
+        "Katha",
+        "Angoor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chashme Buddoor (1981) featured Ravi Baswani, Rakesh Bedi, and Farooq Shaikh in Delhi.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-96",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who played real-life mathematician Shakuntala Devi in the 2020 Hindi biographical film?",
+      "options": [
+        "Taapsee Pannu",
+        "Vidya Balan",
+        "Konkona Sen Sharma",
+        "Kangana Ranaut"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vidya Balan portrayed 'Human Computer' Shakuntala Devi under Anu Menon's direction.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-97",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Who won the Dadasaheb Phalke Award FIRST in 1969 upon its inception?",
+      "options": [
+        "Prithviraj Kapoor",
+        "Devika Rani",
+        "Birendranath Sircar",
+        "Satyajit Ray"
+      ],
+      "answerIndex": 1,
+      "explanation": "Actress and Bombay Talkies co-founder Devika Rani was the inaugural Dadasaheb Phalke recipient.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-98",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which 1978 thriller directed by Chandra Barot spawned the iconic line 'Don ko pakadna mushkil hi nahi, namumkin hai'?",
+      "options": [
+        "Deewaar",
+        "Don",
+        "Trishul",
+        "Shaan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amitabh Bachchan played Vijay/Don in the 1978 thriller written by Salim-Javed.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-99",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which Raj Kapoor classic features the circus clown Raju stating 'Jeena yahan marna yahan'?",
+      "options": [
+        "Awara",
+        "Shree 420",
+        "Mera Naam Joker",
+        "Sangam"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mera Naam Joker (1970) starred Raj Kapoor across three chapters of clown Raju's life.",
+      "region": "india"
+    },
+    {
+      "id": "bollywood-100",
+      "category": "Bollywood",
+      "difficulty": 3,
+      "question": "Which film marked Irrfan Khan's final theatrical release before his passing in 2020?",
+      "options": [
+        "Hindi Medium",
+        "Karwaan",
+        "Angrezi Medium",
+        "Blackmail"
+      ],
+      "answerIndex": 2,
+      "explanation": "Angrezi Medium released in March 2020 shortly before Irrfan Khan passed away in April 2020.",
+      "region": "india"
+    }
+  ]
+}

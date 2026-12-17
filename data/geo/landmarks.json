@@ -1,0 +1,1507 @@
+{
+  "landmarks": [
+    {
+      "id": "machu-picchu",
+      "name": "Machu Picchu",
+      "aliases": [],
+      "country": "Peru",
+      "coordinates": {
+        "lat": -13.1631,
+        "lng": -72.545
+      },
+      "continent": "South America",
+      "climate": "Tropical highlands",
+      "populationRange": "25M–50M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/machu-picchu.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Machu Picchu) — https://en.wikipedia.org/wiki/Machu_Picchu"
+    },
+    {
+      "id": "statue-of-liberty",
+      "name": "Statue of Liberty",
+      "aliases": [
+        "lady liberty"
+      ],
+      "country": "United States",
+      "coordinates": {
+        "lat": 40.6892,
+        "lng": -74.0445
+      },
+      "continent": "North America",
+      "climate": "Varied continental",
+      "populationRange": "300M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/statue-of-liberty.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Statue of Liberty) — https://en.wikipedia.org/wiki/Statue_of_Liberty"
+    },
+    {
+      "id": "colosseum",
+      "name": "Colosseum",
+      "aliases": [
+        "flavian amphitheatre"
+      ],
+      "country": "Italy",
+      "coordinates": {
+        "lat": 41.8902,
+        "lng": 12.4922
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "50M–100M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/colosseum.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Colosseum) — https://en.wikipedia.org/wiki/Colosseum"
+    },
+    {
+      "id": "great-wall",
+      "name": "Great Wall of China",
+      "aliases": [
+        "great wall"
+      ],
+      "country": "China",
+      "coordinates": {
+        "lat": 40.4319,
+        "lng": 116.5704
+      },
+      "continent": "Asia",
+      "climate": "Varied continental",
+      "populationRange": "1B+ people",
+      "neighborCount": "14 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/great-wall.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Great Wall of China) — https://en.wikipedia.org/wiki/Great_Wall_of_China"
+    },
+    {
+      "id": "taj-mahal",
+      "name": "Taj Mahal",
+      "aliases": [],
+      "country": "India",
+      "coordinates": {
+        "lat": 27.1751,
+        "lng": 78.0421
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/taj-mahal.jpeg",
+      "attribution": "Wikimedia Commons via Wikipedia (Taj Mahal) — https://en.wikipedia.org/wiki/Taj_Mahal"
+    },
+    {
+      "id": "golden-gate",
+      "name": "Golden Gate Bridge",
+      "aliases": [],
+      "country": "United States",
+      "coordinates": {
+        "lat": 37.8199,
+        "lng": -122.4783
+      },
+      "continent": "North America",
+      "climate": "Mediterranean coastal",
+      "populationRange": "300M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/golden-gate.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Golden Gate Bridge) — https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+    },
+    {
+      "id": "sydney-opera",
+      "name": "Sydney Opera House",
+      "aliases": [],
+      "country": "Australia",
+      "coordinates": {
+        "lat": -33.8568,
+        "lng": 151.2153
+      },
+      "continent": "Oceania",
+      "climate": "Temperate & arid",
+      "populationRange": "25M–50M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 1,
+      "imageFile": "/landmarks/sydney-opera.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Sydney Opera House) — https://en.wikipedia.org/wiki/Sydney_Opera_House"
+    },
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower",
+      "aliases": [],
+      "country": "France",
+      "coordinates": {
+        "lat": 48.8584,
+        "lng": 2.2945
+      },
+      "continent": "Europe",
+      "climate": "Temperate oceanic",
+      "populationRange": "50M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/eiffel-tower.png",
+      "attribution": "Wikimedia Commons via Wikipedia (Eiffel Tower) — https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "id": "big-ben",
+      "name": "Big Ben (Elizabeth Tower)",
+      "aliases": [
+        "big ben",
+        "elizabeth tower"
+      ],
+      "country": "United Kingdom",
+      "coordinates": {
+        "lat": 51.5007,
+        "lng": -0.1246
+      },
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "50M–100M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "imageFile": "/landmarks/big-ben.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Big Ben) — https://en.wikipedia.org/wiki/Big_Ben"
+    },
+    {
+      "id": "christ-redeemer",
+      "name": "Christ the Redeemer",
+      "aliases": [],
+      "country": "Brazil",
+      "coordinates": {
+        "lat": -22.9519,
+        "lng": -43.2105
+      },
+      "continent": "South America",
+      "climate": "Tropical",
+      "populationRange": "200M–250M people",
+      "neighborCount": "10 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/christ-redeemer.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Christ the Redeemer (statue)) — https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
+    },
+    {
+      "id": "pyramids-giza",
+      "name": "Great Pyramid of Giza",
+      "aliases": [
+        "pyramids of giza",
+        "giza pyramids"
+      ],
+      "country": "Egypt",
+      "coordinates": {
+        "lat": 29.9792,
+        "lng": 31.1342
+      },
+      "continent": "Africa",
+      "climate": "Hot desert",
+      "populationRange": "100M–150M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/pyramids-giza.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Great Pyramid of Giza) — https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "id": "burj-khalifa",
+      "name": "Burj Khalifa",
+      "aliases": [],
+      "country": "United Arab Emirates",
+      "coordinates": {
+        "lat": 25.1972,
+        "lng": 55.2744
+      },
+      "continent": "Asia",
+      "climate": "Hot desert",
+      "populationRange": "5M–15M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/burj-khalifa.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Burj Khalifa) — https://en.wikipedia.org/wiki/Burj_Khalifa"
+    },
+    {
+      "id": "petra",
+      "name": "Petra (Al-Khazneh)",
+      "aliases": [
+        "petra",
+        "al khazneh"
+      ],
+      "country": "Jordan",
+      "coordinates": {
+        "lat": 30.3285,
+        "lng": 35.4444
+      },
+      "continent": "Asia",
+      "climate": "Arid desert",
+      "populationRange": "10M–25M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/petra.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Petra) — https://en.wikipedia.org/wiki/Petra"
+    },
+    {
+      "id": "acropolis",
+      "name": "Parthenon (Acropolis)",
+      "aliases": [
+        "parthenon",
+        "acropolis of athens"
+      ],
+      "country": "Greece",
+      "coordinates": {
+        "lat": 37.9715,
+        "lng": 23.7267
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "10M–25M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/acropolis.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Parthenon) — https://en.wikipedia.org/wiki/Parthenon"
+    },
+    {
+      "id": "mount-fuji",
+      "name": "Mount Fuji",
+      "aliases": [
+        "fuji"
+      ],
+      "country": "Japan",
+      "coordinates": {
+        "lat": 35.3606,
+        "lng": 138.7274
+      },
+      "continent": "Asia",
+      "climate": "Temperate seasonal",
+      "populationRange": "100M–150M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 1,
+      "imageFile": "/landmarks/mount-fuji.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Mount Fuji) — https://en.wikipedia.org/wiki/Mount_Fuji"
+    },
+    {
+      "id": "sagrada-familia",
+      "name": "Sagrada Familia",
+      "aliases": [
+        "la sagrada familia"
+      ],
+      "country": "Spain",
+      "coordinates": {
+        "lat": 41.4036,
+        "lng": 2.1744
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "40M–60M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/sagrada-familia.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Sagrada Família) — https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+    },
+    {
+      "id": "stonehenge",
+      "name": "Stonehenge",
+      "aliases": [],
+      "country": "United Kingdom",
+      "coordinates": {
+        "lat": 51.1789,
+        "lng": -1.8262
+      },
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "50M–100M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "imageFile": "/landmarks/stonehenge.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Stonehenge) — https://en.wikipedia.org/wiki/Stonehenge"
+    },
+    {
+      "id": "brandenburg-gate",
+      "name": "Brandenburg Gate",
+      "aliases": [],
+      "country": "Germany",
+      "coordinates": {
+        "lat": 52.5163,
+        "lng": 13.3777
+      },
+      "continent": "Europe",
+      "climate": "Temperate",
+      "populationRange": "75M–100M people",
+      "neighborCount": "9 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/brandenburg-gate.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Brandenburg Gate) — https://en.wikipedia.org/wiki/Brandenburg_Gate"
+    },
+    {
+      "id": "leaning-tower",
+      "name": "Leaning Tower of Pisa",
+      "aliases": [
+        "tower of pisa"
+      ],
+      "country": "Italy",
+      "coordinates": {
+        "lat": 43.723,
+        "lng": 10.3966
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "50M–100M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/leaning-tower.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Leaning Tower of Pisa) — https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+    },
+    {
+      "id": "hawa-mahal",
+      "name": "Hawa Mahal",
+      "aliases": [
+        "palace of winds"
+      ],
+      "country": "India",
+      "coordinates": {
+        "lat": 26.9239,
+        "lng": 75.8267
+      },
+      "continent": "Asia",
+      "climate": "Semi-arid hot",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/hawa-mahal.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Hawa Mahal) — https://en.wikipedia.org/wiki/Hawa_Mahal"
+    },
+    {
+      "id": "angkor-wat",
+      "name": "Angkor Wat",
+      "aliases": [],
+      "country": "Cambodia",
+      "coordinates": {
+        "lat": 13.4125,
+        "lng": 103.867
+      },
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "15M–25M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/angkor-wat.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Angkor Wat) — https://en.wikipedia.org/wiki/Angkor_Wat"
+    },
+    {
+      "id": "chichen-itza",
+      "name": "Chichen Itza",
+      "aliases": [
+        "el castillo"
+      ],
+      "country": "Mexico",
+      "coordinates": {
+        "lat": 20.6843,
+        "lng": -88.5678
+      },
+      "continent": "North America",
+      "climate": "Tropical savanna",
+      "populationRange": "100M–150M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/chichen-itza.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Chichen Itza) — https://en.wikipedia.org/wiki/Chichen_Itza"
+    },
+    {
+      "id": "golden-temple",
+      "name": "Golden Temple (Harmandir Sahib)",
+      "aliases": [
+        "golden temple",
+        "harmandir sahib"
+      ],
+      "country": "India",
+      "coordinates": {
+        "lat": 31.62,
+        "lng": 74.8765
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/golden-temple.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Golden Temple) — https://en.wikipedia.org/wiki/Golden_Temple"
+    },
+    {
+      "id": "st-basils",
+      "name": "Saint Basil's Cathedral",
+      "aliases": [
+        "st basils cathedral"
+      ],
+      "country": "Russia",
+      "coordinates": {
+        "lat": 55.7525,
+        "lng": 37.6231
+      },
+      "continent": "Europe",
+      "climate": "Continental",
+      "populationRange": "100M–150M people",
+      "neighborCount": "14 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/st-basils.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Saint Basil%27s Cathedral) — https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral"
+    },
+    {
+      "id": "red-fort",
+      "name": "Red Fort (Lal Qila)",
+      "aliases": [
+        "red fort",
+        "lal qila"
+      ],
+      "country": "India",
+      "coordinates": {
+        "lat": 28.6562,
+        "lng": 77.241
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/red-fort.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Red Fort) — https://en.wikipedia.org/wiki/Red_Fort"
+    },
+    {
+      "id": "qutub-minar",
+      "name": "Qutub Minar",
+      "aliases": [
+        "qutb minar"
+      ],
+      "country": "India",
+      "coordinates": {
+        "lat": 28.5244,
+        "lng": 77.1855
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/qutub-minar.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Qutb Minar) — https://en.wikipedia.org/wiki/Qutb_Minar"
+    },
+    {
+      "id": "gateway-india",
+      "name": "Gateway of India",
+      "aliases": [],
+      "country": "India",
+      "coordinates": {
+        "lat": 18.922,
+        "lng": 72.8347
+      },
+      "continent": "Asia",
+      "climate": "Tropical wet-dry",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/gateway-india.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Gateway of India) — https://en.wikipedia.org/wiki/Gateway_of_India"
+    },
+    {
+      "id": "india-gate",
+      "name": "India Gate",
+      "aliases": [],
+      "country": "India",
+      "coordinates": {
+        "lat": 28.6129,
+        "lng": 77.2295
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/india-gate.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (India Gate) — https://en.wikipedia.org/wiki/India_Gate"
+    },
+    {
+      "id": "victoria-memorial",
+      "name": "Victoria Memorial",
+      "aliases": [],
+      "country": "India",
+      "coordinates": {
+        "lat": 22.5448,
+        "lng": 88.3426
+      },
+      "continent": "Asia",
+      "climate": "Tropical wet-dry",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/victoria-memorial.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Victoria Memorial, Kolkata) — https://en.wikipedia.org/wiki/Victoria_Memorial%2C_Kolkata"
+    },
+    {
+      "id": "konark-temple",
+      "name": "Konark Sun Temple",
+      "aliases": [
+        "sun temple konark"
+      ],
+      "country": "India",
+      "coordinates": {
+        "lat": 19.8876,
+        "lng": 86.0945
+      },
+      "continent": "Asia",
+      "climate": "Tropical coastal",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/konark-temple.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Konark Sun Temple) — https://en.wikipedia.org/wiki/Konark_Sun_Temple"
+    },
+    {
+      "id": "charminar",
+      "name": "Charminar",
+      "aliases": [],
+      "country": "India",
+      "coordinates": {
+        "lat": 17.3616,
+        "lng": 78.4747
+      },
+      "continent": "Asia",
+      "climate": "Semi-arid",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/charminar.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Charminar) — https://en.wikipedia.org/wiki/Charminar"
+    },
+    {
+      "id": "mysore-palace",
+      "name": "Mysore Palace",
+      "aliases": [],
+      "country": "India",
+      "coordinates": {
+        "lat": 12.3052,
+        "lng": 76.6552
+      },
+      "continent": "Asia",
+      "climate": "Tropical savanna",
+      "populationRange": "1B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/mysore-palace.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Mysore Palace) — https://en.wikipedia.org/wiki/Mysore_Palace"
+    },
+    {
+      "id": "alhambra",
+      "name": "Alhambra",
+      "aliases": [],
+      "country": "Spain",
+      "coordinates": {
+        "lat": 37.1761,
+        "lng": -3.5881
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "40M–60M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/alhambra.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Alhambra) — https://en.wikipedia.org/wiki/Alhambra"
+    },
+    {
+      "id": "neuschwanstein",
+      "name": "Neuschwanstein Castle",
+      "aliases": [],
+      "country": "Germany",
+      "coordinates": {
+        "lat": 47.5576,
+        "lng": 10.7498
+      },
+      "continent": "Europe",
+      "climate": "Alpine temperate",
+      "populationRange": "75M–100M people",
+      "neighborCount": "9 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/neuschwanstein.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Neuschwanstein Castle) — https://en.wikipedia.org/wiki/Neuschwanstein_Castle"
+    },
+    {
+      "id": "louvre",
+      "name": "Louvre Museum (Pyramid)",
+      "aliases": [
+        "louvre",
+        "louvre museum"
+      ],
+      "country": "France",
+      "coordinates": {
+        "lat": 48.8606,
+        "lng": 2.3376
+      },
+      "continent": "Europe",
+      "climate": "Temperate oceanic",
+      "populationRange": "50M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/louvre.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Louvre Pyramid) — https://en.wikipedia.org/wiki/Louvre_Pyramid"
+    },
+    {
+      "id": "notre-dame",
+      "name": "Notre-Dame de Paris",
+      "aliases": [
+        "notre dame"
+      ],
+      "country": "France",
+      "coordinates": {
+        "lat": 48.853,
+        "lng": 2.3499
+      },
+      "continent": "Europe",
+      "climate": "Temperate oceanic",
+      "populationRange": "50M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/notre-dame.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Notre-Dame de Paris) — https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+    },
+    {
+      "id": "mont-saint-michel",
+      "name": "Mont-Saint-Michel",
+      "aliases": [
+        "mont saint michel"
+      ],
+      "country": "France",
+      "coordinates": {
+        "lat": 48.6361,
+        "lng": -1.5115
+      },
+      "continent": "Europe",
+      "climate": "Temperate coastal",
+      "populationRange": "50M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/mont-saint-michel.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Mont-Saint-Michel) — https://en.wikipedia.org/wiki/Mont-Saint-Michel"
+    },
+    {
+      "id": "arc-de-triomphe",
+      "name": "Arc de Triomphe",
+      "aliases": [],
+      "country": "France",
+      "coordinates": {
+        "lat": 48.8738,
+        "lng": 2.295
+      },
+      "continent": "Europe",
+      "climate": "Temperate oceanic",
+      "populationRange": "50M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/arc-de-triomphe.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Arc de Triomphe) — https://en.wikipedia.org/wiki/Arc_de_Triomphe"
+    },
+    {
+      "id": "st-peters-basilica",
+      "name": "St. Peter's Basilica",
+      "aliases": [
+        "st peters basilica"
+      ],
+      "country": "Vatican City",
+      "coordinates": {
+        "lat": 41.9022,
+        "lng": 12.4539
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "Under 10k people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "imageFile": "/landmarks/st-peters-basilica.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (St. Peter%27s Basilica) — https://en.wikipedia.org/wiki/St._Peter's_Basilica"
+    },
+    {
+      "id": "trevi-fountain",
+      "name": "Trevi Fountain",
+      "aliases": [],
+      "country": "Italy",
+      "coordinates": {
+        "lat": 41.9009,
+        "lng": 12.4833
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "50M–100M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/trevi-fountain.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Trevi Fountain) — https://en.wikipedia.org/wiki/Trevi_Fountain"
+    },
+    {
+      "id": "tower-bridge",
+      "name": "Tower Bridge",
+      "aliases": [],
+      "country": "United Kingdom",
+      "coordinates": {
+        "lat": 51.5055,
+        "lng": -0.0754
+      },
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "50M–100M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "imageFile": "/landmarks/tower-bridge.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Tower Bridge) — https://en.wikipedia.org/wiki/Tower_Bridge"
+    },
+    {
+      "id": "hagia-sophia",
+      "name": "Hagia Sophia",
+      "aliases": [],
+      "country": "Turkey",
+      "coordinates": {
+        "lat": 41.0086,
+        "lng": 28.9802
+      },
+      "continent": "Asia",
+      "climate": "Mediterranean",
+      "populationRange": "75M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/hagia-sophia.jpeg",
+      "attribution": "Wikimedia Commons via Wikipedia (Hagia Sophia) — https://en.wikipedia.org/wiki/Hagia_Sophia"
+    },
+    {
+      "id": "edinburgh-castle",
+      "name": "Edinburgh Castle",
+      "aliases": [],
+      "country": "United Kingdom",
+      "coordinates": {
+        "lat": 55.9486,
+        "lng": -3.1999
+      },
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "50M–100M people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "imageFile": "/landmarks/edinburgh-castle.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Edinburgh Castle) — https://en.wikipedia.org/wiki/Edinburgh_Castle"
+    },
+    {
+      "id": "prague-castle",
+      "name": "Charles Bridge",
+      "aliases": [],
+      "country": "Czechia",
+      "coordinates": {
+        "lat": 50.0865,
+        "lng": 14.4114
+      },
+      "continent": "Europe",
+      "climate": "Temperate continental",
+      "populationRange": "10M–25M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/prague-castle.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Charles Bridge) — https://en.wikipedia.org/wiki/Charles_Bridge"
+    },
+    {
+      "id": "buckingham-palace",
+      "name": "Buckingham Palace",
+      "aliases": [],
+      "country": "United Kingdom",
+      "coordinates": {
+        "lat": 51.5014,
+        "lng": -0.1419
+      },
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "50M–100M people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "imageFile": "/landmarks/buckingham-palace.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Buckingham Palace) — https://en.wikipedia.org/wiki/Buckingham_Palace"
+    },
+    {
+      "id": "santorini",
+      "name": "Santorini Caldera",
+      "aliases": [],
+      "country": "Greece",
+      "coordinates": {
+        "lat": 36.4166,
+        "lng": 25.4324
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "10M–25M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/santorini.png",
+      "attribution": "Wikimedia Commons via Wikipedia (Santorini) — https://en.wikipedia.org/wiki/Santorini"
+    },
+    {
+      "id": "milan-cathedral",
+      "name": "Milan Cathedral (Duomo)",
+      "aliases": [
+        "duomo di milano"
+      ],
+      "country": "Italy",
+      "coordinates": {
+        "lat": 45.4641,
+        "lng": 9.1919
+      },
+      "continent": "Europe",
+      "climate": "Humid subtropical",
+      "populationRange": "50M–100M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/milan-cathedral.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Milan Cathedral) — https://en.wikipedia.org/wiki/Milan_Cathedral"
+    },
+    {
+      "id": "atomium",
+      "name": "Atomium",
+      "aliases": [],
+      "country": "Belgium",
+      "coordinates": {
+        "lat": 50.8949,
+        "lng": 4.3415
+      },
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "10M–25M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/atomium.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Atomium) — https://en.wikipedia.org/wiki/Atomium"
+    },
+    {
+      "id": "rialto-bridge",
+      "name": "Rialto Bridge",
+      "aliases": [],
+      "country": "Italy",
+      "coordinates": {
+        "lat": 45.438,
+        "lng": 12.3359
+      },
+      "continent": "Europe",
+      "climate": "Humid subtropical",
+      "populationRange": "50M–100M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/rialto-bridge.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Rialto Bridge) — https://en.wikipedia.org/wiki/Rialto_Bridge"
+    },
+    {
+      "id": "belem-tower",
+      "name": "Belém Tower",
+      "aliases": [
+        "belem tower"
+      ],
+      "country": "Portugal",
+      "coordinates": {
+        "lat": 38.6916,
+        "lng": -9.216
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "10M–25M people",
+      "neighborCount": "1 land border",
+      "difficulty": 3,
+      "imageFile": "/landmarks/belem-tower.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Bel%C3%A9m Tower) — https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower"
+    },
+    {
+      "id": "hollywood-sign",
+      "name": "Hollywood Sign",
+      "aliases": [],
+      "country": "United States",
+      "coordinates": {
+        "lat": 34.1341,
+        "lng": -118.3215
+      },
+      "continent": "North America",
+      "climate": "Mediterranean coastal",
+      "populationRange": "300M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/hollywood-sign.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Hollywood Sign) — https://en.wikipedia.org/wiki/Hollywood_Sign"
+    },
+    {
+      "id": "gateway-arch",
+      "name": "Gateway Arch",
+      "aliases": [],
+      "country": "United States",
+      "coordinates": {
+        "lat": 38.6247,
+        "lng": -90.1848
+      },
+      "continent": "North America",
+      "climate": "Humid continental",
+      "populationRange": "300M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/gateway-arch.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Gateway Arch) — https://en.wikipedia.org/wiki/Gateway_Arch"
+    },
+    {
+      "id": "mount-rushmore",
+      "name": "Mount Rushmore",
+      "aliases": [],
+      "country": "United States",
+      "coordinates": {
+        "lat": 43.8791,
+        "lng": -103.4591
+      },
+      "continent": "North America",
+      "climate": "Semi-arid continental",
+      "populationRange": "300M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/mount-rushmore.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Mount Rushmore) — https://en.wikipedia.org/wiki/Mount_Rushmore"
+    },
+    {
+      "id": "hallgrimskirkja",
+      "name": "Hallgrímskirkja",
+      "aliases": [
+        "hallgrimskirkja"
+      ],
+      "country": "Iceland",
+      "coordinates": {
+        "lat": 64.1417,
+        "lng": -21.9266
+      },
+      "continent": "Europe",
+      "climate": "Subpolar oceanic",
+      "populationRange": "Under 1M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 3,
+      "imageFile": "/landmarks/hallgrimskirkja.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Hallgr%C3%ADmskirkja) — https://en.wikipedia.org/wiki/Hallgr%C3%ADmskirkja"
+    },
+    {
+      "id": "space-needle",
+      "name": "Space Needle",
+      "aliases": [],
+      "country": "United States",
+      "coordinates": {
+        "lat": 47.6205,
+        "lng": -122.3493
+      },
+      "continent": "North America",
+      "climate": "Oceanic temperate",
+      "populationRange": "300M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/space-needle.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Space Needle) — https://en.wikipedia.org/wiki/Space_Needle"
+    },
+    {
+      "id": "banff",
+      "name": "Lake Louise (Banff)",
+      "aliases": [
+        "lake louise"
+      ],
+      "country": "Canada",
+      "coordinates": {
+        "lat": 51.4167,
+        "lng": -116.2167
+      },
+      "continent": "North America",
+      "climate": "Subarctic alpine",
+      "populationRange": "25M–50M people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "imageFile": "/landmarks/banff.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Lake Louise (Alberta)) — https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)"
+    },
+    {
+      "id": "teotihuacan",
+      "name": "Teotihuacan (Pyramid of the Sun)",
+      "aliases": [],
+      "country": "Mexico",
+      "coordinates": {
+        "lat": 19.6923,
+        "lng": -98.8435
+      },
+      "continent": "North America",
+      "climate": "Temperate highland",
+      "populationRange": "100M–150M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/teotihuacan.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Teotihuacan) — https://en.wikipedia.org/wiki/Teotihuacan"
+    },
+    {
+      "id": "cn-tower",
+      "name": "CN Tower",
+      "aliases": [],
+      "country": "Canada",
+      "coordinates": {
+        "lat": 43.6426,
+        "lng": -79.3871
+      },
+      "continent": "North America",
+      "climate": "Humid continental",
+      "populationRange": "25M–50M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "imageFile": "/landmarks/cn-tower.png",
+      "attribution": "Wikimedia Commons via Wikipedia (CN Tower) — https://en.wikipedia.org/wiki/CN_Tower"
+    },
+    {
+      "id": "niagara-falls",
+      "name": "Niagara Falls",
+      "aliases": [],
+      "country": "Canada",
+      "coordinates": {
+        "lat": 43.0896,
+        "lng": -79.0849
+      },
+      "continent": "North America",
+      "climate": "Humid continental",
+      "populationRange": "25M–50M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "imageFile": "/landmarks/niagara-falls.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Niagara Falls) — https://en.wikipedia.org/wiki/Niagara_Falls"
+    },
+    {
+      "id": "iguazu-falls",
+      "name": "Iguazu Falls",
+      "aliases": [],
+      "country": "Argentina",
+      "coordinates": {
+        "lat": -25.6953,
+        "lng": -54.4367
+      },
+      "continent": "South America",
+      "climate": "Subtropical humid",
+      "populationRange": "40M–60M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/iguazu-falls.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Iguazu Falls) — https://en.wikipedia.org/wiki/Iguazu_Falls"
+    },
+    {
+      "id": "easter-island",
+      "name": "Moai of Easter Island",
+      "aliases": [
+        "easter island",
+        "moai"
+      ],
+      "country": "Chile",
+      "coordinates": {
+        "lat": -27.1258,
+        "lng": -109.277
+      },
+      "continent": "South America",
+      "climate": "Subtropical island",
+      "populationRange": "15M–25M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/easter-island.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Moai) — https://en.wikipedia.org/wiki/Moai"
+    },
+    {
+      "id": "angel-falls",
+      "name": "Angel Falls",
+      "aliases": [],
+      "country": "Venezuela",
+      "coordinates": {
+        "lat": 5.9701,
+        "lng": -62.5362
+      },
+      "continent": "South America",
+      "climate": "Tropical rainforest",
+      "populationRange": "25M–50M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/angel-falls.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Angel Falls) — https://en.wikipedia.org/wiki/Angel_Falls"
+    },
+    {
+      "id": "victoria-falls",
+      "name": "Victoria Falls",
+      "aliases": [],
+      "country": "Zimbabwe",
+      "coordinates": {
+        "lat": -17.9243,
+        "lng": 25.8572
+      },
+      "continent": "Africa",
+      "climate": "Tropical wet-dry",
+      "populationRange": "15M–25M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/victoria-falls.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Victoria Falls) — https://en.wikipedia.org/wiki/Victoria_Falls"
+    },
+    {
+      "id": "abu-simbel",
+      "name": "Abu Simbel",
+      "aliases": [],
+      "country": "Egypt",
+      "coordinates": {
+        "lat": 22.3372,
+        "lng": 31.6258
+      },
+      "continent": "Africa",
+      "climate": "Hot desert",
+      "populationRange": "100M–150M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/abu-simbel.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Abu Simbel) — https://en.wikipedia.org/wiki/Abu_Simbel"
+    },
+    {
+      "id": "sphinx",
+      "name": "Great Sphinx of Giza",
+      "aliases": [
+        "sphinx"
+      ],
+      "country": "Egypt",
+      "coordinates": {
+        "lat": 29.9753,
+        "lng": 31.1376
+      },
+      "continent": "Africa",
+      "climate": "Hot desert",
+      "populationRange": "100M–150M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/sphinx.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Great Sphinx of Giza) — https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+    },
+    {
+      "id": "table-mountain",
+      "name": "Table Mountain",
+      "aliases": [],
+      "country": "South Africa",
+      "coordinates": {
+        "lat": -33.9628,
+        "lng": 18.4098
+      },
+      "continent": "Africa",
+      "climate": "Mediterranean",
+      "populationRange": "50M–100M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/table-mountain.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Table Mountain) — https://en.wikipedia.org/wiki/Table_Mountain"
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "Mount Kilimanjaro",
+      "aliases": [
+        "kilimanjaro"
+      ],
+      "country": "Tanzania",
+      "coordinates": {
+        "lat": -3.0674,
+        "lng": 37.3556
+      },
+      "continent": "Africa",
+      "climate": "Tropical highlands",
+      "populationRange": "50M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/kilimanjaro.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Mount Kilimanjaro) — https://en.wikipedia.org/wiki/Mount_Kilimanjaro"
+    },
+    {
+      "id": "lalibela",
+      "name": "Rock-Hewn Churches of Lalibela",
+      "aliases": [
+        "lalibela"
+      ],
+      "country": "Ethiopia",
+      "coordinates": {
+        "lat": 12.0319,
+        "lng": 39.0412
+      },
+      "continent": "Africa",
+      "climate": "Tropical highlands",
+      "populationRange": "100M–150M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/lalibela.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Rock-Hewn Churches, Lalibela) — https://en.wikipedia.org/wiki/Rock-Hewn_Churches%2C_Lalibela"
+    },
+    {
+      "id": "ait-benhaddou",
+      "name": "Aït Benhaddou",
+      "aliases": [
+        "ait benhaddou"
+      ],
+      "country": "Morocco",
+      "coordinates": {
+        "lat": 31.047,
+        "lng": -7.1319
+      },
+      "continent": "Africa",
+      "climate": "Semi-arid desert",
+      "populationRange": "25M–50M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/ait-benhaddou.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (A%C3%AFt Benhaddou) — https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou"
+    },
+    {
+      "id": "marina-bay",
+      "name": "Marina Bay Sands",
+      "aliases": [],
+      "country": "Singapore",
+      "coordinates": {
+        "lat": 1.2834,
+        "lng": 103.8607
+      },
+      "continent": "Asia",
+      "climate": "Tropical rainforest",
+      "populationRange": "5M–15M people",
+      "neighborCount": "Island city-state (0 borders)",
+      "difficulty": 1,
+      "imageFile": "/landmarks/marina-bay.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Marina Bay Sands) — https://en.wikipedia.org/wiki/Marina_Bay_Sands"
+    },
+    {
+      "id": "petronas",
+      "name": "Petronas Towers",
+      "aliases": [],
+      "country": "Malaysia",
+      "coordinates": {
+        "lat": 3.1579,
+        "lng": 101.7116
+      },
+      "continent": "Asia",
+      "climate": "Tropical rainforest",
+      "populationRange": "25M–50M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 1,
+      "imageFile": "/landmarks/petronas.png",
+      "attribution": "Wikimedia Commons via Wikipedia (Petronas Towers) — https://en.wikipedia.org/wiki/Petronas_Towers"
+    },
+    {
+      "id": "fushimi-inari",
+      "name": "Fushimi Inari Shrine",
+      "aliases": [],
+      "country": "Japan",
+      "coordinates": {
+        "lat": 34.9671,
+        "lng": 135.7727
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "100M–150M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 2,
+      "imageFile": "/landmarks/fushimi-inari.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Fushimi Inari-taisha) — https://en.wikipedia.org/wiki/Fushimi_Inari-taisha"
+    },
+    {
+      "id": "borobudur",
+      "name": "Borobudur",
+      "aliases": [],
+      "country": "Indonesia",
+      "coordinates": {
+        "lat": -7.6079,
+        "lng": 110.2038
+      },
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "250M–300M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/borobudur.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Borobudur) — https://en.wikipedia.org/wiki/Borobudur"
+    },
+    {
+      "id": "potala-palace",
+      "name": "Potala Palace",
+      "aliases": [],
+      "country": "China",
+      "coordinates": {
+        "lat": 29.6578,
+        "lng": 91.1169
+      },
+      "continent": "Asia",
+      "climate": "Alpine plateau",
+      "populationRange": "1B+ people",
+      "neighborCount": "14 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/potala-palace.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Potala Palace) — https://en.wikipedia.org/wiki/Potala_Palace"
+    },
+    {
+      "id": "gyeongbokgung",
+      "name": "Gyeongbokgung Palace",
+      "aliases": [],
+      "country": "South Korea",
+      "coordinates": {
+        "lat": 37.5796,
+        "lng": 126.977
+      },
+      "continent": "Asia",
+      "climate": "Temperate monsoon",
+      "populationRange": "50M–75M people",
+      "neighborCount": "1 land border",
+      "difficulty": 3,
+      "imageFile": "/landmarks/gyeongbokgung.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Gyeongbokgung) — https://en.wikipedia.org/wiki/Gyeongbokgung"
+    },
+    {
+      "id": "forbidden-city",
+      "name": "Forbidden City",
+      "aliases": [],
+      "country": "China",
+      "coordinates": {
+        "lat": 39.9163,
+        "lng": 116.3972
+      },
+      "continent": "Asia",
+      "climate": "Humid continental",
+      "populationRange": "1B+ people",
+      "neighborCount": "14 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/forbidden-city.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Forbidden City) — https://en.wikipedia.org/wiki/Forbidden_City"
+    },
+    {
+      "id": "terracotta-army",
+      "name": "Terracotta Army",
+      "aliases": [],
+      "country": "China",
+      "coordinates": {
+        "lat": 34.3841,
+        "lng": 109.2785
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "1B+ people",
+      "neighborCount": "14 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/terracotta-army.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Terracotta Army) — https://en.wikipedia.org/wiki/Terracotta_Army"
+    },
+    {
+      "id": "shwedagon",
+      "name": "Shwedagon Pagoda",
+      "aliases": [],
+      "country": "Myanmar",
+      "coordinates": {
+        "lat": 16.7983,
+        "lng": 96.1497
+      },
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "50M–75M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/shwedagon.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Shwedagon Pagoda) — https://en.wikipedia.org/wiki/Shwedagon_Pagoda"
+    },
+    {
+      "id": "uluru",
+      "name": "Uluru (Ayers Rock)",
+      "aliases": [
+        "uluru",
+        "ayers rock"
+      ],
+      "country": "Australia",
+      "coordinates": {
+        "lat": -25.3444,
+        "lng": 131.0369
+      },
+      "continent": "Oceania",
+      "climate": "Hot desert",
+      "populationRange": "25M–50M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 1,
+      "imageFile": "/landmarks/uluru.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Uluru) — https://en.wikipedia.org/wiki/Uluru"
+    },
+    {
+      "id": "sheikh-zayed",
+      "name": "Sheikh Zayed Grand Mosque",
+      "aliases": [],
+      "country": "United Arab Emirates",
+      "coordinates": {
+        "lat": 24.4128,
+        "lng": 54.475
+      },
+      "continent": "Asia",
+      "climate": "Hot desert",
+      "populationRange": "5M–15M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/sheikh-zayed.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Sheikh Zayed Grand Mosque) — https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque"
+    },
+    {
+      "id": "itsukushima",
+      "name": "Itsukushima Shrine",
+      "aliases": [],
+      "country": "Japan",
+      "coordinates": {
+        "lat": 34.296,
+        "lng": 132.3198
+      },
+      "continent": "Asia",
+      "climate": "Humid subtropical",
+      "populationRange": "100M–150M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 3,
+      "imageFile": "/landmarks/itsukushima.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Itsukushima Shrine) — https://en.wikipedia.org/wiki/Itsukushima_Shrine"
+    },
+    {
+      "id": "pamplona-bridge",
+      "name": "Puente Nuevo (Ronda)",
+      "aliases": [
+        "puente nuevo"
+      ],
+      "country": "Spain",
+      "coordinates": {
+        "lat": 36.7406,
+        "lng": -5.1659
+      },
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "40M–60M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "imageFile": "/landmarks/pamplona-bridge.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Puente Nuevo) — https://en.wikipedia.org/wiki/Puente_Nuevo"
+    },
+    {
+      "id": "blue-mosque",
+      "name": "Blue Mosque (Istanbul)",
+      "aliases": [
+        "blue mosque"
+      ],
+      "country": "Turkey",
+      "coordinates": {
+        "lat": 41.0054,
+        "lng": 28.9768
+      },
+      "continent": "Asia",
+      "climate": "Mediterranean",
+      "populationRange": "75M–100M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "imageFile": "/landmarks/blue-mosque.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Blue Mosque, Istanbul) — https://en.wikipedia.org/wiki/Blue_Mosque%2C_Istanbul"
+    },
+    {
+      "id": "milford-sound",
+      "name": "Milford Sound",
+      "aliases": [],
+      "country": "New Zealand",
+      "coordinates": {
+        "lat": -44.6716,
+        "lng": 167.9256
+      },
+      "continent": "Oceania",
+      "climate": "Temperate oceanic",
+      "populationRange": "5M–15M people",
+      "neighborCount": "Island nation (0 borders)",
+      "difficulty": 2,
+      "imageFile": "/landmarks/milford-sound.jpg",
+      "attribution": "Wikimedia Commons via Wikipedia (Milford Sound) — https://en.wikipedia.org/wiki/Milford_Sound"
+    }
+  ]
+}

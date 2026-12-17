@@ -1,0 +1,637 @@
+{
+  "id": "city_population",
+  "name": "City Population (Urban Metro)",
+  "unit": "M people",
+  "items": [
+    {
+      "id": "city_population-1",
+      "name": "Tokyo",
+      "value": 37.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Greater Tokyo Area, Japan",
+      "imageUrl": "/hl/city_population/city_population-1.jpg"
+    },
+    {
+      "id": "city_population-2",
+      "name": "Delhi",
+      "value": 33.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "National Capital Region, India",
+      "imageUrl": "/hl/city_population/city_population-2.jpg"
+    },
+    {
+      "id": "city_population-3",
+      "name": "Shanghai",
+      "value": 29.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Yangtze Delta, China",
+      "imageUrl": "/hl/city_population/city_population-3.jpg"
+    },
+    {
+      "id": "city_population-4",
+      "name": "Dhaka",
+      "value": 23.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Bangladesh capital",
+      "imageUrl": "/hl/city_population/city_population-4.jpg"
+    },
+    {
+      "id": "city_population-5",
+      "name": "Sao Paulo",
+      "value": 22.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Brazil's financial hub",
+      "imageUrl": "/hl/city_population/city_population-5.jpg"
+    },
+    {
+      "id": "city_population-6",
+      "name": "Cairo",
+      "value": 22.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Nile Delta, Egypt",
+      "imageUrl": "/hl/city_population/city_population-6.jpg"
+    },
+    {
+      "id": "city_population-7",
+      "name": "Mexico City",
+      "value": 22.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Valley of Mexico",
+      "imageUrl": "/hl/city_population/city_population-7.jpg"
+    },
+    {
+      "id": "city_population-8",
+      "name": "Beijing",
+      "value": 22.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "China's capital",
+      "imageUrl": "/hl/city_population/city_population-8.jpg"
+    },
+    {
+      "id": "city_population-9",
+      "name": "Mumbai",
+      "value": 21.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Financial capital of India",
+      "imageUrl": "/hl/city_population/city_population-9.jpg"
+    },
+    {
+      "id": "city_population-10",
+      "name": "Osaka",
+      "value": 19,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Kansai region, Japan",
+      "imageUrl": "/hl/city_population/city_population-10.jpg"
+    },
+    {
+      "id": "city_population-11",
+      "name": "Chongqing",
+      "value": 17.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Southwest China",
+      "imageUrl": "/hl/city_population/city_population-11.jpg"
+    },
+    {
+      "id": "city_population-12",
+      "name": "Karachi",
+      "value": 17.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Pakistan coast",
+      "imageUrl": "/hl/city_population/city_population-12.jpg"
+    },
+    {
+      "id": "city_population-13",
+      "name": "Kinshasa",
+      "value": 17,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "DR Congo",
+      "imageUrl": "/hl/city_population/city_population-13.jpg"
+    },
+    {
+      "id": "city_population-14",
+      "name": "Lagos",
+      "value": 16.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Nigeria coastal megacity",
+      "imageUrl": "/hl/city_population/city_population-14.jpg"
+    },
+    {
+      "id": "city_population-15",
+      "name": "Istanbul",
+      "value": 16,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Bosphorus Strait",
+      "imageUrl": "/hl/city_population/city_population-15.jpg"
+    },
+    {
+      "id": "city_population-16",
+      "name": "Buenos Aires",
+      "value": 15.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Argentina capital",
+      "imageUrl": "/hl/city_population/city_population-16.jpg"
+    },
+    {
+      "id": "city_population-17",
+      "name": "Kolkata",
+      "value": 15.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Eastern India",
+      "imageUrl": "/hl/city_population/city_population-17.jpg"
+    },
+    {
+      "id": "city_population-18",
+      "name": "Manila",
+      "value": 14.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Philippines capital",
+      "imageUrl": "/hl/city_population/city_population-18.jpg"
+    },
+    {
+      "id": "city_population-19",
+      "name": "Guangzhou",
+      "value": 14.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Pearl River Delta, China",
+      "imageUrl": "/hl/city_population/city_population-19.jpg"
+    },
+    {
+      "id": "city_population-20",
+      "name": "Tianjin",
+      "value": 14.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Northern China port",
+      "imageUrl": "/hl/city_population/city_population-20.jpg"
+    },
+    {
+      "id": "city_population-21",
+      "name": "Lahore",
+      "value": 14.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Punjab, Pakistan",
+      "imageUrl": "/hl/city_population/city_population-21.jpg"
+    },
+    {
+      "id": "city_population-22",
+      "name": "Rio de Janeiro",
+      "value": 13.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Brazil coastal city",
+      "imageUrl": "/hl/city_population/city_population-22.jpg"
+    },
+    {
+      "id": "city_population-23",
+      "name": "Bengaluru",
+      "value": 14,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "India's tech capital",
+      "imageUrl": "/hl/city_population/city_population-23.jpg"
+    },
+    {
+      "id": "city_population-24",
+      "name": "Shenzhen",
+      "value": 13.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Guangdong, China",
+      "imageUrl": "/hl/city_population/city_population-24.jpg"
+    },
+    {
+      "id": "city_population-25",
+      "name": "Moscow",
+      "value": 12.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Russia capital",
+      "imageUrl": "/hl/city_population/city_population-25.jpg"
+    },
+    {
+      "id": "city_population-26",
+      "name": "Chennai",
+      "value": 12.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "South India port",
+      "imageUrl": "/hl/city_population/city_population-26.jpg"
+    },
+    {
+      "id": "city_population-27",
+      "name": "Bogota",
+      "value": 11.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Andean capital of Colombia",
+      "imageUrl": "/hl/city_population/city_population-27.jpg"
+    },
+    {
+      "id": "city_population-28",
+      "name": "Jakarta",
+      "value": 11.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Java island, Indonesia",
+      "imageUrl": "/hl/city_population/city_population-28.jpg"
+    },
+    {
+      "id": "city_population-29",
+      "name": "Lima",
+      "value": 11.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Peru capital",
+      "imageUrl": "/hl/city_population/city_population-29.jpg"
+    },
+    {
+      "id": "city_population-30",
+      "name": "Paris",
+      "value": 11.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Ile-de-France",
+      "imageUrl": "/hl/city_population/city_population-30.jpg"
+    },
+    {
+      "id": "city_population-31",
+      "name": "Bangkok",
+      "value": 11.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Thailand capital",
+      "imageUrl": "/hl/city_population/city_population-31.jpg"
+    },
+    {
+      "id": "city_population-32",
+      "name": "Hyderabad",
+      "value": 11,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Telangana, India",
+      "imageUrl": "/hl/city_population/city_population-32.jpg"
+    },
+    {
+      "id": "city_population-33",
+      "name": "Seoul",
+      "value": 10,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "South Korea capital",
+      "imageUrl": "/hl/city_population/city_population-33.jpg"
+    },
+    {
+      "id": "city_population-34",
+      "name": "Nagoya",
+      "value": 9.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Chubu region, Japan",
+      "imageUrl": "/hl/city_population/city_population-34.jpg"
+    },
+    {
+      "id": "city_population-35",
+      "name": "London",
+      "value": 9.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "United Kingdom capital",
+      "imageUrl": "/hl/city_population/city_population-35.jpg"
+    },
+    {
+      "id": "city_population-36",
+      "name": "Tehran",
+      "value": 9.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Iran capital",
+      "imageUrl": "/hl/city_population/city_population-36.jpg"
+    },
+    {
+      "id": "city_population-37",
+      "name": "Chengdu",
+      "value": 9.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Sichuan, China",
+      "imageUrl": "/hl/city_population/city_population-37.jpg"
+    },
+    {
+      "id": "city_population-38",
+      "name": "Nanjing",
+      "value": 9.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Jiangsu, China",
+      "imageUrl": "/hl/city_population/city_population-38.jpg"
+    },
+    {
+      "id": "city_population-39",
+      "name": "Wuhan",
+      "value": 8.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Hubei, China",
+      "imageUrl": "/hl/city_population/city_population-39.jpg"
+    },
+    {
+      "id": "city_population-40",
+      "name": "Ho Chi Minh City",
+      "value": 9.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Southern Vietnam",
+      "imageUrl": "/hl/city_population/city_population-40.jpg"
+    },
+    {
+      "id": "city_population-41",
+      "name": "Luanda",
+      "value": 9.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Angola capital",
+      "imageUrl": "/hl/city_population/city_population-41.jpg"
+    },
+    {
+      "id": "city_population-42",
+      "name": "Ahmedabad",
+      "value": 8.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Gujarat, India",
+      "imageUrl": "/hl/city_population/city_population-42.jpg"
+    },
+    {
+      "id": "city_population-43",
+      "name": "Kuala Lumpur",
+      "value": 8.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Malaysia capital",
+      "imageUrl": "/hl/city_population/city_population-43.jpg"
+    },
+    {
+      "id": "city_population-44",
+      "name": "Xi'an",
+      "value": 8.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Shaanxi, China",
+      "imageUrl": "/hl/city_population/city_population-44.jpg"
+    },
+    {
+      "id": "city_population-45",
+      "name": "New York",
+      "value": 8.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "NYC 5 boroughs",
+      "imageUrl": "/hl/city_population/city_population-45.jpg"
+    },
+    {
+      "id": "city_population-46",
+      "name": "Hong Kong",
+      "value": 7.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Pearl River Delta",
+      "imageUrl": "/hl/city_population/city_population-46.png"
+    },
+    {
+      "id": "city_population-47",
+      "name": "Dongguan",
+      "value": 7.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Guangdong, China",
+      "imageUrl": "/hl/city_population/city_population-47.jpg"
+    },
+    {
+      "id": "city_population-48",
+      "name": "Hangzhou",
+      "value": 8.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Zhejiang, China",
+      "imageUrl": "/hl/city_population/city_population-48.jpg"
+    },
+    {
+      "id": "city_population-49",
+      "name": "Foshan",
+      "value": 7.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Guangdong, China",
+      "imageUrl": "/hl/city_population/city_population-49.jpg"
+    },
+    {
+      "id": "city_population-50",
+      "name": "Riyadh",
+      "value": 7.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Saudi Arabia capital",
+      "imageUrl": "/hl/city_population/city_population-50.jpg"
+    },
+    {
+      "id": "city_population-51",
+      "name": "Baghdad",
+      "value": 7.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Iraq capital",
+      "imageUrl": "/hl/city_population/city_population-51.jpg"
+    },
+    {
+      "id": "city_population-52",
+      "name": "Santiago",
+      "value": 6.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Chile capital",
+      "imageUrl": "/hl/city_population/city_population-52.jpg"
+    },
+    {
+      "id": "city_population-53",
+      "name": "Madrid",
+      "value": 6.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Spain capital",
+      "imageUrl": "/hl/city_population/city_population-53.jpg"
+    },
+    {
+      "id": "city_population-54",
+      "name": "Pune",
+      "value": 7.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Maharashtra, India",
+      "imageUrl": "/hl/city_population/city_population-54.jpg"
+    },
+    {
+      "id": "city_population-55",
+      "name": "Surat",
+      "value": 8.35,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Gujarat diamond city",
+      "imageUrl": "/hl/city_population/city_population-55.jpg"
+    },
+    {
+      "id": "city_population-56",
+      "name": "Toronto",
+      "value": 6.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Ontario, Canada",
+      "imageUrl": "/hl/city_population/city_population-56.jpg"
+    },
+    {
+      "id": "city_population-57",
+      "name": "Singapore",
+      "value": 5.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "City-state",
+      "imageUrl": "/hl/city_population/city_population-57.png"
+    },
+    {
+      "id": "city_population-58",
+      "name": "Barcelona",
+      "value": 5.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Catalonia, Spain",
+      "imageUrl": "/hl/city_population/city_population-58.jpg"
+    },
+    {
+      "id": "city_population-59",
+      "name": "Saint Petersburg",
+      "value": 5.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Russia port city",
+      "imageUrl": "/hl/city_population/city_population-59.jpg"
+    },
+    {
+      "id": "city_population-60",
+      "name": "Sydney",
+      "value": 5.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "New South Wales, Australia",
+      "imageUrl": "/hl/city_population/city_population-60.jpg"
+    },
+    {
+      "id": "city_population-61",
+      "name": "Melbourne",
+      "value": 5.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Victoria, Australia",
+      "imageUrl": "/hl/city_population/city_population-61.jpg"
+    },
+    {
+      "id": "city_population-62",
+      "name": "Berlin",
+      "value": 3.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Germany capital",
+      "imageUrl": "/hl/city_population/city_population-62.jpg"
+    },
+    {
+      "id": "city_population-63",
+      "name": "Rome",
+      "value": 4.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Urbanization Prospects",
+      "description": "Italy capital",
+      "imageUrl": "/hl/city_population/city_population-63.jpg"
+    }
+  ]
+}

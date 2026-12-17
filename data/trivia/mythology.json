@@ -1,0 +1,1506 @@
+{
+  "category": "Mythology",
+  "region": "india",
+  "questions": [
+    {
+      "id": "mythology-1",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is the author credited with composing the Sanskrit epic 'Ramayana'?",
+      "options": [
+        "Vedavyasa",
+        "Sage Valmiki",
+        "Kalidasa",
+        "Tulsidas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Adikavi Valmiki authored the original Sanskrit Ramayana in 24,000 verses.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-2",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is credited with compiling the great Indian epic 'Mahabharata'?",
+      "options": [
+        "Valmiki",
+        "Sage Vedavyasa",
+        "Vishwamitra",
+        "Vasishtha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Krishna Dvaipayana Vyasa dictated the Mahabharata to Lord Ganesha.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-3",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who narrated the sacred Bhagavad Gita to Arjuna on the battlefield of Kurukshetra?",
+      "options": [
+        "Balarama",
+        "Lord Krishna",
+        "Bhishma",
+        "Dronacharya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Krishna delivered the Bhagavad Gita across 18 chapters (700 verses) to Arjuna.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-4",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which bird-king fought Ravana fiercely while trying to rescue Sita?",
+      "options": [
+        "Garuda",
+        "Jatayu",
+        "Sampati",
+        "Kagbhushundi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Elderly vulture king Jatayu lost his wings defending Sita from Ravana.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-5",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the name of Lord Rama's faithful vanara devotee who leaped across the ocean to Lanka?",
+      "options": [
+        "Sugriva",
+        "Angada",
+        "Lord Hanuman",
+        "Jambavan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Son of Vayu, Hanuman carried Rama's ring to Ashok Vatika and brought Sanjeevani.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-6",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the name of Arjuna's celestial bow in the Mahabharata?",
+      "options": [
+        "Pinaka",
+        "Sharanga",
+        "Gandiva",
+        "Vijaya"
+      ],
+      "answerIndex": 2,
+      "explanation": "Agni gifted the indestructible Gandiva bow (originally crafted by Brahma) to Arjuna.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-7",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is the elephant-headed Hindu deity revered as the remover of obstacles?",
+      "options": [
+        "Kartikeya",
+        "Lord Ganesha",
+        "Ayyappa",
+        "Kubera"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ganesha (Vighnaharta), son of Shiva and Parvati, is invoked at the start of undertakings.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-8",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the vehicle (vahana) of Lord Shiva?",
+      "options": [
+        "Garuda",
+        "Nandi the Bull",
+        "Airavata",
+        "Mooshika"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sacred bull Nandi sits facing the sanctum in Shiva temples.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-9",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the vehicle (vahana) of Goddess Saraswati, goddess of wisdom and music?",
+      "options": [
+        "Lion",
+        "Swan (Hamsa) / Peacock",
+        "Owl",
+        "Tiger"
+      ],
+      "answerIndex": 1,
+      "explanation": "The white swan symbolizes discernment (separating milk from water).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-10",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the vehicle (vahana) of Lord Vishnu?",
+      "options": [
+        "Nandi",
+        "Garuda (Divine Eagle)",
+        "Peacock",
+        "Airavata"
+      ],
+      "answerIndex": 1,
+      "explanation": "Garuda is the swift king of birds who serves as Vishnu's mount.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-11",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which white four-tusked elephant serves as the mount of Indra, king of the devas?",
+      "options": [
+        "Gajasura",
+        "Airavata",
+        "Supratika",
+        "Kumuda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Airavata emerged during the Samudra Manthana (churning of the ocean of milk).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-12",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who were the five Pandava brothers in the Mahabharata?",
+      "options": [
+        "Karna, Duryodhana, Dushasana, Vikarna, Yuyutsu",
+        "Yudhishthira, Bhima, Arjuna, Nakula, Sahadeva",
+        "Rama, Lakshmana, Bharata, Shatrughna, Guha",
+        "Vasu, Rudra, Aditya, Marut, Ashvin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sons of Pandu raised by Kunti and Madri, the five brothers opposed the Kauravas.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-13",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which river sacred to Hindus flows down from Shiva's matted locks in Puranic myth?",
+      "options": [
+        "Yamuna",
+        "Ganga",
+        "Godavari",
+        "Narmada"
+      ],
+      "answerIndex": 1,
+      "explanation": "King Bhagiratha performed severe penance to bring Bhagirathi (Ganga) to Earth.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-14",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is the fierce ten-headed demon king of Lanka in the Ramayana?",
+      "options": [
+        "Kumbhakarna",
+        "Ravana",
+        "Meghnada",
+        "Vibhishana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ravana was a scholar and devotee of Shiva whose abduction of Sita led to his downfall.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-15",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is the younger brother of Ravana who sided with Lord Rama?",
+      "options": [
+        "Kumbhakarna",
+        "Indrajit",
+        "Vibhishana",
+        "Khara"
+      ],
+      "answerIndex": 2,
+      "explanation": "Vibhishana advised Ravana to return Sita, then joined Rama and became king of Lanka.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-16",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which Pandava was famous for his immense physical strength and wielding a massive mace (gada)?",
+      "options": [
+        "Yudhishthira",
+        "Bhima",
+        "Arjuna",
+        "Nakula"
+      ],
+      "answerIndex": 1,
+      "explanation": "Son of Vayu, Bhimasena slew Hidimba, Bakasura, Kichaka, and Duryodhana.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-17",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who was the eldest of the five Pandava brothers, famed for truthfulness as Dharmaraja?",
+      "options": [
+        "Bhima",
+        "Yudhishthira",
+        "Arjuna",
+        "Sahadeva"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yudhishthira was later crowned emperor at Hastinapura after the Kurukshetra War.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-18",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which elder warrior of Hastinapura took a lifelong vow of celibacy and was blessed with 'Ichha Mrityu' (death at will)?",
+      "options": [
+        "Dronacharya",
+        "Bhishma Pitamaha",
+        "Kripacharya",
+        "Vidura"
+      ],
+      "answerIndex": 1,
+      "explanation": "Born Devavrata, Bhishma rested on a bed of Arjuna's arrows until Uttarayana.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-19",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who was the eldest brother of the hundred Kauravas?",
+      "options": [
+        "Dushasana",
+        "Duryodhana",
+        "Karna",
+        "Vikarna"
+      ],
+      "answerIndex": 1,
+      "explanation": "Duryodhana refused to grant even five villages to the Pandavas, sparking war.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-20",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which warrior born with divine golden armor and earrings (Kavacha-Kundala) was the son of Surya and Kunti?",
+      "options": [
+        "Arjuna",
+        "Karna",
+        "Abhimanyu",
+        "Ashwatthama"
+      ],
+      "answerIndex": 1,
+      "explanation": "Daanveer Karna was renowned for never refusing charity—even giving away his armor to Indra.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-21",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which loyal monkey prince helped Rama discover Lanka and served as king of Kishkindha?",
+      "options": [
+        "Bali (Vali)",
+        "Sugriva",
+        "Nala",
+        "Nila"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rama forged a friendship with Sugriva, who mobilized the vanara army.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-22",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the name of Goddess Parvati's gentle, joyful son who rides a peacock (also revered as Murugan in South India)?",
+      "options": [
+        "Ganesha",
+        "Kartikeya (Subrahmanya / Skanda)",
+        "Ayyappa",
+        "Agni"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kartikeya serves as the commander of the gods' army (Deva Senapati).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-23",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is the Hindu god of fire and divine messenger of Vedic sacrifices?",
+      "options": [
+        "Vayu",
+        "Varuna",
+        "Agni",
+        "Surya"
+      ],
+      "answerIndex": 2,
+      "explanation": "Agni carries yajna offerings from earthly priests to the deities.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-24",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which sacred mountain was used as the churning rod during the Samudra Manthana?",
+      "options": [
+        "Mount Kailash",
+        "Mount Mandara",
+        "Mount Meru",
+        "Govardhan Hill"
+      ],
+      "answerIndex": 1,
+      "explanation": "Devas and Asuras used Mount Mandara atop Lord Vishnu's Kurma (tortoise) avatar, with Vasuki as the rope.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-25",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who emerged from the churning ocean carrying the pot of nectar (Amrita) and is revered as the god of Ayurveda?",
+      "options": [
+        "Ashwini Kumars",
+        "Dhanvantari",
+        "Charaka",
+        "Sushruta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dhanvantari Trayodashi (Dhanteras) celebrates health and Lord Dhanvantari.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-26",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which mountain did young Lord Krishna lift on his little finger for seven days to shelter Gokul from Indra's storm?",
+      "options": [
+        "Mount Abu",
+        "Govardhan Hill",
+        "Chitrakoot",
+        "Raivataka"
+      ],
+      "answerIndex": 1,
+      "explanation": "Devotees celebrate Govardhan Puja / Annakut the day after Diwali.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-27",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which demon king's sister Holika tried to burn young devotee Prahlada in a fire, giving rise to Holika Dahan?",
+      "options": [
+        "Bali",
+        "Hiranyakashipu",
+        "Bhasmasura",
+        "Mahishasura"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hiranyakashipu's son Prahlada survived through unshakeable devotion to Vishnu, who appeared as Narasimha.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-28",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which half-man, half-lion avatar of Lord Vishnu appeared from a palace pillar to protect Prahlada?",
+      "options": [
+        "Varaha",
+        "Narasimha",
+        "Vamana",
+        "Parashurama"
+      ],
+      "answerIndex": 1,
+      "explanation": "Narasimha fulfilled the paradox of Hiranyakashipu's boon (neither man nor beast, inside nor outside, day nor night).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-29",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who was the royal sage who taught archery and warfare to both the Pandavas and Kauravas?",
+      "options": [
+        "Kripacharya",
+        "Dronacharya",
+        "Parashurama",
+        "Bhishma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Guru Drona was honored with India's highest sports coaching award named after him.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-30",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which young Eklavya figure offered his right thumb as Guru Dakshina to Guru Dronacharya?",
+      "options": [
+        "Ekalavya",
+        "Karna",
+        "Abhimanyu",
+        "Ghatotkacha"
+      ],
+      "answerIndex": 0,
+      "explanation": "Nishada prince Ekalavya practiced silently before a clay statue of Drona.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-31",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who were the twin sons of Rama and Sita born at Sage Valmiki's ashram?",
+      "options": [
+        "Bharata and Shatrughna",
+        "Lava and Kusha",
+        "Nakula and Sahadeva",
+        "Ashwini Kumars"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lava and Kusha famously recited the Ramayana in Rama's royal court.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-32",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who wrote the Awadhi epic 'Ramcharitmanas' in the 16th century?",
+      "options": [
+        "Kabir",
+        "Goswami Tulsidas",
+        "Surdas",
+        "Valmiki"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tulsidas composed Ramcharitmanas largely in Varanasi/Ayodhya in Awadhi.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-33",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which legendary serpent king served as the churning rope during Samudra Manthana and rests around Shiva's neck?",
+      "options": [
+        "Shesha (Ananta)",
+        "Vasuki",
+        "Takshaka",
+        "Kaliya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vasuki was wrapped around Mount Mandara while Ananta Shesha supports Vishnu.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-34",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who was the mother of the Kauravas who kept a blindfold on her eyes for life out of devotion to her blind husband Dhritarashtra?",
+      "options": [
+        "Kunti",
+        "Gandhari",
+        "Madri",
+        "Satyavati"
+      ],
+      "answerIndex": 1,
+      "explanation": "Princess Gandhari hailed from Gandhara.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-35",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who is the Hindu goddess of wealth, fortune, and prosperity depicted seated on a lotus?",
+      "options": [
+        "Saraswati",
+        "Lakshmi",
+        "Durga",
+        "Gayatri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Goddess Lakshmi emerged from the churning of the cosmic ocean and wed Lord Vishnu.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-36",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "How many avatars of Lord Vishnu make up the traditional 'Dashavatara' cycle?",
+      "options": [
+        "7",
+        "8",
+        "10",
+        "12"
+      ],
+      "answerIndex": 2,
+      "explanation": "Matsya, Kurma, Varaha, Narasimha, Vamana, Parashurama, Rama, Krishna, Buddha, and Kalki.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-37",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "What is the giant conch shell (Shankha) blown by Lord Krishna at the start of the Kurukshetra War called?",
+      "options": [
+        "Devadatta",
+        "Panchajanya",
+        "Paundra",
+        "Anantavijaya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Krishna blew Panchajanya while Arjuna blew Devadatta.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-38",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who was the demoness-queen who married Bhima and gave birth to the mighty warrior Ghatotkacha?",
+      "options": [
+        "Surpanakha",
+        "Hidimbi",
+        "Tataka",
+        "Putana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hidimbi rules a temple in Manali today alongside son Ghatotkacha.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-39",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Who was the heroic teenage son of Arjuna and Subhadra who mastered entering the Chakravyuha?",
+      "options": [
+        "Iravan",
+        "Abhimanyu",
+        "Babhruvahana",
+        "Parikshit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Abhimanyu learned how to break into the Chakravyuha while in his mother's womb.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-40",
+      "category": "Mythology",
+      "difficulty": 1,
+      "question": "Which goddess slew the buffalo-headed demon Mahishasura over nine nights?",
+      "options": [
+        "Saraswati",
+        "Goddess Durga",
+        "Radha",
+        "Ganga"
+      ],
+      "answerIndex": 1,
+      "explanation": "Durga's victory as Mahishasuramardini is celebrated during Navratri and Durga Puja.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-41",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "What are the twin vanara engineers in Rama's army credited with designing and building the Rama Setu (bridge to Lanka)?",
+      "options": [
+        "Angada and Hanuman",
+        "Nala and Nila",
+        "Sugriva and Jambavan",
+        "Dvivida and Mainda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nala, son of divine architect Vishwakarma, led the construction with brother Nila.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-42",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the celestial architect of the devas who constructed golden palaces and oceanic Dwaraka?",
+      "options": [
+        "Maya Danava",
+        "Vishwakarma",
+        "Tvashtar",
+        "Bhrigu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lord Vishwakarma is honored as the divine craftsman and architect across the Vedas and Puranas.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-43",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "How many parvas (major books/sections) divide the Mahabharata?",
+      "options": [
+        "12",
+        "18",
+        "24",
+        "36"
+      ],
+      "answerIndex": 1,
+      "explanation": "From Adi Parva to Svargarohana Parva, the Mahabharata has 18 Parvas.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-44",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "How many Kandas (books) make up Valmiki's Ramayana?",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "12"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bala, Ayodhya, Aranya, Kishkindha, Sundara, Yuddha, and Uttara Kanda.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-45",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which dwarf Brahmin avatar of Vishnu asked benevolent King Mahabali for three paces of land?",
+      "options": [
+        "Varaha",
+        "Vamana",
+        "Kurma",
+        "Matsya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vamana expanded to cover the earth and heavens in two steps, and Mahabali offered his head for the third.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-46",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which axe-wielding Brahmin warrior avatar of Vishnu taught archery to Bhishma, Drona, and Karna?",
+      "options": [
+        "Rama",
+        "Parashurama",
+        "Balarama",
+        "Vamana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Parashurama is counted among the seven immortals (Chiranjivis).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-47",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the demon-sage whose curse or boon let Ravana's brother Kumbhakarna sleep for six months at a stretch?",
+      "options": [
+        "Vishnu",
+        "Brahma",
+        "Indra",
+        "Shiva"
+      ],
+      "answerIndex": 1,
+      "explanation": "Intended to ask for 'Indrasana' (Indra's throne), Kumbhakarna uttered 'Nidrasana' (bed of sleep) due to Saraswati twisting his tongue.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-48",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "What is the name of Ravana's powerful son who conquered Indra and fought behind clouds using illusory magic?",
+      "options": [
+        "Atikaya",
+        "Indrajit (Meghnada)",
+        "Akshayakumara",
+        "Prahasta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lakshmana slew Indrajit in a fierce duel after breaking his Nikumbhila sacrifice.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-49",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the blind king of Hastinapura, father of the 100 Kauravas?",
+      "options": [
+        "Pandu",
+        "Dhritarashtra",
+        "Shantanu",
+        "Vichitravirya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sanjaya was granted divine vision by Vyasa to narrate the war to Dhritarashtra.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-50",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which faithful charioteer of Dhritarashtra was blessed with divine sight (Divya Drishti) to narrate the Gita and Kurukshetra War?",
+      "options": [
+        "Uddhava",
+        "Sanjaya",
+        "Daruka",
+        "Satya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sanjaya opens the Bhagavad Gita responding to Dhritarashtra's famous first verse.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-51",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which queen saved King Dasaratha's chariot wheel during the battle against Shambara, earning two fateful boons?",
+      "options": [
+        "Kausalya",
+        "Queen Kaikeyi",
+        "Sumitra",
+        "Mandavi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kaikeyi later redeemed those two boons to crown Bharata and exile Rama for 14 years.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-52",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which demoness in the Ramayana disguised herself nicely before threatening Sita and having her nose/ears cut off by Lakshmana?",
+      "options": [
+        "Tataka",
+        "Shurpanakha",
+        "Putana",
+        "Mandodari"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ravana's sister Shurpanakha sparked the conflict after her encounter in Panchavati.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-53",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the wise queen of Ravana who repeatedly advised him to return Sita peacefully to Rama?",
+      "options": [
+        "Kaikesi",
+        "Mandodari",
+        "Trijata",
+        "Sulochana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Daughter of Maya Danava, Mandodari remained respected as one of the Panchakanyas.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-54",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "On which exact day of the 18-day Kurukshetra War did Bhishma Pitamaha fall upon the bed of arrows?",
+      "options": [
+        "Day 5",
+        "Day 10",
+        "Day 13",
+        "Day 18"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bhishma led the Kaurava army for the first 10 days before Arjuna felled him with Shikhandi in front.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-55",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "During the 13th year of exile spent incognito (Agyatvas), in which king's court did the Pandavas live in disguise?",
+      "options": [
+        "King Drupada",
+        "King Virata (Matsya Kingdom)",
+        "King Janaka",
+        "King Shalya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yudhishthira posed as Kanka, Bhima as cook Vallabha, Arjuna as Brihannala, and Draupadi as Sairandhri.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-56",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the wise half-brother of Dhritarashtra and Pandu, celebrated for his ethical maxims ('Vidura Niti')?",
+      "options": [
+        "Kripacharya",
+        "Vidura",
+        "Yuyutsu",
+        "Satyaki"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vidura served as Hastinapura's chief advisor and warned against the dice game.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-57",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who danced on the multi-headed serpent Kaliya's hoods in the Yamuna River to subdue its venom?",
+      "options": [
+        "Balarama",
+        "Lord Krishna",
+        "Arjuna",
+        "Narada"
+      ],
+      "answerIndex": 1,
+      "explanation": "Young Krishna spared Kaliya at his wives' plea and banished him to Ramanaka Dwipa.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-58",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which sage's ashram hosted young Shakuntala, heroine of Kalidasa's play 'Abhijnanasakuntalam' and Mahabharata Adi Parva?",
+      "options": [
+        "Sage Bharadwaja",
+        "Sage Kanva",
+        "Sage Durvasa",
+        "Sage Agastya"
+      ],
+      "answerIndex": 1,
+      "explanation": "King Dushyanta married Shakuntala; their son Bharata gave India its classical name Bharatavarsha.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-59",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which celestial sage frequently travels across the worlds playing the veena and chanting 'Narayana, Narayana'?",
+      "options": [
+        "Brihaspati",
+        "Devarshi Narada",
+        "Agastya",
+        "Markandeya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Narada Muni inspired Valmiki to compose the Ramayana and Vyasa to write the Bhagavata Purana.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-60",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was King Shantanu's second wife, mother of Chitrangada and Vichitravirya, and ancestor of the Kurus?",
+      "options": [
+        "Ganga",
+        "Satyavati",
+        "Amba",
+        "Subhadra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Satyavati was also Sage Vyasa's mother through Sage Parashara.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-61",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which of the younger Pandava twins was celebrated especially as the peerless horse-tamer and swordsman?",
+      "options": [
+        "Sahadeva",
+        "Nakula",
+        "Arjuna",
+        "Yudhishthira"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nakula served King Virata as horse-keeper Granthika, while Sahadeva tended cattle and astrology.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-62",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the celebrated celestial architect of the Asuras who constructed Indraprastha's Palace of Illusions ('Mayasabha')?",
+      "options": [
+        "Vishwakarma",
+        "Maya Danava (Mayasura)",
+        "Tvashtar",
+        "Prahlada"
+      ],
+      "answerIndex": 1,
+      "explanation": "Arjuna and Krishna spared Mayasura from the Khandava Forest fire, and he built the Mayasabha.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-63",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which goddess rides a wild lion or tiger and manifests her ten Mahavidyas, including fierce Kali?",
+      "options": [
+        "Lakshmi",
+        "Parvati / Adi Shakti",
+        "Saraswati",
+        "Usha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kali sprang from Durga/Ambika's brow to defeat Chanda, Munda, and Raktabija.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-64",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the son of Lord Shiva who slayed the demon Tarakasura as commander of the gods?",
+      "options": [
+        "Ganesha",
+        "Kartikeya (Skanda)",
+        "Veerabhadra",
+        "Ayyappa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Born to lead the devas against Tarakasura, Kartikeya is worshipped widely in South India as Murugan.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-65",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who swallowed the deadly Halahala poison emerging from the Samudra Manthana, turning his throat blue ('Neelakantha')?",
+      "options": [
+        "Lord Vishnu",
+        "Lord Shiva",
+        "Indra",
+        "Brahma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shiva held Halahala in his throat so it would destroy neither the universe inside him nor outside.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-66",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which faithful wife outsmarted Yama, the god of death, through three clever boons to restore her husband Satyavan's life?",
+      "options": [
+        "Damayanti",
+        "Savitri",
+        "Shakuntala",
+        "Arundhati"
+      ],
+      "answerIndex": 1,
+      "explanation": "Princess Savitri demanded sons as her final boon, forcing Yama to revive Satyavan.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-67",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which sage drank the entire ocean in a single gulp to help the devas defeat hiding Kalakeya demons?",
+      "options": [
+        "Sage Vasishtha",
+        "Sage Agastya",
+        "Sage Vishwamitra",
+        "Sage Gautama"
+      ],
+      "answerIndex": 1,
+      "explanation": "Agastya Muni is also celebrated for humbly bowing the Vindhya mountains and pioneering Tamil grammar traditions.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-68",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which flying palace stolen from Kubera did Ravana use to abduct Sita and later carry Rama back to Ayodhya?",
+      "options": [
+        "Maya Ratha",
+        "Pushpaka Vimana",
+        "Garuda Vahana",
+        "Vayu Chakra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Crafted by Vishwakarma for Kubera, Pushpaka Vimana expanded to seat as many passengers as needed.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-69",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which Pandava ally and Drona's son was cursed after firing the Brahmastra at Uttara's unborn child?",
+      "options": [
+        "Kripacharya",
+        "Ashwatthama",
+        "Kritavarma",
+        "Shalya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ashwatthama lost his forehead mani gem after the war.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-70",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which son of Garuda's cousin Jatayu lost his wings flying too close to the Sun, yet helped Hanuman pinpoint Sita in Lanka from afar?",
+      "options": [
+        "Sugriva",
+        "Sampati",
+        "Garuda",
+        "Mainaka"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jatayu's elder brother Sampati used his sharp eagle vision from the southern cliffs to spot Lanka.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-71",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which golden-hued mountain rose from beneath the sea to offer Hanuman a resting place on his leap to Lanka?",
+      "options": [
+        "Mount Meru",
+        "Mount Mainaka",
+        "Mount Kailash",
+        "Mount Malaya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mainaka was indebted to Hanuman's father Vayu for hiding him under the ocean away from Indra.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-72",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who served as the charioteer and loyal cousin-friend of Arjuna, though he fought without lifting weapons in Kurukshetra?",
+      "options": [
+        "Balarama",
+        "Lord Krishna",
+        "Satyaki",
+        "Uddhava"
+      ],
+      "answerIndex": 1,
+      "explanation": "Krishna vowed not to pick up weapons during the 18-day war (briefly picking up a chariot wheel when Bhishma pressed Arjuna).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-73",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which warrior born from a sacrificial fire along with sister Draupadi became the commander-in-chief of the Pandava army?",
+      "options": [
+        "Shikhandi",
+        "Dhrishtadyumna",
+        "Satyaki",
+        "Abhimanyu"
+      ],
+      "answerIndex": 1,
+      "explanation": "King Drupada's son Dhrishtadyumna ultimately killed Guru Dronacharya.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-74",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "What is the name of the enchanted dice-throwing expert who played against Yudhishthira on Duryodhana's behalf?",
+      "options": [
+        "Dushasana",
+        "Shakuni",
+        "Karna",
+        "Jayadratha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Duryodhana's maternal uncle Shakuni from Gandhara won the fateful rigged game of Pachisi/Chausar.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-75",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the first avatar of Lord Vishnu in Dashavatara who guided Manu's boat safely through the great cosmic flood?",
+      "options": [
+        "Kurma (Tortoise)",
+        "Matsya (Fish)",
+        "Varaha (Boar)",
+        "Vamana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Horned golden fish Matsya preserved the Vedas and the seeds of life during the deluge.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-76",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Which demoness in the Ramayana forest was felled by young Rama at Sage Vishwamitra's command before protecting his yajna?",
+      "options": [
+        "Shurpanakha",
+        "Tataka",
+        "Lankini",
+        "Simhika"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tataka and her son Subahu terrorized Siddhashrama until Rama and Lakshmana arrived.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-77",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was Arjuna's fourth wife, Krishna's sister, and mother of Abhimanyu?",
+      "options": [
+        "Draupadi",
+        "Ulupi",
+        "Subhadra",
+        "Chitrangada"
+      ],
+      "answerIndex": 1,
+      "explanation": "With Krishna's cheerful blessing, Arjuna eloped with Subhadra from Dwaraka.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-78",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who survived the Mahabharata war as Parikshit in his mother Uttara's womb, later inheriting the Hastinapura throne?",
+      "options": [
+        "Babhruvahana",
+        "Parikshit",
+        "Janamejaya",
+        "Prativindhya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Krishna revived stillborn Parikshit; Janamejaya (Parikshit's son) later heard the entire Mahabharata.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-79",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "What was the single devastating infallible spear given by Indra to Karna in exchange for his divine armor?",
+      "options": [
+        "Brahmastra",
+        "Vasavi Shakti",
+        "Narayanastra",
+        "Pashupatastra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karna saved the one-use Vasavi Shakti for Arjuna, forcing Krishna to send Ghatotkacha so Karna would spend it on him.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-80",
+      "category": "Mythology",
+      "difficulty": 2,
+      "question": "Who was the humble fisherman chief ('Nishadaraja') who welcomed Rama near Shringaverpura during exile?",
+      "options": [
+        "Shabari",
+        "Guha / Kevat",
+        "Sugriva",
+        "Jatayu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Guha and Kevat welcomed Rama warmly near Shringaverpura.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-81",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "What was the original 8,800-verse kernel title of Vyasa's Mahabharata before later expansions?",
+      "options": [
+        "Bharata",
+        "Jaya",
+        "Itihasa",
+        "Samhita"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vyasa initially composed 8,800 verses titled 'Jaya', later expanded to 'Bharata' and 'Mahabharata'.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-82",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was the grandson of Arjuna who heard the Mahabharata recited by Vaisampayana during a snake sacrifice (Sarpa Satra)?",
+      "options": [
+        "Parikshit",
+        "Janamejaya",
+        "Abhimanyu",
+        "Satanika"
+      ],
+      "answerIndex": 1,
+      "explanation": "King Janamejaya held the Sarpa Satra to avenge Parikshit's death by serpent Takshaka.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-83",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was the mighty Naga king whose bite killed King Parikshit despite his seven-pillar fortress?",
+      "options": [
+        "Vasuki",
+        "Takshaka",
+        "Karkotaka",
+        "Kaliya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Takshaka disguised himself as a tiny worm inside a fruit to fulfill Sage Shringi's curse.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-84",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which warrior born as Amba in a previous life became instrumental in the fall of Bhishma on Day 10?",
+      "options": [
+        "Dhrishtadyumna",
+        "Shikhandi",
+        "Satyaki",
+        "Chekitana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Because Shikhandi had been born Amba/a woman, Bhishma laid down his bow whenever Shikhandi faced him.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-85",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which fierce guardian demoness at the gates of Lanka was struck down by Hanuman before he entered the city, fulfilling Brahma's prophecy?",
+      "options": [
+        "Simhika",
+        "Lankini",
+        "Sursa",
+        "Trijata"
+      ],
+      "answerIndex": 1,
+      "explanation": "As Hanuman struck Lankini, she smiled and declared Ravana's downfall had begun.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-86",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was the half-snake queen and Naga princess who wed Arjuna and gifted him a gem to revive him after his duel in Manipur?",
+      "options": [
+        "Chitrangada",
+        "Ulupi",
+        "Subhadra",
+        "Hidimbi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Princess Ulupi used the Mrityunjaya Sanjeevani Mani when Babhruvahana felled Arjuna in Manipur.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-87",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which blind sage's accidental killing by King Dasaratha during a hunting trip led to the curse of dying in sorrow for an exiled son?",
+      "options": [
+        "Rishyasringa",
+        "Shravan Kumar's father",
+        "Sage Durvasa",
+        "Sage Gautama"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shravan Kumar was fetching water for his blind parents when Dasaratha's Shabda-bhedi arrow struck him.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-88",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "What is the name of the indestructible white conch blown by Bhima on the battlefield of Kurukshetra?",
+      "options": [
+        "Devadatta",
+        "Paundra",
+        "Sughosha",
+        "Manipushpaka"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bhima blew the terrifying great conch Paundra (Gita 1.15).",
+      "region": "india"
+    },
+    {
+      "id": "mythology-89",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which royal uncle of Nakula and Sahadeva was tricked into joining the Kaurava army and served as Karna's reluctant charioteer?",
+      "options": [
+        "Virata",
+        "Shalya (King of Madra)",
+        "Bhagadatta",
+        "Somadatta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Duryodhana secretly hosted Shalya's entourage with royal feasts along the road, winning Shalya's pledged allegiance.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-90",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was the fearless king of Pragjyotisha (Assam) who fought on the mammoth war elephant Supratika at Kurukshetra and unleashed the Vaishnavastra?",
+      "options": [
+        "Jayadratha",
+        "Bhagadatta",
+        "Alambusha",
+        "Susharma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Elderly King Bhagadatta fought Arjuna heroically until Krishna absorbed the Vaishnavastra as a floral garland.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-91",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which Vedic hymn in the 10th Mandala of the Rigveda contains the cosmic Creation puzzle ('Who really knows?')?",
+      "options": [
+        "Purusha Sukta",
+        "Nasadiya Sukta",
+        "Gayatri Mantra",
+        "Devi Sukta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rigveda 10.129 ('Nasadiya Sukta') contemplates existence before creation with profound philosophical wonder.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-92",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was Lord Krishna's chief queen in Dwaraka, princess of Vidarbha who wrote him a famous seven-verse letter?",
+      "options": [
+        "Satyabhama",
+        "Rukmini",
+        "Jambavati",
+        "Mitravinda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rukmini eloped with Krishna just before her forced marriage to Shishupala.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-93",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who among the Chiranjivis (seven Hindu immortals) is NOT traditionally listed alongside Ashwatthama, Bali, Vyasa, Hanuman, Vibhishana, and Kripacharya?",
+      "options": [
+        "Parashurama",
+        "Bhishma",
+        "Markandeya (sometimes 8th)",
+        "Drona"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bhishma chose his death at Uttarayana, whereas Parashurama completes the classic seven Chiranjivis.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-94",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which Sindhu king used Lord Shiva's boon to hold off the four Pandava brothers while Abhimanyu fell inside the Chakravyuha?",
+      "options": [
+        "Bhagadatta",
+        "Jayadratha",
+        "Bhurishravas",
+        "Dushasana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Arjuna vowed to slay Jayadratha before sunset on Day 14 in response.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-95",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "In the Mahabharata's 'Yaksha Prashna', who appeared in disguise as a crane/yaksha to test Yudhishthira at the enchanted lake?",
+      "options": [
+        "Indra",
+        "Yama (Dharma)",
+        "Varuna",
+        "Vayu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yudhishthira answered every riddle truthfully, reviving all four fallen Pandavas.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-96",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was the faithful elder charioteer of Lord Krishna in Dwaraka?",
+      "options": [
+        "Sanjaya",
+        "Daruka",
+        "Uddhava",
+        "Akrura"
+      ],
+      "answerIndex": 1,
+      "explanation": "Daruka drove Krishna's chariot Garuda-bannered Sugriva/Shaibya/Meghapushpa/Balahaka.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-97",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which demoness disguised as a beautiful nurse tried to poison baby Krishna before he drained her life force?",
+      "options": [
+        "Holika",
+        "Putana",
+        "Tataka",
+        "Surasa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Putana attained liberation because Krishna treated even her disguised motherly touch as a mother's role.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-98",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Which sage's wife Ahalya was turned to stone (or invisible penance) until Lord Rama's footsteps blessed her hermitage?",
+      "options": [
+        "Sage Vasishtha",
+        "Sage Gautama",
+        "Sage Jamadagni",
+        "Sage Atri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gautama Maharishi cursed Indra and Ahalya in Mithila before Rama's arrival freed her.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-99",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "What was the name of the ancient Sanskrit grammar text authored by Panini before the epics took final shape?",
+      "options": [
+        "Mahabhashya",
+        "Ashtadhyayi",
+        "Nirukta",
+        "Varttika"
+      ],
+      "answerIndex": 1,
+      "explanation": "Panini's Ashtadhyayi organized classical Sanskrit morphology into ~4,000 sutras.",
+      "region": "india"
+    },
+    {
+      "id": "mythology-100",
+      "category": "Mythology",
+      "difficulty": 3,
+      "question": "Who was the father of Devavrata (Bhishma) in the Kuru dynasty?",
+      "options": [
+        "King Yayati",
+        "King Shantanu",
+        "King Puru",
+        "King Pratipa"
+      ],
+      "answerIndex": 1,
+      "explanation": "King Shantanu wed River Ganga first (fathering Bhishma) and later married Satyavati.",
+      "region": "india"
+    }
+  ]
+}

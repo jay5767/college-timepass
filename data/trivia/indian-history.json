@@ -1,0 +1,1506 @@
+{
+  "category": "Indian History",
+  "region": "india",
+  "questions": [
+    {
+      "id": "indian-history-1",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "In which year did India attain independence from British rule?",
+      "options": [
+        "1945",
+        "1947",
+        "1949",
+        "1950"
+      ],
+      "answerIndex": 1,
+      "explanation": "India became independent on 15 August 1947.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-2",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who was the first Prime Minister of independent India?",
+      "options": [
+        "Sardar Vallabhbhai Patel",
+        "Jawaharlal Nehru",
+        "Dr. Rajendra Prasad",
+        "Subhas Chandra Bose"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jawaharlal Nehru served as India's first Prime Minister from 1947 to 1964.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-3",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who is widely known as the 'Father of the Nation' in India?",
+      "options": [
+        "Mahatma Gandhi",
+        "B. R. Ambedkar",
+        "Bal Gangadhar Tilak",
+        "Gopal Krishna Gokhale"
+      ],
+      "answerIndex": 0,
+      "explanation": "Mohandas Karamchand Gandhi led India's non-violent independence movement.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-4",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who was the first President of the Republic of India?",
+      "options": [
+        "Dr. Sarvepalli Radhakrishnan",
+        "Dr. Rajendra Prasad",
+        "Zakir Husain",
+        "C. Rajagopalachari"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Rajendra Prasad took office as India's first President in 1950.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-5",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which ancient river valley hosted the Harappan Civilization?",
+      "options": [
+        "Ganga Valley",
+        "Indus Valley",
+        "Godavari Valley",
+        "Kaveri Valley"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Bronze Age Harappan Civilization flourished along the Indus River basin.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-6",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who founded the Maurya Empire in ancient India?",
+      "options": [
+        "Ashoka",
+        "Chandragupta Maurya",
+        "Bindusara",
+        "Harshavardhana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chandragupta Maurya founded the Maurya Empire around 322 BCE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-7",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which Mauryan emperor embraced Buddhism after the Kalinga War?",
+      "options": [
+        "Chandragupta",
+        "Bindusara",
+        "Ashoka",
+        "Brihadratha"
+      ],
+      "answerIndex": 2,
+      "explanation": "The bloodshed of the Kalinga War led Emperor Ashoka to embrace Dhamma and Buddhism.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-8",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who built the Taj Mahal in Agra?",
+      "options": [
+        "Akbar",
+        "Jahangir",
+        "Shah Jahan",
+        "Aurangzeb"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mughal Emperor Shah Jahan commissioned the Taj Mahal in memory of Mumtaz Mahal.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-9",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who founded the Mughal Empire in India in 1526?",
+      "options": [
+        "Babur",
+        "Humayun",
+        "Akbar",
+        "Sher Shah Suri"
+      ],
+      "answerIndex": 0,
+      "explanation": "Babur defeated Ibrahim Lodi at the First Battle of Panipat in 1526.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-10",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which Chhatrapati founded the Maratha Empire in the 17th century?",
+      "options": [
+        "Sambhaji",
+        "Shivaji",
+        "Shahu",
+        "Bajirao I"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chhatrapati Shivaji Maharaj was crowned at Raigad Fort in 1674.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-11",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which city was the site of the Jallianwala Bagh massacre in 1919?",
+      "options": [
+        "Lahore",
+        "Amritsar",
+        "Delhi",
+        "Lucknow"
+      ],
+      "answerIndex": 1,
+      "explanation": "British troops fired on unarmed gatherings at Jallianwala Bagh in Amritsar on 13 April 1919.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-12",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which famous march did Mahatma Gandhi lead in 1930 to protest the British salt tax?",
+      "options": [
+        "Quit India March",
+        "Dandi March",
+        "Champaran March",
+        "Kheda March"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gandhi marched from Sabarmati Ashram to Dandi to make salt in defiance of British law.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-13",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who gave the famous slogan 'Give me blood, and I shall give you freedom'?",
+      "options": [
+        "Bhagat Singh",
+        "Subhas Chandra Bose",
+        "Chandrashekhar Azad",
+        "Lala Lajpat Rai"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subhas Chandra Bose rallied the Indian National Army with this call.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-14",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who was popularly called the 'Iron Man of India'?",
+      "options": [
+        "Subhas Chandra Bose",
+        "Sardar Vallabhbhai Patel",
+        "Lal Bahadur Shastri",
+        "Bhagat Singh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sardar Patel unified over 560 princely states into the Indian Union.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-15",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which queen of Jhansi fought bravely in the Revolt of 1857?",
+      "options": [
+        "Rani Durgavati",
+        "Rani Lakshmibai",
+        "Rani Chennamma",
+        "Rani Padmini"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rani Lakshmibai of Jhansi became an enduring icon of the 1857 uprising.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-16",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who was the first woman Prime Minister of India?",
+      "options": [
+        "Sarojini Naidu",
+        "Indira Gandhi",
+        "Pratibha Patil",
+        "Vijaya Lakshmi Pandit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Indira Gandhi first became Prime Minister of India in 1966.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-17",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which monument in Delhi was built by Shah Jahan and hosts the Independence Day address?",
+      "options": [
+        "Qutub Minar",
+        "Red Fort",
+        "India Gate",
+        "Humayun's Tomb"
+      ],
+      "answerIndex": 1,
+      "explanation": "India's Prime Minister addresses the nation from the ramparts of the Red Fort each 15 August.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-18",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "What was the ancient name of Patna, capital of the Maurya and Gupta empires?",
+      "options": [
+        "Taxila",
+        "Pataliputra",
+        "Ujjain",
+        "Kannauj"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pataliputra stood near the confluence of the Ganga and Son rivers.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-19",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which revolutionary slogan is closely associated with Bal Gangadhar Tilak?",
+      "options": [
+        "Inquilab Zindabad",
+        "Swaraj is my birthright",
+        "Jai Hind",
+        "Do or Die"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bal Gangadhar Tilak declared 'Swaraj is my birthright and I shall have it!'",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-20",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "In which year did the Revolt of 1857 (First War of Independence) begin?",
+      "options": [
+        "1847",
+        "1857",
+        "1867",
+        "1885"
+      ],
+      "answerIndex": 1,
+      "explanation": "The uprising began in Meerut on 10 May 1857.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-21",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who was the last Governor-General of independent India?",
+      "options": [
+        "Lord Mountbatten",
+        "C. Rajagopalachari",
+        "Dr. Rajendra Prasad",
+        "Warren Hastings"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chakravarti Rajagopalachari was the only Indian and last Governor-General of India.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-22",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who gave the slogan 'Jai Jawan, Jai Kisan'?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Lal Bahadur Shastri",
+        "Indira Gandhi",
+        "Atal Bihari Vajpayee"
+      ],
+      "answerIndex": 1,
+      "explanation": "Prime Minister Lal Bahadur Shastri coined 'Jai Jawan, Jai Kisan' in 1965.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-23",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which Mughal emperor introduced the syncretic ethical code 'Din-i Ilahi'?",
+      "options": [
+        "Babur",
+        "Humayun",
+        "Akbar",
+        "Shah Jahan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Emperor Akbar propounded Din-i Ilahi in 1582 to promote religious harmony.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-24",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who founded Sikhism?",
+      "options": [
+        "Guru Gobind Singh",
+        "Guru Nanak Dev",
+        "Guru Arjan Dev",
+        "Guru Tegh Bahadur"
+      ],
+      "answerIndex": 1,
+      "explanation": "Guru Nanak Dev (1469–1539) was the first Sikh Guru and founder of Sikhism.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-25",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which ancient university in Bihar was a world-renowned center of Buddhist learning?",
+      "options": [
+        "Taxila",
+        "Nalanda",
+        "Vikramashila",
+        "Vallabhi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nalanda Mahavihara attracted scholars from across Asia from the 5th to 12th century.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-26",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who authored the national song 'Vande Mataram'?",
+      "options": [
+        "Rabindranath Tagore",
+        "Bankim Chandra Chatterjee",
+        "Subramania Bharati",
+        "Sarojini Naidu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bankim Chandra Chatterjee included 'Vande Mataram' in his 1882 novel Anandamath.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-27",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who wrote India's national anthem 'Jana Gana Mana'?",
+      "options": [
+        "Bankim Chandra Chatterjee",
+        "Rabindranath Tagore",
+        "Muhammad Iqbal",
+        "Kazi Nazrul Islam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nobel laureate Rabindranath Tagore composed 'Jana Gana Mana' in Bengali.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-28",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "In which year was the Indian National Congress founded?",
+      "options": [
+        "1858",
+        "1885",
+        "1905",
+        "1919"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Indian National Congress was founded in Bombay in December 1885.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-29",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which European power was the first to reach India by sea around Africa in 1498?",
+      "options": [
+        "British",
+        "French",
+        "Portuguese",
+        "Dutch"
+      ],
+      "answerIndex": 2,
+      "explanation": "Portuguese explorer Vasco da Gama landed near Calicut in May 1498.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-30",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Where was Gautama Buddha born?",
+      "options": [
+        "Sarnath",
+        "Lumbini",
+        "Bodh Gaya",
+        "Kushinagar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Siddhartha Gautama was born in Lumbini (present-day southern Nepal) around 563 BCE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-31",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "At which place did Gautama Buddha attain enlightenment?",
+      "options": [
+        "Sarnath",
+        "Kushinagar",
+        "Bodh Gaya",
+        "Rajgir"
+      ],
+      "answerIndex": 2,
+      "explanation": "Buddha attained enlightenment beneath the Bodhi tree at Bodh Gaya in Bihar.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-32",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who founded the Khalsa Panth in 1699?",
+      "options": [
+        "Guru Nanak",
+        "Guru Hargobind",
+        "Guru Tegh Bahadur",
+        "Guru Gobind Singh"
+      ],
+      "answerIndex": 3,
+      "explanation": "The tenth Sikh Guru, Guru Gobind Singh, established the Khalsa at Anandpur Sahib.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-33",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which Harappan city is famous for its ancient tidal brick dockyard?",
+      "options": [
+        "Mohenjo-daro",
+        "Harappa",
+        "Lothal",
+        "Kalibangan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Lothal in Gujarat features the earliest known dockyard in South Asia.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-34",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which British company was granted a royal charter in 1600 to trade with India?",
+      "options": [
+        "Dutch East India Company",
+        "British East India Company",
+        "French East India Company",
+        "Levant Company"
+      ],
+      "answerIndex": 1,
+      "explanation": "Queen Elizabeth I chartered the East India Company on 31 December 1600.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-35",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who was the first Indian woman to become President of the Indian National Congress?",
+      "options": [
+        "Annie Besant",
+        "Sarojini Naidu",
+        "Sucheta Kripalani",
+        "Aruna Asaf Ali"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sarojini Naidu became Congress President at the 1925 Kanpur session (Annie Besant was of Irish origin).",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-36",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "During which movement did Mahatma Gandhi give the call 'Do or Die'?",
+      "options": [
+        "Non-Cooperation Movement",
+        "Civil Disobedience Movement",
+        "Quit India Movement",
+        "Swadeshi Movement"
+      ],
+      "answerIndex": 2,
+      "explanation": "Gandhi issued the 'Do or Die' call on 8 August 1942 in Bombay.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-37",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which dynasty built the rock-cut Shore Temple at Mahabalipuram?",
+      "options": [
+        "Chola",
+        "Pallava",
+        "Pandya",
+        "Chera"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Pallavas built the Shore Temple under Narasimhavarman II around 700 CE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-38",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Which Delhi Sultan shifted his capital from Delhi to Daulatabad?",
+      "options": [
+        "Alauddin Khalji",
+        "Muhammad bin Tughluq",
+        "Firoz Shah Tughluq",
+        "Iltutmish"
+      ],
+      "answerIndex": 1,
+      "explanation": "Muhammad bin Tughluq moved the imperial capital to Daulatabad (Devagiri) in 1327.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-39",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "Who built the Grand Trunk Road's major imperial reconstruction across northern India in the 16th century?",
+      "options": [
+        "Akbar",
+        "Sher Shah Suri",
+        "Balban",
+        "Aurangzeb"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sher Shah Suri renovated and standardized the historic Sadak-e-Azam highway.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-40",
+      "category": "Indian History",
+      "difficulty": 1,
+      "question": "In which year was the capital of British India shifted from Calcutta to Delhi?",
+      "options": [
+        "1905",
+        "1911",
+        "1921",
+        "1931"
+      ],
+      "answerIndex": 1,
+      "explanation": "King George V announced the transfer of the capital from Calcutta to Delhi at the 1911 Durbar.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-41",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which 1757 battle established British East India Company dominance in Bengal?",
+      "options": [
+        "Battle of Buxar",
+        "Battle of Plassey",
+        "Third Battle of Panipat",
+        "Battle of Wandiwash"
+      ],
+      "answerIndex": 1,
+      "explanation": "Robert Clive defeated Nawab Siraj-ud-Daulah at Plassey on 23 June 1757.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-42",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Greek ambassador to Chandragupta Maurya's court wrote the book 'Indica'?",
+      "options": [
+        "Herodotus",
+        "Megasthenes",
+        "Arrian",
+        "Pliny"
+      ],
+      "answerIndex": 1,
+      "explanation": "Megasthenes represented Seleucus I Nicator at the Mauryan court in Pataliputra.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-43",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who built the iron pillar standing inside the Qutub complex in Mehrauli?",
+      "options": [
+        "Samudragupta",
+        "Chandragupta II",
+        "Kumaragupta I",
+        "Harsha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Inscriptions link the 4th-century rust-resistant iron pillar to Chandragupta II Vikramaditya.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-44",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who wrote the ancient treatise on statecraft and economics titled 'Arthashastra'?",
+      "options": [
+        "Panini",
+        "Kautilya (Chanakya)",
+        "Patanjali",
+        "Kalidasa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kautilya, advisor to Chandragupta Maurya, authored the Arthashastra.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-45",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Indian ruler was known as the 'Tiger of Mysore'?",
+      "options": [
+        "Hyder Ali",
+        "Tipu Sultan",
+        "Krishnadevaraya",
+        "Nizam-ul-Mulk"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tipu Sultan fought four Anglo-Mysore Wars against British expansion.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-46",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which famous Chola king built the Brihadisvara Temple at Thanjavur?",
+      "options": [
+        "Karikala Chola",
+        "Rajaraja Chola I",
+        "Rajendra Chola I",
+        "Kulothunga I"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rajaraja Chola I completed the granite Brihadisvara Temple in 1010 CE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-47",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Satavahana-era or Gupta-era ruler is often called the 'Napoleon of India' by historians?",
+      "options": [
+        "Chandragupta I",
+        "Samudragupta",
+        "Skandagupta",
+        "Pulakeshin II"
+      ],
+      "answerIndex": 1,
+      "explanation": "Historian V. A. Smith gave Samudragupta this moniker for his wide military conquests.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-48",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who led the Bardoli Satyagraha of 1928, where he earned the title 'Sardar'?",
+      "options": [
+        "Mahatma Gandhi",
+        "Vallabhbhai Patel",
+        "Morarji Desai",
+        "Rajendra Prasad"
+      ],
+      "answerIndex": 1,
+      "explanation": "The women of Bardoli conferred the title 'Sardar' on Vallabhbhai Patel.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-49",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "In which year was Bengal first partitioned under Lord Curzon?",
+      "options": [
+        "1899",
+        "1905",
+        "1909",
+        "1911"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lord Curzon's 1905 partition sparked the nationwide Swadeshi and Boycott movements.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-50",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who was the first Governor-General of Bengal under the Regulating Act of 1773?",
+      "options": [
+        "Robert Clive",
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "Lord Wellesley"
+      ],
+      "answerIndex": 1,
+      "explanation": "Warren Hastings became the first Governor-General of Fort William (Bengal) in 1773–1774.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-51",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who abolished the practice of Sati in British India in 1829?",
+      "options": [
+        "Lord Dalhousie",
+        "Lord William Bentinck",
+        "Lord Ripon",
+        "Lord Canning"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lord William Bentinck enacted Bengal Sati Regulation XVII in December 1829 with Raja Ram Mohan Roy's campaign.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-52",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who founded the Brahmo Samaj in Calcutta in 1828?",
+      "options": [
+        "Swami Vivekananda",
+        "Raja Ram Mohan Roy",
+        "Dayananda Saraswati",
+        "Ishwar Chandra Vidyasagar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Raja Ram Mohan Roy established the Brahmo Samaj as a socio-religious reform movement.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-53",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who founded the Arya Samaj in Bombay in 1875?",
+      "options": [
+        "Swami Vivekananda",
+        "Swami Dayananda Saraswati",
+        "Ramakrishna Paramahansa",
+        "Jyotirao Phule"
+      ],
+      "answerIndex": 1,
+      "explanation": "Swami Dayananda Saraswati promoted Vedic reform and 'Back to the Vedas'.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-54",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who founded the Satyashodhak Samaj in 1873 to challenge caste discrimination?",
+      "options": [
+        "B. R. Ambedkar",
+        "Jyotirao Phule",
+        "Gopal Hari Deshmukh",
+        "Periyar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mahatma Jyotirao Phule founded Satyashodhak Samaj in Pune.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-55",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which 1916 agreement united the Indian National Congress and the All-India Muslim League temporarily?",
+      "options": [
+        "Poona Pact",
+        "Lucknow Pact",
+        "Gandhi-Irwin Pact",
+        "Simla Agreement"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Lucknow Pact was signed at the joint session in December 1916.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-56",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who was the Prime Minister of Britain when India gained independence in August 1947?",
+      "options": [
+        "Winston Churchill",
+        "Clement Attlee",
+        "Neville Chamberlain",
+        "Anthony Eden"
+      ],
+      "answerIndex": 1,
+      "explanation": "Labour Prime Minister Clement Attlee oversaw the Indian Independence Act of 1947.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-57",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which act introduced the Doctrine of Lapse in British India?",
+      "options": [
+        "Lord Wellesley",
+        "Lord Dalhousie",
+        "Lord Curzon",
+        "Lord Ripon"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lord Dalhousie (Governor-General 1848–1856) applied the Doctrine of Lapse to annex Jhansi, Satara, and Nagpur.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-58",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Chinese Buddhist pilgrim visited India during the reign of Chandragupta II?",
+      "options": [
+        "Xuanzang",
+        "Faxian (Fa-Hien)",
+        "Yijing",
+        "Marco Polo"
+      ],
+      "answerIndex": 1,
+      "explanation": "Faxian traveled through northern India between 399 and 412 CE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-59",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Chinese scholar spent years studying at Nalanda during King Harshavardhana's reign?",
+      "options": [
+        "Faxian",
+        "Xuanzang (Hiuen Tsang)",
+        "Al-Biruni",
+        "Ibn Battuta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Xuanzang documented Harsha's empire and Nalanda University in Great Tang Records.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-60",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Vijayanagara emperor authored the Telugu classic 'Amuktamalyada'?",
+      "options": [
+        "Harihara I",
+        "Bukka Raya",
+        "Krishnadevaraya",
+        "Achyuta Deva Raya"
+      ],
+      "answerIndex": 2,
+      "explanation": "Krishnadevaraya of the Tuluva dynasty reigned from 1509 to 1529 CE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-61",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Between whom was the Third Battle of Panipat fought in 1761?",
+      "options": [
+        "Mughals and Rajputs",
+        "Marathas and Ahmad Shah Abdali",
+        "Mughals and British",
+        "Sikhs and Mughals"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Durrani Empire under Ahmad Shah Abdali defeated the Maratha Confederacy in 1761.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-62",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which treaty concluded the Third Anglo-Mysore War in 1792?",
+      "options": [
+        "Treaty of Madras",
+        "Treaty of Mangalore",
+        "Treaty of Seringapatam",
+        "Treaty of Salbai"
+      ],
+      "answerIndex": 2,
+      "explanation": "Under the Treaty of Seringapatam, Tipu Sultan ceded half of his territory.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-63",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who started the Aligarh Movement and founded the Muhammadan Anglo-Oriental College?",
+      "options": [
+        "Maulana Azad",
+        "Sir Syed Ahmad Khan",
+        "Hakim Ajmal Khan",
+        "Badruddin Tyabji"
+      ],
+      "answerIndex": 1,
+      "explanation": "Founded in 1875, the college later became Aligarh Muslim University in 1920.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-64",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Khilji ruler implemented strict market-price controls in the Delhi Sultanate?",
+      "options": [
+        "Jalaluddin Khalji",
+        "Alauddin Khalji",
+        "Mubarak Shah",
+        "Qutb al-Din Aibak"
+      ],
+      "answerIndex": 1,
+      "explanation": "Alauddin Khalji regulated grain and cloth prices in Delhi to sustain his standing army.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-65",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who was the first President of the Indian National Congress in 1885?",
+      "options": [
+        "Dadabhai Naoroji",
+        "Womesh Chunder Bonnerjee",
+        "Surendranath Banerjee",
+        "Pherozeshah Mehta"
+      ],
+      "answerIndex": 1,
+      "explanation": "W. C. Bonnerjee presided over the first session in Bombay attended by 72 delegates.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-66",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which leader earned the title 'Grand Old Man of India'?",
+      "options": [
+        "Gopal Krishna Gokhale",
+        "Dadabhai Naoroji",
+        "Madan Mohan Malaviya",
+        "Bipin Chandra Pal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dadabhai Naoroji formulated the 'Drain of Wealth' theory in Poverty and Un-British Rule in India.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-67",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who assassinated British police officer John Saunders in Lahore in 1928?",
+      "options": [
+        "Udham Singh",
+        "Bhagat Singh and Rajguru",
+        "Surya Sen",
+        "Khudiram Bose"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bhagat Singh and Shivaram Rajguru carried out the act in response to Lala Lajpat Rai's death.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-68",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who led the 1930 Chittagong Armoury Raid against the British?",
+      "options": [
+        "Surya Sen",
+        "Rash Behari Bose",
+        "Bagha Jatin",
+        "Ashfaqulla Khan"
+      ],
+      "answerIndex": 0,
+      "explanation": "Masterda Surya Sen organized the armed raid in Chittagong on 18 April 1930.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-69",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which mission arrived in India in 1942 seeking Indian support for World War II?",
+      "options": [
+        "Simon Commission",
+        "Cripps Mission",
+        "Cabinet Mission",
+        "Hunter Commission"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sir Stafford Cripps offered Dominion status after the war, which Indian leaders rejected.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-70",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "In which year was the Battle of Buxar fought, granting the East India Company Diwani rights in Bengal?",
+      "options": [
+        "1757",
+        "1764",
+        "1773",
+        "1799"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 1764 Battle of Buxar cemented British revenue control over Bengal, Bihar, and Orissa.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-71",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Indian ruler constructed Jantar Mantar observatories in Jaipur and Delhi?",
+      "options": [
+        "Rana Pratap",
+        "Sawai Jai Singh II",
+        "Raja Man Singh",
+        "Maharaja Ranjit Singh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sawai Jai Singh II built five monumental astronomical observatories in the early 18th century.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-72",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who was the only woman ruler of the Delhi Sultanate?",
+      "options": [
+        "Chand Bibi",
+        "Razia Sultana",
+        "Nur Jahan",
+        "Ahilyabai Holkar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Razia Sultana ruled Delhi from 1236 to 1240 as daughter of Sultan Iltutmish.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-73",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who was known as 'Frontier Gandhi'?",
+      "options": [
+        "Maulana Abul Kalam Azad",
+        "Khan Abdul Ghaffar Khan",
+        "Ashfaqulla Khan",
+        "Rafiq Zakaria"
+      ],
+      "answerIndex": 1,
+      "explanation": "Khan Abdul Ghaffar Khan led the non-violent Khudai Khidmatgar ('Red Shirts') movement.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-74",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which Chalukya king defeated Emperor Harshavardhana on the banks of the Narmada?",
+      "options": [
+        "Pulakeshin I",
+        "Pulakeshin II",
+        "Vikramaditya I",
+        "Mangalesha"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Aihole inscription records Pulakeshin II halting Harsha's southward advance around 618 CE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-75",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who designed the Indian national tricolor flag adopted in its earlier swaraj form at Vijayawada in 1921?",
+      "options": [
+        "Bhikaiji Cama",
+        "Pingali Venkayya",
+        "Abul Kalam Azad",
+        "Nandalal Bose"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pingali Venkayya presented the design that evolved into India's national flag.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-76",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which act of 1909 introduced separate electorates for Muslims in British India?",
+      "options": [
+        "Government of India Act 1919",
+        "Morley-Minto Reforms (Indian Councils Act 1909)",
+        "Rowlatt Act",
+        "Pitt's India Act"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 1909 reforms were named after Secretary of State John Morley and Viceroy Lord Minto.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-77",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Who founded the Forward Bloc party in 1939?",
+      "options": [
+        "Subhas Chandra Bose",
+        "Jayaprakash Narayan",
+        "M. N. Roy",
+        "Ram Manohar Lohia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Subhas Chandra Bose formed the All India Forward Bloc after resigning as Congress President.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-78",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "In which year did Goa become liberated from Portuguese rule and merge with India?",
+      "options": [
+        "1947",
+        "1956",
+        "1961",
+        "1971"
+      ],
+      "answerIndex": 2,
+      "explanation": "Operation Vijay liberated Goa, Daman, and Diu in December 1961.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-79",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "Which British Viceroy introduced local self-government reforms and is nicknamed 'Father of Local Self-Government in India'?",
+      "options": [
+        "Lord Lytton",
+        "Lord Ripon",
+        "Lord Mayo",
+        "Lord Dufferin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lord Ripon passed the local self-government resolution in 1882 and repealed the Vernacular Press Act.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-80",
+      "category": "Indian History",
+      "difficulty": 2,
+      "question": "What was the script used on the Ashokan edicts in most parts of India (apart from the northwest)?",
+      "options": [
+        "Devanagari",
+        "Brahmi",
+        "Kharosthi",
+        "Grantha"
+      ],
+      "answerIndex": 1,
+      "explanation": "James Prinsep deciphered the Brahmi script of Ashoka's pillars in 1837.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-81",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who deciphered the ancient Brahmi and Kharosthi scripts in 1837?",
+      "options": [
+        "Alexander Cunningham",
+        "James Prinsep",
+        "William Jones",
+        "Max Müller"
+      ],
+      "answerIndex": 1,
+      "explanation": "James Prinsep, an assay master at the Calcutta Mint, unlocked the Ashokan inscriptions.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-82",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "In which year was the Poona Pact signed between Mahatma Gandhi and B. R. Ambedkar?",
+      "options": [
+        "1930",
+        "1931",
+        "1932",
+        "1935"
+      ],
+      "answerIndex": 2,
+      "explanation": "Signed at Yerwada Jail in September 1932, the pact reserved electoral seats for depressed classes.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-83",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who authored the medieval Persian history 'Kitab-ul-Hind' (Tarikh al-Hind)?",
+      "options": [
+        "Ibn Battuta",
+        "Al-Biruni",
+        "Amir Khusrau",
+        "Abul Fazl"
+      ],
+      "answerIndex": 1,
+      "explanation": "Central Asian polymath Al-Biruni wrote Kitab-ul-Hind in the 11th century after visiting India.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-84",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which British scholar founded the Asiatic Society of Bengal in 1784?",
+      "options": [
+        "Warren Hastings",
+        "Sir William Jones",
+        "Charles Wilkins",
+        "H. H. Wilson"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sir William Jones established the Asiatic Society in Calcutta on 15 January 1784.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-85",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "At which Congress session was 'Purna Swaraj' (Complete Independence) formally declared?",
+      "options": [
+        "1928 Calcutta",
+        "1929 Lahore",
+        "1931 Karachi",
+        "1936 Lucknow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Presided over by Jawaharlal Nehru, the 1929 Lahore session adopted Purna Swaraj.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-86",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who was the first woman to hoist an early version of the Indian flag abroad at Stuttgart in 1907?",
+      "options": [
+        "Sarojini Naidu",
+        "Madam Bhikaiji Cama",
+        "Sister Nivedita",
+        "Matangini Hazra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Madam Cama unfurled the flag at the International Socialist Congress in Stuttgart, Germany.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-87",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which Ahom general defeated the Mughal army at the Battle of Saraighat in 1671?",
+      "options": [
+        "Rudra Singha",
+        "Lachit Borphukan",
+        "Sukaphaa",
+        "Gadadhar Singha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ahom commander Lachit Borphukan repelled Ram Singh I's Mughal forces on the Brahmaputra.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-88",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who founded the Slave (Mamluk) Dynasty of Delhi in 1206?",
+      "options": [
+        "Muhammad Ghori",
+        "Qutb al-Din Aibak",
+        "Iltutmish",
+        "Ghiyas ud din Balban"
+      ],
+      "answerIndex": 1,
+      "explanation": "Qutb al-Din Aibak became the first Sultan of Delhi after Muhammad Ghori's death.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-89",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which king of the Rashtrakuta dynasty commissioned the monolithic Kailasa temple at Ellora?",
+      "options": [
+        "Dantidurga",
+        "Krishna I",
+        "Amoghavarsha I",
+        "Govinda III"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rashtrakuta ruler Krishna I carved the rock-cut Kailasanatha temple in the 8th century.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-90",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who led the 1925 Kakori train conspiracy along with Ram Prasad Bismil and Ashfaqulla Khan?",
+      "options": [
+        "Hindustan Republican Association",
+        "Anushilan Samiti",
+        "Ghadar Party",
+        "Jugantar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Revolutionaries of the Hindustan Republican Association intercepted government treasury funds near Kakori.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-91",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who founded the Ghadar Party in San Francisco in 1913?",
+      "options": [
+        "Lala Hardayal and Sohan Singh Bhakna",
+        "V. D. Savarkar",
+        "Shyamji Krishna Varma",
+        "Bipin Chandra Pal"
+      ],
+      "answerIndex": 0,
+      "explanation": "Punjabi expatriates in North America organized the Ghadar movement to overthrow British rule.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-92",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "In which year was the Royal Indian Navy Mutiny launched in Bombay?",
+      "options": [
+        "1942",
+        "1945",
+        "1946",
+        "1947"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ratings on HMIS Talwar went on strike in February 1946, spreading across naval establishments.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-93",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which Gupta-era mathematician wrote the 'Aryabhatiya' at age 23 in 499 CE?",
+      "options": [
+        "Brahmagupta",
+        "Aryabhata",
+        "Varahamihira",
+        "Bhaskara I"
+      ],
+      "answerIndex": 1,
+      "explanation": "Aryabhata worked at Kusumapura (Pataliputra) and approximated pi and explained eclipses.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-94",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which Chola emperor launched a naval expedition against the Srivijaya kingdom in Southeast Asia?",
+      "options": [
+        "Rajaraja Chola I",
+        "Rajendra Chola I",
+        "Adhirajendra",
+        "Parantaka I"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rajendra Chola I led overseas expeditions across the Bay of Bengal in 1025 CE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-95",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who presided over the 1938 Haripura session of the Indian National Congress?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Subhas Chandra Bose",
+        "Maulana Azad",
+        "Sardar Patel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subhas Chandra Bose served as Congress President at Haripura and established the National Planning Committee.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-96",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which Vijayanagara battle in 1565 led to the sack of Hampi?",
+      "options": [
+        "Battle of Raichur",
+        "Battle of Talikota",
+        "Battle of Diwani",
+        "Battle of Mudgal"
+      ],
+      "answerIndex": 1,
+      "explanation": "The combined Deccan Sultanates defeated Rama Raya at Talikota in January 1565.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-97",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "What was the title of Emperor Jahangir's Persian autobiography?",
+      "options": [
+        "Baburnama",
+        "Akbarnama",
+        "Tuzuk-i-Jahangiri",
+        "Padshahnama"
+      ],
+      "answerIndex": 2,
+      "explanation": "Jahangir penned his personal memoirs as Tuzuk-i-Jahangiri (Jahangirnama).",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-98",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who chaired the Boundary Commission that drew the partition lines of Punjab and Bengal in 1947?",
+      "options": [
+        "Lord Wavell",
+        "Stafford Cripps",
+        "Sir Cyril Radcliffe",
+        "Pethick-Lawrence"
+      ],
+      "answerIndex": 2,
+      "explanation": "Sir Cyril Radcliffe drew the Radcliffe Line dividing British India in July–August 1947.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-99",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Which South Indian kingdom's diplomatic envoy visited Roman Emperor Augustus?",
+      "options": [
+        "Cholas",
+        "Pandyas",
+        "Pallavas",
+        "Kadambas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ancient classical sources record a Pandyan embassy sent to Emperor Augustus around 22 BCE.",
+      "region": "india"
+    },
+    {
+      "id": "indian-history-100",
+      "category": "Indian History",
+      "difficulty": 3,
+      "question": "Who was the first Indian to be elected to the British Parliament (House of Commons) in 1892?",
+      "options": [
+        "Gopal Krishna Gokhale",
+        "Dadabhai Naoroji",
+        "Shapurji Saklatvala",
+        "Pherozeshah Mehta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dadabhai Naoroji won the Central Finsbury seat in London in 1892.",
+      "region": "india"
+    }
+  ]
+}

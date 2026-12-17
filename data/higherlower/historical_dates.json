@@ -1,0 +1,694 @@
+{
+  "id": "historical_dates",
+  "name": "Historical Dates",
+  "unit": "year CE",
+  "items": [
+    {
+      "id": "historical_dates-1",
+      "name": "Chandragupta Maurya establishes Mauryan Empire (approx, CE ref: Gupta Start 320)",
+      "value": 320,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Gupta Golden Age begins",
+      "imageUrl": "/hl/historical_dates/historical_dates-1.png"
+    },
+    {
+      "id": "historical_dates-2",
+      "name": "University of Nalanda founded (circa)",
+      "value": 427,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Ancient Indian center of learning",
+      "imageUrl": "/hl/historical_dates/historical_dates-2.jpg"
+    },
+    {
+      "id": "historical_dates-3",
+      "name": "Fall of Western Roman Empire",
+      "value": 476,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "End of classical antiquity in West",
+      "imageUrl": "/hl/historical_dates/historical_dates-3.jpg"
+    },
+    {
+      "id": "historical_dates-4",
+      "name": "First Battle of Tarain",
+      "value": 1191,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Prithviraj Chauhan victory"
+    },
+    {
+      "id": "historical_dates-5",
+      "name": "Magna Carta signed",
+      "value": 1215,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "English constitutional charter",
+      "imageUrl": "/hl/historical_dates/historical_dates-5.jpg"
+    },
+    {
+      "id": "historical_dates-6",
+      "name": "Marco Polo departs for China",
+      "value": 1271,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Silk Road journey",
+      "imageUrl": "/hl/historical_dates/historical_dates-6.png"
+    },
+    {
+      "id": "historical_dates-7",
+      "name": "Vijayanagara Empire founded",
+      "value": 1336,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Harihara I & Bukka Raya I",
+      "imageUrl": "/hl/historical_dates/historical_dates-7.png"
+    },
+    {
+      "id": "historical_dates-8",
+      "name": "Gutenberg Printing Press",
+      "value": 1440,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Movable type revolution",
+      "imageUrl": "/hl/historical_dates/historical_dates-8.png"
+    },
+    {
+      "id": "historical_dates-9",
+      "name": "Fall of Constantinople",
+      "value": 1453,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "End of Byzantine Empire",
+      "imageUrl": "/hl/historical_dates/historical_dates-9.jpg"
+    },
+    {
+      "id": "historical_dates-10",
+      "name": "Columbus reaches the Americas",
+      "value": 1492,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Atlantic voyage",
+      "imageUrl": "/hl/historical_dates/historical_dates-10.jpg"
+    },
+    {
+      "id": "historical_dates-11",
+      "name": "Vasco da Gama lands at Calicut",
+      "value": 1498,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Sea route to India",
+      "imageUrl": "/hl/historical_dates/historical_dates-11.jpg"
+    },
+    {
+      "id": "historical_dates-12",
+      "name": "Martin Luther's 95 Theses",
+      "value": 1517,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Protestant Reformation",
+      "imageUrl": "/hl/historical_dates/historical_dates-12.png"
+    },
+    {
+      "id": "historical_dates-13",
+      "name": "First Battle of Panipat",
+      "value": 1526,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Mughal Empire founded by Babur",
+      "imageUrl": "/hl/historical_dates/historical_dates-13.jpg"
+    },
+    {
+      "id": "historical_dates-14",
+      "name": "Copernicus publishes heliocentric theory",
+      "value": 1543,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Earth orbits the Sun",
+      "imageUrl": "/hl/historical_dates/historical_dates-14.jpg"
+    },
+    {
+      "id": "historical_dates-15",
+      "name": "Second Battle of Panipat",
+      "value": 1556,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Akbar consolidates rule",
+      "imageUrl": "/hl/historical_dates/historical_dates-15.jpg"
+    },
+    {
+      "id": "historical_dates-16",
+      "name": "Galileo Galilei born",
+      "value": 1564,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Father of observational astronomy",
+      "imageUrl": "/hl/historical_dates/historical_dates-16.jpg"
+    },
+    {
+      "id": "historical_dates-17",
+      "name": "Spanish Armada defeated",
+      "value": 1588,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Naval turning point",
+      "imageUrl": "/hl/historical_dates/historical_dates-17.jpg"
+    },
+    {
+      "id": "historical_dates-18",
+      "name": "East India Company chartered",
+      "value": 1600,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Queen Elizabeth I royal charter",
+      "imageUrl": "/hl/historical_dates/historical_dates-18.png"
+    },
+    {
+      "id": "historical_dates-19",
+      "name": "Galileo builds astronomical telescope",
+      "value": 1609,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Observes moons of Jupiter",
+      "imageUrl": "/hl/historical_dates/historical_dates-19.jpg"
+    },
+    {
+      "id": "historical_dates-20",
+      "name": "Mayflower arrives at Plymouth",
+      "value": 1620,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "North American colony",
+      "imageUrl": "/hl/historical_dates/historical_dates-20.jpg"
+    },
+    {
+      "id": "historical_dates-21",
+      "name": "Taj Mahal construction begins",
+      "value": 1632,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Commissioned by Shah Jahan",
+      "imageUrl": "/hl/historical_dates/historical_dates-21.jpg"
+    },
+    {
+      "id": "historical_dates-22",
+      "name": "Great Fire of London",
+      "value": 1666,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Rebuilt London architecture",
+      "imageUrl": "/hl/historical_dates/historical_dates-22.jpg"
+    },
+    {
+      "id": "historical_dates-23",
+      "name": "Shivaji Maharaj crowned Chhatrapati",
+      "value": 1674,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Raigad Fort coronation",
+      "imageUrl": "/hl/historical_dates/historical_dates-23.jpg"
+    },
+    {
+      "id": "historical_dates-24",
+      "name": "Newton publishes Principia",
+      "value": 1687,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Laws of motion & gravity",
+      "imageUrl": "/hl/historical_dates/historical_dates-24.png"
+    },
+    {
+      "id": "historical_dates-25",
+      "name": "Battle of Plassey",
+      "value": 1757,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Bengal turning point",
+      "imageUrl": "/hl/historical_dates/historical_dates-25.jpg"
+    },
+    {
+      "id": "historical_dates-26",
+      "name": "James Watt patents steam engine condenser",
+      "value": 1769,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Industrial Revolution milestone",
+      "imageUrl": "/hl/historical_dates/historical_dates-26.jpg"
+    },
+    {
+      "id": "historical_dates-27",
+      "name": "US Declaration of Independence",
+      "value": 1776,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Philadelphia",
+      "imageUrl": "/hl/historical_dates/historical_dates-27.jpg"
+    },
+    {
+      "id": "historical_dates-28",
+      "name": "French Revolution begins (Bastille)",
+      "value": 1789,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Paris",
+      "imageUrl": "/hl/historical_dates/historical_dates-28.jpg"
+    },
+    {
+      "id": "historical_dates-29",
+      "name": "Tipu Sultan falls at Seringapatam",
+      "value": 1799,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Fourth Anglo-Mysore War",
+      "imageUrl": "/hl/historical_dates/historical_dates-29.jpg"
+    },
+    {
+      "id": "historical_dates-30",
+      "name": "Napoleon crowned Emperor",
+      "value": 1804,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Notre-Dame de Paris",
+      "imageUrl": "/hl/historical_dates/historical_dates-30.jpg"
+    },
+    {
+      "id": "historical_dates-31",
+      "name": "Battle of Waterloo",
+      "value": 1815,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Defeat of Napoleon",
+      "imageUrl": "/hl/historical_dates/historical_dates-31.png"
+    },
+    {
+      "id": "historical_dates-32",
+      "name": "Stephenson's Rocket locomotive",
+      "value": 1829,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Early steam railway",
+      "imageUrl": "/hl/historical_dates/historical_dates-32.jpg"
+    },
+    {
+      "id": "historical_dates-33",
+      "name": "Queen Victoria ascends throne",
+      "value": 1837,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Victorian era begins",
+      "imageUrl": "/hl/historical_dates/historical_dates-33.jpg"
+    },
+    {
+      "id": "historical_dates-34",
+      "name": "Indian Rebellion of 1857",
+      "value": 1857,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "First War of Indian Independence",
+      "imageUrl": "/hl/historical_dates/historical_dates-34.jpg"
+    },
+    {
+      "id": "historical_dates-35",
+      "name": "Darwin publishes Origin of Species",
+      "value": 1859,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Evolution by natural selection",
+      "imageUrl": "/hl/historical_dates/historical_dates-35.jpg"
+    },
+    {
+      "id": "historical_dates-36",
+      "name": "American Civil War begins",
+      "value": 1861,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Fort Sumter",
+      "imageUrl": "/hl/historical_dates/historical_dates-36.png"
+    },
+    {
+      "id": "historical_dates-37",
+      "name": "Suez Canal opens & Gandhi born",
+      "value": 1869,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Mediterranean to Red Sea",
+      "imageUrl": "/hl/historical_dates/historical_dates-37.jpg"
+    },
+    {
+      "id": "historical_dates-38",
+      "name": "Alexander Graham Bell patents telephone",
+      "value": 1876,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "First voice transmission",
+      "imageUrl": "/hl/historical_dates/historical_dates-38.jpg"
+    },
+    {
+      "id": "historical_dates-39",
+      "name": "Thomas Edison demonstrates incandescent bulb",
+      "value": 1879,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Electric lighting",
+      "imageUrl": "/hl/historical_dates/historical_dates-39.jpg"
+    },
+    {
+      "id": "historical_dates-40",
+      "name": "Indian National Congress founded",
+      "value": 1885,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Bombay session"
+    },
+    {
+      "id": "historical_dates-41",
+      "name": "Swami Vivekananda Chicago speech",
+      "value": 1893,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Parliament of Religions",
+      "imageUrl": "/hl/historical_dates/historical_dates-41.jpg"
+    },
+    {
+      "id": "historical_dates-42",
+      "name": "X-rays discovered by Roentgen",
+      "value": 1895,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Medical physics breakthrough",
+      "imageUrl": "/hl/historical_dates/historical_dates-42.jpg"
+    },
+    {
+      "id": "historical_dates-43",
+      "name": "First Nobel Prizes awarded",
+      "value": 1901,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Stockholm & Oslo",
+      "imageUrl": "/hl/historical_dates/historical_dates-43.png"
+    },
+    {
+      "id": "historical_dates-44",
+      "name": "Wright Brothers first powered flight",
+      "value": 1903,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Kitty Hawk",
+      "imageUrl": "/hl/historical_dates/historical_dates-44.jpg"
+    },
+    {
+      "id": "historical_dates-45",
+      "name": "Einstein's Miracle Year (Relativity)",
+      "value": 1905,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Four landmark papers",
+      "imageUrl": "/hl/historical_dates/historical_dates-45.jpg"
+    },
+    {
+      "id": "historical_dates-46",
+      "name": "Delhi replaces Calcutta as capital",
+      "value": 1911,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "British India",
+      "imageUrl": "/hl/historical_dates/historical_dates-46.jpg"
+    },
+    {
+      "id": "historical_dates-47",
+      "name": "RMS Titanic sinks",
+      "value": 1912,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "North Atlantic",
+      "imageUrl": "/hl/historical_dates/historical_dates-47.jpg"
+    },
+    {
+      "id": "historical_dates-48",
+      "name": "World War I begins",
+      "value": 1914,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Outbreak in Europe",
+      "imageUrl": "/hl/historical_dates/historical_dates-48.jpg"
+    },
+    {
+      "id": "historical_dates-49",
+      "name": "Russian Revolution",
+      "value": 1917,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "End of Tsardom",
+      "imageUrl": "/hl/historical_dates/historical_dates-49.jpg"
+    },
+    {
+      "id": "historical_dates-50",
+      "name": "World War I Armistice",
+      "value": 1918,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "November 11",
+      "imageUrl": "/hl/historical_dates/historical_dates-50.jpg"
+    },
+    {
+      "id": "historical_dates-51",
+      "name": "Alexander Fleming discovers Penicillin",
+      "value": 1928,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "First antibiotic",
+      "imageUrl": "/hl/historical_dates/historical_dates-51.png"
+    },
+    {
+      "id": "historical_dates-52",
+      "name": "Wall Street Crash",
+      "value": 1929,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Start of Great Depression",
+      "imageUrl": "/hl/historical_dates/historical_dates-52.jpg"
+    },
+    {
+      "id": "historical_dates-53",
+      "name": "Gandhi's Dandi Salt March",
+      "value": 1930,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Civil disobedience",
+      "imageUrl": "/hl/historical_dates/historical_dates-53.jpg"
+    },
+    {
+      "id": "historical_dates-54",
+      "name": "World War II begins",
+      "value": 1939,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Invasion of Poland",
+      "imageUrl": "/hl/historical_dates/historical_dates-54.jpg"
+    },
+    {
+      "id": "historical_dates-55",
+      "name": "Quit India Movement",
+      "value": 1942,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "August Kranti",
+      "imageUrl": "/hl/historical_dates/historical_dates-55.png"
+    },
+    {
+      "id": "historical_dates-56",
+      "name": "World War II ends & UN founded",
+      "value": 1945,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Post-war order",
+      "imageUrl": "/hl/historical_dates/historical_dates-56.png"
+    },
+    {
+      "id": "historical_dates-57",
+      "name": "India & Pakistan Independence",
+      "value": 1947,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "August 15",
+      "imageUrl": "/hl/historical_dates/historical_dates-57.jpg"
+    },
+    {
+      "id": "historical_dates-58",
+      "name": "Constitution of India takes effect",
+      "value": 1950,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "First Republic Day",
+      "imageUrl": "/hl/historical_dates/historical_dates-58.jpg"
+    },
+    {
+      "id": "historical_dates-59",
+      "name": "Everest first summited & DNA structure",
+      "value": 1953,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Hillary, Tenzing & Watson/Crick",
+      "imageUrl": "/hl/historical_dates/historical_dates-59.jpg"
+    },
+    {
+      "id": "historical_dates-60",
+      "name": "Sputnik 1 launched",
+      "value": 1957,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Space Age begins",
+      "imageUrl": "/hl/historical_dates/historical_dates-60.jpg"
+    },
+    {
+      "id": "historical_dates-61",
+      "name": "Yuri Gagarin first human in space",
+      "value": 1961,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Vostok 1",
+      "imageUrl": "/hl/historical_dates/historical_dates-61.jpg"
+    },
+    {
+      "id": "historical_dates-62",
+      "name": "ISRO founded (INCOSPAR successor)",
+      "value": 1969,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Apollo 11 Moon Landing too",
+      "imageUrl": "/hl/historical_dates/historical_dates-62.jpg"
+    },
+    {
+      "id": "historical_dates-63",
+      "name": "Bangladesh Liberation War",
+      "value": 1971,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Birth of Bangladesh",
+      "imageUrl": "/hl/historical_dates/historical_dates-63.jpg"
+    },
+    {
+      "id": "historical_dates-64",
+      "name": "India's Aryabhata satellite launched",
+      "value": 1975,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "First Indian satellite",
+      "imageUrl": "/hl/historical_dates/historical_dates-64.jpg"
+    },
+    {
+      "id": "historical_dates-65",
+      "name": "India wins first Cricket World Cup",
+      "value": 1983,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Lord's final"
+    },
+    {
+      "id": "historical_dates-66",
+      "name": "Fall of Berlin Wall & Tim Berners-Lee WWW proposal",
+      "value": 1989,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Cold War ends",
+      "imageUrl": "/hl/historical_dates/historical_dates-66.jpg"
+    },
+    {
+      "id": "historical_dates-67",
+      "name": "India Economic Liberalization & USSR dissolves",
+      "value": 1991,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Modern economic shift",
+      "imageUrl": "/hl/historical_dates/historical_dates-67.png"
+    },
+    {
+      "id": "historical_dates-68",
+      "name": "iPhone unveiled by Apple",
+      "value": 2007,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "Smartphone era",
+      "imageUrl": "/hl/historical_dates/historical_dates-68.png"
+    },
+    {
+      "id": "historical_dates-69",
+      "name": "Chandrayaan-3 soft-lands on Moon south pole",
+      "value": 2023,
+      "unit": "year CE",
+      "year": "2024",
+      "source": "Encyclopaedia Britannica",
+      "description": "ISRO lunar milestone",
+      "imageUrl": "/hl/historical_dates/historical_dates-69.webp"
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "id": "animal_lifespan",
+  "name": "Animal Lifespans",
+  "unit": "years",
+  "items": [
+    {
+      "id": "animal_lifespan-1",
+      "name": "Greenland Shark",
+      "value": 272,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Longest-lived vertebrate known",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-1.jpg"
+    },
+    {
+      "id": "animal_lifespan-2",
+      "name": "Bowhead Whale",
+      "value": 211,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Arctic baleen whale",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-2.jpg"
+    },
+    {
+      "id": "animal_lifespan-3",
+      "name": "Galapagos Giant Tortoise",
+      "value": 177,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Giant land tortoise",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-3.jpg"
+    },
+    {
+      "id": "animal_lifespan-4",
+      "name": "Rougheye Rockfish",
+      "value": 205,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Deep-water Pacific fish"
+    },
+    {
+      "id": "animal_lifespan-5",
+      "name": "Aldabra Giant Tortoise",
+      "value": 150,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Indian Ocean island tortoise",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-5.jpg"
+    },
+    {
+      "id": "animal_lifespan-6",
+      "name": "Tuatara",
+      "value": 100,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "New Zealand reptile",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-6.jpg"
+    },
+    {
+      "id": "animal_lifespan-7",
+      "name": "Kakapo",
+      "value": 90,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Nocturnal flightless parrot",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-7.jpg"
+    },
+    {
+      "id": "animal_lifespan-8",
+      "name": "Blue Whale",
+      "value": 85,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Largest animal on Earth",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-8.jpg"
+    },
+    {
+      "id": "animal_lifespan-9",
+      "name": "Orca (Killer Whale)",
+      "value": 80,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Ocean apex dolphin",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-9.jpg"
+    },
+    {
+      "id": "animal_lifespan-10",
+      "name": "Scarlet Macaw",
+      "value": 75,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "South American parrot",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-10.jpg"
+    },
+    {
+      "id": "animal_lifespan-11",
+      "name": "Koi Carp",
+      "value": 70,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Ornamental domesticated carp"
+    },
+    {
+      "id": "animal_lifespan-12",
+      "name": "Asian Elephant",
+      "value": 60,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Endangered giant mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-12.jpg"
+    },
+    {
+      "id": "animal_lifespan-13",
+      "name": "African Savanna Elephant",
+      "value": 65,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Largest land mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-13.jpg"
+    },
+    {
+      "id": "animal_lifespan-14",
+      "name": "Andean Condor",
+      "value": 68,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "New World vulture",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-14.jpg"
+    },
+    {
+      "id": "animal_lifespan-15",
+      "name": "Sulphur-crested Cockatoo",
+      "value": 62,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Australian parrot",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-15.jpg"
+    },
+    {
+      "id": "animal_lifespan-16",
+      "name": "Alligator",
+      "value": 50,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "North American crocodilian",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-16.png"
+    },
+    {
+      "id": "animal_lifespan-17",
+      "name": "Saltwater Crocodile",
+      "value": 72,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Largest living reptile",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-17.jpg"
+    },
+    {
+      "id": "animal_lifespan-18",
+      "name": "Common Raven",
+      "value": 21,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Intelligent corvid bird",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-18.jpg"
+    },
+    {
+      "id": "animal_lifespan-19",
+      "name": "Chimpanzee",
+      "value": 45,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Great ape",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-19.jpg"
+    },
+    {
+      "id": "animal_lifespan-20",
+      "name": "Orangutan",
+      "value": 47,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Southeast Asian ape",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-20.jpg"
+    },
+    {
+      "id": "animal_lifespan-21",
+      "name": "Gorilla",
+      "value": 40,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Largest primate",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-21.jpg"
+    },
+    {
+      "id": "animal_lifespan-22",
+      "name": "Hippopotamus",
+      "value": 42,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Semi-aquatic African mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-22.jpg"
+    },
+    {
+      "id": "animal_lifespan-23",
+      "name": "White Rhinoceros",
+      "value": 43,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Savanna rhino",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-23.jpg"
+    },
+    {
+      "id": "animal_lifespan-24",
+      "name": "Bottlenose Dolphin",
+      "value": 48,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Marine mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-24.jpg"
+    },
+    {
+      "id": "animal_lifespan-25",
+      "name": "Beluga Whale",
+      "value": 52,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Arctic toothed whale",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-25.jpg"
+    },
+    {
+      "id": "animal_lifespan-26",
+      "name": "Flamingo",
+      "value": 35,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Long-legged wading bird",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-26.jpg"
+    },
+    {
+      "id": "animal_lifespan-27",
+      "name": "Bald Eagle",
+      "value": 32,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "North American raptor",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-27.jpg"
+    },
+    {
+      "id": "animal_lifespan-28",
+      "name": "Golden Eagle",
+      "value": 30,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Northern Hemisphere raptor",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-28.jpg"
+    },
+    {
+      "id": "animal_lifespan-29",
+      "name": "Indian Cobra",
+      "value": 24,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Venomous elapid snake",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-29.jpg"
+    },
+    {
+      "id": "animal_lifespan-30",
+      "name": "Boa Constrictor",
+      "value": 28,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Large non-venomous snake",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-30.jpg"
+    },
+    {
+      "id": "animal_lifespan-31",
+      "name": "Komodo Dragon",
+      "value": 31,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Largest living lizard",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-31.jpg"
+    },
+    {
+      "id": "animal_lifespan-32",
+      "name": "Domestic Horse",
+      "value": 27,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Equine companion",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-32.jpg"
+    },
+    {
+      "id": "animal_lifespan-33",
+      "name": "Giraffe",
+      "value": 26,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Tallest land mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-33.jpg"
+    },
+    {
+      "id": "animal_lifespan-34",
+      "name": "Giant Panda",
+      "value": 25,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Bamboo-eating bear",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-34.jpg"
+    },
+    {
+      "id": "animal_lifespan-35",
+      "name": "Polar Bear",
+      "value": 29,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Arctic marine bear"
+    },
+    {
+      "id": "animal_lifespan-36",
+      "name": "Grizzly Bear",
+      "value": 23,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "North American brown bear",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-36.jpg"
+    },
+    {
+      "id": "animal_lifespan-37",
+      "name": "Camel",
+      "value": 44,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Desert pack mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-37.jpg"
+    },
+    {
+      "id": "animal_lifespan-38",
+      "name": "Bengal Tiger",
+      "value": 18,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "India's national animal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-38.jpg"
+    },
+    {
+      "id": "animal_lifespan-39",
+      "name": "African Lion",
+      "value": 15,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Savanna big cat",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-39.jpg"
+    },
+    {
+      "id": "animal_lifespan-40",
+      "name": "Cheetah",
+      "value": 12,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Fastest land animal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-40.jpg"
+    },
+    {
+      "id": "animal_lifespan-41",
+      "name": "Gray Wolf",
+      "value": 13,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Pack predator",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-41.jpg"
+    },
+    {
+      "id": "animal_lifespan-42",
+      "name": "Domestic Cat",
+      "value": 16,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "House feline",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-42.jpg"
+    },
+    {
+      "id": "animal_lifespan-43",
+      "name": "Domestic Dog",
+      "value": 14,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Canine companion",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-43.jpg"
+    },
+    {
+      "id": "animal_lifespan-44",
+      "name": "Emperor Penguin",
+      "value": 20,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Antarctic seabird",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-44.jpg"
+    },
+    {
+      "id": "animal_lifespan-45",
+      "name": "Kangaroo",
+      "value": 19,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Australian marsupial",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-45.jpg"
+    },
+    {
+      "id": "animal_lifespan-46",
+      "name": "Koala",
+      "value": 17,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Eucalyptus marsupial",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-46.jpg"
+    },
+    {
+      "id": "animal_lifespan-47",
+      "name": "Platypus",
+      "value": 11,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Egg-laying mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-47.jpg"
+    },
+    {
+      "id": "animal_lifespan-48",
+      "name": "Sloth (Three-toed)",
+      "value": 22,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Slow canopy mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-48.jpg"
+    },
+    {
+      "id": "animal_lifespan-49",
+      "name": "Meerkat",
+      "value": 10,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Kalahari mongoose",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-49.jpg"
+    },
+    {
+      "id": "animal_lifespan-50",
+      "name": "Red Fox",
+      "value": 5,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Widespread wild canid",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-50.jpg"
+    },
+    {
+      "id": "animal_lifespan-51",
+      "name": "European Hedgehog",
+      "value": 6,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Spiny nocturnal mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-51.jpg"
+    },
+    {
+      "id": "animal_lifespan-52",
+      "name": "House Rabbit",
+      "value": 9,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Pet lagomorph"
+    },
+    {
+      "id": "animal_lifespan-53",
+      "name": "Guinea Pig",
+      "value": 7,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Domesticated cavy",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-53.jpg"
+    },
+    {
+      "id": "animal_lifespan-54",
+      "name": "Hummingbird",
+      "value": 8,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Tiny hovering nectar bird",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-54.jpg"
+    },
+    {
+      "id": "animal_lifespan-55",
+      "name": "Monarch Butterfly",
+      "value": 0.75,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Migratory generation",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-55.jpg"
+    },
+    {
+      "id": "animal_lifespan-56",
+      "name": "Honeybee Queen",
+      "value": 4,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Hive matriarch",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-56.jpg"
+    },
+    {
+      "id": "animal_lifespan-57",
+      "name": "Golden Hamster",
+      "value": 2.5,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Small pet rodent",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-57.jpg"
+    },
+    {
+      "id": "animal_lifespan-58",
+      "name": "Mouse",
+      "value": 2,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Small rodent",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-58.jpg"
+    },
+    {
+      "id": "animal_lifespan-59",
+      "name": "Giant Pacific Octopus",
+      "value": 4.5,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Intelligent cephalopod",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-59.jpg"
+    },
+    {
+      "id": "animal_lifespan-60",
+      "name": "Red Panda",
+      "value": 14.5,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Himalayan tree mammal"
+    },
+    {
+      "id": "animal_lifespan-61",
+      "name": "Snow Leopard",
+      "value": 15.5,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "High-altitude big cat",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-61.jpg"
+    },
+    {
+      "id": "animal_lifespan-62",
+      "name": "Sea Otter",
+      "value": 18.5,
+      "unit": "years",
+      "year": "2024",
+      "source": "San Diego Zoo / National Geographic",
+      "description": "Tool-using marine mammal",
+      "imageUrl": "/hl/animal_lifespan/animal_lifespan-62.jpg"
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { io, type Socket } from "socket.io-client";
+import {
+  SOCKET_EVENTS,
+  normalizeRoomCode,
+  type ChatMessage,
+  type ClientToServerEvents,
+  type ReactionBurst,
+  type RoomAck,
+  type RoomSnapshot,
+  type ServerToClientEvents,
+  type SimpleAck,
+} from "@ctp/shared";
+import { useToast } from "../components/Toast";
+import { SERVER_URL } from "../utils/api";
+
+type AppSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
+
+interface SocketContextValue {
+  connected: boolean;
+  room: RoomSnapshot | null;
+  reactions: ReactionBurst[];
+  clockOffsetMs: number;
+  getServerNow: () => number;
+  createRoom: (nickname: string, gameId: string, avatarId?: string) => Promise<RoomAck>;
+  joinRoom: (code: string, nickname: string, avatarId?: string) => Promise<RoomAck>;
+  reconnectRoom: (code: string) => Promise<RoomAck | null>;
+  leaveRoom: () => Promise<void>;
+  selectGame: (gameId: string) => Promise<SimpleAck>;
+  updateSettings: (settings: Record<string, unknown>) => Promise<SimpleAck>;
+  updateAvatar: (avatarId: string) => Promise<SimpleAck>;
+  toggleReady: (ready: boolean) => Promise<SimpleAck>;
+  kickPlayer: (targetPlayerId: string) => Promise<SimpleAck>;
+  startGame: () => Promise<SimpleAck>;
+  playAgain: () => Promise<SimpleAck>;
+  backToLobby: () => Promise<SimpleAck>;
+  sendChat: (text: string) => Promise<SimpleAck>;
+  sendReaction: (emoji: string) => void;
+  sendGameAction: (type: string, payload?: unknown) => Promise<SimpleAck>;
+  clearRoomState: () => void;
+}
+
+const SocketContext = createContext<SocketContextValue | null>(null);
+
+const SESSION_PREFIX = "ctp-session-";
+export const LAST_NICKNAME_KEY = "ctp-last-nickname";
+export const LAST_AVATAR_KEY = "ctp-last-avatar";
+
+export function getSavedSessionToken(code: string): string | null {
+  return localStorage.getItem(`${SESSION_PREFIX}${normalizeRoomCode(code)}`);
+}
+
+function saveSessionToken(code: string, token: string): void {
+  localStorage.setItem(`${SESSION_PREFIX}${normalizeRoomCode(code)}`, token);
+}
+
+function removeSessionToken(code: string): void {
+  localStorage.removeItem(`${SESSION_PREFIX}${normalizeRoomCode(code)}`);
+}
+
+export function SocketProvider({ children }: { children: ReactNode }) {
+  const { showToast } = useToast();
+  const [connected, setConnected] = useState(false);
+  const [room, setRoom] = useState<RoomSnapshot | null>(null);
+  const [reactions, setReactions] = useState<ReactionBurst[]>([]);
+  const [clockOffsetMs, setClockOffsetMs] = useState(0);
+  const socketRef = useRef<AppSocket | null>(null);
+  const roomRef = useRef<RoomSnapshot | null>(null);
+  roomRef.current = room;
+
+  const measureClockOffset = useCallback((sock: AppSocket) => {
+    const samples: number[] = [];
+    let completed = 0;
+
+    const pingOnce = () => {
+      const sentAt = Date.now();
+      sock.emit(SOCKET_EVENTS.CLOCK_PING, { clientSentAt: sentAt }, (res) => {
+        const receivedAt = Date.now();
+        const rtt = receivedAt - res.clientSentAt;
+        const estimatedOffset = res.serverNow - (res.clientSentAt + rtt / 2);
+        samples.push(estimatedOffset);
+        completed++;
+        if (completed < 5) {
+          window.setTimeout(pingOnce, 80);
+        } else {
+          const sorted = [...samples].sort((a, b) => a - b);
+          setClockOffsetMs(sorted[Math.floor(sorted.length / 2)] ?? 0);
+        }
+      });
+    };
+
+    pingOnce();
+  }, []);
+
+  useEffect(() => {
+    const sock: AppSocket = io(SERVER_URL || undefined, {
+      transports: ["websocket", "polling"],
+      autoConnect: true,
+    });
+    socketRef.current = sock;
+
+    sock.on("connect", () => {
+      setConnected(true);
+      measureClockOffset(sock);
+      const currentRoom = roomRef.current;
+      if (currentRoom) {
+        const token = getSavedSessionToken(currentRoom.code);
+        if (token) {
+          sock.emit(
+            SOCKET_EVENTS.ROOM_RECONNECT,
+            { code: currentRoom.code, sessionToken: token },
+            (res) => {
+              if (res.ok) {
+                setRoom(res.snapshot);
+              }
+            }
+          );
+        }
+      }
+    });
+
+    sock.on("disconnect", () => {
+      setConnected(false);
+    });
+
+    sock.on(SOCKET_EVENTS.ROOM_STATE, (snapshot) => {
+      setRoom(snapshot);
+    });
+
+    sock.on(SOCKET_EVENTS.CHAT_MESSAGE, (msg: ChatMessage) => {
+      setRoom((prev) => {
+        if (!prev) return prev;
+        if (prev.chat.some((m) => m.id === msg.id)) return prev;
+        return { ...prev, chat: [...prev.chat.slice(-99), msg] };
+      });
+    });
+
+    sock.on(SOCKET_EVENTS.REACTION_BURST, (burst) => {
+      setReactions((prev) => [...prev.slice(-15), burst]);
+      window.setTimeout(() => {
+        setReactions((prev) => prev.filter((r) => r.id !== burst.id));
+      }, 2950);
+    });
+
+    sock.on(SOCKET_EVENTS.ROOM_KICKED, ({ reason }) => {
+      if (roomRef.current) {
+        removeSessionToken(roomRef.current.code);
+      }
+      setRoom(null);
+      showToast(reason, "error");
+    });
+
+    sock.on(SOCKET_EVENTS.ROOM_ERROR, ({ message }) => {
+      showToast(message, "error");
+    });
+
+    const syncInterval = window.setInterval(() => {
+      if (sock.connected) measureClockOffset(sock);
+    }, 30_000);
+
+    return () => {
+      window.clearInterval(syncInterval);
+      sock.disconnect();
+      socketRef.current = null;
+    };
+  }, [measureClockOffset, showToast]);
+
+  const getServerNow = useCallback(() => Date.now() + clockOffsetMs, [clockOffsetMs]);
+
+  const createRoom = useCallback(
+    async (nickname: string, gameId: string, avatarId?: string): Promise<RoomAck> => {
+      const sock = socketRef.current;
+      if (!sock) return { ok: false, error: "Connecting to server..." };
+      localStorage.setItem(LAST_NICKNAME_KEY, nickname.trim());
+      if (avatarId) localStorage.setItem(LAST_AVATAR_KEY, avatarId);
+      return new Promise((resolve) => {
+        sock.emit(SOCKET_EVENTS.ROOM_CREATE, { nickname, gameId, avatarId }, (res) => {
+          if (res.ok) {
+            saveSessionToken(res.code, res.sessionToken);
+            setRoom(res.snapshot);
+          }
+          resolve(res);
+        });
+      });
+    },
+    []
+  );
+
+  const joinRoom = useCallback(
+    async (code: string, nickname: string, avatarId?: string): Promise<RoomAck> => {
+      const sock = socketRef.current;
+      if (!sock) return { ok: false, error: "Connecting to server..." };
+      localStorage.setItem(LAST_NICKNAME_KEY, nickname.trim());
+      if (avatarId) localStorage.setItem(LAST_AVATAR_KEY, avatarId);
+      return new Promise((resolve) => {
+        sock.emit(SOCKET_EVENTS.ROOM_JOIN, { code, nickname, avatarId }, (res) => {
+          if (res.ok) {
+            saveSessionToken(res.code, res.sessionToken);
+            setRoom(res.snapshot);
+          }
+          resolve(res);
+        });
+      });
+    },
+    []
+  );
+
+  const reconnectRoom = useCallback(async (code: string): Promise<RoomAck | null> => {
+    const sock = socketRef.current;
+    const token = getSavedSessionToken(code);
+    if (!sock || !token) return null;
+    return new Promise((resolve) => {
+      sock.emit(SOCKET_EVENTS.ROOM_RECONNECT, { code, sessionToken: token }, (res) => {
+        if (res.ok) {
+          setRoom(res.snapshot);
+        } else {
+          removeSessionToken(code);
+        }
+        resolve(res);
+      });
+    });
+  }, []);
+
+  const leaveRoom = useCallback(async () => {
+    const sock = socketRef.current;
+    const code = roomRef.current?.code;
+    if (code) removeSessionToken(code);
+    setRoom(null);
+    if (!sock) return;
+    await new Promise<void>((resolve) => {
+      sock.emit(SOCKET_EVENTS.ROOM_LEAVE, () => resolve());
+    });
+  }, []);
+
+  const emitSimple = useCallback(
+    <T extends unknown[]>(
+      fn: (sock: AppSocket, cb: (res: SimpleAck) => void, ...args: T) => void,
+      ...args: T
+    ): Promise<SimpleAck> => {
+      const sock = socketRef.current;
+      if (!sock || !sock.connected) {
+        return Promise.resolve({ ok: false, error: "Disconnected from server. Reconnecting..." });
+      }
+      return new Promise((resolve) => {
+        let settled = false;
+        const timer = window.setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            resolve({ ok: false, error: "Request timed out. Check connection." });
+          }
+        }, 4000);
+        fn(
+          sock,
+          (res) => {
+            if (!settled) {
+              settled = true;
+              window.clearTimeout(timer);
+              resolve(res);
+            }
+          },
+          ...args
+        );
+      });
+    },
+    []
+  );
+
+  const selectGame = useCallback(
+    (gameId: string) =>
+      emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_SELECT_GAME, { gameId }, cb)),
+    [emitSimple]
+  );
+
+  const updateSettings = useCallback(
+    (settings: Record<string, unknown>) =>
+      emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_UPDATE_SETTINGS, { settings }, cb)),
+    [emitSimple]
+  );
+
+  const updateAvatar = useCallback(
+    (avatarId: string) => {
+      localStorage.setItem(LAST_AVATAR_KEY, avatarId);
+      return emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_UPDATE_AVATAR, { avatarId }, cb));
+    },
+    [emitSimple]
+  );
+
+  const toggleReady = useCallback(
+    (ready: boolean) =>
+      emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_TOGGLE_READY, { ready }, cb)),
+    [emitSimple]
+  );
+
+  const kickPlayer = useCallback(
+    (targetPlayerId: string) =>
+      emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_KICK, { targetPlayerId }, cb)),
+    [emitSimple]
+  );
+
+  const startGame = useCallback(
+    () => emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_START_GAME, cb)),
+    [emitSimple]
+  );
+
+  const playAgain = useCallback(
+    () => emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_PLAY_AGAIN, cb)),
+    [emitSimple]
+  );
+
+  const backToLobby = useCallback(
+    () => emitSimple((s, cb) => s.emit(SOCKET_EVENTS.ROOM_BACK_TO_LOBBY, cb)),
+    [emitSimple]
+  );
+
+  const sendChat = useCallback(
+    (text: string) => emitSimple((s, cb) => s.emit(SOCKET_EVENTS.CHAT_SEND, { text }, cb)),
+    [emitSimple]
+  );
+
+  const sendReaction = useCallback((emoji: string) => {
+    socketRef.current?.emit(SOCKET_EVENTS.REACTION_SEND, { emoji });
+  }, []);
+
+  const sendGameAction = useCallback(
+    (type: string, payload?: unknown) =>
+      emitSimple((s, cb) => s.emit(SOCKET_EVENTS.GAME_ACTION, { type, payload }, cb)),
+    [emitSimple]
+  );
+
+  const clearRoomState = useCallback(() => setRoom(null), []);
+
+  const value = useMemo(
+    () => ({
+      connected,
+      room,
+      reactions,
+      clockOffsetMs,
+      getServerNow,
+      createRoom,
+      joinRoom,
+      reconnectRoom,
+      leaveRoom,
+      selectGame,
+      updateSettings,
+      updateAvatar,
+      toggleReady,
+      kickPlayer,
+      startGame,
+      playAgain,
+      backToLobby,
+      sendChat,
+      sendReaction,
+      sendGameAction,
+      clearRoomState,
+    }),
+    [
+      connected,
+      room,
+      reactions,
+      clockOffsetMs,
+      getServerNow,
+      createRoom,
+      joinRoom,
+      reconnectRoom,
+      leaveRoom,
+      selectGame,
+      updateSettings,
+      updateAvatar,
+      toggleReady,
+      kickPlayer,
+      startGame,
+      playAgain,
+      backToLobby,
+      sendChat,
+      sendReaction,
+      sendGameAction,
+      clearRoomState,
+    ]
+  );
+
+  return <SocketContext.Provider value={value}>{children}</SocketContext.Provider>;
+}
+
+export function useSocket() {
+  const ctx = useContext(SocketContext);
+  if (!ctx) throw new Error("useSocket must be used inside SocketProvider");
+  return ctx;
+}

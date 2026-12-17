@@ -1,0 +1,18 @@
+import { Volume2, VolumeX } from "lucide-react";
+import { useSound } from "../context/SoundContext";
+
+export function SoundToggle() {
+  const { soundOn, toggleSound } = useSound();
+
+  return (
+    <button
+      type="button"
+      onClick={toggleSound}
+      aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}
+      title={soundOn ? "Sound: On" : "Sound: Muted"}
+      className="ctp-btn-secondary min-h-[44px] min-w-[44px] p-0"
+    >
+      {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+    </button>
+  );
+}

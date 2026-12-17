@@ -1,0 +1,624 @@
+{
+  "id": "india_bollywood",
+  "name": "India: Box Office Gross",
+  "unit": "Cr INR",
+  "items": [
+    {
+      "id": "india_bollywood-1",
+      "name": "Dangal",
+      "value": 2070,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Aamir Khan (2016)"
+    },
+    {
+      "id": "india_bollywood-2",
+      "name": "Baahubali 2: The Conclusion",
+      "value": 1788,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "SS Rajamouli (2017)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-2.jpg"
+    },
+    {
+      "id": "india_bollywood-3",
+      "name": "RRR",
+      "value": 1230,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Oscar winner Naatu Naatu (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-3.jpg"
+    },
+    {
+      "id": "india_bollywood-4",
+      "name": "K.G.F: Chapter 2",
+      "value": 1215,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Yash (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-4.jpg"
+    },
+    {
+      "id": "india_bollywood-5",
+      "name": "Jawan",
+      "value": 1160,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shah Rukh Khan (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-5.jpg"
+    },
+    {
+      "id": "india_bollywood-6",
+      "name": "Pathaan",
+      "value": 1055,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shah Rukh Khan (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-6.jpg"
+    },
+    {
+      "id": "india_bollywood-7",
+      "name": "Kalki 2898 AD",
+      "value": 1042,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Prabhas (2024)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-7.jpg"
+    },
+    {
+      "id": "india_bollywood-8",
+      "name": "Animal",
+      "value": 915,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranbir Kapoor (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-8.jpg"
+    },
+    {
+      "id": "india_bollywood-9",
+      "name": "Bajrangi Bhaijaan",
+      "value": 918,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2015)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-9.jpg"
+    },
+    {
+      "id": "india_bollywood-10",
+      "name": "Secret Superstar",
+      "value": 912,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Zaira Wasim / Aamir Khan (2017)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-10.jpg"
+    },
+    {
+      "id": "india_bollywood-11",
+      "name": "Stree 2",
+      "value": 857,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shraddha Kapoor / Rajkummar Rao (2024)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-11.jpg"
+    },
+    {
+      "id": "india_bollywood-12",
+      "name": "PK",
+      "value": 792,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Aamir Khan (2014)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-12.jpg"
+    },
+    {
+      "id": "india_bollywood-13",
+      "name": "Gadar 2",
+      "value": 686,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Sunny Deol (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-13.jpg"
+    },
+    {
+      "id": "india_bollywood-14",
+      "name": "2.0",
+      "value": 675,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Rajinikanth (2018)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-14.jpg"
+    },
+    {
+      "id": "india_bollywood-15",
+      "name": "Salaar: Part 1",
+      "value": 618,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Prabhas (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-15.jpg"
+    },
+    {
+      "id": "india_bollywood-16",
+      "name": "Jailer",
+      "value": 607,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Rajinikanth (2023)"
+    },
+    {
+      "id": "india_bollywood-17",
+      "name": "Leo",
+      "value": 605,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Vijay (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-17.jpg"
+    },
+    {
+      "id": "india_bollywood-18",
+      "name": "Baahubali: The Beginning",
+      "value": 650,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Part 1 (2015)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-18.jpg"
+    },
+    {
+      "id": "india_bollywood-19",
+      "name": "Sultan",
+      "value": 627,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2016)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-19.jpg"
+    },
+    {
+      "id": "india_bollywood-20",
+      "name": "Sanju",
+      "value": 588,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranbir Kapoor (2018)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-20.jpg"
+    },
+    {
+      "id": "india_bollywood-21",
+      "name": "Padmaavat",
+      "value": 585,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Sanjay Leela Bhansali (2018)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-21.jpg"
+    },
+    {
+      "id": "india_bollywood-22",
+      "name": "Tiger Zinda Hai",
+      "value": 565,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2017)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-22.jpg"
+    },
+    {
+      "id": "india_bollywood-23",
+      "name": "Dhoom 3",
+      "value": 558,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Aamir Khan (2013)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-23.jpg"
+    },
+    {
+      "id": "india_bollywood-24",
+      "name": "War",
+      "value": 475,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Hrithik Roshan & Tiger Shroff (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-24.jpg"
+    },
+    {
+      "id": "india_bollywood-25",
+      "name": "Dunki",
+      "value": 470,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shah Rukh Khan (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-25.jpg"
+    },
+    {
+      "id": "india_bollywood-26",
+      "name": "Tiger 3",
+      "value": 466,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-26.jpg"
+    },
+    {
+      "id": "india_bollywood-27",
+      "name": "3 Idiots",
+      "value": 460,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Aamir Khan (2009)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-27.jpg"
+    },
+    {
+      "id": "india_bollywood-28",
+      "name": "Ponniyin Selvan: I",
+      "value": 482,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Mani Ratnam (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-28.jpg"
+    },
+    {
+      "id": "india_bollywood-29",
+      "name": "Andhadhun",
+      "value": 456,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ayushmann Khurrana (2018)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-29.jpg"
+    },
+    {
+      "id": "india_bollywood-30",
+      "name": "Brahmastra: Part One",
+      "value": 431,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranbir Kapoor (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-30.jpg"
+    },
+    {
+      "id": "india_bollywood-31",
+      "name": "Chennai Express",
+      "value": 424,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shah Rukh Khan (2013)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-31.jpg"
+    },
+    {
+      "id": "india_bollywood-32",
+      "name": "Vikram",
+      "value": 414,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Kamal Haasan (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-32.jpg"
+    },
+    {
+      "id": "india_bollywood-33",
+      "name": "Kantara",
+      "value": 408,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Rishab Shetty (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-33.jpg"
+    },
+    {
+      "id": "india_bollywood-34",
+      "name": "Rocky Aur Rani Kii Prem Kahaani",
+      "value": 355,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranveer Singh & Alia Bhatt (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-34.jpg"
+    },
+    {
+      "id": "india_bollywood-35",
+      "name": "Dilwale",
+      "value": 376,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shah Rukh Khan (2015)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-35.jpg"
+    },
+    {
+      "id": "india_bollywood-36",
+      "name": "Simmba",
+      "value": 400,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranveer Singh (2018)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-36.jpg"
+    },
+    {
+      "id": "india_bollywood-37",
+      "name": "Kick",
+      "value": 402,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2014)"
+    },
+    {
+      "id": "india_bollywood-38",
+      "name": "Happy New Year",
+      "value": 383,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shah Rukh Khan (2014)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-38.jpg"
+    },
+    {
+      "id": "india_bollywood-39",
+      "name": "Prem Ratan Dhan Payo",
+      "value": 388,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2015)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-39.jpg"
+    },
+    {
+      "id": "india_bollywood-40",
+      "name": "Kabir Singh",
+      "value": 379,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Shahid Kapoor (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-40.jpg"
+    },
+    {
+      "id": "india_bollywood-41",
+      "name": "Tanhaji",
+      "value": 367,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ajay Devgn (2020)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-41.jpg"
+    },
+    {
+      "id": "india_bollywood-42",
+      "name": "Drishyam 2 (Hindi)",
+      "value": 345,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ajay Devgn (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-42.jpg"
+    },
+    {
+      "id": "india_bollywood-43",
+      "name": "Uri: The Surgical Strike",
+      "value": 342,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Vicky Kaushal (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-43.jpg"
+    },
+    {
+      "id": "india_bollywood-44",
+      "name": "Bajirao Mastani",
+      "value": 356,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranveer Singh (2015)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-44.jpg"
+    },
+    {
+      "id": "india_bollywood-45",
+      "name": "Hindi Medium",
+      "value": 322,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Irrfan Khan (2017)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-45.jpg"
+    },
+    {
+      "id": "india_bollywood-46",
+      "name": "The Kashmir Files",
+      "value": 340,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Vivek Agnihotri (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-46.jpg"
+    },
+    {
+      "id": "india_bollywood-47",
+      "name": "Ek Tha Tiger",
+      "value": 335,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2012)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-47.jpg"
+    },
+    {
+      "id": "india_bollywood-48",
+      "name": "Golmaal Again",
+      "value": 311,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Rohit Shetty (2017)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-48.jpg"
+    },
+    {
+      "id": "india_bollywood-49",
+      "name": "Bharat",
+      "value": 325,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Salman Khan (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-49.jpg"
+    },
+    {
+      "id": "india_bollywood-50",
+      "name": "Good Newwz",
+      "value": 318,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Akshay Kumar (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-50.jpg"
+    },
+    {
+      "id": "india_bollywood-51",
+      "name": "Yeh Jawaani Hai Deewani",
+      "value": 319,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ranbir Kapoor (2013)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-51.jpg"
+    },
+    {
+      "id": "india_bollywood-52",
+      "name": "Housefull 4",
+      "value": 296,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Akshay Kumar (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-52.jpg"
+    },
+    {
+      "id": "india_bollywood-53",
+      "name": "Krrish 3",
+      "value": 393,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Hrithik Roshan (2013)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-53.jpg"
+    },
+    {
+      "id": "india_bollywood-54",
+      "name": "Bang Bang!",
+      "value": 332,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Hrithik Roshan (2014)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-54.jpg"
+    },
+    {
+      "id": "india_bollywood-55",
+      "name": "Bhool Bhulaiyaa 2",
+      "value": 266,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Kartik Aaryan (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-55.jpg"
+    },
+    {
+      "id": "india_bollywood-56",
+      "name": "Gangubai Kathiawadi",
+      "value": 210,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Alia Bhatt (2022)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-56.jpg"
+    },
+    {
+      "id": "india_bollywood-57",
+      "name": "Sooryavanshi",
+      "value": 295,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Akshay Kumar (2021)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-57.jpg"
+    },
+    {
+      "id": "india_bollywood-58",
+      "name": "Mission Mangal",
+      "value": 290,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Akshay Kumar (2019)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-58.jpg"
+    },
+    {
+      "id": "india_bollywood-59",
+      "name": "Badhaai Ho",
+      "value": 221,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Ayushmann Khurrana (2018)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-59.jpg"
+    },
+    {
+      "id": "india_bollywood-60",
+      "name": "12th Fail",
+      "value": 70,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Vikrant Massey (2023)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-60.jpg"
+    },
+    {
+      "id": "india_bollywood-61",
+      "name": "Lagaan",
+      "value": 66,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Aamir Khan (2001)",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-61.jpg"
+    },
+    {
+      "id": "india_bollywood-62",
+      "name": "Dilwale Dulhania Le Jayenge",
+      "value": 102,
+      "unit": "Cr INR",
+      "year": "2024",
+      "source": "Box Office India / Sacnilk",
+      "description": "Original 1995 + run",
+      "imageUrl": "/hl/india_bollywood/india_bollywood-62.jpg"
+    }
+  ]
+}

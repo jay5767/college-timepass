@@ -1,0 +1,1506 @@
+{
+  "category": "Cricket & IPL",
+  "region": "india",
+  "questions": [
+    {
+      "id": "cricket-ipl-1",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who is nicknamed the 'Master Blaster' and 'God of Cricket' in India?",
+      "options": [
+        "Virat Kohli",
+        "Sachin Tendulkar",
+        "Sunil Gavaskar",
+        "Rahul Dravid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sachin Tendulkar holds the record for 100 international centuries.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-2",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Under whose captaincy did India win its first-ever Cricket World Cup in 1983?",
+      "options": [
+        "Sunil Gavaskar",
+        "Kapil Dev",
+        "Mohinder Amarnath",
+        "Dilip Vengsarkar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kapil Dev lifted the Prudential World Cup trophy at Lord's on 25 June 1983.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-3",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who captained India to victories in both the 2007 T20 World Cup and 2011 ODI World Cup?",
+      "options": [
+        "Sourav Ganguly",
+        "MS Dhoni",
+        "Virat Kohli",
+        "Rohit Sharma"
+      ],
+      "answerIndex": 1,
+      "explanation": "MS Dhoni also led India to the 2013 ICC Champions Trophy.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-4",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which IPL franchise has won five IPL titles (2013, 2015, 2017, 2019, 2020) under Rohit Sharma?",
+      "options": [
+        "Chennai Super Kings",
+        "Mumbai Indians",
+        "Kolkata Knight Riders",
+        "Sunrisers Hyderabad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mumbai Indians became the first franchise to claim five IPL trophies.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-5",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which IPL franchise is nicknamed 'Whistle Podu' and led famously by 'Thala' MS Dhoni?",
+      "options": [
+        "Royal Challengers Bengaluru",
+        "Chennai Super Kings",
+        "Rajasthan Royals",
+        "Gujarat Titans"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chennai Super Kings also won five IPL titles (2010, 2011, 2018, 2021, 2023).",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-6",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which franchise won the inaugural IPL season in 2008 under Shane Warne's captaincy?",
+      "options": [
+        "Mumbai Indians",
+        "Chennai Super Kings",
+        "Rajasthan Royals",
+        "Deccan Chargers"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rajasthan Royals defeated CSK in the 2008 final in Navi Mumbai.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-7",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian batsman became the first player in history to score a double century (200*) in Men's ODIs?",
+      "options": [
+        "Virender Sehwag",
+        "Sachin Tendulkar",
+        "Rohit Sharma",
+        "Shubman Gill"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sachin Tendulkar hit 200* against South Africa at Gwalior in February 2010.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-8",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian cricketer holds the highest individual score in a Men's ODI inning (264)?",
+      "options": [
+        "Sachin Tendulkar",
+        "Virender Sehwag",
+        "Rohit Sharma",
+        "Ishan Kishan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rohit Sharma smashed 264 against Sri Lanka at Eden Gardens in 2014.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-9",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "How many international centuries did Sachin Tendulkar score in his career?",
+      "options": [
+        "85",
+        "92",
+        "100",
+        "105"
+      ],
+      "answerIndex": 2,
+      "explanation": "Sachin scored 51 Test centuries and 49 ODI centuries for a record 100.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-10",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian batsman hit six sixes in an over off Stuart Broad during the 2007 T20 World Cup?",
+      "options": [
+        "MS Dhoni",
+        "Yuvraj Singh",
+        "Virender Sehwag",
+        "Suresh Raina"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yuvraj Singh hit Broad for 36 runs in an over at Kingsmead, Durban.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-11",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which stadium in Mumbai hosted the 2011 Cricket World Cup Final?",
+      "options": [
+        "Brabourne Stadium",
+        "Wankhede Stadium",
+        "DY Patil Stadium",
+        "Jawaharlal Nehru Stadium"
+      ],
+      "answerIndex": 1,
+      "explanation": "MS Dhoni sealed the 2011 World Cup at Wankhede Stadium with an iconic six.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-12",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian cricketer is nicknamed 'The Wall' for his patient Test batting?",
+      "options": [
+        "VVS Laxman",
+        "Rahul Dravid",
+        "Cheteshwar Pujara",
+        "Sunil Gavaskar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rahul Dravid faced over 31,000 balls in Test cricket—more than any player in history.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-13",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which legendary Kolkata stadium is India's oldest and one of the largest cricket grounds?",
+      "options": [
+        "M. Chinnaswamy Stadium",
+        "Eden Gardens",
+        "M. A. Chidambaram Stadium",
+        "Arun Jaitley Stadium"
+      ],
+      "answerIndex": 1,
+      "explanation": "Established in 1864, Eden Gardens in Kolkata is an iconic Indian cricket venue.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-14",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which cricketer famously goes by the nickname 'Run Machine' and 'Chase Master'?",
+      "options": [
+        "Rohit Sharma",
+        "Virat Kohli",
+        "KL Rahul",
+        "Shikhar Dhawan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Virat Kohli holds the all-time record for most ODI centuries (50+).",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-15",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "For which IPL team has Virat Kohli played every single season since 2008?",
+      "options": [
+        "Delhi Capitals",
+        "Punjab Kings",
+        "Royal Challengers Bengaluru",
+        "Kolkata Knight Riders"
+      ],
+      "answerIndex": 2,
+      "explanation": "Virat Kohli has remained loyal to Royal Challengers Bengaluru since the inaugural 2008 IPL.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-16",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "How many legal deliveries make up one standard over in cricket?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 2,
+      "explanation": "Since late 20th century standardizations, an over consists of six legal balls.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-17",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "What is the maximum number of overs per side in an IPL or standard T20 match?",
+      "options": [
+        "10",
+        "20",
+        "40",
+        "50"
+      ],
+      "answerIndex": 1,
+      "explanation": "Twenty20 matches feature 20 overs per innings.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-18",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian fast bowler is famous for deadly yorkers and his unorthodox sling-arm action?",
+      "options": [
+        "Mohammed Shami",
+        "Jasprit Bumrah",
+        "Ishant Sharma",
+        "Bhuvneshwar Kumar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jasprit Bumrah spearheads India and Mumbai Indians across all formats.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-19",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian spinner holds the record for most Test wickets for India (619)?",
+      "options": [
+        "Harbhajan Singh",
+        "Anil Kumble",
+        "Ravichandran Ashwin",
+        "Bishan Singh Bedi"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Jumbo' Anil Kumble took 619 Test wickets including a 10-wicket haul in one innings against Pakistan.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-20",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which IPL team is owned by Shah Rukh Khan, Juhi Chawla, and Jay Mehta?",
+      "options": [
+        "Rajasthan Royals",
+        "Kolkata Knight Riders",
+        "Delhi Capitals",
+        "Lucknow Super Giants"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kolkata Knight Riders won IPL titles in 2012, 2014, and 2024.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-21",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which former Indian captain was nicknamed 'Dada' and famous for waving his jersey on the Lord's balcony in 2002?",
+      "options": [
+        "Rahul Dravid",
+        "Sourav Ganguly",
+        "Mohammad Azharuddin",
+        "Anil Kumble"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sourav Ganguly led India's dramatic NatWest Trophy final chase at Lord's in 2002.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-22",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which IPL batsman famously hit the highest individual T20/IPL score of 175* against Pune Warriors in 2013?",
+      "options": [
+        "AB de Villiers",
+        "Chris Gayle",
+        "Virat Kohli",
+        "Brendon McCullum"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chris Gayle blasted 175* off 66 balls (with 17 sixes) for RCB at Bengaluru.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-23",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian women's cricket legend is the all-time leading run-scorer in Women's International Cricket?",
+      "options": [
+        "Harmanpreet Kaur",
+        "Smriti Mandhana",
+        "Mithali Raj",
+        "Jhulan Goswami"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mithali Raj scored over 10,800 international runs across Tests, ODIs, and T20Is.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-24",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who hit a match-winning 183* against Sri Lanka in 2005 as India's wicketkeeper-batter?",
+      "options": [
+        "Dinesh Karthik",
+        "MS Dhoni",
+        "Parthiv Patel",
+        "Rishabh Pant"
+      ],
+      "answerIndex": 1,
+      "explanation": "MS Dhoni smashed 183* off 145 balls in Jaipur—still the highest ODI score by a wicketkeeper.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-25",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "In which year did the very first season of the Indian Premier League (IPL) take place?",
+      "options": [
+        "2006",
+        "2007",
+        "2008",
+        "2009"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Indian Premier League kicked off on 18 April 2008.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-26",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who hit 158* in the very first match of the IPL in 2008 for KKR against RCB?",
+      "options": [
+        "Sourav Ganguly",
+        "Brendon McCullum",
+        "Ricky Ponting",
+        "Chris Gayle"
+      ],
+      "answerIndex": 1,
+      "explanation": "Brendon McCullum scored 158* off 73 balls on opening night in Bengaluru.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-27",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "What color cap does the leading run-scorer of an IPL season wear?",
+      "options": [
+        "Purple Cap",
+        "Orange Cap",
+        "Green Cap",
+        "Gold Cap"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Orange Cap goes to the highest run-scorer, while the Purple Cap goes to the top wicket-taker.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-28",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "What color cap is awarded to the leading wicket-taker of an IPL season?",
+      "options": [
+        "Blue Cap",
+        "Red Cap",
+        "Purple Cap",
+        "Silver Cap"
+      ],
+      "answerIndex": 2,
+      "explanation": "Bowlers compete throughout the IPL season for the Purple Cap.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-29",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which city's massive stadium is named Narendra Modi Stadium (formerly Motera) and seats over 110,000 spectators?",
+      "options": [
+        "Mumbai",
+        "Lucknow",
+        "Ahmedabad",
+        "Jaipur"
+      ],
+      "answerIndex": 2,
+      "explanation": "Located in Ahmedabad, Gujarat, it is the world's largest cricket stadium by seating capacity.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-30",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who was the first Indian cricketer to score 10,000 runs in Test cricket?",
+      "options": [
+        "Sachin Tendulkar",
+        "Sunil Gavaskar",
+        "Dilip Vengsarkar",
+        "Gundappa Viswanath"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sunil 'Sunny' Gavaskar crossed 10,000 Test runs in March 1987 against Pakistan.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-31",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian all-rounder played a heroic 175* against Zimbabwe at Tunbridge Wells in the 1983 World Cup?",
+      "options": [
+        "Mohinder Amarnath",
+        "Kapil Dev",
+        "Ravi Shastri",
+        "Roger Binny"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kapil Dev rescued India from 17/5 with an unbeaten 175.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-32",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which fast bowler affectionately called 'Chakdaha Express' was the leading wicket-taker in Women's ODIs?",
+      "options": [
+        "Shikha Pandey",
+        "Jhulan Goswami",
+        "Renuka Singh",
+        "Pooja Vastrakar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jhulan Goswami took 255 Women's ODI wickets before retiring at Lord's in 2022.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-33",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which ground in Chennai is the home stadium of Chennai Super Kings?",
+      "options": [
+        "Brabourne Stadium",
+        "M. A. Chidambaram Stadium (Chepauk)",
+        "Rajiv Gandhi Stadium",
+        "Nehru Stadium"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chepauk in Chennai is famous for its spin-friendly pitch and yellow sea of CSK fans.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-34",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "In which country was the 2009 season of the IPL played due to Indian general elections?",
+      "options": [
+        "UAE",
+        "England",
+        "South Africa",
+        "Sri Lanka"
+      ],
+      "answerIndex": 2,
+      "explanation": "The entire 2009 IPL took place in South Africa, won by Deccan Chargers.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-35",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who holds the record for most runs in a single IPL season (973 runs in 2016)?",
+      "options": [
+        "David Warner",
+        "Virat Kohli",
+        "Shubman Gill",
+        "Jos Buttler"
+      ],
+      "answerIndex": 1,
+      "explanation": "Virat Kohli scored 973 runs including 4 centuries in IPL 2016.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-36",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian batter hit three double centuries in Men's One-Day Internationals?",
+      "options": [
+        "Virender Sehwag",
+        "Sachin Tendulkar",
+        "Rohit Sharma",
+        "Shikhar Dhawan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rohit Sharma scored 209 vs Australia, 264 vs Sri Lanka, and 208* vs Sri Lanka.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-37",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which Indian bowler was the first to take a Test hat-trick (against Australia at Eden Gardens in 2001)?",
+      "options": [
+        "Anil Kumble",
+        "Harbhajan Singh",
+        "Irfan Pathan",
+        "Jasprit Bumrah"
+      ],
+      "answerIndex": 1,
+      "explanation": "Harbhajan Singh dismissed Ponting, Gilchrist, and Warne in successive deliveries in 2001.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-38",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Which franchise did Hardik Pandya captain to an IPL title in their debut season in 2022?",
+      "options": [
+        "Lucknow Super Giants",
+        "Gujarat Titans",
+        "Rajasthan Royals",
+        "Sunrisers Hyderabad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gujarat Titans won IPL 2022 in front of their home crowd in Ahmedabad.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-39",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "What is a score of zero runs by a batsman dismissed out called in cricket?",
+      "options": [
+        "Googly",
+        "Duck",
+        "Maiden",
+        "Bye"
+      ],
+      "answerIndex": 1,
+      "explanation": "Being dismissed for 0 on the first ball faced is a 'Golden Duck'.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-40",
+      "category": "Cricket & IPL",
+      "difficulty": 1,
+      "question": "Who scored 97 off 122 balls in the 2011 ODI World Cup Final alongside MS Dhoni's 91*?",
+      "options": [
+        "Virender Sehwag",
+        "Gautam Gambhir",
+        "Yuvraj Singh",
+        "Virat Kohli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gautam Gambhir anchored India's chase from 31/2 at Wankhede.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-41",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who was the first Indian cricketer to score a triple century (309) in Test cricket?",
+      "options": [
+        "Sachin Tendulkar",
+        "Rahul Dravid",
+        "Virender Sehwag",
+        "Karun Nair"
+      ],
+      "answerIndex": 2,
+      "explanation": "Virender Sehwag smashed 309 against Pakistan at Multan in 2004 (and later 319 vs SA in 2008).",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-42",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who is the ONLY other Indian besides Virender Sehwag to score a Test triple century (303* vs England)?",
+      "options": [
+        "Virat Kohli",
+        "Cheteshwar Pujara",
+        "Karun Nair",
+        "VVS Laxman"
+      ],
+      "answerIndex": 2,
+      "explanation": "Karun Nair scored 303* against England at Chepauk, Chennai in December 2016.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-43",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which two Indian batsmen forged an epic 376-run stand at Eden Gardens in 2001 to defeat Australia after following on?",
+      "options": [
+        "Sachin Tendulkar & Sourav Ganguly",
+        "VVS Laxman (281) & Rahul Dravid (180)",
+        "Sehwag & Tendulkar",
+        "Azharuddin & Dravid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Laxman and Dravid batted through all of Day 4 without losing a wicket to turn around the follow-on Test.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-44",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which Indian bowler took all 10 wickets in a single Test innings against Pakistan in Delhi in 1999?",
+      "options": [
+        "Harbhajan Singh",
+        "Anil Kumble",
+        "Subhash Gupte",
+        "Ravichandran Ashwin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Anil Kumble finished with 10/74 at Feroz Shah Kotla, matching Jim Laker's feat.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-45",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who hit 171* off 115 balls in the 2017 Women's World Cup semi-final against Australia?",
+      "options": [
+        "Mithali Raj",
+        "Smriti Mandhana",
+        "Harmanpreet Kaur",
+        "Veda Krishnamurthy"
+      ],
+      "answerIndex": 2,
+      "explanation": "Harmanpreet Kaur's explosive 171* at Derby became a watershed moment for Indian women's cricket.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-46",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which IPL team won in 2009 in South Africa under Adam Gilchrist's leadership?",
+      "options": [
+        "Rajasthan Royals",
+        "Deccan Chargers",
+        "Kolkata Knight Riders",
+        "Delhi Daredevils"
+      ],
+      "answerIndex": 1,
+      "explanation": "Deccan Chargers defeated RCB by 6 runs in the 2009 Johannesburg final.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-47",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which IPL bowler took 6/12 (6 wickets for 12 runs) on his IPL debut for Mumbai Indians in 2019?",
+      "options": [
+        "Jasprit Bumrah",
+        "Alzarri Joseph",
+        "Sohail Tanvir",
+        "Lasith Malinga"
+      ],
+      "answerIndex": 1,
+      "explanation": "West Indian pacer Alzarri Joseph shattered Sohail Tanvir's 6/14 mark in Hyderabad.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-48",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who won the Player of the Tournament award in the 2011 ICC Cricket World Cup?",
+      "options": [
+        "Sachin Tendulkar",
+        "MS Dhoni",
+        "Yuvraj Singh",
+        "Zaheer Khan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Yuvraj Singh scored 362 runs and took 15 wickets across the tournament.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-49",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which Indian bowler famously took a hat-trick in the very FIRST over of a Test match against Pakistan in 2006?",
+      "options": [
+        "Zaheer Khan",
+        "Irfan Pathan",
+        "S. Sreesanth",
+        "Ishant Sharma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Irfan Pathan dismissed Salman Butt, Younis Khan, and Mohammad Yousuf in Karachi.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-50",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who was the first captain of India in Test cricket (1932 at Lord's)?",
+      "options": [
+        "Lala Amarnath",
+        "C. K. Nayudu",
+        "Vijay Merchant",
+        "Nawab of Pataudi Sr."
+      ],
+      "answerIndex": 1,
+      "explanation": "Col. Cottari Kanakaiya Nayudu captained India in its inaugural Test at Lord's in June 1932.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-51",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who scored India's very first Test century (118 against England at Bombay Gymkhana in 1933)?",
+      "options": [
+        "C. K. Nayudu",
+        "Lala Amarnath",
+        "Vijay Hazare",
+        "Polly Umrigar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lala Amarnath scored 118 on Test debut in December 1933.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-52",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which team won the 2016 IPL title under David Warner by defeating RCB in the final?",
+      "options": [
+        "Kolkata Knight Riders",
+        "Sunrisers Hyderabad",
+        "Gujarat Lions",
+        "Mumbai Indians"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sunrisers Hyderabad defended 208 in Bengaluru to lift their maiden IPL trophy.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-53",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who scored the fastest fifty in IPL history at the time (13 balls vs KKR at Eden Gardens in 2023)?",
+      "options": [
+        "KL Rahul",
+        "Pat Cummins",
+        "Yashasvi Jaiswal",
+        "Yusuf Pathan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Yashasvi Jaiswal smashed a 13-ball fifty for Rajasthan Royals at Eden Gardens in 2023.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-54",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which cricketer hit the fastest century in IPL history (off just 30 balls)?",
+      "options": [
+        "AB de Villiers",
+        "Chris Gayle",
+        "Yusuf Pathan",
+        "David Miller"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chris Gayle brought up 100 in 30 balls during his 175* onslaught in 2013.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-55",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who won the inaugural Women's Premier League (WPL) title in 2023?",
+      "options": [
+        "Delhi Capitals",
+        "Mumbai Indians",
+        "Royal Challengers Bangalore",
+        "UP Warriorz"
+      ],
+      "answerIndex": 1,
+      "explanation": "Harmanpreet Kaur's Mumbai Indians defeated Delhi Capitals in the 2023 WPL Final.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-56",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "At which Australian ground did India famously breach a 32-year fortress in January 2021 led by Rishabh Pant's 89*?",
+      "options": [
+        "MCG Melbourne",
+        "SCG Sydney",
+        "The Gabba, Brisbane",
+        "Adelaide Oval"
+      ],
+      "answerIndex": 2,
+      "explanation": "Injury-hit India chased 328 on Day 5 at the Gabba to clinch the Border-Gavaskar series 2-1.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-57",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who was the Man of the Match in BOTH the 1983 World Cup semi-final AND the 1983 World Cup final?",
+      "options": [
+        "Kapil Dev",
+        "Mohinder Amarnath",
+        "Kris Srikkanth",
+        "Madan Lal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mohinder Amarnath scored 26 and took 3/12 in the Final at Lord's.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-58",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who holds the record for most wickets in IPL history across all seasons (200+ wickets)?",
+      "options": [
+        "Lasith Malinga",
+        "Yuzvendra Chahal",
+        "Dwayne Bravo",
+        "Piyush Chawla"
+      ],
+      "answerIndex": 1,
+      "explanation": "Leg-spinner Yuzvendra Chahal became the first bowler to cross 200 IPL wickets.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-59",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who hit an unbeaten 183 against Pakistan in Mirpur during the 2012 Asia Cup (his highest ODI score)?",
+      "options": [
+        "Rohit Sharma",
+        "Virat Kohli",
+        "Gautam Gambhir",
+        "Suresh Raina"
+      ],
+      "answerIndex": 1,
+      "explanation": "Virat Kohli chased down 330 with 183 off 148 balls.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-60",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which team scored the lowest ever team total in an IPL match (49 all out vs KKR in 2017)?",
+      "options": [
+        "Delhi Daredevils",
+        "Royal Challengers Bangalore",
+        "Rajasthan Royals",
+        "Kings XI Punjab"
+      ],
+      "answerIndex": 1,
+      "explanation": "RCB were bowled out for 49 at Eden Gardens chasing 132 in 2017.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-61",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who took over Mumbai Indians captaincy mid-season in 2013 to win their maiden IPL title?",
+      "options": [
+        "Sachin Tendulkar",
+        "Harbhajan Singh",
+        "Rohit Sharma",
+        "Ricky Ponting"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rohit Sharma took over captaincy mid-season from Ricky Ponting and led MI to the 2013 trophy.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-62",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which Indian cricketer took 7 wickets in an ODI World Cup semi-final (7/57 vs New Zealand at Wankhede in 2023)?",
+      "options": [
+        "Jasprit Bumrah",
+        "Mohammed Shami",
+        "Kuldeep Yadav",
+        "Mohammed Siraj"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mohammed Shami registered 7/57 in Mumbai during the 2023 World Cup semi-final.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-63",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who was the first Indian bowler to reach 300 wickets in Test cricket?",
+      "options": [
+        "Anil Kumble",
+        "Kapil Dev",
+        "Bishan Singh Bedi",
+        "Zaheer Khan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kapil Dev took his 300th Test wicket in 1987 and held the world record of 434 wickets.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-64",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which city's IPL franchise was originally named 'Delhi Daredevils' before rebranding in 2018?",
+      "options": [
+        "Lucknow",
+        "Delhi (Delhi Capitals)",
+        "Pune",
+        "Hyderabad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Delhi Daredevils rebranded as Delhi Capitals ahead of IPL 2019.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-65",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who bowled the tense final over for India against Bangladesh in Bengaluru during the 2016 T20 World Cup (winning by 1 run)?",
+      "options": [
+        "Ravichandran Ashwin",
+        "Hardik Pandya",
+        "Jasprit Bumrah",
+        "Ashish Nehra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hardik Pandya bowled the famous final over in Bengaluru as MS Dhoni sprinted to run out Mustafizur.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-66",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which legendary Indian wicketkeeper-batsman became the first Indian player to score a century in T20 International cricket (101 vs South Africa in 2010)?",
+      "options": [
+        "MS Dhoni",
+        "Suresh Raina",
+        "Rohit Sharma",
+        "Virat Kohli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Suresh Raina scored 101 in St Lucia during the 2010 World T20.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-67",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who won the Purple Cap in the inaugural 2008 IPL season?",
+      "options": [
+        "Shane Warne",
+        "Sohail Tanvir",
+        "RP Singh",
+        "Munaf Patel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pakistan left-arm pacer Sohail Tanvir took 22 wickets for Rajasthan Royals in 2008.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-68",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who won the Orange Cap in the inaugural 2008 IPL season?",
+      "options": [
+        "Gautam Gambhir",
+        "Shaun Marsh",
+        "Sanath Jayasuriya",
+        "Shane Watson"
+      ],
+      "answerIndex": 1,
+      "explanation": "Australian batter Shaun Marsh scored 616 runs in 11 innings for Kings XI Punjab.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-69",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who is the youngest cricketer to play international cricket for India (Test debut aged 16 years 205 days in 1989)?",
+      "options": [
+        "Parthiv Patel",
+        "Sachin Tendulkar",
+        "Piyush Chawla",
+        "Prithvi Shaw"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sachin Tendulkar debuted against Pakistan in Karachi on 15 November 1989.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-70",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which bowler holds the record for the most consecutive overs bowled as maidens in Test cricket (21 straight maidens vs England in 1964)?",
+      "options": [
+        "Bishan Singh Bedi",
+        "Bapu Nadkarni",
+        "Erapalli Prasanna",
+        "Bhagwat Chandrasekhar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Left-arm orthodox spinner Bapu Nadkarni bowled 21.5 consecutive maidens in Chennai in 1964.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-71",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who played the '360-degree' role for RCB alongside Virat Kohli for over a decade?",
+      "options": [
+        "Chris Gayle",
+        "AB de Villiers",
+        "Glenn Maxwell",
+        "Faf du Plessis"
+      ],
+      "answerIndex": 1,
+      "explanation": "South African legend AB de Villiers earned huge devotion from Bengaluru fans.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-72",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "In which year did India win the ICC Champions Trophy solo by beating hosts England at Edgbaston?",
+      "options": [
+        "2002",
+        "2007",
+        "2013",
+        "2017"
+      ],
+      "answerIndex": 2,
+      "explanation": "MS Dhoni's India beat England by 5 runs in a rain-shortened 20-over 2013 Champions Trophy final.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-73",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who jointly shared the 2002 ICC Champions Trophy with India after two washed-out finals in Colombo?",
+      "options": [
+        "Australia",
+        "Sri Lanka",
+        "South Africa",
+        "Pakistan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rain washed out both the scheduled final and reserve day in Colombo.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-74",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who bowled the dramatic final over against Pakistan in the 2007 World T20 final (catching Misbah-ul-Haq via Sreesanth)?",
+      "options": [
+        "RP Singh",
+        "Joginder Sharma",
+        "Irfan Pathan",
+        "Harbhajan Singh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Joginder Sharma held his nerve as Misbah's scoop landed in Sreesanth's hands at short fine-leg.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-75",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who holds the record for the most five-wicket hauls in Test cricket for India (surpassing 35)?",
+      "options": [
+        "Anil Kumble",
+        "Ravichandran Ashwin",
+        "Harbhajan Singh",
+        "Kapil Dev"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ravichandran Ashwin surpassed Anil Kumble's 35 Test five-wicket hauls in 2024.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-76",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which two temporary IPL teams played only the 2016 and 2017 seasons while CSK and RR were suspended?",
+      "options": [
+        "Kochi Tuskers & Pune Warriors",
+        "Rising Pune Supergiant & Gujarat Lions",
+        "Deccan Chargers & Pune Warriors",
+        "Gujarat Titans & Lucknow"
+      ],
+      "answerIndex": 1,
+      "explanation": "RPS (captained by Dhoni/Smith) and Gujarat Lions (captained by Raina) filled in for 2016–17.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-77",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which Indian batter hit six fours in an over in the IPL off Shivam Mavi in 2021?",
+      "options": [
+        "Shikhar Dhawan",
+        "Prithvi Shaw",
+        "Jos Buttler",
+        "KL Rahul"
+      ],
+      "answerIndex": 1,
+      "explanation": "Prithvi Shaw struck Shivam Mavi for 6 consecutive boundaries in the very first over of DC vs KKR.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-78",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "What is India's premier domestic first-class red-ball cricket championship named?",
+      "options": [
+        "Duleep Trophy",
+        "Ranji Trophy",
+        "Vijay Hazare Trophy",
+        "Irani Cup"
+      ],
+      "answerIndex": 1,
+      "explanation": "Named after Maharaja Ranjitsinhji, the Ranji Trophy began in 1934–35.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-79",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Who took the most IPL hat-tricks in tournament history (3 hat-tricks)?",
+      "options": [
+        "Yuvraj Singh",
+        "Amit Mishra",
+        "Sunil Narine",
+        "Lasith Malinga"
+      ],
+      "answerIndex": 1,
+      "explanation": "Leg-spinner Amit Mishra claimed three IPL hat-tricks (for Delhi, Deccan Chargers, and Sunrisers).",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-80",
+      "category": "Cricket & IPL",
+      "difficulty": 2,
+      "question": "Which stadium hosted the very first IPL final in 2008?",
+      "options": [
+        "Wankhede Stadium",
+        "DY Patil Stadium, Navi Mumbai",
+        "Eden Gardens",
+        "M. A. Chidambaram Stadium"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rajasthan Royals beat CSK off the last ball at DY Patil Stadium on 1 June 2008.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-81",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who scored India's first-ever double century in Test cricket (231* against New Zealand in 1955)?",
+      "options": [
+        "Vijay Merchant",
+        "Polly Umrigar",
+        "Vinoo Mankad",
+        "Vijay Hazare"
+      ],
+      "answerIndex": 2,
+      "explanation": "Vinoo Mankad scored 231* at Madras (Chennai) and 223 in Hyderabad, before Polly Umrigar's 223.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-82",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which Indian bowler dismissed Donald Bradman 'hit wicket' in Brisbane in 1947 (the only Indian to dismiss Bradman hit wicket)?",
+      "options": [
+        "Vinoo Mankad",
+        "Lala Amarnath",
+        "Dattu Phadkar",
+        "Kishenchand"
+      ],
+      "answerIndex": 1,
+      "explanation": "Captain Lala Amarnath caught Bradman out of his crease/hit wicket in the 1947 Brisbane Test.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-83",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who was the first Indian bowler to take 5 wickets on Test debut?",
+      "options": [
+        "Amar Singh",
+        "Mohammad Nissar",
+        "Narendra Hirwani",
+        "V. V. Kumar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fast bowler Mohammad Nissar took 5/93 in India's very first Test match at Lord's in 1932.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-84",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which Indian leg-spinner took a world-record 16 wickets on Test debut (8/61 & 8/75 vs West Indies in 1988)?",
+      "options": [
+        "Anil Kumble",
+        "Narendra Hirwani",
+        "Laxman Sivaramakrishnan",
+        "Piyush Chawla"
+      ],
+      "answerIndex": 1,
+      "explanation": "19-year-old Narendra Hirwani registered 16/136 at Madras in January 1988.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-85",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which IPL team was founded for one single season (2011) representing Kerala before termination?",
+      "options": [
+        "Pune Warriors India",
+        "Kochi Tuskers Kerala",
+        "Gujarat Lions",
+        "Deccan Chargers"
+      ],
+      "answerIndex": 1,
+      "explanation": "Captained by Mahela Jayawardene, Kochi Tuskers Kerala played only IPL 2011.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-86",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who scored the ONLY century in a losing IPL Final (115* off 55 balls for KXIP in 2014)?",
+      "options": [
+        "Virender Sehwag",
+        "Wriddhiman Saha",
+        "Manish Pandey",
+        "Glenn Maxwell"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wriddhiman Saha smashed 115* in Bengaluru, yet KKR chased 200 via Manish Pandey's 94.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-87",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who became the first Indian player to score a century in the IPL (114* for RCB in South Africa in 2009)?",
+      "options": [
+        "Sachin Tendulkar",
+        "Manish Pandey",
+        "Yusuf Pathan",
+        "Gautam Gambhir"
+      ],
+      "answerIndex": 1,
+      "explanation": "19-year-old Manish Pandey hit 114* against Deccan Chargers in Centurion in 2009.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-88",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which batsman scored 100 in both innings of a Test match THREE times for India (joint-most in Test history with Ponting/Warner)?",
+      "options": [
+        "Rahul Dravid",
+        "Sunil Gavaskar",
+        "Virat Kohli",
+        "Sachin Tendulkar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sunil Gavaskar scored twin Test tons against West Indies (1971 & 1978) and Pakistan (1978).",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-89",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Against which country did Sachin Tendulkar make his ODI debut in 1989 (getting out for a 0)?",
+      "options": [
+        "England",
+        "Pakistan",
+        "Australia",
+        "Sri Lanka"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tendulkar fell for a two-ball duck on ODI debut against Waqar Younis's Pakistan at Gujranwala.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-90",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which three Indian bowlers struck the stumps in the famous 2007 T20 World Cup bowl-out against Pakistan?",
+      "options": [
+        "Yuvraj, Dhoni, Pathan",
+        "Virender Sehwag, Harbhajan Singh, Robin Uthappa",
+        "Sreesanth, Agarkar, Harbhajan",
+        "Uthappa, Raina, Sehwag"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sehwag, Harbhajan, and Uthappa all struck middle stump while Pakistan missed all three!",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-91",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who scored India's highest individual Test score of 319?",
+      "options": [
+        "Karun Nair",
+        "Virender Sehwag",
+        "VVS Laxman",
+        "Sunil Gavaskar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sehwag scored 319 against South Africa in Chennai in March 2008.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-92",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which domestic cricket club defeated Northern India to win the very first Ranji Trophy final in 1934–35?",
+      "options": [
+        "Bengal",
+        "Bombay (Mumbai)",
+        "Madras",
+        "Northern India"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bombay defeated Northern India in the first-ever Ranji Trophy final in 1935.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-93",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who was the first Indian cricketer to win Wisden Leading Cricketer in the World (introduced in 2004)?",
+      "options": [
+        "Sachin Tendulkar",
+        "Virender Sehwag",
+        "Rahul Dravid",
+        "Virat Kohli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Virender Sehwag won Wisden Leading Cricketer in the World for both 2008 and 2009.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-94",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Which bowler holds the best bowling figures in a single IPL match (6/12)?",
+      "options": [
+        "Sohail Tanvir",
+        "Adam Zampa",
+        "Alzarri Joseph",
+        "Anil Kumble"
+      ],
+      "answerIndex": 2,
+      "explanation": "Alzarri Joseph took 6/12 in 3.4 overs for Mumbai Indians vs SRH in 2019.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-95",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who hit the winning runs for India in the 1985 World Championship of Cricket final at the MCG?",
+      "options": [
+        "Kapil Dev",
+        "Ravi Shastri",
+        "Kris Srikkanth",
+        "Mohammad Azharuddin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ravi Shastri was named 'Champion of Champions' and famously drove an Audi around the MCG.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-96",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who was the first Indian batsman to reach 1,000 runs in Test cricket?",
+      "options": [
+        "C. K. Nayudu",
+        "Vijay Merchant",
+        "Vijay Hazare",
+        "Lala Amarnath"
+      ],
+      "answerIndex": 2,
+      "explanation": "Vijay Hazare became the first Indian to cross 1,000 Test runs during the 1948–49 series.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-97",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who smashed 37 runs in a single 20th over off Harshal Patel for CSK against RCB in IPL 2021?",
+      "options": [
+        "AB de Villiers",
+        "Ravindra Jadeja",
+        "Andre Russell",
+        "Kieron Pollard"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ravindra Jadeja hammered 37 runs (6,6,6+nb,6,2,6,4) in the 20th over in Mumbai.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-98",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who was the first Indian cricketer to play 100 Test matches?",
+      "options": [
+        "Sunil Gavaskar",
+        "Kapil Dev",
+        "Dilip Vengsarkar",
+        "Sachin Tendulkar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sunil Gavaskar played his 100th Test against Australia in 1984.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-99",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "What was legendary spinner Bishan Singh Bedi's primary bowling style?",
+      "options": [
+        "Leg break googly",
+        "Left-arm orthodox spin",
+        "Right-arm off spin",
+        "Left-arm chinaman"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bishan Singh Bedi was the poetic master of slow left-arm orthodox spin in India's 1970s spin quartet.",
+      "region": "india"
+    },
+    {
+      "id": "cricket-ipl-100",
+      "category": "Cricket & IPL",
+      "difficulty": 3,
+      "question": "Who hammered 40 runs in the final two overs off Waqar Younis during the 1996 World Cup quarter-final vs Pakistan?",
+      "options": [
+        "Sachin Tendulkar",
+        "Ajay Jadeja",
+        "Navjot Singh Sidhu",
+        "Mohammad Azharuddin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ajay Jadeja powered India to 287/8 in Bengaluru with a 25-ball 45.",
+      "region": "india"
+    }
+  ]
+}

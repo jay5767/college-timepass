@@ -1,0 +1,1506 @@
+{
+  "category": "Festivals & Culture",
+  "region": "india",
+  "questions": [
+    {
+      "id": "festivals-culture-1",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which festival is celebrated across India as the 'Festival of Lights'?",
+      "options": [
+        "Holi",
+        "Diwali",
+        "Navratri",
+        "Makar Sankranti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Homes are lit with earthen diyas during Diwali to symbolize victory of light over darkness.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-2",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which Indian festival is famously celebrated as the 'Festival of Colors'?",
+      "options": [
+        "Diwali",
+        "Holi",
+        "Onam",
+        "Baisakhi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Celebrants throw colored powder (gulal) and water during spring Holi.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-3",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which harvest festival in Tamil Nadu is celebrated over four days including Mattu Pongal?",
+      "options": [
+        "Onam",
+        "Pongal",
+        "Bihu",
+        "Lohri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Families boil freshly harvested rice with milk and jaggery to shout 'Pongalo Pongal!'",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-4",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which grand ten-day harvest festival of Kerala features floral carpets called Pookalam and snake-boat races?",
+      "options": [
+        "Pongal",
+        "Onam",
+        "Vishu",
+        "Thrissur Pooram"
+      ],
+      "answerIndex": 1,
+      "explanation": "Onam celebrates the annual mythical homecoming of King Mahabali.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-5",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which major festival in Punjab marks the spring harvest and foundation of the Khalsa Panth?",
+      "options": [
+        "Lohri",
+        "Baisakhi (Vaisakhi)",
+        "Gurpurab",
+        "Maghi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vaisakhi in mid-April marks both harvest and Guru Gobind Singh's founding of the Khalsa in 1699.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-6",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "During which festival do sisters tie a sacred thread around their brothers' wrists?",
+      "options": [
+        "Bhai Dooj",
+        "Raksha Bandhan",
+        "Karwa Chauth",
+        "Teej"
+      ],
+      "answerIndex": 1,
+      "explanation": "Raksha Bandhan celebrates the bond of protection and affection between siblings.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-7",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which festival is celebrated in Assam three times a year, with Bohag/Rongali marking the Assamese New Year?",
+      "options": [
+        "Hornbill",
+        "Bihu",
+        "Wangala",
+        "Losar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rongali (Bohag), Kongali (Kati), and Bhogali (Magh) Bihu mark Assam's agricultural calendar.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-8",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "In which Indian state is the massive 10-day Ganesh Chaturthi festival most famously celebrated with grand public pandals?",
+      "options": [
+        "Rajasthan",
+        "Maharashtra",
+        "Assam",
+        "Himachal Pradesh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lokmanya Tilak helped popularize public Ganeshotsav pandals in Maharashtra.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-9",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which nine-night festival is celebrated across Gujarat with Garba and Dandiya Raas folk dances?",
+      "options": [
+        "Holi",
+        "Navratri",
+        "Bihu",
+        "Pongal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Devotees dance Garba around a central lit earthen lamp symbolizing feminine energy.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-10",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which grand eastern Indian festival worships Goddess Durga over Maha Saptami, Ashtami, Navami, and Dashami?",
+      "options": [
+        "Kali Puja",
+        "Durga Puja",
+        "Chhath Puja",
+        "Rath Yatra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Durga Puja in West Bengal is inscribed on UNESCO's Intangible Cultural Heritage list.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-11",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "In which city does the iconic annual Rath Yatra chariot procession of Lord Jagannath take place?",
+      "options": [
+        "Varanasi",
+        "Puri",
+        "Madurai",
+        "Udupi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Three colossal wooden chariots for Jagannath, Balabhadra, and Subhadra roll down Grand Road in Puri, Odisha.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-12",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which Hindu festival commemorates the victory of Lord Rama over Ravana by burning effigies?",
+      "options": [
+        "Diwali",
+        "Dussehra (Vijayadashami)",
+        "Maha Shivaratri",
+        "Janmashtami"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ramlila performances culminate in Ravana Dahan on Dussehra.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-13",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which festival celebrates the birth of Lord Krishna at midnight?",
+      "options": [
+        "Ram Navami",
+        "Janmashtami",
+        "Hanuman Jayanti",
+        "Guru Purnima"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dahi Handi human pyramids celebrate Krishna Janmashtami in Maharashtra.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-14",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which winter bonfire festival is celebrated in Punjab and north India a day before Makar Sankranti in January?",
+      "options": [
+        "Baisakhi",
+        "Lohri",
+        "Basant Panchami",
+        "Holika Dahan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Families gather around bonfires tossing sesame seeds, jaggery, and popcorn on Lohri.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-15",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which major Islamic festival marks the end of the fasting month of Ramadan?",
+      "options": [
+        "Eid al-Adha",
+        "Eid al-Fitr",
+        "Milad-un-Nabi",
+        "Shab-e-Barat"
+      ],
+      "answerIndex": 1,
+      "explanation": "Eid al-Fitr is celebrated with morning prayers, charity (Zakat al-Fitr), and sweet sheer khurma.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-16",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which four-day Sun-worship festival involving standing in rivers is most iconic in Bihar, Jharkhand, and eastern UP?",
+      "options": [
+        "Makar Sankranti",
+        "Chhath Puja",
+        "Kumbh Mela",
+        "Ganga Dussehra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Devotees offer Arghya to both the setting and rising Sun during Chhath Puja.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-17",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which classical dance form originated in the temples of Tamil Nadu?",
+      "options": [
+        "Kathak",
+        "Bharatanatyam",
+        "Odissi",
+        "Manipuri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bharatanatyam evolved from ancient temple traditions of Tamil Nadu.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-18",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which North Indian classical dance form gets its name from 'Katha' (storytellers)?",
+      "options": [
+        "Kathakali",
+        "Kathak",
+        "Kuchipudi",
+        "Mohiniyattam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kathak grew in northern temple courtyards and Mughal/Awadh courts with brisk footwork and chakkars.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-19",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which classical dance-drama from Kerala is known for elaborate green face paint and towering crowns?",
+      "options": [
+        "Bharatanatyam",
+        "Kathakali",
+        "Odissi",
+        "Sattriya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kathakali performers enact Hindu epics silently through mudras and eye expressions.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-20",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which classical dance form comes from Odisha?",
+      "options": [
+        "Kuchipudi",
+        "Odissi",
+        "Mohiniyattam",
+        "Kathak"
+      ],
+      "answerIndex": 1,
+      "explanation": "Odissi showcases sculptural tribhangi postures inspired by Konark and temple reliefs.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-21",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which classical dance form originated in Andhra Pradesh?",
+      "options": [
+        "Kuchipudi",
+        "Sattriya",
+        "Manipuri",
+        "Bharatanatyam"
+      ],
+      "answerIndex": 0,
+      "explanation": "Named after Kuchipudi village in Krishna district, dancers even balance on brass plate rims (Tarangam).",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-22",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which Buddhist festival celebrates the birth, enlightenment, and passing of Gautama Buddha?",
+      "options": [
+        "Losar",
+        "Buddha Purnima (Vesak)",
+        "Hemis",
+        "Saga Dawa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Buddha Purnima falls on the full moon of the Vaishakha month.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-23",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which state celebrates the Hornbill Festival every December showcasing Naga tribal heritage?",
+      "options": [
+        "Mizoram",
+        "Meghalaya",
+        "Nagaland",
+        "Manipur"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hosted at Kisama Heritage Village near Kohima, it is dubbed the 'Festival of Festivals'.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-24",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which traditional Indian floor art created with colored powders or flower petals adorns doorsteps during Diwali and Pongal?",
+      "options": [
+        "Madhubani",
+        "Rangoli / Kolam",
+        "Warli",
+        "Pattachitra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Called Rangoli in North India, Kolam in Tamil Nadu, and Alpana in Bengal.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-25",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "In which four sacred cities does the Kumbh Mela rotate in India?",
+      "options": [
+        "Varanasi, Puri, Tirupati, Rameswaram",
+        "Prayagraj, Haridwar, Ujjain, Nashik",
+        "Ayodhya, Mathura, Dwarka, Gaya",
+        "Rishikesh, Somnath, Madurai, Amritsar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Millions bathe at river confluences in Prayagraj, Haridwar, Ujjain, and Nashik.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-26",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which musical instrument is Pandit Ravi Shankar world-famous for playing?",
+      "options": [
+        "Tabla",
+        "Sitar",
+        "Sarod",
+        "Flute (Bansuri)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bharat Ratna Pandit Ravi Shankar popularized the sitar globally.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-27",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which percussion instrument is Ustad Zakir Hussain globally renowned for playing?",
+      "options": [
+        "Santoor",
+        "Tabla",
+        "Mridangam",
+        "Ghatam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ustad Zakir Hussain is one of the world's foremost tabla virtuosos.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-28",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which classical wind instrument was Ustad Bismillah Khan famed for playing?",
+      "options": [
+        "Bansuri",
+        "Shehnai",
+        "Nadaswaram",
+        "Harmonium"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bharat Ratna Ustad Bismillah Khan elevated the shehnai to concert halls worldwide.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-29",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which state is famous for Madhubani (Mithila) folk painting?",
+      "options": [
+        "Rajasthan",
+        "Bihar",
+        "Odisha",
+        "Gujarat"
+      ],
+      "answerIndex": 1,
+      "explanation": "Women of the Mithila region in Bihar paint intricate geometric and mythological murals.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-30",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which festival is celebrated during Makar Sankranti in Gujarat as Uttarayan with colorful skies?",
+      "options": [
+        "Boat races",
+        "International Kite Flying",
+        "Bonfire jumping",
+        "Bull taming"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rooftops across Ahmedabad and Surat fill with kites during Uttarayan.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-31",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which festival marks the birthday of Guru Nanak Dev and other Sikh Gurus with processions and langar?",
+      "options": [
+        "Vaisakhi",
+        "Gurpurab",
+        "Hola Mohalla",
+        "Lohri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Celebrated with Nagar Kirtan processions and continuous community kitchens (Langar).",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-32",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "What is the traditional Parsi New Year celebrated in India called?",
+      "options": [
+        "Navroz",
+        "Losar",
+        "Puthandu",
+        "Gudi Padwa"
+      ],
+      "answerIndex": 0,
+      "explanation": "Jamshedi Navroz welcomes spring and the Zoroastrian new year.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-33",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which festival marks the Marathi New Year when families hoist a silk cloth-topped bamboo pole outside homes?",
+      "options": [
+        "Ugadi",
+        "Gudi Padwa",
+        "Vishu",
+        "Onam"
+      ],
+      "answerIndex": 1,
+      "explanation": "A decorated Gudi symbolizes prosperity and victory outside Marathi homes on Chaitra Shukla Pratipada.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-34",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "What is the traditional New Year called in Karnataka, Andhra Pradesh, and Telangana celebrated with Bevina Bella (neem-jaggery)?",
+      "options": [
+        "Puthandu",
+        "Ugadi",
+        "Vishu",
+        "Gudi Padwa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ugadi Pachadi blends six tastes to reflect the sweet, bitter, and tangy moments of life.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-35",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which Jain festival spans 8–10 days of fasting, meditation, and asking forgiveness ('Michhami Dukkadam')?",
+      "options": [
+        "Mahavir Jayanti",
+        "Paryushana",
+        "Diwali",
+        "Akshaya Tritiya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jains seek pardon from all beings on Samvatsari, the concluding day of Paryushana.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-36",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which night-long Hindu festival honors Lord Shiva with fasting, chanting, and temple vigils?",
+      "options": [
+        "Nag Panchami",
+        "Maha Shivaratri",
+        "Karthik Purnima",
+        "Basant Panchami"
+      ],
+      "answerIndex": 1,
+      "explanation": "Maha Shivaratri literally means 'The Great Night of Shiva'.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-37",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which Hindu festival celebrated on the fifth day of Magha honors Goddess Saraswati and sees yellow outfits worn?",
+      "options": [
+        "Navratri",
+        "Basant Panchami",
+        "Sharad Purnima",
+        "Ganga Dussehra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Basant Panchami heralds spring and pays tribute to Saraswati, goddess of wisdom and arts.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-38",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which traditional embroidery style consisting of delicate white floral stitches comes from Lucknow?",
+      "options": [
+        "Phulkari",
+        "Chikankari",
+        "Kantha",
+        "Zardozi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lucknow's Chikankari is famed for intricate shadow-work embroidery on fine muslin.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-39",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which Punjabi folk dance of celebration is traditionally performed during harvest and weddings with vigorous drumbeats?",
+      "options": [
+        "Garba",
+        "Bhangra",
+        "Bihu",
+        "Lavani"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bhangra moves to the booming beat of the dhol.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-40",
+      "category": "Festivals & Culture",
+      "difficulty": 1,
+      "question": "Which two broad classical music traditions divide Indian classical music?",
+      "options": [
+        "Carnatic (South) and Hindustani (North)",
+        "Sufi and Bhajan",
+        "Baul and Lavani",
+        "Qawwali and Dhrupad only"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hindustani (northern) and Carnatic (southern) traditions share raga/tala roots with distinct styles.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-41",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which classical dance form of Assam was introduced into monasteries (Sattras) by saint-scholar Srimanta Sankardev?",
+      "options": [
+        "Manipuri",
+        "Sattriya",
+        "Chhau",
+        "Gotipua"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sangeet Natak Akademi recognized Sattriya as India's 8th classical dance form in 2000.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-42",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which vibrant harvest festival in Tamil Nadu features traditional bull-taming sport Jallikattu?",
+      "options": [
+        "Onam",
+        "Mattu Pongal",
+        "Puthandu",
+        "Karthigai Deepam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Celebrated on the third day of Pongal in honor of cattle.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-43",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which tribal painting art characterized by simple white triangles, circles, and stick figures on mud walls comes from Maharashtra?",
+      "options": [
+        "Gond art",
+        "Warli art",
+        "Pithora",
+        "Phad"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Warli tribe of northern Sahyadri range paints daily village life in white rice paste.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-44",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which Tibetan New Year festival is joyfully celebrated across Ladakh, Arunachal Pradesh, and Sikkim?",
+      "options": [
+        "Saga Dawa",
+        "Losar",
+        "Bumchu",
+        "Hemis Tsechu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Losar features Cham masked monastic dances and celebratory feasts.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-45",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which traditional puppetry or scroll-painting folk art narrates epics in Odisha and West Bengal using natural dyes?",
+      "options": [
+        "Kalamkari",
+        "Pattachitra",
+        "Tanjore painting",
+        "Kalighat"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pattachitra ('cloth-picture') depicts Jagannath and mythological tales.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-46",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which traditional martial art from Kerala uses shields, staffs, and flexible swords (Urumi)?",
+      "options": [
+        "Silambam",
+        "Kalaripayattu",
+        "Gatka",
+        "Thang-Ta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kalaripayattu is considered one of the oldest surviving fighting traditions.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-47",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which annual festival in Karnataka's Mysuru (Mysore) culminates in the majestic Jamboo Savari elephant procession?",
+      "options": [
+        "Hampi Utsav",
+        "Mysuru Dasara (Nada Habba)",
+        "Kambala",
+        "Karaga"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mysuru Palace lights up with nearly 100,000 bulbs throughout the 10-day Dasara festival.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-48",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which traditional Punjabi floral embroidery craft literally means 'flower work'?",
+      "options": [
+        "Kantha",
+        "Phulkari",
+        "Kasuti",
+        "Bandhani"
+      ],
+      "answerIndex": 1,
+      "explanation": "Phulkari shawls were historically stitched with bright silk floss onto hand-spun khaddar.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-49",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which Kerala festival features long wooden chundan vallam snake boats racing to rhythmic Vanchipattu boat songs?",
+      "options": [
+        "Thrissur Pooram",
+        "Vallam Kali (Snake Boat Races)",
+        "Theyyam",
+        "Attukal Pongala"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Nehru Trophy Boat Race on Punnamada Lake is the most famous Vallam Kali event.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-50",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which vibrant folk festival dance of Maharashtra is accompanied by the rapid beat of the dholki?",
+      "options": [
+        "Ghoomar",
+        "Lavani",
+        "Garba",
+        "Fugdi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lavani combines sharp rhythmic footwork and expressive songs in Marathi folk theatre.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-51",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which 100-string Kashmiri hammered dulcimer did Pandit Shivkumar Sharma bring to global classical fame?",
+      "options": [
+        "Sarangi",
+        "Santoor",
+        "Rabab",
+        "Mohan Veena"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pandit Shivkumar Sharma adapted Kashmir's folk santoor into a major Hindustani concert instrument.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-52",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which classical South Indian dance exclusively performed solo by women takes its name from 'the dance of the enchantress'?",
+      "options": [
+        "Bharatanatyam",
+        "Mohiniyattam",
+        "Kuchipudi",
+        "Krishnattam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mohiniyattam from Kerala features graceful swaying movements (lasya) and ivory-gold kasavu saris.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-53",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which Sikh spring festival founded by Guru Gobind Singh in 1701 at Anandpur Sahib showcases Gatka martial displays?",
+      "options": [
+        "Baisakhi",
+        "Hola Mohalla",
+        "Maghi",
+        "Bandi Chhor Divas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hola Mohalla follows Holi with mock battles, kirtan, and equestrian displays.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-54",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which grand elephant-and-percussion temple festival takes place at Vadakkunnathan Temple in Kerala?",
+      "options": [
+        "Onam",
+        "Thrissur Pooram",
+        "Sabarimala Makaravilakku",
+        "Vishu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Up to 30 caparisoned elephants stand opposite each other during the Kudamattam parasol exchange.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-55",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which UNESCO-recognized mask dance tradition spans Purulia (West Bengal), Seraikela (Jharkhand), and Mayurbhanj (Odisha)?",
+      "options": [
+        "Theyyam",
+        "Chhau",
+        "Yakshagana",
+        "Bhavai"
+      ],
+      "answerIndex": 1,
+      "explanation": "Purulia and Seraikela Chhau use elaborate handcrafted masks, while Mayurbhanj Chhau is unmasked.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-56",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which folk theatre tradition of coastal Karnataka blends vibrant makeup, headgear, drums (chande), and all-night storytelling?",
+      "options": [
+        "Kathakali",
+        "Yakshagana",
+        "Therukoothu",
+        "Tamasha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yakshagana ('song of Yaksha spirits') enacts Ramayana and Mahabharata episodes.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-57",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "What is the hand-painted or block-printed cotton textile craft of Andhra Pradesh whose name means 'pen work'?",
+      "options": [
+        "Patola",
+        "Kalamkari",
+        "Pochampally Ikat",
+        "Paithani"
+      ],
+      "answerIndex": 1,
+      "explanation": "Srikalahasti (freehand) and Machilipatnam (block) are the twin hubs of Kalamkari.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-58",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which sacred silk weaving center near Varanasi gives its name to gold-and-silver brocade saris?",
+      "options": [
+        "Kanchipuram",
+        "Banaras (Banarasi)",
+        "Chanderi",
+        "Tant"
+      ],
+      "answerIndex": 1,
+      "explanation": "Banarasi brocades (Kinkhwab) weave intricate Mughal-inspired floral jal motifs.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-59",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which double-ikat silk sari woven in Patan, Gujarat takes months of precise thread tying before dyeing?",
+      "options": [
+        "Bandhani",
+        "Patola",
+        "Baluchari",
+        "Sambalpuri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Patan Patola is prized because both warp and weft threads are resist-dyed before weaving.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-60",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "In which northeastern state is the Wangala ('100 Drums Festival') celebrated by the Garo community?",
+      "options": [
+        "Nagaland",
+        "Meghalaya",
+        "Tripura",
+        "Sikkim"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wangala honors Saljong, the Sun God of fertility, after harvest in Meghalaya.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-61",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which harvest and fire festival is celebrated as 'Nuakhai' predominantly in western Odisha?",
+      "options": [
+        "Raja Parba",
+        "Nuakhai",
+        "Dhanu Yatra",
+        "Bali Jatra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nuakhai welcomes the first grains of the new rice harvest ('Nua' = new, 'Khai' = food).",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-62",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which Rajasthan desert fair in November features camel trading alongside sacred lake dips?",
+      "options": [
+        "Nagaur Fair",
+        "Pushkar Camel Fair",
+        "Marwar Festival",
+        "Bikaner Camel Festival"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pushkar Fair coincides with Kartik Purnima around Pushkar Lake.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-63",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which Bengali New Year festival falls in mid-April and is celebrated with Prabhat Pheri processions and 'Shubho Noboborsho'?",
+      "options": [
+        "Durga Puja",
+        "Pohela Boishakh",
+        "Rath Yatra",
+        "Dol Purnima"
+      ],
+      "answerIndex": 1,
+      "explanation": "Merchants open new ledger books (Haalkhata) on Pohela Boishakh.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-64",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which ancient Manipuri martial art integrates the sword ('Thang') and spear ('Ta')?",
+      "options": [
+        "Kalaripayattu",
+        "Thang-Ta",
+        "Gatka",
+        "Mardani Khel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Huyen Lallong encompasses both armed Thang-Ta and unarmed Sarit Sarak.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-65",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "In which Indian state is the traditional ritual art form 'Theyyam' (oracle-dancers adorned in towering red headdresses) performed?",
+      "options": [
+        "Tamil Nadu",
+        "Northern Kerala (Malabar)",
+        "Odisha",
+        "Telangana"
+      ],
+      "answerIndex": 1,
+      "explanation": "In North Malabar (Kannur and Kasaragod), Theyyam performers embody local deities in sacred groves.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-66",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which famous traditional embroidered quilt craft of Bengal turns layers of worn saris into embroidered art using running stitches?",
+      "options": [
+        "Chikankari",
+        "Kantha",
+        "Suji",
+        "Kashida"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nakshi Kantha quilts feature folk motifs stitched with simple running threads.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-67",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which festival of Andhra Pradesh/Telangana celebrates floral stacks made of seasonal marigolds and celestial flowers arranged by women?",
+      "options": [
+        "Bonalu",
+        "Bathukamma",
+        "Ugadi",
+        "Sankranti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bathukamma ('Mother Goddess come alive') culminates on Saddula Bathukamma by immersing flower towers in lakes.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-68",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Who was the first Indian musician to win the Bharat Ratna alongside M. S. Subbulakshmi being the first?",
+      "options": [
+        "Ravi Shankar",
+        "M. S. Subbulakshmi (1998)",
+        "Bismillah Khan",
+        "Bhimsen Joshi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Carnatic vocalist M. S. Subbulakshmi became the first musician awarded the Bharat Ratna in 1998.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-69",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which traditional Rajasthani folk dance is performed in swirling skirts especially by Bhil and Rajput women?",
+      "options": [
+        "Kalbeliya",
+        "Ghoomar",
+        "Terah Taali",
+        "Chari"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ghoomar gets its name from 'ghoomna'—the graceful spinning movements of pleated ghagras.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-70",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which serpent-inspired Rajasthani folk dance performed by a nomadic community was inscribed by UNESCO in 2010?",
+      "options": [
+        "Ghoomar",
+        "Kalbeliya",
+        "Bhavai",
+        "Kachchhi Ghodi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kalbeliya dancers twist fluidly to the haunting pungi (been) played by community musicians.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-71",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which southern Indian state celebrates 'Vishu' in mid-April with the auspicious morning sight called 'Vishukkani'?",
+      "options": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu",
+        "Andhra Pradesh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Families wake to view golden laburnum flowers (Kanikkonna), rice, fruit, and a mirror arranged for Vishukkani.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-72",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which grand carnival in Goa lasts 3–4 days right before Lent with colorful floats led by 'King Momo'?",
+      "options": [
+        "Shigmo",
+        "Goa Carnival (Intruz)",
+        "Sao Joao",
+        "Bonderam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Celebrated since Portuguese heritage traditions, King Momo proclaims three days of fun.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-73",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which Buddhist monastery festival in Ladakh is dedicated to Guru Padmasambhava with vibrant Cham masked dances?",
+      "options": [
+        "Sindhu Darshan",
+        "Hemis Tsechu Festival",
+        "Nubra Festival",
+        "Spituk Gustor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Held at Hemis Monastery, the largest monastic festival in Ladakh unfolds giant silk thangkas.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-74",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "What is the ritual practice in Kerala where women cook sweet rice in earthen pots on open street hearths by the thousands in Thiruvananthapuram?",
+      "options": [
+        "Thrissur Pooram",
+        "Attukal Pongala",
+        "Vishu Kani",
+        "Onam Sadya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Attukal Pongala has drawn millions of women to line the streets of Thiruvananthapuram.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-75",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which 11-day festival in Bargarh, Odisha turns the entire town into a massive open-air stage enacting Krishna's life?",
+      "options": [
+        "Bali Jatra",
+        "Dhanu Yatra",
+        "Ratha Yatra",
+        "Chandan Yatra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Often cited as the world's largest open-air theatre, Bargarh becomes Mathura and the Jeera river becomes Yamuna.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-76",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which traditional craft in Bidar, Karnataka inlays pure silver wire into blackened zinc-copper alloy?",
+      "options": [
+        "Tanjore Work",
+        "Bidriware",
+        "Dhokra",
+        "Blue Pottery"
+      ],
+      "answerIndex": 1,
+      "explanation": "Soil from Bidar Fort ruins gives Bidri metalware its signature permanent matte black oxidation.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-77",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which ancient lost-wax non-ferrous metal casting craft is practiced by artisans in Bastar, Odisha, and Bankura?",
+      "options": [
+        "Bidriware",
+        "Dhokra",
+        "Meenakari",
+        "Pipli Applique"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dhokra uses the same cire-perdue bronze-casting heritage traced back to the Mohenjo-daro Dancing Girl.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-78",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "What do Sikh and Hindu communities celebrate concurrently on Diwali day as 'Bandi Chhor Divas'?",
+      "options": [
+        "Founding of Khalsa",
+        "Release of Guru Hargobind Sahib from Gwalior Fort",
+        "Completion of Golden Temple",
+        "Battle of Chamkaur"
+      ],
+      "answerIndex": 1,
+      "explanation": "Guru Hargobind returned to Amritsar alongside 52 freed princes, celebrated with lamps at Harmandir Sahib.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-79",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "In Mizoram, which joyous spring festival celebrated after clearing bamboo forests features the bamboo-clapping Cheraw dance?",
+      "options": [
+        "Mim Kut",
+        "Chapchar Kut",
+        "Pawl Kut",
+        "Anthurium"
+      ],
+      "answerIndex": 1,
+      "explanation": "Performers step nimbly between pairs of rhythmically clapped bamboo staves in the Cheraw dance.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-80",
+      "category": "Festivals & Culture",
+      "difficulty": 2,
+      "question": "Which traditional string puppet tradition comes from Rajasthan?",
+      "options": [
+        "Bommalattam",
+        "Kathputli",
+        "Tholu Bommalata",
+        "Kundhei"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kathputli ('wood puppet') artists manipulate brightly dressed wooden marionettes across Rajasthan.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-81",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Who wrote the foundational ancient Sanskrit treatise on performing arts, 'Natya Shastra'?",
+      "options": [
+        "Patanjali",
+        "Bharata Muni",
+        "Abhinavagupta",
+        "Sarngadeva"
+      ],
+      "answerIndex": 1,
+      "explanation": "Compiled roughly between 200 BCE and 200 CE, the Natya Shastra codifies rasa, mudras, and classical theatre.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-82",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "What is the oldest surviving classical vocal genre in Hindustani music, emphasized by long alap and pakhawaj accompaniment?",
+      "options": [
+        "Khayal",
+        "Dhrupad",
+        "Thumri",
+        "Tappa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Originating from temple prabandha chants, Dhrupad reached great heights under Tansen and Swami Haridas.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-83",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Under whose patronage did the Kangra school of Pahari miniature painting reach its golden peak in the late 18th century?",
+      "options": [
+        "Rana Kumbha",
+        "Maharaja Sansar Chand",
+        "Raja Ravi Varma",
+        "Sawant Singh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Raja Sansar Chand of Kangra patronized lyrical miniatures depicting Radha-Krishna and Gita Govinda.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-84",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which Indian classical instrument, modified from an archtop guitar by Pandit Vishwa Mohan Bhatt, won him a Grammy?",
+      "options": [
+        "Surbahar",
+        "Mohan Veena",
+        "Rudra Veena",
+        "Gottuvadyam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pandit Vishwa Mohan Bhatt won the 1994 Grammy Award with Ry Cooder for 'A Meeting by the River'.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-85",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which annual festival at Kamakhya Temple in Assam celebrates the Goddess's symbolic annual fertility cycle?",
+      "options": [
+        "Bihu",
+        "Ambubachi Mela",
+        "Jonbeel Mela",
+        "Majuli Raas"
+      ],
+      "answerIndex": 1,
+      "explanation": "During Ambubachi Mela in June, the inner sanctum stays closed for three days before reopening to devotees.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-86",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which historic trade-and-barter fair held each January near Jagiroad in Assam still actively uses the barter system?",
+      "options": [
+        "Pushkar Fair",
+        "Jonbeel Mela",
+        "Sonepur Mela",
+        "Surajkund Mela"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hill tribes like Tiwa, Karbi, and Khasi barter ginger and herbs for plains fish and rice cakes.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-87",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which tribal community performs the vibrant spring dance 'Bhagoria Haat' in Madhya Pradesh just before Holi?",
+      "options": [
+        "Gond",
+        "Bhil and Bhilala",
+        "Baiga",
+        "Santhal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Young men and women apply gulal at Bhagoria fairs in Jhabua and Alirajpur districts.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-88",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Who revitalized Bharatanatyam from stigma into respected concert art in the 1930s by founding Kalakshetra?",
+      "options": [
+        "Balasaraswati",
+        "Rukmini Devi Arundale",
+        "Mrinalini Sarabhai",
+        "Yamini Krishnamurthy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rukmini Devi Arundale founded Kalakshetra in Adyar, Madras in 1936.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-89",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which medieval Sufi poet-musician is credited with innovating Qawwali and inspiring the early sitar/tabla traditions?",
+      "options": [
+        "Kabir",
+        "Amir Khusrau",
+        "Bulleh Shah",
+        "Baba Farid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amir Khusrau ('Tuti-e-Hind') fused Persian, Arabic, and Indian melodies in 13th-century Delhi.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-90",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "What traditional UNESCO-recognized Vedic oral chanting discipline from India preserves exact ancient pitch accents across generations?",
+      "options": [
+        "Samaveda & Rigveda Vedic Chanting",
+        "Sangam Poetry Recitation",
+        "Pali Sutras Only",
+        "Raga Yaman"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tradition of Vedic Chanting preserves millennia-old oral recitation without written scores.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-91",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "What are the 72 parent scales ('Melakarta Ragas') systematically classified by Venkatamakhin in 17th-century Carnatic music?",
+      "options": [
+        "Thaat system",
+        "Melakarta system",
+        "Jati system",
+        "Moorchana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Venkatamakhin arranged all 72 complete seven-note janaka ragas in Chaturdandi Prakasika.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-92",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which festival celebrated on Kartik Purnima along the Mahanadi at Cuttack remembers ancient Odia maritime voyages to Southeast Asia?",
+      "options": [
+        "Nuakhai",
+        "Bali Jatra",
+        "Dhanu Yatra",
+        "Kalinga Mahotsav"
+      ],
+      "answerIndex": 1,
+      "explanation": "People float tiny illuminated paper boats ('Boita Bandana') recalling Sadhab mariners sailing to Bali and Java.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-93",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "In the Manipuri classical tradition, what is the towering cylindrical stiff skirt worn by Radha and the gopis called?",
+      "options": [
+        "Mekhela Chador",
+        "Kumil (Potloi)",
+        "Muga",
+        "Puanchei"
+      ],
+      "answerIndex": 1,
+      "explanation": "The mirrored Kumil/Potloi barrel skirt gives Manipuri Raas Leela dancers their distinctive silhouette.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-94",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which festival of Rajasthan's Mewar and Jaipur regions honors Goddess Gauri as married and unmarried women worship clay idols of Isar and Gauri?",
+      "options": [
+        "Teej",
+        "Gangaur",
+        "Sheetala Ashtami",
+        "Sharad Purnima"
+      ],
+      "answerIndex": 1,
+      "explanation": "Starting the day after Holi, Gangaur celebrates Shiva (Isar) and Parvati (Gauri) for 18 days.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-95",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which centuries-old Sanskrit theatre tradition of Kerala uses copper mizhavu drums and Sanskrit/Prakrit dialogue?",
+      "options": [
+        "Kathakali",
+        "Kutiyattam",
+        "Krishnattam",
+        "Chakyar Koothu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kutiyattam is India's oldest continuously staged classical theatre form, recognized by UNESCO.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-96",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which miniature school of Rajasthani painting from Kishangarh gave us the famed elongated-eyed 'Bani Thani' portrait?",
+      "options": [
+        "Bundi School",
+        "Kishangarh School",
+        "Mewar School",
+        "Kotah School"
+      ],
+      "answerIndex": 1,
+      "explanation": "Painted by Nihal Chand under patron Savant Singh, Bani Thani is often nicknamed 'India's Mona Lisa'.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-97",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "In Arunachal Pradesh, which colorful festival of the Apatani tribe in Ziro Valley runs for nearly a month every March for bumper crops?",
+      "options": [
+        "Solung",
+        "Myoko",
+        "Mopin",
+        "Nyokum"
+      ],
+      "answerIndex": 1,
+      "explanation": "Apatani villages rotate hosting duties each year for Myoko ceremonies.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-98",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which traditional glazed turquoise-and-cobalt ceramic craft of Jaipur contains zero clay—using quartz stone powder instead?",
+      "options": [
+        "Terracotta",
+        "Jaipur Blue Pottery",
+        "Khurja Pottery",
+        "Longpi Black Pottery"
+      ],
+      "answerIndex": 1,
+      "explanation": "Brought via Persian influence and honed in 19th-century Jaipur, Blue Pottery is fired from quartz, raw glaze, and fuller's earth.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-99",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "Which classical Carnatic trinity composer wrote the Pancharatna Kritis in Tamil Nadu?",
+      "options": [
+        "Muthuswami Dikshitar",
+        "Tyagaraja",
+        "Syama Sastri",
+        "Purandara Dasa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Saint Tyagaraja composed five gems ('Pancharatna Kritis') still sung together at the Thiruvaiyaru Aradhana.",
+      "region": "india"
+    },
+    {
+      "id": "festivals-culture-100",
+      "category": "Festivals & Culture",
+      "difficulty": 3,
+      "question": "What is the unique unglazed dark-grey pottery hand-beaten from black serpentinite stone and weathered rock by the Tangkhul Nagas of Manipur?",
+      "options": [
+        "Terracotta",
+        "Longpi (Loree Ham) Pottery",
+        "Nizamabad Black Pottery",
+        "Chunar Glaze"
+      ],
+      "answerIndex": 1,
+      "explanation": "Crafted strictly on hand molds without a potter's wheel, Longpi cookware retains heat naturally.",
+      "region": "india"
+    }
+  ]
+}

@@ -1,0 +1,1596 @@
+{
+  "category": "Science",
+  "region": "world",
+  "questions": [
+    {
+      "id": "science-1",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "71% of the Earth's surface is made up of",
+      "options": [
+        "Deserts",
+        "Water",
+        "Continents",
+        "Forests"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Water.",
+      "region": "world"
+    },
+    {
+      "id": "science-2",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Who is the chemical element Curium named after?",
+      "options": [
+        "The Curiosity Rover",
+        "Curious George",
+        "Stephen Curry",
+        "Marie & Pierre Curie"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Marie & Pierre Curie.",
+      "region": "world"
+    },
+    {
+      "id": "science-3",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "The human heart has how many chambers?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "3"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 4.",
+      "region": "world"
+    },
+    {
+      "id": "science-4",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What does DNA stand for?",
+      "options": [
+        "Deoxyribonucleic Acid",
+        "Deoxyribogenetic Acid",
+        "Deoxyribogenetic Atoms",
+        "Detoxic Acid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Deoxyribonucleic Acid.",
+      "region": "world"
+    },
+    {
+      "id": "science-5",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "How many bones are in the human body?",
+      "options": [
+        "203",
+        "209",
+        "206",
+        "200"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 206.",
+      "region": "world"
+    },
+    {
+      "id": "science-6",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "The element involved in making human blood red is which of the following?",
+      "options": [
+        "Copper",
+        "Iridium",
+        "Iron",
+        "Cobalt"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Iron.",
+      "region": "world"
+    },
+    {
+      "id": "science-7",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which element has the chemical symbol 'Fe'?",
+      "options": [
+        "Iron",
+        "Gold",
+        "Silver",
+        "Tin"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Iron.",
+      "region": "world"
+    },
+    {
+      "id": "science-8",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the official name of the star located closest to the North Celestial Pole?",
+      "options": [
+        "Polaris",
+        "Eridanus",
+        "Gamma Cephei",
+        "Iota Cephei"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Polaris.",
+      "region": "world"
+    },
+    {
+      "id": "science-9",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the first element on the periodic table?",
+      "options": [
+        "Helium",
+        "Oxygen",
+        "Lithium",
+        "Hydrogen"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Hydrogen.",
+      "region": "world"
+    },
+    {
+      "id": "science-10",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What produces the green colour of most plant leaves?",
+      "options": [
+        "Light refraction",
+        "Chlorophyll",
+        "Natural pigments",
+        "UV radiation"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Chlorophyll.",
+      "region": "world"
+    },
+    {
+      "id": "science-11",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which noble gas has the lowest atomic number?",
+      "options": [
+        "Helium",
+        "Neon",
+        "Argon",
+        "Krypton"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Helium.",
+      "region": "world"
+    },
+    {
+      "id": "science-12",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the hottest planet in the Solar System?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury",
+        "Jupiter"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Venus.",
+      "region": "world"
+    },
+    {
+      "id": "science-13",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What lies at the center of our galaxy?",
+      "options": [
+        "A black hole",
+        "A wormhole",
+        "A supernova",
+        "A quasar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: A black hole.",
+      "region": "world"
+    },
+    {
+      "id": "science-14",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which type of rock is created by intense heat AND pressure?",
+      "options": [
+        "Sedimentary",
+        "Igneous",
+        "Metamorphic",
+        "Diamond"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Metamorphic.",
+      "region": "world"
+    },
+    {
+      "id": "science-15",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the largest planet in the Solar System?",
+      "options": [
+        "Saturn",
+        "Earth",
+        "Jupiter",
+        "Mars"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Jupiter.",
+      "region": "world"
+    },
+    {
+      "id": "science-16",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the speed of light in a vacuum?",
+      "options": [
+        "50,461 m/s",
+        "308,215,043 m/s",
+        "751,665,014,151 m/s",
+        "299,792,458 m/s"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 299,792,458 m/s.",
+      "region": "world"
+    },
+    {
+      "id": "science-17",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which gas forms about 78% of the Earth's atmosphere?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Argon",
+        "Carbon Dioxide"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Nitrogen.",
+      "region": "world"
+    },
+    {
+      "id": "science-18",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the thin, outermost layer of the Earth?",
+      "options": [
+        "Exosphere",
+        "Mantle",
+        "Outer Core",
+        "Crust"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Crust.",
+      "region": "world"
+    },
+    {
+      "id": "science-19",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What name is given to all baby marsupials?",
+      "options": [
+        "Calf",
+        "Joey",
+        "Pup",
+        "Cub"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Joey.",
+      "region": "world"
+    },
+    {
+      "id": "science-20",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which of the following is not one of the groups on the periodic table?",
+      "options": [
+        "Alkali Metals",
+        "Halogens",
+        "Fluorines",
+        "Noble Gases"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Fluorines.",
+      "region": "world"
+    },
+    {
+      "id": "science-21",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "The medical term for the belly button is which of the following?",
+      "options": [
+        "Umbilicus",
+        "Nevus",
+        "Nares",
+        "Paxillus"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Umbilicus.",
+      "region": "world"
+    },
+    {
+      "id": "science-22",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "About what percentage of the Earth's surface is water?",
+      "options": [
+        "30%",
+        "70%",
+        "50%",
+        "90%"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 70%.",
+      "region": "world"
+    },
+    {
+      "id": "science-23",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "This element, when overcome with extreme heat and pressure, creates diamonds.",
+      "options": [
+        "Carbon",
+        "Nitrogen",
+        "Oxygen",
+        "Hydrogen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Carbon.",
+      "region": "world"
+    },
+    {
+      "id": "science-24",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Alzheimer's disease primarily affects which part of the human body?",
+      "options": [
+        "Lungs",
+        "Brain",
+        "Skin",
+        "Heart"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Brain.",
+      "region": "world"
+    },
+    {
+      "id": "science-25",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Stars consist mainly of hydrogen and which other gas?",
+      "options": [
+        "Oxygen",
+        "Argon",
+        "Nitrogen",
+        "Helium"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Helium.",
+      "region": "world"
+    },
+    {
+      "id": "science-26",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the unit of electrical resistance?",
+      "options": [
+        "Ohm",
+        "Mho",
+        "Tesla",
+        "Joule"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ohm.",
+      "region": "world"
+    },
+    {
+      "id": "science-27",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "The asteroid belt is located between which two planets?",
+      "options": [
+        "Jupiter and Saturn",
+        "Mars and Jupiter",
+        "Mercury and Venus",
+        "Earth and Mars"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Mars and Jupiter.",
+      "region": "world"
+    },
+    {
+      "id": "science-28",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which element has the highest melting point?",
+      "options": [
+        "Tungsten",
+        "Platinum",
+        "Carbon",
+        "Osmium"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Carbon.",
+      "region": "world"
+    },
+    {
+      "id": "science-29",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "How many planets are there in the Solar System?",
+      "options": [
+        "9",
+        "11",
+        "10",
+        "8"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 8.",
+      "region": "world"
+    },
+    {
+      "id": "science-30",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What does the letter 'S' stand for in 'NASA'?",
+      "options": [
+        "Science",
+        "Society",
+        "Star",
+        "Space"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Space.",
+      "region": "world"
+    },
+    {
+      "id": "science-31",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Naturally occuring uranium primarily consists of which isotope?",
+      "options": [
+        "235",
+        "239",
+        "233",
+        "238"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 238.",
+      "region": "world"
+    },
+    {
+      "id": "science-32",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the hottest planet in the solar system",
+      "options": [
+        "Jupiter",
+        "Venus",
+        "Mercury",
+        "Mars"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Venus.",
+      "region": "world"
+    },
+    {
+      "id": "science-33",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the atomic mass of Carbon?",
+      "options": [
+        "14",
+        "12",
+        "16",
+        "10"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 12.",
+      "region": "world"
+    },
+    {
+      "id": "science-34",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Dry ice is the solid form of what substance?",
+      "options": [
+        "Nitrogen",
+        "Ammonia",
+        "Oxygen",
+        "Carbon dioxide"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Carbon dioxide.",
+      "region": "world"
+    },
+    {
+      "id": "science-35",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the common name of the chemical compound \"dihydrogen monoxide\"?",
+      "options": [
+        "Methane",
+        "Ammonia",
+        "Water",
+        "Laughing Gas"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Water.",
+      "region": "world"
+    },
+    {
+      "id": "science-36",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Human cells typically have how many copies of each gene?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 2.",
+      "region": "world"
+    },
+    {
+      "id": "science-37",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the \"powerhouse\" of the Eukaryotic animal cell?",
+      "options": [
+        "Mitochondria",
+        "Nucleus",
+        "Chloroplast",
+        "Endoplasmic Reticulum"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Mitochondria.",
+      "region": "world"
+    },
+    {
+      "id": "science-38",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which of these bones is hardest to break?",
+      "options": [
+        "Cranium",
+        "Humerus",
+        "Tibia",
+        "Femur"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Femur.",
+      "region": "world"
+    },
+    {
+      "id": "science-39",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which is the most abundant element in the universe?",
+      "options": [
+        "Hydrogen",
+        "Helium",
+        "Lithium",
+        "Oxygen"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Hydrogen.",
+      "region": "world"
+    },
+    {
+      "id": "science-40",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "What is the primary addictive substance found in tobacco?",
+      "options": [
+        "Nicotine",
+        "Cathinone",
+        "Ephedrine",
+        "Glaucine"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Nicotine.",
+      "region": "world"
+    },
+    {
+      "id": "science-41",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "Which of the following blood vessels carries deoxygenated blood?",
+      "options": [
+        "Pulmonary Vein",
+        "Aorta",
+        "Coronary Artery",
+        "Pulmonary Artery"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Pulmonary Artery.",
+      "region": "world"
+    },
+    {
+      "id": "science-42",
+      "category": "Science",
+      "difficulty": 1,
+      "question": "How many moons does Pluto have?",
+      "options": [
+        "Two",
+        "Three",
+        "Five",
+        "One"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Five.",
+      "region": "world"
+    },
+    {
+      "id": "science-43",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which of these choices is not one of the phases of mitosis?",
+      "options": [
+        "Metaphase",
+        "Diplophase",
+        "Anaphase",
+        "Telophase"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Diplophase.",
+      "region": "world"
+    },
+    {
+      "id": "science-44",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which psychological term refers to the stress of holding contrasting beliefs?",
+      "options": [
+        "Flip-Flop Syndrome",
+        "Split-Brain",
+        "Blind Sight",
+        "Cognitive Dissonance"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Cognitive Dissonance.",
+      "region": "world"
+    },
+    {
+      "id": "science-45",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "The medical condition osteoporosis affects which part of the body?",
+      "options": [
+        "Skin",
+        "Brain",
+        "Bones",
+        "Heart"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Bones.",
+      "region": "world"
+    },
+    {
+      "id": "science-46",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is radiation measured in?",
+      "options": [
+        "Gray",
+        "Watt",
+        "Decibel",
+        "Kelvin"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Gray.",
+      "region": "world"
+    },
+    {
+      "id": "science-47",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What stage of development do the majority of eukaryotic cells remain in for most of their life?",
+      "options": [
+        "Interphase",
+        "Prophase",
+        "Stasis",
+        "Telophase"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Interphase.",
+      "region": "world"
+    },
+    {
+      "id": "science-48",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the name of the cognitive bias wherein a person with low ability in a particular skill mistake themselves as being superior?",
+      "options": [
+        "Dunning-Kruger effect",
+        "Meyers-Briggs effect",
+        "Müller-Lyer effect",
+        "Freud-Hall effect"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Dunning-Kruger effect.",
+      "region": "world"
+    },
+    {
+      "id": "science-49",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the Linnean name of the domestic apple tree?",
+      "options": [
+        "Malus americana",
+        "Pomus domestica",
+        "Malus pumila",
+        "Appelus delectica"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Malus pumila.",
+      "region": "world"
+    },
+    {
+      "id": "science-50",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "On the periodic table of elements, what is the symbol for Tin?",
+      "options": [
+        "Sn",
+        "Ti",
+        "Ni",
+        "Na"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Sn.",
+      "region": "world"
+    },
+    {
+      "id": "science-51",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Where did the dog breed \"Chihuahua\" originate?",
+      "options": [
+        "France",
+        "Spain",
+        "Russia",
+        "Mexico"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Mexico.",
+      "region": "world"
+    },
+    {
+      "id": "science-52",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is Hypernatremia?",
+      "options": [
+        "Decrease in blood potassium",
+        "Increase in blood glucose",
+        "Increase in blood sodium",
+        "Decrease in blood iron"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Increase in blood sodium.",
+      "region": "world"
+    },
+    {
+      "id": "science-53",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What part of the brain takes its name from the Greek for seahorse?",
+      "options": [
+        "Hippocampus",
+        "Cerebellum",
+        "Thalamus",
+        "Amygdala"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Hippocampus.",
+      "region": "world"
+    },
+    {
+      "id": "science-54",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "About how old is Earth?",
+      "options": [
+        "3.5 Billion Years",
+        "2.5 Billion Years",
+        "4.5 Billion Years",
+        "5.5 Billion Years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 4.5 Billion Years.",
+      "region": "world"
+    },
+    {
+      "id": "science-55",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "The \"Tibia\" is found in which part of the body?",
+      "options": [
+        "Arm",
+        "Hand",
+        "Head",
+        "Leg"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Leg.",
+      "region": "world"
+    },
+    {
+      "id": "science-56",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which of the following is the male pollen-producing reproductive part of a flower?",
+      "options": [
+        "Sepal",
+        "Pistil",
+        "Petal",
+        "Stamen"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Stamen.",
+      "region": "world"
+    },
+    {
+      "id": "science-57",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What was the category of the 2005 hurricane, Hurricane Katrina, in the Saffir-Simpson hurricane wind scale?",
+      "options": [
+        "Category 5",
+        "Category 1",
+        "Category 4",
+        "Category 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Category 5.",
+      "region": "world"
+    },
+    {
+      "id": "science-58",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "How old is the universe?",
+      "options": [
+        "4.5 Billion Years",
+        "7.9 Billion Years",
+        "13.8 Billion Years",
+        "16.2 Billion Years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 13.8 Billion Years.",
+      "region": "world"
+    },
+    {
+      "id": "science-59",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "At what depth should you make a decompression stop, or safety stop, on a typical scuba dive?",
+      "options": [
+        "15 Feet / 5 Meters",
+        "25 Feet / 7.5 Meters",
+        "50 Feet / 15 Meters",
+        "75 Feet / 23 Meters"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 15 Feet / 5 Meters.",
+      "region": "world"
+    },
+    {
+      "id": "science-60",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the lowest layer of the Earth's atmosphere named?",
+      "options": [
+        "Stratosphere",
+        "Mesosphere",
+        "Troposphere",
+        "Thermosphere"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Troposphere.",
+      "region": "world"
+    },
+    {
+      "id": "science-61",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What are human nails made of?",
+      "options": [
+        "Bone",
+        "Chitin",
+        "Keratin",
+        "Calcium"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Keratin.",
+      "region": "world"
+    },
+    {
+      "id": "science-62",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the chemical symbol for lead?",
+      "options": [
+        "Pb",
+        "Ld",
+        "Le",
+        "Pm"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Pb.",
+      "region": "world"
+    },
+    {
+      "id": "science-63",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Approximately what percentage of Earth's atmosphere is Oxygen?",
+      "options": [
+        "54%",
+        "78%",
+        "21%",
+        "7%"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 21%.",
+      "region": "world"
+    },
+    {
+      "id": "science-64",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "How many teeth does the average adult mouth have (except for wisdom teeth)?",
+      "options": [
+        "32",
+        "36",
+        "20",
+        "28"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 32.",
+      "region": "world"
+    },
+    {
+      "id": "science-65",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "When the Falcon Heavy was launched on it's test flight, what was the only part of the operation that failed?",
+      "options": [
+        "Side Booster Landing",
+        "Deployment of Starman",
+        "Ignition and Liftoff",
+        "Center Core Landing"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Center Core Landing.",
+      "region": "world"
+    },
+    {
+      "id": "science-66",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the study of the cells and tissues of plants and animals?",
+      "options": [
+        "Histology",
+        "Microbiology",
+        "Anatomy",
+        "Biochemistry"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Histology.",
+      "region": "world"
+    },
+    {
+      "id": "science-67",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Gannymede is the largest moon of which planet?",
+      "options": [
+        "Jupiter",
+        "Uranus",
+        "Neptune",
+        "Mars"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Jupiter.",
+      "region": "world"
+    },
+    {
+      "id": "science-68",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which Swiss psychologist is synonymous with the concepts of introvert and extrovert personalities?",
+      "options": [
+        "Jean Piaget",
+        "Alice Miller",
+        "Hermann Rorschach",
+        "Carl Jung"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Carl Jung.",
+      "region": "world"
+    },
+    {
+      "id": "science-69",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which of these elements on the Periodic Table is a Noble Gas?",
+      "options": [
+        "Potassium",
+        "Neon",
+        "Iodine",
+        "Colbalt"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Neon.",
+      "region": "world"
+    },
+    {
+      "id": "science-70",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which NASA Space Shuttle broke apart during atmospheric re-entry on February 1, 2003?",
+      "options": [
+        "Challenger",
+        "Discovery",
+        "Columbia",
+        "Endeavour"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Columbia.",
+      "region": "world"
+    },
+    {
+      "id": "science-71",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which desert is the only desert in the world where the \"Saguaro\" cactus grows indigenously?",
+      "options": [
+        "The Gobi Desert",
+        "The Sonoran Desert",
+        "The Yuma Desert",
+        "The Arabian Desert"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: The Sonoran Desert.",
+      "region": "world"
+    },
+    {
+      "id": "science-72",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the scientific term for 'taste'?",
+      "options": [
+        "Olfaction",
+        "Somatosensation",
+        "Gustatory Perception",
+        "Auditory Perception"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Gustatory Perception.",
+      "region": "world"
+    },
+    {
+      "id": "science-73",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Along with Oxygen, which element is primarily responsible for the sky appearing blue?",
+      "options": [
+        "Helium",
+        "Nitrogen",
+        "Carbon",
+        "Hydrogen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Nitrogen.",
+      "region": "world"
+    },
+    {
+      "id": "science-74",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which of the following is NOT a passive electrical component?",
+      "options": [
+        "Resistor",
+        "Transistor",
+        "Capacitor",
+        "Inductor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Transistor.",
+      "region": "world"
+    },
+    {
+      "id": "science-75",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Myopia is the scientific term for which condition?",
+      "options": [
+        "Shortsightedness",
+        "Farsightedness",
+        "Double Vision",
+        "Clouded Vision"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Shortsightedness.",
+      "region": "world"
+    },
+    {
+      "id": "science-76",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "The humerus, paired radius, and ulna come together to form what joint?",
+      "options": [
+        "Knee",
+        "Sholder",
+        "Elbow",
+        "Ankle"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Elbow.",
+      "region": "world"
+    },
+    {
+      "id": "science-77",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "How many officially recognized dwarf planets in the solar system are named after Polynesian deities?",
+      "options": [
+        "0",
+        "1",
+        "5",
+        "2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 2.",
+      "region": "world"
+    },
+    {
+      "id": "science-78",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the atomic number of Uranium",
+      "options": [
+        "235",
+        "92",
+        "17",
+        "167"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 92.",
+      "region": "world"
+    },
+    {
+      "id": "science-79",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Deionized water is water with which of the following removed?",
+      "options": [
+        "Oxygen",
+        "Hydrogen",
+        "Iron",
+        "Uncharged atoms"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Iron.",
+      "region": "world"
+    },
+    {
+      "id": "science-80",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the medical term for low blood sugar?",
+      "options": [
+        "Hypothyroidism",
+        "Hypothermia",
+        "Hypoglycemia",
+        "Hypoxia"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Hypoglycemia.",
+      "region": "world"
+    },
+    {
+      "id": "science-81",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "What is the chemical formula for ammonia?",
+      "options": [
+        "CO2",
+        "NO3",
+        "NH3",
+        "CH4"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: NH3.",
+      "region": "world"
+    },
+    {
+      "id": "science-82",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Which one of these scientists conducted the Gold Foil Experiment which concluded that atoms are mostly made of empty space?",
+      "options": [
+        "Joseph John Thomson",
+        "Archimedes",
+        "Ernest Rutherford",
+        "Niels Henrik David Bohr"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Ernest Rutherford.",
+      "region": "world"
+    },
+    {
+      "id": "science-83",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "Tetsuya Fujita was a scientist that developed the scale for which natural disaster?",
+      "options": [
+        "Hurricanes",
+        "Earthquakes",
+        "Tornadoes",
+        "Volcanoes"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Tornadoes.",
+      "region": "world"
+    },
+    {
+      "id": "science-84",
+      "category": "Science",
+      "difficulty": 2,
+      "question": "To the nearest minute, how long does it take for light to travel from the Sun to the Earth?",
+      "options": [
+        "6 Minutes",
+        "2 Minutes",
+        "12 Minutes",
+        "8 Minutes"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 8 Minutes.",
+      "region": "world"
+    },
+    {
+      "id": "science-85",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "Where is the Gluteus Maximus muscle located?",
+      "options": [
+        "Butt",
+        "Arm",
+        "Head",
+        "Torso"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Butt.",
+      "region": "world"
+    },
+    {
+      "id": "science-86",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "On the Beaufort Scale of wind force, what wind name is given to number 8?",
+      "options": [
+        "Storm",
+        "Hurricane",
+        "Breeze",
+        "Gale"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Gale.",
+      "region": "world"
+    },
+    {
+      "id": "science-87",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "In the Scoville scale, what is the hottest chemical?",
+      "options": [
+        "Capsaicin",
+        "Resiniferatoxin",
+        "Dihydrocapsaicin",
+        "Tinyatoxin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Resiniferatoxin.",
+      "region": "world"
+    },
+    {
+      "id": "science-88",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "The Western Lowland Gorilla is scientifically know as?",
+      "options": [
+        "Gorilla Gorilla Gorilla",
+        "Gorilla Gorilla Diehli",
+        "Gorilla Beringei Graueri",
+        "Gorilla Beringei Beringei"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Gorilla Gorilla Gorilla.",
+      "region": "world"
+    },
+    {
+      "id": "science-89",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What is isobutylphenylpropanoic acid more commonly known as?",
+      "options": [
+        "Morphine",
+        "Ketamine",
+        "Aspirin",
+        "Ibuprofen"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Ibuprofen.",
+      "region": "world"
+    },
+    {
+      "id": "science-90",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What nucleotide pairs with guanine?",
+      "options": [
+        "Thymine",
+        "Adenine",
+        "Uracil",
+        "Cytosine"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Cytosine.",
+      "region": "world"
+    },
+    {
+      "id": "science-91",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "Which moon is the only satellite in our solar system to possess a dense atmosphere?",
+      "options": [
+        "Europa",
+        "Miranda",
+        "Callisto",
+        "Titan"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Titan.",
+      "region": "world"
+    },
+    {
+      "id": "science-92",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "If you planted the seeds of Quercus robur what would grow?",
+      "options": [
+        "Flowers",
+        "Vegtables",
+        "Trees",
+        "Grains"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Trees.",
+      "region": "world"
+    },
+    {
+      "id": "science-93",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What is the most potent toxin known?",
+      "options": [
+        "Ricin",
+        "Cyanide",
+        "Botulinum toxin",
+        "Asbestos"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Botulinum toxin.",
+      "region": "world"
+    },
+    {
+      "id": "science-94",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "All of the following human genetic haplogroup names are shared between Y-chromosome and mitochondrial DNA haplogroups EXCEPT:",
+      "options": [
+        "Haplogroup L",
+        "Haplogroup T",
+        "Haplogroup U",
+        "Haplogroup J"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Haplogroup U.",
+      "region": "world"
+    },
+    {
+      "id": "science-95",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "Burning which of these metals will produce a bright white flame?",
+      "options": [
+        "Copper",
+        "Magnesium",
+        "Lithium",
+        "Lead"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Magnesium.",
+      "region": "world"
+    },
+    {
+      "id": "science-96",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What is \"Stenoma\"?",
+      "options": [
+        "A combat stimulant from WW2",
+        "A genus of moths",
+        "A type of seasoning",
+        "A port city in the carribean"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: A genus of moths.",
+      "region": "world"
+    },
+    {
+      "id": "science-97",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "How many objects are equivalent to one mole?",
+      "options": [
+        "6.002 x 10^22",
+        "6.022 x 10^23",
+        "6.022 x 10^22",
+        "6.002 x 10^23"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 6.022 x 10^23.",
+      "region": "world"
+    },
+    {
+      "id": "science-98",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What is the name for the auditory illusion of a note that seems to be rising infinitely?",
+      "options": [
+        "Shepard Tone",
+        "Glissandro Illusion",
+        "Fransen Effect",
+        "McGurck Effect"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Shepard Tone.",
+      "region": "world"
+    },
+    {
+      "id": "science-99",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What is considered the rarest form of color blindness?",
+      "options": [
+        "Red",
+        "Green",
+        "Blue",
+        "Purple"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Blue.",
+      "region": "world"
+    },
+    {
+      "id": "science-100",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What element on the periodic table has 92 electrons?",
+      "options": [
+        "Sulfur",
+        "Hydrogen",
+        "Iron",
+        "Uranium"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Uranium.",
+      "region": "world"
+    },
+    {
+      "id": "science-101",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What was the first organic compound to be synthesized from inorganic compounds?",
+      "options": [
+        "Propane",
+        "Ethanol",
+        "Urea",
+        "Formaldehyde"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Urea.",
+      "region": "world"
+    },
+    {
+      "id": "science-102",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What is the molecular formula of Glucose?",
+      "options": [
+        "C6H12O6",
+        "C2H4O2",
+        "K+",
+        "CH4"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: C6H12O6.",
+      "region": "world"
+    },
+    {
+      "id": "science-103",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "The word \"science\" stems from the word \"scire\" meaning what?",
+      "options": [
+        "To measure",
+        "To live",
+        "To know",
+        "To count"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: To know.",
+      "region": "world"
+    },
+    {
+      "id": "science-104",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "Which of the following elements is typically used in the doping of the semiconductor silicon?",
+      "options": [
+        "Boron",
+        "Oxygen",
+        "Carbon",
+        "Iron"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Boron.",
+      "region": "world"
+    },
+    {
+      "id": "science-105",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "What does the scientific name of the Cambrian-Period sea creature Anomalocaris mean?",
+      "options": [
+        "Deformed Fish",
+        "Strange Crab",
+        "Anomalous Clam",
+        "Abnormal Shrimp"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Abnormal Shrimp.",
+      "region": "world"
+    },
+    {
+      "id": "science-106",
+      "category": "Science",
+      "difficulty": 3,
+      "question": "The core of the Sun can reach which temperature?",
+      "options": [
+        "938,000° F (521093.3° C)",
+        "8° Billion F (°4.4 Billion C)",
+        "Absolute Zero (Both F and C)",
+        "27° Million F (15° Million C)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 27° Million F (15° Million C).",
+      "region": "world"
+    }
+  ]
+}

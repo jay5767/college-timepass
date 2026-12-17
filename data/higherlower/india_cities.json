@@ -1,0 +1,634 @@
+{
+  "id": "india_cities",
+  "name": "India: City Populations",
+  "unit": "M people",
+  "items": [
+    {
+      "id": "india_cities-1",
+      "name": "Mumbai",
+      "value": 12.44,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra (BMC 2011 Census)",
+      "imageUrl": "/hl/india_cities/india_cities-1.jpg"
+    },
+    {
+      "id": "india_cities-2",
+      "name": "Delhi",
+      "value": 11.03,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "NCT Municipal 2011",
+      "imageUrl": "/hl/india_cities/india_cities-2.jpg"
+    },
+    {
+      "id": "india_cities-3",
+      "name": "Bengaluru",
+      "value": 8.44,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Karnataka",
+      "imageUrl": "/hl/india_cities/india_cities-3.jpg"
+    },
+    {
+      "id": "india_cities-4",
+      "name": "Hyderabad",
+      "value": 6.81,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Telangana",
+      "imageUrl": "/hl/india_cities/india_cities-4.jpg"
+    },
+    {
+      "id": "india_cities-5",
+      "name": "Ahmedabad",
+      "value": 5.58,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Gujarat",
+      "imageUrl": "/hl/india_cities/india_cities-5.jpg"
+    },
+    {
+      "id": "india_cities-6",
+      "name": "Chennai",
+      "value": 4.65,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Tamil Nadu",
+      "imageUrl": "/hl/india_cities/india_cities-6.jpg"
+    },
+    {
+      "id": "india_cities-7",
+      "name": "Kolkata",
+      "value": 4.49,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "West Bengal",
+      "imageUrl": "/hl/india_cities/india_cities-7.jpg"
+    },
+    {
+      "id": "india_cities-8",
+      "name": "Surat",
+      "value": 4.47,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Gujarat",
+      "imageUrl": "/hl/india_cities/india_cities-8.jpg"
+    },
+    {
+      "id": "india_cities-9",
+      "name": "Pune",
+      "value": 3.12,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-9.jpg"
+    },
+    {
+      "id": "india_cities-10",
+      "name": "Jaipur",
+      "value": 3.05,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Rajasthan",
+      "imageUrl": "/hl/india_cities/india_cities-10.jpg"
+    },
+    {
+      "id": "india_cities-11",
+      "name": "Lucknow",
+      "value": 2.82,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-11.jpg"
+    },
+    {
+      "id": "india_cities-12",
+      "name": "Kanpur",
+      "value": 2.77,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-12.jpg"
+    },
+    {
+      "id": "india_cities-13",
+      "name": "Nagpur",
+      "value": 2.41,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-13.jpg"
+    },
+    {
+      "id": "india_cities-14",
+      "name": "Indore",
+      "value": 1.99,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Madhya Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-14.jpg"
+    },
+    {
+      "id": "india_cities-15",
+      "name": "Thane",
+      "value": 1.84,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-15.jpg"
+    },
+    {
+      "id": "india_cities-16",
+      "name": "Bhopal",
+      "value": 1.8,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Madhya Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-16.jpg"
+    },
+    {
+      "id": "india_cities-17",
+      "name": "Visakhapatnam",
+      "value": 1.73,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Andhra Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-17.jpg"
+    },
+    {
+      "id": "india_cities-18",
+      "name": "Pimpri-Chinchwad",
+      "value": 1.72,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-18.jpg"
+    },
+    {
+      "id": "india_cities-19",
+      "name": "Patna",
+      "value": 1.68,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Bihar",
+      "imageUrl": "/hl/india_cities/india_cities-19.jpg"
+    },
+    {
+      "id": "india_cities-20",
+      "name": "Vadodara",
+      "value": 1.67,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Gujarat",
+      "imageUrl": "/hl/india_cities/india_cities-20.jpg"
+    },
+    {
+      "id": "india_cities-21",
+      "name": "Ghaziabad",
+      "value": 1.65,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-21.jpg"
+    },
+    {
+      "id": "india_cities-22",
+      "name": "Ludhiana",
+      "value": 1.62,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Punjab",
+      "imageUrl": "/hl/india_cities/india_cities-22.jpg"
+    },
+    {
+      "id": "india_cities-23",
+      "name": "Agra",
+      "value": 1.59,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-23.jpg"
+    },
+    {
+      "id": "india_cities-24",
+      "name": "Nashik",
+      "value": 1.49,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-24.jpg"
+    },
+    {
+      "id": "india_cities-25",
+      "name": "Faridabad",
+      "value": 1.41,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Haryana",
+      "imageUrl": "/hl/india_cities/india_cities-25.png"
+    },
+    {
+      "id": "india_cities-26",
+      "name": "Meerut",
+      "value": 1.31,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-26.jpg"
+    },
+    {
+      "id": "india_cities-27",
+      "name": "Rajkot",
+      "value": 1.29,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Gujarat",
+      "imageUrl": "/hl/india_cities/india_cities-27.jpg"
+    },
+    {
+      "id": "india_cities-28",
+      "name": "Kalyan-Dombivli",
+      "value": 1.25,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra"
+    },
+    {
+      "id": "india_cities-29",
+      "name": "Vasai-Virar",
+      "value": 1.22,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-29.jpg"
+    },
+    {
+      "id": "india_cities-30",
+      "name": "Varanasi",
+      "value": 1.2,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-30.jpg"
+    },
+    {
+      "id": "india_cities-31",
+      "name": "Srinagar",
+      "value": 1.18,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Jammu & Kashmir",
+      "imageUrl": "/hl/india_cities/india_cities-31.jpg"
+    },
+    {
+      "id": "india_cities-32",
+      "name": "Aurangabad (Chhatrapati Sambhajinagar)",
+      "value": 1.17,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-32.jpg"
+    },
+    {
+      "id": "india_cities-33",
+      "name": "Dhanbad",
+      "value": 1.16,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Jharkhand",
+      "imageUrl": "/hl/india_cities/india_cities-33.jpg"
+    },
+    {
+      "id": "india_cities-34",
+      "name": "Amritsar",
+      "value": 1.13,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Punjab",
+      "imageUrl": "/hl/india_cities/india_cities-34.jpg"
+    },
+    {
+      "id": "india_cities-35",
+      "name": "Navi Mumbai",
+      "value": 1.12,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-35.jpg"
+    },
+    {
+      "id": "india_cities-36",
+      "name": "Prayagraj (Allahabad)",
+      "value": 1.11,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-36.jpg"
+    },
+    {
+      "id": "india_cities-37",
+      "name": "Ranchi",
+      "value": 1.07,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Jharkhand",
+      "imageUrl": "/hl/india_cities/india_cities-37.jpg"
+    },
+    {
+      "id": "india_cities-38",
+      "name": "Howrah",
+      "value": 1.08,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "West Bengal",
+      "imageUrl": "/hl/india_cities/india_cities-38.jpg"
+    },
+    {
+      "id": "india_cities-39",
+      "name": "Coimbatore",
+      "value": 1.05,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Tamil Nadu",
+      "imageUrl": "/hl/india_cities/india_cities-39.jpg"
+    },
+    {
+      "id": "india_cities-40",
+      "name": "Jabalpur",
+      "value": 1.06,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Madhya Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-40.jpg"
+    },
+    {
+      "id": "india_cities-41",
+      "name": "Gwalior",
+      "value": 1.055,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Madhya Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-41.jpg"
+    },
+    {
+      "id": "india_cities-42",
+      "name": "Vijayawada",
+      "value": 1.03,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Andhra Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-42.jpg"
+    },
+    {
+      "id": "india_cities-43",
+      "name": "Jodhpur",
+      "value": 1.033,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Rajasthan",
+      "imageUrl": "/hl/india_cities/india_cities-43.jpg"
+    },
+    {
+      "id": "india_cities-44",
+      "name": "Madurai",
+      "value": 1.02,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Tamil Nadu",
+      "imageUrl": "/hl/india_cities/india_cities-44.jpg"
+    },
+    {
+      "id": "india_cities-45",
+      "name": "Raipur",
+      "value": 1.01,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Chhattisgarh",
+      "imageUrl": "/hl/india_cities/india_cities-45.jpg"
+    },
+    {
+      "id": "india_cities-46",
+      "name": "Kota",
+      "value": 1,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Rajasthan"
+    },
+    {
+      "id": "india_cities-47",
+      "name": "Guwahati",
+      "value": 0.96,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Assam",
+      "imageUrl": "/hl/india_cities/india_cities-47.jpg"
+    },
+    {
+      "id": "india_cities-48",
+      "name": "Chandigarh",
+      "value": 0.961,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Union Territory",
+      "imageUrl": "/hl/india_cities/india_cities-48.jpg"
+    },
+    {
+      "id": "india_cities-49",
+      "name": "Solapur",
+      "value": 0.95,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Maharashtra",
+      "imageUrl": "/hl/india_cities/india_cities-49.jpg"
+    },
+    {
+      "id": "india_cities-50",
+      "name": "Hubballi-Dharwad",
+      "value": 0.94,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Karnataka",
+      "imageUrl": "/hl/india_cities/india_cities-50.jpg"
+    },
+    {
+      "id": "india_cities-51",
+      "name": "Bareilly",
+      "value": 0.9,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-51.jpg"
+    },
+    {
+      "id": "india_cities-52",
+      "name": "Moradabad",
+      "value": 0.89,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-52.jpg"
+    },
+    {
+      "id": "india_cities-53",
+      "name": "Mysuru",
+      "value": 0.887,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Karnataka",
+      "imageUrl": "/hl/india_cities/india_cities-53.jpg"
+    },
+    {
+      "id": "india_cities-54",
+      "name": "Gurugram",
+      "value": 0.877,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Haryana",
+      "imageUrl": "/hl/india_cities/india_cities-54.jpg"
+    },
+    {
+      "id": "india_cities-55",
+      "name": "Aligarh",
+      "value": 0.874,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttar Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-55.jpg"
+    },
+    {
+      "id": "india_cities-56",
+      "name": "Jalandhar",
+      "value": 0.86,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Punjab",
+      "imageUrl": "/hl/india_cities/india_cities-56.jpg"
+    },
+    {
+      "id": "india_cities-57",
+      "name": "Tiruchirappalli",
+      "value": 0.85,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Tamil Nadu",
+      "imageUrl": "/hl/india_cities/india_cities-57.jpg"
+    },
+    {
+      "id": "india_cities-58",
+      "name": "Bhubaneswar",
+      "value": 0.84,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Odisha",
+      "imageUrl": "/hl/india_cities/india_cities-58.jpg"
+    },
+    {
+      "id": "india_cities-59",
+      "name": "Salem",
+      "value": 0.83,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Tamil Nadu"
+    },
+    {
+      "id": "india_cities-60",
+      "name": "Thiruvananthapuram",
+      "value": 0.75,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Kerala",
+      "imageUrl": "/hl/india_cities/india_cities-60.jpg"
+    },
+    {
+      "id": "india_cities-61",
+      "name": "Kochi",
+      "value": 0.6,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Kerala",
+      "imageUrl": "/hl/india_cities/india_cities-61.jpg"
+    },
+    {
+      "id": "india_cities-62",
+      "name": "Dehradun",
+      "value": 0.57,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Uttarakhand",
+      "imageUrl": "/hl/india_cities/india_cities-62.jpg"
+    },
+    {
+      "id": "india_cities-63",
+      "name": "Shimla",
+      "value": 0.17,
+      "unit": "M people",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Himachal Pradesh",
+      "imageUrl": "/hl/india_cities/india_cities-63.jpg"
+    }
+  ]
+}

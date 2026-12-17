@@ -1,0 +1,1851 @@
+{
+  "category": "Movies",
+  "region": "world",
+  "questions": [
+    {
+      "id": "movies-1",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who played the female lead in the 1933 film \"King Kong\"?",
+      "options": [
+        "Jean Harlow",
+        "Vivien Leigh",
+        "Mae West",
+        "Fay Wray"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Fay Wray.",
+      "region": "world"
+    },
+    {
+      "id": "movies-2",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "When was the movie 'Con Air' released?",
+      "options": [
+        "1997",
+        "1985",
+        "1999",
+        "1990"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 1997.",
+      "region": "world"
+    },
+    {
+      "id": "movies-3",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of the following actors has only been in a Quentin Tarantino directed film once?",
+      "options": [
+        "Christoph Waltz",
+        "John Travolta",
+        "Harvey Keitel",
+        "Samuel L. Jackson"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: John Travolta.",
+      "region": "world"
+    },
+    {
+      "id": "movies-4",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "The 2016 Disney animated film 'Moana' is based on which culture?",
+      "options": [
+        "Native American",
+        "Polynesian",
+        "Japanese",
+        "Nordic"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Polynesian.",
+      "region": "world"
+    },
+    {
+      "id": "movies-5",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "7-Eleven stores were temporarily converted into Kwik E-marts to promote the release of what movie?",
+      "options": [
+        "Spider-Man 3",
+        "Shrek the Third",
+        "Ratatouille",
+        "The Simpsons Movie"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: The Simpsons Movie.",
+      "region": "world"
+    },
+    {
+      "id": "movies-6",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which year was the first official Youtube Rewind released?",
+      "options": [
+        "2012",
+        "2011",
+        "2010",
+        "2013"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 2010.",
+      "region": "world"
+    },
+    {
+      "id": "movies-7",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "What was Bruce Campbell's iconic one-liner after getting a chainsaw hand in Evil Dead 2?",
+      "options": [
+        "Gnarly.",
+        "Perfect.",
+        "Nice.",
+        "Groovy."
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Groovy..",
+      "region": "world"
+    },
+    {
+      "id": "movies-8",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "What movie starring Bruce Willis contains the line \"I see dead people\"?",
+      "options": [
+        "The Sixth Sense",
+        "The Fifth Element",
+        "Die Hard",
+        "Armageddon"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: The Sixth Sense.",
+      "region": "world"
+    },
+    {
+      "id": "movies-9",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who directed the movies \"Pulp Fiction\", \"Reservoir Dogs\" and \"Django Unchained\"?",
+      "options": [
+        "Quentin Tarantino",
+        "Martin Scorcese",
+        "Steven Spielberg",
+        "James Cameron"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Quentin Tarantino.",
+      "region": "world"
+    },
+    {
+      "id": "movies-10",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of the following is not the name of a \"Bond Girl\"?",
+      "options": [
+        "Pam Bouvier",
+        "Vanessa Kensington",
+        "Mary Goodnight",
+        "Wai Lin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Vanessa Kensington.",
+      "region": "world"
+    },
+    {
+      "id": "movies-11",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who starred as Bruce Wayne and Batman in Tim Burton's 1989 movie \"Batman\"?",
+      "options": [
+        "George Clooney",
+        "Michael Keaton",
+        "Val Kilmer",
+        "Adam West"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Michael Keaton.",
+      "region": "world"
+    },
+    {
+      "id": "movies-12",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In the 1992 film \"Army of Darkness\", what name does Ash give to his double-barreled shotgun?",
+      "options": [
+        "Bloomstick",
+        "Blastbranch",
+        "2-Pump Chump",
+        "Boomstick"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Boomstick.",
+      "region": "world"
+    },
+    {
+      "id": "movies-13",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "At the end of the 2001 film \"Rat Race\", whose concert do the contestants crash?",
+      "options": [
+        "Bowling for Soup",
+        "Sum 41",
+        "Smash Mouth",
+        "Linkin Park"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Smash Mouth.",
+      "region": "world"
+    },
+    {
+      "id": "movies-14",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In the movie \"Cast Away\" the main protagonist's best friend while on the island is named",
+      "options": [
+        "Carson",
+        "Jackson",
+        "Willy",
+        "Wilson"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Wilson.",
+      "region": "world"
+    },
+    {
+      "id": "movies-15",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who directed the 2017 movie \"The Shape of Water\"?",
+      "options": [
+        "Steven Spielberg",
+        "James Cameron",
+        "Martin Scorsese",
+        "Guillermo del Toro"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Guillermo del Toro.",
+      "region": "world"
+    },
+    {
+      "id": "movies-16",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of these films is NOT set in Los Angeles?",
+      "options": [
+        "RoboCop",
+        "Blade Runner",
+        "The Terminator",
+        "Predator 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: RoboCop.",
+      "region": "world"
+    },
+    {
+      "id": "movies-17",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who plays Alice in the Resident Evil movies?",
+      "options": [
+        "Madison Derpe",
+        "Milla Johnson",
+        "Kim Demp",
+        "Milla Jovovich"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Milla Jovovich.",
+      "region": "world"
+    },
+    {
+      "id": "movies-18",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In Avengers: Infinity War, where was the Soul Stone located?",
+      "options": [
+        "Xandar",
+        "Knowhere",
+        "Vormir",
+        "Asgard"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Vormir.",
+      "region": "world"
+    },
+    {
+      "id": "movies-19",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which film has been critically regarded as the best film of all time?",
+      "options": [
+        "Avatar",
+        "The Godfather Part II",
+        "Citizen Kane",
+        "The Room"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Citizen Kane.",
+      "region": "world"
+    },
+    {
+      "id": "movies-20",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of these Movies was NOT released in 1996?",
+      "options": [
+        "Independence Day",
+        "The Rock",
+        "Gladiator",
+        "Mission: Impossible"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Gladiator.",
+      "region": "world"
+    },
+    {
+      "id": "movies-21",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In Avengers: Infinity War, the Reality Stone (aka the Aether) was kept under safe possession by who?",
+      "options": [
+        "Doctor Strange",
+        "The Grandmaster",
+        "The Collector",
+        "Scarlet Witch"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The Collector.",
+      "region": "world"
+    },
+    {
+      "id": "movies-22",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who in Pulp Fiction says \"No, they got the metric system there, they wouldn't know what the f*** a Quarter Pounder is.\"",
+      "options": [
+        "Jules Winnfield",
+        "Jimmie Dimmick",
+        "Vincent Vega",
+        "Butch Coolidge"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Vincent Vega.",
+      "region": "world"
+    },
+    {
+      "id": "movies-23",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "What was the first monster to appear alongside Godzilla?",
+      "options": [
+        "Anguirus",
+        "King Kong",
+        "Mothra",
+        "King Ghidora"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Anguirus.",
+      "region": "world"
+    },
+    {
+      "id": "movies-24",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which animated movie was first to feature a celebrity as a voice actor?",
+      "options": [
+        "Toy Story",
+        "James and the Giant Peach",
+        "Aladdin",
+        "The Hunchback of Notre Dame"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Aladdin.",
+      "region": "world"
+    },
+    {
+      "id": "movies-25",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In the 2012 film, \"The Lorax\", who is the antagonist?",
+      "options": [
+        "Ted Wiggins",
+        "The Once-Ler",
+        "Aloysius O'Hare",
+        "Grammy Norma"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Aloysius O'Hare.",
+      "region": "world"
+    },
+    {
+      "id": "movies-26",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who wrote and directed the 1986 film 'Platoon'?",
+      "options": [
+        "Francis Ford Coppola",
+        "Stanley Kubrick",
+        "Oliver Stone",
+        "Michael Cimino"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Oliver Stone.",
+      "region": "world"
+    },
+    {
+      "id": "movies-27",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of these movies did Jeff Bridges not star in?",
+      "options": [
+        "Tron: Legacy",
+        "The Giver",
+        "True Grit",
+        "The Hateful Eight"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: The Hateful Eight.",
+      "region": "world"
+    },
+    {
+      "id": "movies-28",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "The 1996 film 'Fargo' is primarily set in which US state?",
+      "options": [
+        "Minnesota",
+        "North Dakota",
+        "South Dakota",
+        "Wisconsin"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Minnesota.",
+      "region": "world"
+    },
+    {
+      "id": "movies-29",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In Big Hero 6, what fictional city is the Big Hero 6 from?",
+      "options": [
+        "San Tokyo",
+        "San Fransokyo",
+        "Tokysisco",
+        "Sankyo"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: San Fransokyo.",
+      "region": "world"
+    },
+    {
+      "id": "movies-30",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Where does the original Friday The 13th movie take place?",
+      "options": [
+        "Packanack",
+        "Camp Crystal Lake",
+        "Higgins Haven",
+        "Camp Forest Green"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Camp Crystal Lake.",
+      "region": "world"
+    },
+    {
+      "id": "movies-31",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who directed Marvel's Avengers Endgame?",
+      "options": [
+        "Zack Synder",
+        "Josh Whedon",
+        "Kevin Feige",
+        "The Russo Brothers"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: The Russo Brothers.",
+      "region": "world"
+    },
+    {
+      "id": "movies-32",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "What is the name of the fictional retro-mod band starring Austin Powers as the lead vocalist?",
+      "options": [
+        "Cough Fi",
+        "Spear Mint",
+        "Mister E",
+        "Ming Tea"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Ming Tea.",
+      "region": "world"
+    },
+    {
+      "id": "movies-33",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "This movie contains the quote, \"Houston, we have a problem.\"",
+      "options": [
+        "The Right Stuff",
+        "Capricorn One",
+        "Marooned",
+        "Apollo 13"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Apollo 13.",
+      "region": "world"
+    },
+    {
+      "id": "movies-34",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Daniel Radcliffe became a global star in the film industry due to his performance in which film franchise?",
+      "options": [
+        "Ted",
+        "Spy Kids",
+        "Harry Potter",
+        "Pirates of the Caribbean"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Harry Potter.",
+      "region": "world"
+    },
+    {
+      "id": "movies-35",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who played Thanos in Avengers: Infinity War and Avengers: End Game?",
+      "options": [
+        "Tom Hiddleston",
+        "Adam Sandler",
+        "Josh Brolin",
+        "Sean Gunn"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Josh Brolin.",
+      "region": "world"
+    },
+    {
+      "id": "movies-36",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who played Deputy Marshal Samuel Gerard in the 1993 film \"The Fugitive\"?",
+      "options": [
+        "Tommy Lee Jones",
+        "Harrison Ford",
+        "Harvey Keitel",
+        "Martin Landau"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Tommy Lee Jones.",
+      "region": "world"
+    },
+    {
+      "id": "movies-37",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "This movie contains the quote, \"Nobody puts Baby in a corner.\"",
+      "options": [
+        "Three Men and a Baby",
+        "Ferris Bueller's Day Off",
+        "Pretty in Pink",
+        "Dirty Dancing"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Dirty Dancing.",
+      "region": "world"
+    },
+    {
+      "id": "movies-38",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of these actors have NOT played Spiderman in the movies?",
+      "options": [
+        "Tobey Maguire",
+        "Michael Cera",
+        "Andrew Garfield",
+        "Tom Holland"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Michael Cera.",
+      "region": "world"
+    },
+    {
+      "id": "movies-39",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who plays the character of Po in the Kung Fu Panda movies?",
+      "options": [
+        "Jack Black",
+        "Mirana Jonnes",
+        "McConahey Ramses",
+        "Jim Petersson"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Jack Black.",
+      "region": "world"
+    },
+    {
+      "id": "movies-40",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In the movie \"Blade Runner\", what is the term used for human-like androids ?",
+      "options": [
+        "Cylons",
+        "Replicants",
+        "Synthetics",
+        "Skinjobs"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Replicants.",
+      "region": "world"
+    },
+    {
+      "id": "movies-41",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of the following was not one of \"The Magnificent Seven\"?",
+      "options": [
+        "Steve McQueen",
+        "Clint Eastwood",
+        "Charles Bronson",
+        "Robert Vaughn"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Clint Eastwood.",
+      "region": "world"
+    },
+    {
+      "id": "movies-42",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "What was the first James Bond film?",
+      "options": [
+        "Goldfinger",
+        "Dr. No",
+        "From Russia With Love",
+        "Thunderball"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Dr. No.",
+      "region": "world"
+    },
+    {
+      "id": "movies-43",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which iconic character is featured in movies such as \"The Enforcer\", \"Sudden Impact\", and \"The Dead Pool\"?",
+      "options": [
+        "Indiana Jones",
+        "James Bond",
+        "Dirty Harry",
+        "Harry Potter"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Dirty Harry.",
+      "region": "world"
+    },
+    {
+      "id": "movies-44",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which star actor was in \"Top Gun\", \"Jerry Maguire\" and \"Born on the Fourth of July\"?",
+      "options": [
+        "Kelly McGillis",
+        "John Travolta",
+        "George Clooney",
+        "Tom Cruise"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Tom Cruise.",
+      "region": "world"
+    },
+    {
+      "id": "movies-45",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Who voices the main character Blu in the 2011 animated film \"Rio\"?",
+      "options": [
+        "Michael Cera",
+        "Jonah Hill",
+        "Zach Galifianakis",
+        "Jesse Eisenberg"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Jesse Eisenberg.",
+      "region": "world"
+    },
+    {
+      "id": "movies-46",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which director directed the movie \"Pan's Labyrinth\"?",
+      "options": [
+        "Alfonso Cuarón",
+        "Guillermo Del Toro",
+        "Alejandro González Iñárritu",
+        "Alejandro Jodorowsky"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Guillermo Del Toro.",
+      "region": "world"
+    },
+    {
+      "id": "movies-47",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In \"The Hobbit,\" who was head of the White Council?",
+      "options": [
+        "Lady Galadriel",
+        "Saruman",
+        "Gandalf",
+        "Elrond"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Saruman.",
+      "region": "world"
+    },
+    {
+      "id": "movies-48",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which of the following films was NOT directed by Quentin Tarantino?",
+      "options": [
+        "Jackie Brown",
+        "Pulp Fiction",
+        "From Dusk till Dawn",
+        "Reservoir Dogs"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: From Dusk till Dawn.",
+      "region": "world"
+    },
+    {
+      "id": "movies-49",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the 2010 Nightmare on Elm Street reboot, who played Freddy Kruger?",
+      "options": [
+        "Tyler Mane",
+        "Derek Mears",
+        "Gunnar Hansen",
+        "Jackie Earle Haley"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Jackie Earle Haley.",
+      "region": "world"
+    },
+    {
+      "id": "movies-50",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which of these Disney classics was released in 1970?",
+      "options": [
+        "One Hundred and One Dalmatians",
+        "The Fox and the Hound",
+        "The Aristocats",
+        "The Little Mermaid"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The Aristocats.",
+      "region": "world"
+    },
+    {
+      "id": "movies-51",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What year did the movie \"Napoleon Dynamite\" come out?",
+      "options": [
+        "2002",
+        "2003",
+        "2005",
+        "2004"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 2004.",
+      "region": "world"
+    },
+    {
+      "id": "movies-52",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What is the birth name of Michael Caine?",
+      "options": [
+        "Morris Coleman",
+        "Carl Myers",
+        "Martin Michaels",
+        "Maurice Micklewhite"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Maurice Micklewhite.",
+      "region": "world"
+    },
+    {
+      "id": "movies-53",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the film \"Requiem for a Dream\", what drug does Jared Leto's character get addicted to?",
+      "options": [
+        "Heroin",
+        "Cocaine",
+        "Marijuana",
+        "Oxycodone"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Heroin.",
+      "region": "world"
+    },
+    {
+      "id": "movies-54",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which actor plays the role of the main antagonist in the 2011 movie \"Tower Heist?\"",
+      "options": [
+        "Eddie Murphy",
+        "Alec Baldwin",
+        "Alan Alda",
+        "Kevin Nealon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Alan Alda.",
+      "region": "world"
+    },
+    {
+      "id": "movies-55",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "This movie contains the quote, \"I love the smell of napalm in the morning!\"",
+      "options": [
+        "Platoon",
+        "The Deer Hunter",
+        "Full Metal Jacket",
+        "Apocalypse Now"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Apocalypse Now.",
+      "region": "world"
+    },
+    {
+      "id": "movies-56",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In what year was the first Transformers movie released?",
+      "options": [
+        "2007",
+        "1984",
+        "2009",
+        "1986"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1986.",
+      "region": "world"
+    },
+    {
+      "id": "movies-57",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Who performed the opening theme song for the James Bond 007 movie \"Goldfinger\"?",
+      "options": [
+        "Tom Jones",
+        "John Barry",
+        "Sheena Easton",
+        "Shirley Basey"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Shirley Basey.",
+      "region": "world"
+    },
+    {
+      "id": "movies-58",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Who played Baron Victor Frankestein in the 1957 Hammer horror film \"The Curse of Frankenstein\"?",
+      "options": [
+        "Boris Karloff",
+        "Vincent Price",
+        "Lon Chaney Jr.",
+        "Peter Cushing"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Peter Cushing.",
+      "region": "world"
+    },
+    {
+      "id": "movies-59",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which one of these films are shot entirely in one-take?",
+      "options": [
+        "Russian Ark",
+        "Good Will Hunting",
+        "Birdman",
+        "Schindler's List"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Russian Ark.",
+      "region": "world"
+    },
+    {
+      "id": "movies-60",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which one of these action movies are shot entirely in one take?",
+      "options": [
+        "Ip Man 2",
+        "Victoria",
+        "The Bourne Legacy",
+        "Léon: The Professional"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Victoria.",
+      "region": "world"
+    },
+    {
+      "id": "movies-61",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In what year was the movie \"Police Academy\" released?",
+      "options": [
+        "1986",
+        "1985",
+        "1983",
+        "1984"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1984.",
+      "region": "world"
+    },
+    {
+      "id": "movies-62",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which movie of film director Stanley Kubrick is known to be an adaptation of a Stephen King novel?",
+      "options": [
+        "2001: A Space Odyssey",
+        "Dr. Strangelove",
+        "The Shining",
+        "Eyes Wide Shut"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The Shining.",
+      "region": "world"
+    },
+    {
+      "id": "movies-63",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the Friday The 13th series, what is Jason's mother's first name?",
+      "options": [
+        "Pamela",
+        "Mary",
+        "Christine",
+        "Angeline"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Pamela.",
+      "region": "world"
+    },
+    {
+      "id": "movies-64",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which actor played the main character in the 1990 film \"Edward Scissorhands\"?",
+      "options": [
+        "Clint Eastwood",
+        "Johnny Depp",
+        "Leonardo DiCaprio",
+        "Ben Stiller"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Johnny Depp.",
+      "region": "world"
+    },
+    {
+      "id": "movies-65",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In Finding Nemo, what was the name of Nemo's mom?",
+      "options": [
+        "Coral",
+        "Sandy",
+        "Pearl",
+        "Shelly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Coral.",
+      "region": "world"
+    },
+    {
+      "id": "movies-66",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the 1979 British film \"Quadrophenia\" what is the name of the main protagonist?",
+      "options": [
+        "Pete Townshend",
+        "Franc Roddam",
+        "Jimmy Cooper",
+        "Archie Bunker"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Jimmy Cooper.",
+      "region": "world"
+    },
+    {
+      "id": "movies-67",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Velma Kelly and Roxie Hart are the protagonists of which Oscar winning movie?",
+      "options": [
+        "Dreamgirls",
+        "Cabaret",
+        "All That Jazz",
+        "Chicago"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Chicago.",
+      "region": "world"
+    },
+    {
+      "id": "movies-68",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which of the following actors does not play a role in the movie \"The Usual Suspects?\"",
+      "options": [
+        "Kevin Spacey",
+        "Benicio Del Toro",
+        "Gabriel Byrne",
+        "Steve Buscemi"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Steve Buscemi.",
+      "region": "world"
+    },
+    {
+      "id": "movies-69",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Bela Lugosi was a Hungarian-American actor best known for his starring role of what 1931 horror film?",
+      "options": [
+        "Dr Frankenstein",
+        "Werewolf",
+        "Count Dracula",
+        "The Creature from the Black Lagoon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Count Dracula.",
+      "region": "world"
+    },
+    {
+      "id": "movies-70",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In which 1973 film does Yul Brynner play a robotic cowboy who malfunctions and goes on a killing spree?",
+      "options": [
+        "Runaway",
+        "Android",
+        "The Terminators",
+        "Westworld"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Westworld.",
+      "region": "world"
+    },
+    {
+      "id": "movies-71",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What was Marilyn Monroe`s character's first name in the film \"Some Like It Hot\"?",
+      "options": [
+        "Sugar",
+        "Honey",
+        "Caramel",
+        "Candy"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Sugar.",
+      "region": "world"
+    },
+    {
+      "id": "movies-72",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which former Star Trek actor directed Three Men and a Baby (1987)?",
+      "options": [
+        "William Shatner",
+        "George Takei",
+        "James Doohan",
+        "Leonard Nimoy"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Leonard Nimoy.",
+      "region": "world"
+    },
+    {
+      "id": "movies-73",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What character in the Winnie the Pooh films was added by Disney and does not appear in the original books?",
+      "options": [
+        "Tigger",
+        "Gopher",
+        "Heffalumps",
+        "Rabbit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Gopher.",
+      "region": "world"
+    },
+    {
+      "id": "movies-74",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which of the following James Bond villains is not affiliated with the SPECTRE organization?",
+      "options": [
+        "Dr. Julius No",
+        "Rosa Klebb",
+        "Auric Goldfinger",
+        "Emilio Largo"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Auric Goldfinger.",
+      "region": "world"
+    },
+    {
+      "id": "movies-75",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Ed Koch, the Mayor of New York in 1984, played himself in which Muppets movie?",
+      "options": [
+        "The Muppets Take Manhattan",
+        "The Great Muppet Caper",
+        "The Muppet Christmas Carol",
+        "The Muppet Movie"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: The Muppets Take Manhattan.",
+      "region": "world"
+    },
+    {
+      "id": "movies-76",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Who directed the 1973 film \"American Graffiti\"?",
+      "options": [
+        "George Lucas",
+        "Ron Howard",
+        "Francis Ford Coppola",
+        "Steven Spielberg"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: George Lucas.",
+      "region": "world"
+    },
+    {
+      "id": "movies-77",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Leonardo Di Caprio won his first Best Actor Oscar for his performance in which film?",
+      "options": [
+        "The Wolf Of Wall Street",
+        "Shutter Island",
+        "The Revenant",
+        "Inception"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The Revenant.",
+      "region": "world"
+    },
+    {
+      "id": "movies-78",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In which African country was the 2006 film 'Blood Diamond' mostly set in?",
+      "options": [
+        "Liberia",
+        "Sierra Leone",
+        "Burkina Faso",
+        "Central African Republic"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Sierra Leone.",
+      "region": "world"
+    },
+    {
+      "id": "movies-79",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which one of these actors is said to be cut from the film 'E.T. the Extra-Terrestrial'?",
+      "options": [
+        "Michael J. Fox",
+        "Andy Kaufman",
+        "Harrison Ford",
+        "Arnold Schwarzenegger"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Harrison Ford.",
+      "region": "world"
+    },
+    {
+      "id": "movies-80",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the movie \"Back to the Future,\" what speed does Doc Brown's DeLorean need to reach in order to travel through time?",
+      "options": [
+        "88 mph",
+        "77 mph",
+        "100 mph",
+        "70 mph"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 88 mph.",
+      "region": "world"
+    },
+    {
+      "id": "movies-81",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "According to the Star Wars lore, what is Han Solo's home planet?",
+      "options": [
+        "Tatooine",
+        "Naboo",
+        "Coruscant",
+        "Corellia"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Corellia.",
+      "region": "world"
+    },
+    {
+      "id": "movies-82",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which movie sequel had improved box office results compared to its original film?",
+      "options": [
+        "Sin City: A Dame to Kill For",
+        "Speed 2: Cruise Control",
+        "Son of the Mask",
+        "Toy Story 2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Toy Story 2.",
+      "region": "world"
+    },
+    {
+      "id": "movies-83",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What is the name of the queen's pet in A Bug's Life?",
+      "options": [
+        "Flik",
+        "Aphie",
+        "Hopper",
+        "Dot"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Aphie.",
+      "region": "world"
+    },
+    {
+      "id": "movies-84",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What does TIE stand for in reference to the TIE Fighter in \"Star Wars\"?",
+      "options": [
+        "Twin Ion Engine",
+        "Twin Iron Engine",
+        "Twin Intercepter Engine",
+        "Twin Inception Engine"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Twin Ion Engine.",
+      "region": "world"
+    },
+    {
+      "id": "movies-85",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who directed the 2015 movie \"The Revenant\"?",
+      "options": [
+        "Alejandro G. Iñárritu",
+        "Christopher Nolan",
+        "David Fincher",
+        "Wes Anderson"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Alejandro G. Iñárritu.",
+      "region": "world"
+    },
+    {
+      "id": "movies-86",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who plays protagonist Ethan Hunt in the \"Mission: Impossible\" film-series?",
+      "options": [
+        "Johnny Depp",
+        "Tom Cruise",
+        "Sean Connery",
+        "Pierce Brosnan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Tom Cruise.",
+      "region": "world"
+    },
+    {
+      "id": "movies-87",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "What three movies, in order from release date, make up the \"Dollars Trilogy\"?",
+      "options": [
+        "\"The Good, the Bad, and the Ugly\", \"For A Few Dollars More\", \"A Fistful of Dollars\"",
+        "\"A Fistful of Dollars\", \"For a Few Dollars More\", \"The Good, the Bad, and the Ugly\"",
+        "\"For a Few Dollars More\", \"The Good, the Bad, and the Ugly\", \"A Fistful of Dollars\"",
+        "\"For a Few Dollars More\", \"A Fistful of Dollars\", \"The Good, the Bad, and the Ugly\""
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: \"A Fistful of Dollars\", \"For a Few Dollars More\", \"The Good, the Bad, and the Ugly\".",
+      "region": "world"
+    },
+    {
+      "id": "movies-88",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "In order to cut costs, what were most of the extras of Mad Max (1979) paid with?",
+      "options": [
+        "Fast food",
+        "Food stamps",
+        "Beer",
+        "They weren't paid"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Beer.",
+      "region": "world"
+    },
+    {
+      "id": "movies-89",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which singer is portrayed by Bruce Campbell in the 2002 film 'Bubba Ho-Tep'?",
+      "options": [
+        "Elvis Presley",
+        "Johnny Cash",
+        "Hank Williams, Sr.",
+        "Buddy Holly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Elvis Presley.",
+      "region": "world"
+    },
+    {
+      "id": "movies-90",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What is the birth name of Michael Keaton?",
+      "options": [
+        "Michael Fox",
+        "Michael Richards",
+        "Michael Kane",
+        "Michael Douglas"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Michael Douglas.",
+      "region": "world"
+    },
+    {
+      "id": "movies-91",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "In the movie \"Scream\" who is Ghost Face?",
+      "options": [
+        "Dewey Riley",
+        "Sidney Prescott",
+        "Archie Prescott and Philip Marv",
+        "Billy Loomis and Stu Macher"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Billy Loomis and Stu Macher.",
+      "region": "world"
+    },
+    {
+      "id": "movies-92",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the 1999 movie Fight Club, which of these is not a rule of the \"fight club\"?",
+      "options": [
+        "You do not talk about FIGHT CLUB",
+        "Always wear a shirt",
+        "Only two guys to a fight",
+        "Fights will go on as long as they have to"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Always wear a shirt.",
+      "region": "world"
+    },
+    {
+      "id": "movies-93",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "What was the last Marx Brothers film to feature Zeppo?",
+      "options": [
+        "Duck Soup",
+        "A Night at the Opera",
+        "A Day at the Races",
+        "Monkey Business"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Duck Soup.",
+      "region": "world"
+    },
+    {
+      "id": "movies-94",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What was another suggested name for, the 1985 film, Back to the Future?",
+      "options": [
+        "Spaceman From Pluto",
+        "Hill Valley Time Travelers",
+        "The Time Travelers",
+        "The Lucky Man"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Spaceman From Pluto.",
+      "region": "world"
+    },
+    {
+      "id": "movies-95",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In what movie does Eddie Murphy swap identities with Dan Aykroyd?",
+      "options": [
+        "Ghostbusters",
+        "Coming to America",
+        "The Blues Brothers",
+        "Trading Places"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Trading Places.",
+      "region": "world"
+    },
+    {
+      "id": "movies-96",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Which of these actors does NOT appear in the 1998 movie \"Saving Private Ryan\"?",
+      "options": [
+        "Tom Hanks",
+        "Ralph Fiennes",
+        "Vin Diesel",
+        "Matt Damon"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Ralph Fiennes.",
+      "region": "world"
+    },
+    {
+      "id": "movies-97",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the 1994 movie \"Speed\", what is the minimum speed the bus must go to prevent to bomb from exploding?",
+      "options": [
+        "60 mph",
+        "50 mph",
+        "40 mph",
+        "70 mph"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 50 mph.",
+      "region": "world"
+    },
+    {
+      "id": "movies-98",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In which movie does Robin Williams' character have to disguise themselves into a woman?",
+      "options": [
+        "Old Dogs",
+        "Mrs. Doubtfire",
+        "Jumanji",
+        "Awakenings"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Mrs. Doubtfire.",
+      "region": "world"
+    },
+    {
+      "id": "movies-99",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "In the 1984 movie \"The Terminator\", what model number is the Terminator portrayed by Arnold Schwarzenegger?",
+      "options": [
+        "I-950",
+        "T-888",
+        "T-1000",
+        "T-800"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: T-800.",
+      "region": "world"
+    },
+    {
+      "id": "movies-100",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "This trope refers to minor characters that are killed off to show how a monster works.",
+      "options": [
+        "Red Shirt",
+        "Minions",
+        "Expendables",
+        "Cannon Fodder"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Red Shirt.",
+      "region": "world"
+    },
+    {
+      "id": "movies-101",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "In \"Star Trek Nemesis\", why was Praetor Shinzon created?",
+      "options": [
+        "To replace Picard as a Romulan Agent",
+        "To destroy the Enterprise",
+        "To become Picard's friend",
+        "To steal the Enterprise"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: To replace Picard as a Romulan Agent.",
+      "region": "world"
+    },
+    {
+      "id": "movies-102",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "In which film does Humphrey Bogart say the famous line, \"Here's looking at you, kid\"?",
+      "options": [
+        "The Maltese Falcon",
+        "The Treasure of the Sierra Madre",
+        "Casablanca",
+        "Citizen Kane"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Casablanca.",
+      "region": "world"
+    },
+    {
+      "id": "movies-103",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Peter Jackson's film series \"The Lord of the Rings\" was shot entirely in which country?",
+      "options": [
+        "New Zealand",
+        "Scotland",
+        "Canada",
+        "Iceland"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: New Zealand.",
+      "region": "world"
+    },
+    {
+      "id": "movies-104",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What film did James Cameron's Avatar dethrone as the highest-grossing film ever?",
+      "options": [
+        "Star Wars",
+        "Titanic",
+        "Gone with the Wind",
+        "Jaws"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Titanic.",
+      "region": "world"
+    },
+    {
+      "id": "movies-105",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Who provided a majority of the songs and lyrics for \"Spirit: Stallion of the Cimarron\"?",
+      "options": [
+        "Smash Mouth",
+        "Oasis",
+        "Bryan Adams",
+        "Air Supply"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Bryan Adams.",
+      "region": "world"
+    },
+    {
+      "id": "movies-106",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Who voiced Metalbeard in \"The Lego Movie\"?",
+      "options": [
+        "Liam Neeson",
+        "Morgan Freeman",
+        "Nick Offerman",
+        "Will Arnet"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Nick Offerman.",
+      "region": "world"
+    },
+    {
+      "id": "movies-107",
+      "category": "Movies",
+      "difficulty": 1,
+      "question": "Who is the main antagonist of Christopher Nolan's 2012 film \"The Dark Knight Rises\"?",
+      "options": [
+        "The Joker",
+        "CIA",
+        "Bane",
+        "The Riddler"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Bane.",
+      "region": "world"
+    },
+    {
+      "id": "movies-108",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which sci-fi cult films plot concerns aliens attempting to prevent humans from creating a doomsday weapon?",
+      "options": [
+        "The Man from Planet X",
+        "It Came from Outer Space",
+        "The Day The Earth Stood Still",
+        "Plan 9 from Outer Space"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Plan 9 from Outer Space.",
+      "region": "world"
+    },
+    {
+      "id": "movies-109",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "What is the correct phrase for the Latin saying \"Romanes Eunt Domus\" in Monty Python's Life of Brian?",
+      "options": [
+        "Romans Go Home",
+        "Roxani Ite Domum",
+        "Tomate Ite Domum",
+        "Romani Ite Domum"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Romani Ite Domum.",
+      "region": "world"
+    },
+    {
+      "id": "movies-110",
+      "category": "Movies",
+      "difficulty": 2,
+      "question": "Which stand-up comedian voiced the talking parrot \"Iago\" in Disney's 1992 adaptation of Aladdin?",
+      "options": [
+        "Gilbert Gottfried",
+        "Robin Williams",
+        "Pauly Shore",
+        "Jonathan Freeman"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Gilbert Gottfried.",
+      "region": "world"
+    },
+    {
+      "id": "movies-111",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which 1927 release directed by Fritz Lang is considered one of the greatest silent science-fiction films ever made?",
+      "options": [
+        "Nosferatu",
+        "Metropolis",
+        "Sunrise",
+        "M"
+      ],
+      "answerIndex": 1,
+      "explanation": "Metropolis pioneered futuristic miniature architecture and visual effects.",
+      "region": "world"
+    },
+    {
+      "id": "movies-112",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Who directed the 1954 Japanese samurai epic 'Seven Samurai'?",
+      "options": [
+        "Yasujirō Ozu",
+        "Akira Kurosawa",
+        "Kenji Mizoguchi",
+        "Hayao Miyazaki"
+      ],
+      "answerIndex": 1,
+      "explanation": "Akira Kurosawa's Seven Samurai directly inspired The Magnificent Seven and dozens of ensemble action films.",
+      "region": "world"
+    },
+    {
+      "id": "movies-113",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which 2019 South Korean black comedy thriller directed by Bong Joon-ho became the first non-English language film to win Best Picture at the Oscars?",
+      "options": [
+        "Oldboy",
+        "Parasite",
+        "Minari",
+        "Memories of Murder"
+      ],
+      "answerIndex": 1,
+      "explanation": "Parasite swept four Oscars including Best Picture and Best Director.",
+      "region": "world"
+    },
+    {
+      "id": "movies-114",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Who composed the iconic shower-scene strings score for Alfred Hitchcock's 'Psycho' (1960)?",
+      "options": [
+        "Max Steiner",
+        "Bernard Herrmann",
+        "Ennio Morricone",
+        "John Williams"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bernard Herrmann used an all-string orchestra to score Psycho.",
+      "region": "world"
+    },
+    {
+      "id": "movies-115",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "What was the first animated feature film ever nominated for Best Picture at the Academy Awards (1991)?",
+      "options": [
+        "Snow White",
+        "Beauty and the Beast",
+        "The Lion King",
+        "Toy Story"
+      ],
+      "answerIndex": 1,
+      "explanation": "Disney's Beauty and the Beast earned a Best Picture nod when the category had only 5 nominees.",
+      "region": "world"
+    },
+    {
+      "id": "movies-116",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Who directed '2001: A Space Odyssey' (1968), co-written with Arthur C. Clarke?",
+      "options": [
+        "Ridley Scott",
+        "Stanley Kubrick",
+        "George Lucas",
+        "Steven Spielberg"
+      ],
+      "answerIndex": 1,
+      "explanation": "Stanley Kubrick revolutionized practical space visual effects in 1968.",
+      "region": "world"
+    },
+    {
+      "id": "movies-117",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "In Orson Welles' 'Citizen Kane' (1941), what is 'Rosebud'?",
+      "options": [
+        "His newspaper empire",
+        "His childhood wooden sled",
+        "His racehorse",
+        "His first mansion"
+      ],
+      "answerIndex": 1,
+      "explanation": "The final shot reveals Rosebud painted on young Charles Foster Kane's snow sled.",
+      "region": "world"
+    },
+    {
+      "id": "movies-118",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which Pixar film was the first feature-length film created entirely with computer animation (1995)?",
+      "options": [
+        "A Bug's Life",
+        "Toy Story",
+        "Monsters, Inc.",
+        "Shrek"
+      ],
+      "answerIndex": 1,
+      "explanation": "Directed by John Lasseter, Toy Story premiered in November 1995.",
+      "region": "world"
+    },
+    {
+      "id": "movies-119",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Who directed the 1955 Bengali masterpiece 'Pather Panchali' (Song of the Little Road)?",
+      "options": [
+        "Mrinal Sen",
+        "Satyajit Ray",
+        "Ritwik Ghatak",
+        "Tapan Sinha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pather Panchali launched Satyajit Ray's acclaimed Apu Trilogy.",
+      "region": "world"
+    },
+    {
+      "id": "movies-120",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Who starred as Anton Chigurh, wielding a captive-bolt pistol in the Coen Brothers' 'No Country for Old Men' (2007)?",
+      "options": [
+        "Josh Brolin",
+        "Javier Bardem",
+        "Tommy Lee Jones",
+        "Woody Harrelson"
+      ],
+      "answerIndex": 1,
+      "explanation": "Javier Bardem won the Academy Award for Best Supporting Actor.",
+      "region": "world"
+    },
+    {
+      "id": "movies-121",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which Italian composer created the legendary whistling theme for 'The Good, the Bad and the Ugly'?",
+      "options": [
+        "Nino Rota",
+        "Ennio Morricone",
+        "Hans Zimmer",
+        "Riz Ortolani"
+      ],
+      "answerIndex": 1,
+      "explanation": "Maestro Ennio Morricone defined Spaghetti Western cinema with Sergo Leone.",
+      "region": "world"
+    },
+    {
+      "id": "movies-122",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which 1994 Frank Darabont drama adapted from a Stephen King novella features Andy Dufresne escaping Shawshank Prison?",
+      "options": [
+        "The Green Mile",
+        "The Shawshank Redemption",
+        "Stand by Me",
+        "Misery"
+      ],
+      "answerIndex": 1,
+      "explanation": "Starring Tim Robbins and Morgan Freeman, it consistently tops all-time film ratings.",
+      "region": "world"
+    },
+    {
+      "id": "movies-123",
+      "category": "Movies",
+      "difficulty": 3,
+      "question": "Which cinematographer photographed 'Blade Runner 2049', '1917', and 'No Country for Old Men', winning two Oscars?",
+      "options": [
+        "Emmanuel Lubezki",
+        "Roger Deakins",
+        "Janusz Kamiński",
+        "Hoyte van Hoytema"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sir Roger Deakins finally won his first Oscar on his 14th nomination for Blade Runner 2049.",
+      "region": "world"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check, Minus, Plus, Search } from "lucide-react";
+import type { GameMeta, GameSettingField } from "@ctp/shared";
+
+interface SettingsPanelProps {
+  meta: GameMeta;
+  settings: Record<string, unknown>;
+  isHost: boolean;
+  onChange: (patch: Record<string, unknown>) => void;
+}
+
+export function SchemaSettingsPanel({
+  meta,
+  settings,
+  isHost,
+  onChange,
+}: SettingsPanelProps) {
+  if (!meta.implemented) {
+    return (
+      <div className="ctp-card text-sm text-[var(--muted)]">
+        Settings for <strong>{meta.name}</strong> are unavailable right now.
+      </div>
+    );
+  }
+
+  if (meta.settingsSchema.length === 0) {
+    return (
+      <div className="ctp-card text-sm text-[var(--muted)]">
+        No extra settings required for {meta.name}.
+      </div>
+    );
+  }
+
+  return (
+    <div className="ctp-card space-y-5">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-base font-semibold">Game Settings</h3>
+        {!isHost && (
+          <span className="text-xs text-[var(--muted)] border border-[var(--border)] rounded-lg px-2.5 py-1">
+            Host only
+          </span>
+        )}
+      </div>
+
+      <div className="space-y-4">
+        {meta.settingsSchema.map((field) => (
+          <SettingFieldRow
+            key={field.key}
+            field={field}
+            value={settings[field.key] ?? meta.defaultSettings[field.key]}
+            disabled={!isHost}
+            onChange={(val) => onChange({ [field.key]: val })}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SettingFieldRow({
+  field,
+  value,
+  disabled,
+  onChange,
+}: {
+  field: GameSettingField;
+  value: unknown;
+  disabled: boolean;
+  onChange: (val: unknown) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const numFallback = field.type === "number" ? field.min : 0;
+  const externalNum =
+    field.type === "number" && typeof value === "number" ? value : numFallback;
+  const [draftNum, setDraftNum] = useState<number>(externalNum);
+  const draggingRef = useRef(false);
+
+  useEffect(() => {
+    if (!draggingRef.current) {
+      setDraftNum(externalNum);
+    }
+  }, [externalNum]);
+
+  const filteredOptions = useMemo(() => {
+    if (field.type !== "multiselect") return [];
+    const q = query.trim().toLowerCase();
+    if (!q) return field.options;
+    return field.options.filter(
+      (opt) =>
+        opt.label.toLowerCase().includes(q) ||
+        (opt.group && opt.group.toLowerCase().includes(q))
+    );
+  }, [field, query]);
+
+  if (field.type === "boolean") {
+    const checked = Boolean(value);
+    return (
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <div className="text-sm font-medium">{field.label}</div>
+          {field.description && (
+            <div className="text-xs text-[var(--muted)]">{field.description}</div>
+          )}
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={checked}
+          disabled={disabled}
+          onClick={() => onChange(!checked)}
+          className={`min-h-[44px] px-4 rounded-xl border text-xs font-mono-tabular font-semibold transition-colors ${
+            checked
+              ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
+              : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
+          } disabled:opacity-50`}
+        >
+          {checked ? "ON" : "OFF"}
+        </button>
+      </div>
+    );
+  }
+
+  if (field.type === "number") {
+    const step = field.step ?? 1;
+    const displayVal = draggingRef.current ? draftNum : externalNum;
+    const commitVal = (next: number) => {
+      const clamped = Math.min(field.max, Math.max(field.min, next));
+      setDraftNum(clamped);
+      onChange(clamped);
+    };
+
+    return (
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <span className="font-medium">{field.label}</span>
+          <div className="flex items-center gap-1.5">
+            {!disabled && (
+              <button
+                type="button"
+                aria-label={`Decrease ${field.label}`}
+                disabled={displayVal <= field.min}
+                onClick={() => commitVal(displayVal - step)}
+                className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+            )}
+            <span className="font-mono-tabular font-semibold min-w-[54px] text-center">
+              {displayVal}
+              {field.unit ? ` ${field.unit}` : ""}
+            </span>
+            {!disabled && (
+              <button
+                type="button"
+                aria-label={`Increase ${field.label}`}
+                disabled={displayVal >= field.max}
+                onClick={() => commitVal(displayVal + step)}
+                className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+        <input
+          type="range"
+          min={field.min}
+          max={field.max}
+          step={step}
+          value={displayVal}
+          disabled={disabled}
+          onPointerDown={() => {
+            draggingRef.current = true;
+          }}
+          onPointerUp={() => {
+            if (draggingRef.current) {
+              draggingRef.current = false;
+              commitVal(draftNum);
+            }
+          }}
+          onPointerCancel={() => {
+            draggingRef.current = false;
+            setDraftNum(externalNum);
+          }}
+          onBlur={() => {
+            if (draggingRef.current) {
+              draggingRef.current = false;
+              commitVal(draftNum);
+            }
+          }}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setDraftNum(next);
+            if (!draggingRef.current) {
+              onChange(next);
+            }
+          }}
+          className="w-full accent-[var(--text)] cursor-pointer disabled:cursor-not-allowed"
+        />
+        {field.description && (
+          <p className="text-xs text-[var(--muted)]">{field.description}</p>
+        )}
+      </div>
+    );
+  }
+
+  if (field.type === "select") {
+    const strVal = String(value ?? "");
+    return (
+      <div className="space-y-2">
+        <label className="block text-sm font-medium">{field.label}</label>
+        <div className="flex flex-wrap gap-2">
+          {field.options.map((opt) => {
+            const active = strVal === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                disabled={disabled}
+                onClick={() => onChange(opt.value)}
+                className={`min-h-[44px] px-3.5 rounded-xl border text-xs font-medium transition-colors ${
+                  active
+                    ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
+                    : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)]"
+                } disabled:opacity-60`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  // multiselect
+  const selected = Array.isArray(value) ? (value as string[]) : [];
+  const selectedSet = new Set(selected);
+
+  const toggleItem = (val: string) => {
+    if (disabled) return;
+    if (selectedSet.has(val)) {
+      onChange(selected.filter((x) => x !== val));
+    } else {
+      onChange([...selected, val]);
+    }
+  };
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-medium">
+          {field.label} ({selected.length}/{field.options.length})
+        </span>
+        {!disabled && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onChange(field.options.map((o) => o.value))}
+              className="ctp-btn-secondary min-h-[36px] px-3 py-1 text-xs"
+            >
+              Select All
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange([])}
+              className="ctp-btn-secondary min-h-[36px] px-3 py-1 text-xs"
+            >
+              Unselect All
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const shuffled = [...field.options].sort(() => Math.random() - 0.5);
+                onChange(shuffled.slice(0, 5).map((o) => o.value));
+              }}
+              className="ctp-btn-secondary min-h-[36px] px-3 py-1 text-xs"
+            >
+              Random 5
+            </button>
+          </div>
+        )}
+      </div>
+      {field.minSelected && selected.length < field.minSelected && (
+        <p className="text-xs font-medium text-rose-500">
+          Select at least {field.minSelected} option to start.
+        </p>
+      )}
+
+      {field.searchable && (
+        <div className="relative">
+          <Search className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter categories..."
+            className="ctp-input w-full pl-10 pr-4 text-sm"
+          />
+        </div>
+      )}
+
+      <div className="max-h-40 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
+        {filteredOptions.map((opt) => {
+          const active = selectedSet.has(opt.value);
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              disabled={disabled}
+              onClick={() => toggleItem(opt.value)}
+              className={`min-h-[40px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border text-xs text-left transition-colors ${
+                active
+                  ? "border-[var(--text)] bg-[var(--bg)] font-semibold"
+                  : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
+              } disabled:opacity-60`}
+            >
+              <span className="truncate">{opt.label}</span>
+              {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

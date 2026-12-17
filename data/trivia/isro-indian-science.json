@@ -1,0 +1,1506 @@
+{
+  "category": "ISRO & Indian Science",
+  "region": "india",
+  "questions": [
+    {
+      "id": "isro-indian-science-1",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What does the acronym ISRO stand for?",
+      "options": [
+        "Indian Space Research Organization",
+        "Indian Satellite & Rocket Office",
+        "International Space Research Order",
+        "Indian Solar Research Operation"
+      ],
+      "answerIndex": 0,
+      "explanation": "ISRO was established on 15 August 1969, succeeding INCOSPAR.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-2",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "In which city are ISRO's headquarters located?",
+      "options": [
+        "Hyderabad",
+        "Thiruvananthapuram",
+        "Bengaluru",
+        "Ahmedabad"
+      ],
+      "answerIndex": 2,
+      "explanation": "Antariksh Bhavan in Bengaluru houses ISRO's headquarters.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-3",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Who is hailed as the 'Father of the Indian Space Program'?",
+      "options": [
+        "Homi J. Bhabha",
+        "Vikram Sarabhai",
+        "A. P. J. Abdul Kalam",
+        "Satish Dhawan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Vikram Sarabhai founded INCOSPAR in 1962 and steered India's early rocket program.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-4",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What was the name of India's very first satellite, launched in 1975?",
+      "options": [
+        "Bhaskara-I",
+        "Aryabhata",
+        "Rohini",
+        "INSAT-1A"
+      ],
+      "answerIndex": 1,
+      "explanation": "Named after the 5th-century mathematician, Aryabhata launched aboard a Soviet Kosmos-3M rocket on 19 April 1975.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-5",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian missile scientist and former President is fondly called the 'Missile Man of India'?",
+      "options": [
+        "C. V. Raman",
+        "Dr. A. P. J. Abdul Kalam",
+        "K. Sivan",
+        "Raja Ramanna"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Abdul Kalam led SLV-3 and India's Integrated Guided Missile Development Programme.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-6",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is the name of India's primary rocket launchport on the coast of Andhra Pradesh?",
+      "options": [
+        "Thumba",
+        "Satish Dhawan Space Centre (Sriharikota)",
+        "Balasore",
+        "Mahendragiri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sriharikota's east-coast barrier island launches PSLV, GSLV, and LVM3 rockets eastward.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-7",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "In which year did India launch Chandrayaan-1, its first mission to the Moon?",
+      "options": [
+        "2004",
+        "2008",
+        "2013",
+        "2019"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chandrayaan-1 lifted off on 22 October 2008 and helped confirm water molecules on the Moon.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-8",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What milestone did Chandrayaan-3 achieve in August 2023?",
+      "options": [
+        "First human in space",
+        "First spacecraft to soft-land near the lunar South Pole",
+        "First Mars orbiter",
+        "First Jupiter flyby"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vikram lander touched down near the lunar South Pole region at Shiv Shakti Point on 23 August 2023.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-9",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What were the names of the lander and rover aboard Chandrayaan-2 and Chandrayaan-3?",
+      "options": [
+        "Agni & Prithvi",
+        "Vikram (lander) & Pragyan (rover)",
+        "Surya & Aditya",
+        "Rohini & Kalpana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Named after Vikram Sarabhai and 'Pragyan' (wisdom).",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-10",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What was the popular name of India's historic Mars Orbiter Mission (MOM), launched in 2013?",
+      "options": [
+        "Aditya-L1",
+        "Mangalyaan",
+        "Gaganyaan",
+        "Shukrayaan"
+      ],
+      "answerIndex": 1,
+      "explanation": "India became the first Asian nation to reach Mars orbit—and the first nation worldwide to succeed on its maiden attempt.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-11",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian physicist won the 1930 Nobel Prize in Physics for discovering light scattering?",
+      "options": [
+        "Satyendra Nath Bose",
+        "Sir C. V. Raman",
+        "Meghnad Saha",
+        "Subrahmanyan Chandrasekhar"
+      ],
+      "answerIndex": 1,
+      "explanation": "National Science Day (28 February) marks C. V. Raman's 1928 discovery of the Raman Effect.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-12",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "On which date is National Science Day celebrated in India every year?",
+      "options": [
+        "15 August",
+        "28 February",
+        "11 May",
+        "23 August"
+      ],
+      "answerIndex": 1,
+      "explanation": "28 February commemorates C. V. Raman's announcement of the Raman Effect in 1928.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-13",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Who was the first Indian citizen to travel into space (in 1984 aboard Soyuz T-11)?",
+      "options": [
+        "Kalpana Chawla",
+        "Rakesh Sharma",
+        "Sunita Williams",
+        "Ravish Malhotra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wing Commander Rakesh Sharma famously replied 'Saare Jahaan Se Achha' when asked how India looked from space.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-14",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is India's workhorse four-stage rocket known for launching over 50 consecutive missions and 104 satellites in one flight?",
+      "options": [
+        "ASLV",
+        "PSLV (Polar Satellite Launch Vehicle)",
+        "GSLV Mk III",
+        "SSLV"
+      ],
+      "answerIndex": 1,
+      "explanation": "PSLV earned the nickname 'Workhorse of ISRO' after decades of high reliability.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-15",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which heavy-lift three-stage ISRO rocket launched Chandrayaan-2 and Chandrayaan-3?",
+      "options": [
+        "SLV-3",
+        "LVM3 (GSLV Mk III)",
+        "PSLV-XL",
+        "SSLV"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nicknamed 'Bahubali', LVM3 uses two S200 solid boosters, a liquid core, and a cryogenic upper stage.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-16",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is India's first solar observatory spacecraft launched to the Sun-Earth L1 Lagrange point in 2023?",
+      "options": [
+        "Surya-1",
+        "Aditya-L1",
+        "Prabhu-L1",
+        "Kiran-1"
+      ],
+      "answerIndex": 1,
+      "explanation": "Aditya-L1 monitors solar coronal mass ejections and solar flares continuously without eclipses.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-17",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is the name of ISRO's human spaceflight program aiming to send Indian astronauts ('Vyomnauts'/'Gaganyatris') into low Earth orbit?",
+      "options": [
+        "Chandrayaan",
+        "Gaganyaan",
+        "Mangalyaan",
+        "NavIC"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gaganyaan uses a human-rated LVM3 to carry crew safely and recover them at sea.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-18",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is the name of India's regional satellite navigation system (like GPS)?",
+      "options": [
+        "BHUVAN",
+        "NavIC (IRNSS)",
+        "INSAT",
+        "EDUSAT"
+      ],
+      "answerIndex": 1,
+      "explanation": "NavIC (Navigation with Indian Constellation) uses a 7-satellite constellation covering India and 1,500 km around it.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-19",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian physicist is remembered as the 'Father of India's Nuclear Programme'?",
+      "options": [
+        "Vikram Sarabhai",
+        "Homi Jehangir Bhabha",
+        "Shanti Swarup Bhatnagar",
+        "Raja Ramanna"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Homi J. Bhabha founded TIFR and the Atomic Energy Establishment at Trombay (later BARC).",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-20",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which ancient Indian mathematician-astronomer introduced explicit rules for zero and negative numbers in 'Brahmasphutasiddhanta'?",
+      "options": [
+        "Aryabhata",
+        "Brahmagupta",
+        "Bhaskara II",
+        "Madhava"
+      ],
+      "answerIndex": 1,
+      "explanation": "In 628 CE, Brahmagupta gave systematic arithmetic rules for zero (sunya) and negative values.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-21",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which self-taught mathematical genius from Tamil Nadu stunned G. H. Hardy at Cambridge with number theory identities?",
+      "options": [
+        "Harish-Chandra",
+        "Srinivasa Ramanujan",
+        "P. C. Mahalanobis",
+        "C. R. Rao"
+      ],
+      "answerIndex": 1,
+      "explanation": "National Mathematics Day (22 December) honors Ramanujan's birthday.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-22",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is India's official National Space Day (celebrated starting after Chandrayaan-3's historic lunar touchdown)?",
+      "options": [
+        "15 August",
+        "23 August",
+        "22 October",
+        "5 November"
+      ],
+      "answerIndex": 1,
+      "explanation": "23 August marks Pragyan and Vikram touching down safely near the lunar south pole in 2023.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-23",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "In which village in Kerala was India's first sounding rocket launched in November 1963?",
+      "options": [
+        "Mahendragiri",
+        "Thumba (TERLS)",
+        "Kochi",
+        "Kovalam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Scientists assembled a Nike-Apache rocket inside St. Mary Magdalene Church and hauled parts by bicycle in Thumba!",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-24",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian-born astrophysicist won the 1983 Nobel Prize in Physics for stellar evolution and the mass limit of white dwarfs?",
+      "options": [
+        "C. V. Raman",
+        "Subrahmanyan Chandrasekhar",
+        "Venki Ramakrishnan",
+        "Amartya Sen"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Chandrasekhar Limit (~1.44 solar masses) defines when white dwarfs collapse into neutron stars/supernovae.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-25",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian botanist-physicist proved plants respond to stimuli using the ultra-sensitive 'Crescograph'?",
+      "options": [
+        "Birbal Sahni",
+        "Jagadish Chandra Bose",
+        "Salim Ali",
+        "Prafulla Chandra Ray"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sir J. C. Bose also pioneered millimeter-wave radio optics in Calcutta in the 1890s.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-26",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Who was the first woman born in India to fly to space (aboard NASA's STS-87 in 1997)?",
+      "options": [
+        "Sunita Williams",
+        "Kalpana Chawla",
+        "Tessy Thomas",
+        "Ritu Karidhal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Born in Karnal, Haryana, Kalpana Chawla completed two Space Shuttle missions.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-27",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What was the name of the robotic/half-humanoid prototype designed by ISRO to fly on uncrewed Gaganyaan test missions?",
+      "options": [
+        "Pragyan",
+        "Vyommitra",
+        "Mitra",
+        "Shakti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vyommitra ('space friend') tests cabin environmental sensors and switchboard telemetry.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-28",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian scientist is honored with India's premier annual science prize, the Shanti Swarup Bhatnagar Prize?",
+      "options": [
+        "Homi Bhabha",
+        "Dr. Shanti Swarup Bhatnagar",
+        "Meghnad Saha",
+        "S. N. Bose"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Bhatnagar was the founding Director-General of CSIR.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-29",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "In which year was ISRO formally founded under the Department of Atomic Energy (with Vikram Sarabhai)?",
+      "options": [
+        "1962",
+        "1969",
+        "1972",
+        "1975"
+      ],
+      "answerIndex": 1,
+      "explanation": "ISRO took shape on 15 August 1969 replacing INCOSPAR.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-30",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian missile test range is situated on Dr. APJ Abdul Kalam Island off the coast of Odisha?",
+      "options": [
+        "Sriharikota",
+        "Wheeler Island / Chandipur ITR",
+        "Thumba",
+        "Pokhran"
+      ],
+      "answerIndex": 1,
+      "explanation": "Former Wheeler Island in Bhadrak, Odisha launches Agni and Prithvi tests.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-31",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which famous physicist's name forms the 'Boson' in elementary particle physics (Higgs boson, Bose-Einstein condensate)?",
+      "options": [
+        "Jagadish Chandra Bose",
+        "Satyendra Nath Bose",
+        "Subhash Bose",
+        "Debendra Mohan Bose"
+      ],
+      "answerIndex": 1,
+      "explanation": "S. N. Bose wrote his landmark 1924 photon-statistics paper sent to Albert Einstein.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-32",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian-origin biologist won the 2009 Nobel Prize in Chemistry for mapping the atomic structure of the ribosome?",
+      "options": [
+        "Har Gobind Khorana",
+        "Venkatraman Ramakrishnan",
+        "Abhijit Banerjee",
+        "Kailash Satyarthi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Venki Ramakrishnan was born in Chidambaram, Tamil Nadu.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-33",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian-American biochemist shared the 1968 Nobel Prize in Physiology or Medicine for cracking the genetic code?",
+      "options": [
+        "Venki Ramakrishnan",
+        "Har Gobind Khorana",
+        "G. N. Ramachandran",
+        "Yellapragada Subbarow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Born in Raipur (Punjab), Har Gobind Khorana synthesized the first artificial gene.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-34",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "What is India's homegrown high-resolution 3D satellite mapping web portal developed by ISRO?",
+      "options": [
+        "Garuda",
+        "Bhuvan",
+        "NavIC",
+        "Sagar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Launched in 2009, Bhuvan provides multi-resolution imagery of Indian terrain.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-35",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which ancient Indian physician compiled the 'Sushruta Samhita', detailing early surgical tools and reconstructive rhinoplasty?",
+      "options": [
+        "Charaka",
+        "Sushruta",
+        "Nagarjuna",
+        "Vagbhata"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sushruta is widely revered as the 'Father of Indian Surgery'.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-36",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian aerospace scientist led India's Agni-IV and Agni-V missile teams, earning the nickname 'Missile Woman of India'?",
+      "options": [
+        "Ritu Karidhal",
+        "Dr. Tessy Thomas",
+        "Nandini Harinath",
+        "Muthayya Vanitha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Tessy Thomas served as Project Director for Agni-IV and Director General of Aeronautical Systems at DRDO.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-37",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which scientist was dubbed the 'Birdman of India' for his monumental surveys of Indian ornithology?",
+      "options": [
+        "M. S. Swaminathan",
+        "Dr. Salim Ali",
+        "Madhav Gadgil",
+        "E. K. Janaki Ammal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Salim Ali's field guides transformed wildlife conservation in India.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-38",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Who is celebrated as the 'Father of the Green Revolution in India' for introducing high-yielding wheat varieties?",
+      "options": [
+        "Verghese Kurien",
+        "M. S. Swaminathan",
+        "Norman Borlaug",
+        "C. Subramaniam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Agricultural scientist Dr. M. S. Swaminathan averted mass famine in the late 1960s.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-39",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Who was the visionary engineer behind 'Operation Flood', known as the 'Father of the White Revolution' in India?",
+      "options": [
+        "M. S. Swaminathan",
+        "Dr. Verghese Kurien",
+        "Sam Pitroda",
+        "J. R. D. Tata"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Verghese Kurien transformed Anand Dairy / Amul into the world's largest dairy cooperative network.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-40",
+      "category": "ISRO & Indian Science",
+      "difficulty": 1,
+      "question": "Which Indian rocket mission successfully placed a record 104 satellites into orbit in a single launch in February 2017?",
+      "options": [
+        "PSLV-C25",
+        "PSLV-C37",
+        "GSLV-F09",
+        "LVM3-M4"
+      ],
+      "answerIndex": 1,
+      "explanation": "PSLV-C37 deployed Cartosat-2D alongside 103 nanosatellites.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-41",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which ISRO Chairman guided Chandrayaan-1 and the growth of indigenous cryogenic stages during 2003–2009?",
+      "options": [
+        "U. R. Rao",
+        "G. Madhavan Nair",
+        "K. Radhakrishnan",
+        "K. Sivan"
+      ],
+      "answerIndex": 1,
+      "explanation": "G. Madhavan Nair oversaw Chandrayaan-1 and ISRO's early lunar milestones.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-42",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Who was ISRO's Chairman when Mangalyaan (MOM) launched in 2013 and entered Mars orbit in 2014?",
+      "options": [
+        "G. Madhavan Nair",
+        "Dr. K. Radhakrishnan",
+        "A. S. Kiran Kumar",
+        "S. Somanath"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. K. Radhakrishnan led ISRO through MOM's maiden success.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-43",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which indigenous cryogenic upper-stage engine successfully propelled GSLV-D5 in January 2014?",
+      "options": [
+        "Vikas Engine",
+        "CE-7.5",
+        "CE-20",
+        "Kaveri Engine"
+      ],
+      "answerIndex": 1,
+      "explanation": "India became the sixth space agency to master cryogenic liquid hydrogen/oxygen propulsion with CE-7.5.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-44",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What is the name of India's workhorse liquid hypergolic rocket engine built at Mahendragiri (named after Vikram Sarabhai)?",
+      "options": [
+        "Cryo-1",
+        "Vikas Engine",
+        "Agni Core",
+        "Brahma Booster"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Vikas liquid engine powers the second stage of PSLV and the core/boosters of GSLV & LVM3.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-45",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which ISRO center in Thiruvananthapuram is the lead agency for designing launch vehicles like PSLV and LVM3?",
+      "options": [
+        "URSC Bengaluru",
+        "VSSC (Vikram Sarabhai Space Centre)",
+        "SAC Ahmedabad",
+        "NRSC Hyderabad"
+      ],
+      "answerIndex": 1,
+      "explanation": "VSSC at Thumba develops rockets, propellants, and avionics.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-46",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which ISRO center in Bengaluru designs and builds satellites (formerly ISAC)?",
+      "options": [
+        "VSSC",
+        "URSC (U. R. Rao Satellite Centre)",
+        "SHAR",
+        "IIST"
+      ],
+      "answerIndex": 1,
+      "explanation": "Renamed in honor of former ISRO Chairman U. R. Rao.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-47",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What was India's first indigenous satellite launch vehicle (which put Rohini RS-1 into orbit in July 1980)?",
+      "options": [
+        "ASLV",
+        "SLV-3",
+        "PSLV-D1",
+        "GSLV-D1"
+      ],
+      "answerIndex": 1,
+      "explanation": "Led by Project Director Dr. A. P. J. Abdul Kalam, SLV-3 made India space-launch capable.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-48",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Where did India conduct both its 1974 'Smiling Buddha' and 1998 'Operation Shakti' nuclear tests?",
+      "options": [
+        "Sriharikota",
+        "Pokhran, Rajasthan",
+        "Kalpakkam",
+        "Trombay"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pokhran Test Range lies in the Thar Desert of Jaisalmer district.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-49",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which 1991 supercomputer was built in Pune by C-DAC led by Dr. Vijay Bhatkar after the US denied a Cray export?",
+      "options": [
+        "EKA",
+        "PARAM 8000",
+        "Pratyush",
+        "AIRAWAT"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Vijay Bhatkar's team unveiled PARAM 8000 in 1991.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-50",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian statistician founded the Indian Statistical Institute (ISI) and formulated the 'Mahalanobis distance'?",
+      "options": [
+        "C. R. Rao",
+        "P. C. Mahalanobis",
+        "S. S. Shrikhande",
+        "Kaprekar"
+      ],
+      "answerIndex": 1,
+      "explanation": "National Statistics Day (29 June) honors Prasanta Chandra Mahalanobis.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-51",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian astrophysicist derived the thermal ionization equation crucial to interpreting star spectra?",
+      "options": [
+        "C. V. Raman",
+        "Meghnad Saha",
+        "S. Chandrasekhar",
+        "Jayant Narlikar"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Saha Ionization Equation connects stellar temperature and pressure to spectral line strengths.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-52",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian molecular biophysicist deduced the triple-helical structure of collagen in Madras in 1954?",
+      "options": [
+        "Har Gobind Khorana",
+        "G. N. Ramachandran",
+        "C. N. R. Rao",
+        "K. S. Krishnan"
+      ],
+      "answerIndex": 1,
+      "explanation": "G. N. Ramachandran also created the famous Ramachandran plot describing protein backbone angles.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-53",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which scientist and first Indian chemistry pioneer founded Bengal Chemicals & Pharmaceuticals in 1901?",
+      "options": [
+        "J. C. Bose",
+        "Acharya Prafulla Chandra Ray",
+        "S. S. Bhatnagar",
+        "C. N. R. Rao"
+      ],
+      "answerIndex": 1,
+      "explanation": "Prafulla Chandra Ray authored 'A History of Hindu Chemistry' and pioneered Indian chemical industry.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-54",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which spacecraft launched in September 2015 became India's first dedicated multi-wavelength space astronomy observatory?",
+      "options": [
+        "Cartosat-2",
+        "AstroSat",
+        "XPoSat",
+        "RISAT-1"
+      ],
+      "answerIndex": 1,
+      "explanation": "AstroSat observes X-rays, UV, and visible wavelengths simultaneously.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-55",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian mission launched in January 2024 uses X-ray polarimetry to study black holes and neutron stars?",
+      "options": [
+        "AstroSat-2",
+        "XPoSat",
+        "Shukrayaan",
+        "Aditya-L1"
+      ],
+      "answerIndex": 1,
+      "explanation": "XPoSat (X-ray Polarimeter Satellite) made India only the second country after NASA's IXPE to fly X-ray polarimetry.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-56",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which small Indian rocket developed by ISRO specializes in quick-turnaround launch-on-demand flights for under-500 kg satellites?",
+      "options": [
+        "SLV-4",
+        "SSLV (Small Satellite Launch Vehicle)",
+        "PSLV-CA",
+        "RLV-TD"
+      ],
+      "answerIndex": 1,
+      "explanation": "SSLV uses three solid stages plus a liquid Velocity Trimming Module (VTM).",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-57",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian paleobotanist founded the Institute of Palaeosciences in Lucknow?",
+      "options": [
+        "Salim Ali",
+        "Birbal Sahni",
+        "Panchanan Maheshwari",
+        "B. P. Pal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Birbal Sahni studied fossil plants of the Indian Gondwana and Deccan Intertrappean beds.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-58",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which landmark Kerala/Kerala-school mathematician founded infinite series expansions for sine, cosine, and arctangent two centuries before Newton/Leibniz?",
+      "options": [
+        "Aryabhata",
+        "Madhava of Sangamagrama",
+        "Nilakantha Somayaji",
+        "Bhaskara I"
+      ],
+      "answerIndex": 1,
+      "explanation": "Madhava (c. 1340–1425) established the Kerala School of Astronomy and Mathematics.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-59",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What is India's first indigenously built aircraft carrier commissioned in 2022 (named after the historic 1961 carrier)?",
+      "options": [
+        "INS Vikramaditya",
+        "INS Vikrant",
+        "INS Viraat",
+        "INS Vishal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Designed by the Warship Design Bureau and built at Cochin Shipyard.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-60",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What is the official name of India's national research stations established in Antarctica (first two permanently built)?",
+      "options": [
+        "Himadri & IndARC",
+        "Dakshin Gangotri, Maitri & Bharati",
+        "Vikram & Pragyan",
+        "Sagar & Vasudha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dakshin Gangotri (1983), Maitri (1989), and Bharati (2012) represent India in Antarctica; Himadri is in the Arctic.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-61",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian physicist partnered with C. V. Raman at IACS Kolkata as co-discoverer in the 1928 Raman scattering experiments?",
+      "options": [
+        "Meghnad Saha",
+        "Sir K. S. Krishnan",
+        "S. Bhagavantam",
+        "Homi Bhabha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kariamanickam Srinivasa Krishnan later became the first Director of the National Physical Laboratory.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-62",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What was the name of the tiny Indian Moon Impact Probe (MIP) intentionally crashed near the lunar South Pole in 2008 bearing the Tricolor?",
+      "options": [
+        "Vikram",
+        "Moon Impact Probe (Jawahar Point)",
+        "Pragyan",
+        "Surya"
+      ],
+      "answerIndex": 1,
+      "explanation": "MIP struck near Shackleton crater on 14 November 2008, confirming water signatures in lunar exosphere.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-63",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which mathematician discovered the famous '6174' Kaprekar constant using four-digit numbers?",
+      "options": [
+        "Srinivasa Ramanujan",
+        "D. R. Kaprekar",
+        "Harish-Chandra",
+        "P. C. Mahalanobis"
+      ],
+      "answerIndex": 1,
+      "explanation": "Subtracting ascending from descending digits of any 4-digit number (not all identical) converges on 6174!",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-64",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Who was the female Project Director of Chandrayaan-2 (first woman to lead an interplanetary mission project at ISRO)?",
+      "options": [
+        "Tessy Thomas",
+        "Muthayya Vanitha",
+        "Nandini Harinath",
+        "Valarmathi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Electronics systems engineer M. Vanitha served as Project Director of Chandrayaan-2 alongside Mission Director Ritu Karidhal.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-65",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which ISRO center in Ahmedabad is primarily responsible for designing communication & meteorological payloads and cameras?",
+      "options": [
+        "VSSC",
+        "SAC (Space Applications Centre)",
+        "LPSC",
+        "ISRO Telemetry"
+      ],
+      "answerIndex": 1,
+      "explanation": "Space Applications Centre (SAC) at Ahmedabad develops optical sensors, transponders, and radar instruments.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-66",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian astronomer-physicist co-proposed the Hoyle–Narlikar theory of conformal gravity?",
+      "options": [
+        "S. Chandrasekhar",
+        "Dr. Jayant Narlikar",
+        "Govind Swarup",
+        "Vainu Bappu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Jayant Narlikar also founded IUCAA (Inter-University Centre for Astronomy and Astrophysics) in Pune.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-67",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Who built India's Giant Metrewave Radio Telescope (GMRT) near Pune and pioneered radio astronomy in India?",
+      "options": [
+        "Vainu Bappu",
+        "Govind Swarup",
+        "Jayant Narlikar",
+        "U. R. Rao"
+      ],
+      "answerIndex": 1,
+      "explanation": "Govind Swarup engineered Ooty Radio Telescope and GMRT, one of the world's largest low-frequency arrays.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-68",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which optical astronomy phenomenon/correlation discovered in 1957 by an Indian astronomer links calcium spectral lines to stellar luminosity?",
+      "options": [
+        "Raman Effect",
+        "Wilson–Bappu Effect",
+        "Saha Equation",
+        "Chandrasekhar Limit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Manali Kallat Vainu Bappu co-discovered the Wilson–Bappu effect and established Kavalur Observatory.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-69",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which high-thrust indigenous cryogenic engine powers the C25 upper stage of LVM3 (carrying Chandrayaan-3)?",
+      "options": [
+        "Vikas",
+        "CE-20",
+        "CE-7.5",
+        "SCE-200"
+      ],
+      "answerIndex": 1,
+      "explanation": "The gas-generator cycle CE-20 delivers 200 kN thrust cleanly.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-70",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What is India's Reusable Launch Vehicle technology demonstrator wing-body spacecraft successfully tested in autonomous landing experiments (LEX)?",
+      "options": [
+        "Gaganyaan",
+        "RLV-TD / Pushpak",
+        "Crew Escape System",
+        "AVATAR"
+      ],
+      "answerIndex": 1,
+      "explanation": "ISRO nicknamed its winged RLV landing testbed 'Pushpak'.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-71",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian botanist is remembered as 'The Woman Who Sweetened India's Sugarcane' and pioneered cytogenetics at Kew & Botanical Survey of India?",
+      "options": [
+        "Asima Chatterjee",
+        "Dr. E. K. Janaki Ammal",
+        "Kamala Sohonie",
+        "Bibha Chowdhuri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Janaki Ammal engineered high-sucrose sugarcane hybrids and later headed the Central Botanical Laboratory.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-72",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian organic chemist became the first woman awarded a Doctorate of Science by an Indian university (1944) and studied Vinca alkaloids & anti-malarial drugs?",
+      "options": [
+        "Janaki Ammal",
+        "Asima Chatterjee",
+        "Rajeshwari Chatterjee",
+        "Darshan Ranganathan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Asima Chatterjee served as General President of the Indian Science Congress.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-73",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian biochemist discovered how folic acid / methotrexate and ATP play vital roles in cancer chemotherapy and muscle energetics?",
+      "options": [
+        "Har Gobind Khorana",
+        "Dr. Yellapragada Subbarow",
+        "U. N. Brahmachari",
+        "G. N. Ramachandran"
+      ],
+      "answerIndex": 1,
+      "explanation": "Born in Andhra Pradesh, Subbarow discovered aminopterin, methotrexate, and the Fiske-Subbarow phosphate method.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-74",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which Indian physician-scientist discovered Urea Stibamine in 1922, saving hundreds of thousands from Kala-azar (visceral leishmaniasis)?",
+      "options": [
+        "P. C. Ray",
+        "Upendranath Brahmachari",
+        "R. N. Chopra",
+        "C. G. Pandit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. U. N. Brahmachari developed the antimony compound that curbed fatal Kala-azar epidemics.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-75",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Where is ISRO's Liquid Propulsion Systems Centre (LPSC) static engine test complex located in southern Tamil Nadu?",
+      "options": [
+        "Kalpakkam",
+        "Mahendragiri",
+        "Kanyakumari",
+        "Tuticorin"
+      ],
+      "answerIndex": 1,
+      "explanation": "IPRC (ISRO Propulsion Complex) at Mahendragiri tests Vikas and cryogenic engines.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-76",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which fast-breeder/heavy-water or Fast Test Reactor in India operates near Chennai at IGCAR?",
+      "options": [
+        "Tarapur",
+        "Kalpakkam (FBTR)",
+        "Kudankulam",
+        "Narora"
+      ],
+      "answerIndex": 1,
+      "explanation": "Indira Gandhi Centre for Atomic Research at Kalpakkam operates India's Fast Breeder Test Reactor.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-77",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "In which year did Chandrayaan-1 discover evidence of water/hydroxyl molecules on the Moon alongside NASA's M3 payload?",
+      "options": [
+        "2007",
+        "2009",
+        "2011",
+        "2014"
+      ],
+      "answerIndex": 1,
+      "explanation": "Findings from Chandrayaan-1's Moon Mineralogy Mapper were published in Science in September 2009.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-78",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What is the name of the autonomous Indian astronomical telescope network operated at Hanle, Ladakh (4,500 m)?",
+      "options": [
+        "Mount Abu IR",
+        "Indian Astronomical Observatory (HCT)",
+        "Devasthal 3.6m",
+        "Ooty Array"
+      ],
+      "answerIndex": 1,
+      "explanation": "Operated by IIA Bengaluru, the 2m Himalayan Chandra Telescope sits at Mt. Saraswati in Hanle.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-79",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "What does the 'TIFR' research institute founded by Homi Bhabha in 1945 stand for?",
+      "options": [
+        "Technological Institute of Federal Research",
+        "Tata Institute of Fundamental Research",
+        "Trombay Institute for Fusion Physics",
+        "Telecom Institute for Radio Frequency"
+      ],
+      "answerIndex": 1,
+      "explanation": "Backed by the Sir Dorabji Tata Trust, TIFR became India's cradle of physics and mathematics research.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-80",
+      "category": "ISRO & Indian Science",
+      "difficulty": 2,
+      "question": "Which mathematician-turned-physicist contributed to the 'Chandra-Bose' line? No—which Bengali woman cosmic-ray physicist discovered mesons using photographic emulsions in the 1940s alongside D. M. Bose?",
+      "options": [
+        "Kamala Sohonie",
+        "Bibha Chowdhuri",
+        "Anna Mani",
+        "Asima Chatterjee"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bibha Chowdhuri discovered pi-mesons in Darjeeling cosmic-ray plates before Cecil Powell's Nobel work.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-81",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which Indian woman meteorologist built India's indigenous radiosondes, solar radiation instruments, and ozone networks at IMD?",
+      "options": [
+        "Bibha Chowdhuri",
+        "Anna Mani",
+        "Rajeshwari Chatterjee",
+        "Irawati Karve"
+      ],
+      "answerIndex": 1,
+      "explanation": "Trained under C. V. Raman, Anna Mani went on to serve as Deputy Director General of IMD.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-82",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "What was India's very first indigenous civilian experimental communication satellite (launched aboard an Ariane rocket in June 1981)?",
+      "options": [
+        "Aryabhata",
+        "APPLE (Ariane Passenger Payload Experiment)",
+        "Rohini RS-1",
+        "INSAT-1B"
+      ],
+      "answerIndex": 1,
+      "explanation": "Infamously transported to its magnetic test chamber on a bullock cart to avoid metal interference!",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-83",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "How did ISRO engineers prevent stray metallic magnetic interference while calibrating the APPLE satellite in 1981?",
+      "options": [
+        "Used wooden helicopters",
+        "Mounted APPLE on a wooden bullock cart!",
+        "Suspended it from hot air balloons",
+        "Used fiberglass hovercrafts"
+      ],
+      "answerIndex": 1,
+      "explanation": "A wooden bullock cart gave an iconic zero-metal-signature ride across Sriharikota/Ahmedabad.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-84",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which Indian statistician proved the Cramér–Rao inequality and the Rao–Blackwell theorem while still in his twenties?",
+      "options": [
+        "P. C. Mahalanobis",
+        "Calyampudi Radhakrishna Rao (C. R. Rao)",
+        "S. R. S. Varadhan",
+        "Manjul Bhargava"
+      ],
+      "answerIndex": 1,
+      "explanation": "C. R. Rao received the International Prize in Statistics in 2023 at age 102.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-85",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Who co-authored the classic 12th-century mathematical text 'Lilavati' (covering arithmetic, algebra, and clever puzzles)?",
+      "options": [
+        "Aryabhata",
+        "Bhaskaracharya (Bhaskara II)",
+        "Brahmagupta",
+        "Mahavira"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bhaskara II wrote Siddhanta Shiromani, whose first part Lilavati poses poetic math problems.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-86",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which Indian space scientist chaired ISRO from 1984 to 1994, guiding IRS-1A, INSAT-2, and PSLV development?",
+      "options": [
+        "Satish Dhawan",
+        "Prof. U. R. Rao",
+        "K. Kasturirangan",
+        "Vikram Sarabhai"
+      ],
+      "answerIndex": 1,
+      "explanation": "Udupi Ramachandra Rao led ISRO's transition from experimental missions to operational constellations.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-87",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Who developed 'Ramanujan's mock theta functions' in his deathbed letter to G. H. Hardy, unlocked decades later by modern physicists?",
+      "options": [
+        "Harish-Chandra",
+        "Srinivasa Ramanujan",
+        "S. Minakshisundaram",
+        "K. Chandrasekharan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Written in January 1920, Ramanujan's mock theta functions later found applications in black-hole entropy.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-88",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "What is the official IAU-approved lunar site name where Chandrayaan-3's Vikram lander touched down on 23 August 2023?",
+      "options": [
+        "Jawahar Point",
+        "Statio Shiv Shakti",
+        "Tiranga Point",
+        "Sarabhai Crater"
+      ],
+      "answerIndex": 1,
+      "explanation": "Statio Shiv Shakti sits near 69.37° S, 32.32° E between Manzinus C and Simpelius N craters.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-89",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which cosmic-ray and radio telescope facility is housed inside the 1968–founded 'Tata' Ooty Radio Telescope, shaped as a giant parabolic cylinder?",
+      "options": [
+        "100m cylinder",
+        "530m × 30m parabolic cylindrical antenna",
+        "12-dish interferometer",
+        "1km cross array"
+      ],
+      "answerIndex": 1,
+      "explanation": "Govind Swarup brilliantly built the 530m dish along a hillside slope parallel to Earth's rotational axis.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-90",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which Indian-origin mathematician won the 2007 Abel Prize for foundational contributions to probability theory and large deviations?",
+      "options": [
+        "Manjul Bhargava",
+        "S. R. Srinivasa Varadhan",
+        "Akshay Venkatesh",
+        "Subhash Khot"
+      ],
+      "answerIndex": 1,
+      "explanation": "Trained at Presidency College Madras and ISI Kolkata, S. R. S. Varadhan teaches at NYU Courant.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-91",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "What name is given to India's first indigenous solid rocket propellant launched on the Rohini RH-75 sounding rocket in 1967?",
+      "options": [
+        "HTPB-75",
+        "RH-75 (75mm diameter sounding rocket)",
+        "ASLV-M1",
+        "SLV-S0"
+      ],
+      "answerIndex": 1,
+      "explanation": "Built at Thumba, the tiny 75mm RH-75 marked India's first homegrown rocket flight.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-92",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which pioneering Indian engineer built India's first microwave research laboratory at IISc Bengaluru?",
+      "options": [
+        "Anna Mani",
+        "Rajeshwari Chatterjee",
+        "Asima Chatterjee",
+        "Janaki Ammal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Rajeshwari Chatterjee became IISc's first woman faculty member in engineering.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-93",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which landmark satellite launched in September 2004 became the world's first satellite built exclusively to beam interactive classroom education?",
+      "options": [
+        "INSAT-3E",
+        "GSAT-3 (EDUSAT)",
+        "Hamsat",
+        "Cartosat-1"
+      ],
+      "answerIndex": 1,
+      "explanation": "Launched by GSLV-F01, EDUSAT connected tens of thousands of Indian classrooms.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-94",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "In which year did India launch GSAT-11, the country's heaviest communication satellite (5,854 kg) from Kourou, French Guiana?",
+      "options": [
+        "2014",
+        "2016",
+        "2018",
+        "2021"
+      ],
+      "answerIndex": 2,
+      "explanation": "Launched by Ariane-5 in December 2018, GSAT-11 delivers 16 Gbps high-throughput broadband.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-95",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "What does the 'Shanti Swarup Bhatnagar' or 'LIGO-India' detector primarily measure?",
+      "options": [
+        "Neutrino oscillation",
+        "Gravitational waves (spacetime ripples)",
+        "Cosmic microwave polarization",
+        "Gamma-ray bursts"
+      ],
+      "answerIndex": 1,
+      "explanation": "Approved for Hingoli district in Maharashtra, LIGO-India is a 4-km laser interferometer.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-96",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which ancient Indian metallurgist/alchemist wrote 'Rasaratnakara', describing distillation of zinc and mercury reactions?",
+      "options": [
+        "Charaka",
+        "Nagarjuna (Siddha)",
+        "Sushruta",
+        "Patanjali"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ancient Indian zinc distillation at Zawar mines (Rajasthan) operated centuries before Europe.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-97",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Who calculated the exact length of a sidereal year (365.2563627 days) in the 5th-century Sanskrit work 'Surya Siddhanta' / Aryabhata?",
+      "options": [
+        "Aryabhata (Aryabhatiya)",
+        "Vasishtha",
+        "Lalla",
+        "Varahamihira"
+      ],
+      "answerIndex": 0,
+      "explanation": "Aryabhata gave 365 days, 6 hours, 12 minutes, 30 seconds in 499 CE—remarkably accurate to ~3 minutes.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-98",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which mission placed India's first dedicated oceanography satellite IRS-P4 (Oceansat-1) into orbit in May 1999 alongside German & Korean payloads?",
+      "options": [
+        "SLV-3",
+        "PSLV-C2",
+        "GSLV-D2",
+        "PSLV-C7"
+      ],
+      "answerIndex": 1,
+      "explanation": "PSLV-C2 marked ISRO's first commercial multi-satellite launch for foreign customers.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-99",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Who became the very first Indian ever elected a Fellow of the Royal Society (FRS) in London in 1841?",
+      "options": [
+        "Srinivasa Ramanujan",
+        "Ardaseer Cursetjee Wadia",
+        "Jagadish Chandra Bose",
+        "C. V. Raman"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bombay marine engineer Ardaseer Cursetjee introduced steam-powered ships and gas lighting in India.",
+      "region": "india"
+    },
+    {
+      "id": "isro-indian-science-100",
+      "category": "ISRO & Indian Science",
+      "difficulty": 3,
+      "question": "Which Indian-born theoretical physicist formulated the famous 'Bhatnagar–Gross–Krook (BGK)' collision operator in kinetic theory and plasma physics?",
+      "options": [
+        "S. N. Bose",
+        "Prabhu Lal Bhatnagar",
+        "Homi Bhabha",
+        "E. C. G. Sudarshan"
+      ],
+      "answerIndex": 1,
+      "explanation": "P. L. Bhatnagar co-authored the celebrated BGK model in Physical Review in 1954.",
+      "region": "india"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "puzzles": [
+    {
+      "id": "cafe",
+      "name": "Cozy Cafe Counter",
+      "width": 1152,
+      "height": 864,
+      "imageA": "/spot/puzzles/cafe-a.jpg",
+      "imageB": "/spot/puzzles/cafe-b.jpg",
+      "differences": [
+        { "id": "diff-1", "label": "Pendant Lamp", "description": "Left pendant lamp turned off", "normX": 0.2839, "normY": 0.1771, "normRadius": 0.065 },
+        { "id": "diff-2", "label": "Wall Clock", "description": "Clock hands changed from 3:00 to 6:30", "normX": 0.8776, "normY": 0.2257, "normRadius": 0.068 },
+        { "id": "diff-3", "label": "Wall Painting", "description": "Fern painting replaced with butterfly", "normX": 0.4401, "normY": 0.2708, "normRadius": 0.072 },
+        { "id": "diff-4", "label": "Espresso Machine", "description": "Espresso machine recolored teal blue", "normX": 0.2214, "normY": 0.4514, "normRadius": 0.125 },
+        { "id": "diff-5", "label": "Striped Mug", "description": "Striped mug removed from counter", "normX": 0.4974, "normY": 0.5347, "normRadius": 0.065 },
+        { "id": "diff-6", "label": "Croissant Plate", "description": "One croissant eaten from plate", "normX": 0.6927, "normY": 0.5069, "normRadius": 0.065 },
+        { "id": "diff-7", "label": "Cafe Cat", "description": "Cat wearing yellow bow tie with closed eyes", "normX": 0.8151, "normY": 0.5556, "normRadius": 0.065 },
+        { "id": "diff-8", "label": "Rubber Ducky", "description": "Yellow rubber ducky added on floor", "normX": 0.224, "normY": 0.9201, "normRadius": 0.065 }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Cozy Study Desk",
+      "width": 1152,
+      "height": 864,
+      "imageA": "/spot/puzzles/study-a.jpg",
+      "imageB": "/spot/puzzles/study-b.jpg",
+      "differences": [
+        { "id": "diff-1", "label": "Sticky Note", "description": "Yellow sticky note removed from corkboard", "normX": 0.2309, "normY": 0.3125, "normRadius": 0.058 },
+        { "id": "diff-2", "label": "Window Sky", "description": "Daytime mountains changed to starry night", "normX": 0.6667, "normY": 0.3611, "normRadius": 0.18 },
+        { "id": "diff-3", "label": "Desk Lamp", "description": "Yellow desk lamp recolored emerald green", "normX": 0.205, "normY": 0.56, "normRadius": 0.12 },
+        { "id": "diff-4", "label": "Cactus Bloom", "description": "Red flower removed from cactus", "normX": 0.2066, "normY": 0.6343, "normRadius": 0.06 },
+        { "id": "diff-5", "label": "Book Stack", "description": "Top book turned purple with ribbon", "normX": 0.8142, "normY": 0.706, "normRadius": 0.085 },
+        { "id": "diff-6", "label": "Desk Cat", "description": "Orange tabby swapped for spotted cat", "normX": 0.7066, "normY": 0.8356, "normRadius": 0.105 },
+        { "id": "diff-7", "label": "Hourglass", "description": "Blue mug replaced with wooden hourglass", "normX": 0.2587, "normY": 0.8403, "normRadius": 0.062 },
+        { "id": "diff-8", "label": "Magnifying Glass", "description": "Magnifying glass added on center desk", "normX": 0.4392, "normY": 0.8611, "normRadius": 0.076 }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Home Kitchen Counter",
+      "width": 1152,
+      "height": 864,
+      "imageA": "/spot/puzzles/kitchen-a.jpg",
+      "imageB": "/spot/puzzles/kitchen-b.jpg",
+      "differences": [
+        { "id": "diff-1", "label": "Herb Pot", "description": "Third spice jar replaced with potted basil", "normX": 0.3594, "normY": 0.1042, "normRadius": 0.065 },
+        { "id": "diff-2", "label": "Oven Mitt", "description": "Second checkered oven mitt removed", "normX": 0.7378, "normY": 0.3102, "normRadius": 0.085 },
+        { "id": "diff-3", "label": "Stand Mixer", "description": "Red stand mixer recolored pastel lavender", "normX": 0.151, "normY": 0.4028, "normRadius": 0.12 },
+        { "id": "diff-4", "label": "Toaster", "description": "Yellow toaster turned sky blue with toast", "normX": 0.3906, "normY": 0.405, "normRadius": 0.085 },
+        { "id": "diff-5", "label": "Cookie Jar", "description": "Fewer cookies inside glass jar", "normX": 0.8941, "normY": 0.4722, "normRadius": 0.068 },
+        { "id": "diff-6", "label": "Cutting Board", "description": "Strawberries swapped for lime slices", "normX": 0.717, "normY": 0.5463, "normRadius": 0.075 },
+        { "id": "diff-7", "label": "Kitchen Rug", "description": "Striped rug changed to teal polka-dots", "normX": 0.34, "normY": 0.95, "normRadius": 0.15 },
+        { "id": "diff-8", "label": "Cat Toy Ball", "description": "Orange toy ball added on rug", "normX": 0.461, "normY": 0.925, "normRadius": 0.058 }
+      ]
+    },
+    {
+      "id": "beach",
+      "name": "Sunny Beach Picnic",
+      "width": 1152,
+      "height": 864,
+      "imageA": "/spot/puzzles/beach-a.jpg",
+      "imageB": "/spot/puzzles/beach-b.jpg",
+      "differences": [
+        { "id": "diff-1", "label": "Right Cloud", "description": "Right fluffy cloud vanished from sky", "normX": 0.7812, "normY": 0.2257, "normRadius": 0.11 },
+        { "id": "diff-2", "label": "Beach Umbrella", "description": "Red umbrella stripes changed to blue", "normX": 0.3229, "normY": 0.3924, "normRadius": 0.18 },
+        { "id": "diff-3", "label": "Sailboat", "description": "White sailboat vanished from horizon", "normX": 0.763, "normY": 0.4028, "normRadius": 0.065 },
+        { "id": "diff-4", "label": "Sandcastle Top", "description": "Red pennant replaced with yellow starfish", "normX": 0.6562, "normY": 0.5, "normRadius": 0.06 },
+        { "id": "diff-5", "label": "Beach Bird", "description": "Seagull swapped for yellow pelican", "normX": 0.862, "normY": 0.5694, "normRadius": 0.08 },
+        { "id": "diff-6", "label": "Picnic Fruit", "description": "Watermelon slice replaced with pineapple", "normX": 0.4531, "normY": 0.7674, "normRadius": 0.095 },
+        { "id": "diff-7", "label": "Flamingo Float", "description": "Pink flamingo pool ring removed", "normX": 0.1745, "normY": 0.7743, "normRadius": 0.13 },
+        { "id": "diff-8", "label": "Sand Crab", "description": "Red crab added on beach sand", "normX": 0.8542, "normY": 0.8576, "normRadius": 0.072 }
+      ]
+    },
+    {
+      "id": "chai",
+      "name": "Indian Street Chai Stall",
+      "width": 1152,
+      "height": 864,
+      "imageA": "/spot/puzzles/chai-a.jpg",
+      "imageB": "/spot/puzzles/chai-b.jpg",
+      "differences": [
+        { "id": "diff-1", "label": "Cart Awning", "description": "Awning changed to pink-and-yellow stripes", "normX": 0.38, "normY": 0.22, "normRadius": 0.18 },
+        { "id": "diff-2", "label": "Parakeet", "description": "Green parakeet flew off the roof edge", "normX": 0.695, "normY": 0.19, "normRadius": 0.072 },
+        { "id": "diff-3", "label": "Flower Garland", "description": "Yellow marigolds replaced with red roses", "normX": 0.39, "normY": 0.34, "normRadius": 0.12 },
+        { "id": "diff-4", "label": "Banana Bunch", "description": "Hanging bananas removed from post", "normX": 0.1389, "normY": 0.4375, "normRadius": 0.082 },
+        { "id": "diff-5", "label": "Chai Kettle", "description": "Brass kettle swapped for steel kettle", "normX": 0.2448, "normY": 0.5671, "normRadius": 0.07 },
+        { "id": "diff-6", "label": "Samosa Plate", "description": "Fewer samosas and green chutney added", "normX": 0.5903, "normY": 0.6042, "normRadius": 0.07 },
+        { "id": "diff-7", "label": "Parked Bicycle", "description": "Red bicycle recolored cobalt blue", "normX": 0.78, "normY": 0.73, "normRadius": 0.13 },
+        { "id": "diff-8", "label": "Street Puppy", "description": "Friendly brown puppy sitting by wheel", "normX": 0.825, "normY": 0.885, "normRadius": 0.072 }
+      ]
+    }
+  ]
+}

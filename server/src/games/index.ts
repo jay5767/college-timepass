@@ -1,0 +1,23 @@
+import type { GameRegistry } from "../core/GameRegistry.js";
+import { imposterServerModule } from "./imposter/index.js";
+import { wordChainServerModule } from "./wordchain/index.js";
+import { stopwatchServerModule } from "./stopwatch/index.js";
+import { triviaServerModule } from "./trivia/index.js";
+import { logoServerModule } from "./logos/index.js";
+import { emojiServerModule } from "./emoji/index.js";
+import { flagServerModule } from "./flags/index.js";
+import { spotServerModule } from "./spot/index.js";
+import { higherLowerServerModule } from "./higherlower/index.js";
+
+/** Registers all server-side game modules. */
+export function registerAllServerGames(registry: GameRegistry): void {
+  registry.register(imposterServerModule);
+  registry.register(wordChainServerModule);
+  registry.register(stopwatchServerModule);
+  registry.register(triviaServerModule);
+  registry.register(logoServerModule);
+  registry.register(emojiServerModule);
+  registry.register(flagServerModule);
+  registry.register(spotServerModule);
+  registry.register(higherLowerServerModule);
+}

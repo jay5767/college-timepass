@@ -1,0 +1,609 @@
+import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { QRCodeSVG } from "qrcode.react";
+import {
+  Check,
+  Copy,
+  HelpCircle,
+  Link as LinkIcon,
+  LogOut,
+  Play,
+  RotateCcw,
+  Send,
+  Share2,
+  Smile,
+} from "lucide-react";
+import type { RoomSnapshot } from "@ctp/shared";
+import { useSocket } from "../context/SocketContext";
+import { useTheme } from "../context/ThemeContext";
+import { useToast } from "../components/Toast";
+import { PlayerChip } from "../components/PlayerChip";
+import { AvatarPicker } from "../components/AvatarPicker";
+import { Scoreboard } from "../components/Scoreboard";
+import { HowToPlayModal } from "../components/HowToPlayModal";
+import { SchemaSettingsPanel } from "../components/SettingsPanel";
+import { ReactionBar } from "../components/ReactionBar";
+import { ResultsPodium } from "../components/ResultsPodium";
+import { Confetti } from "../components/Confetti";
+import { LiveGameChat } from "../components/LiveGameChat";
+import { getClientGame } from "../registry";
+import { copyToClipboard } from "../utils/clipboard";
+import { useSound } from "../context/SoundContext";
+import { DefaultCommentIcon } from "../components/ReactionStageOverlay";
+import { getCommentTheme, matchDefaultComment } from "../utils/defaultComments";
+
+interface RoomWorkspaceProps {
+  room: RoomSnapshot;
+}
+
+export function RoomWorkspace({ room }: RoomWorkspaceProps) {
+  const navigate = useNavigate();
+  const { theme } = useTheme();
+  const { showToast } = useToast();
+  const { playSound } = useSound();
+  const {
+    selectGame,
+    updateSettings,
+    updateAvatar,
+    kickPlayer,
+    startGame,
+    playAgain,
+    backToLobby,
+    leaveRoom,
+    sendChat,
+    sendReaction,
+    sendGameAction,
+    getServerNow,
+  } = useSocket();
+
+  const [howToOpen, setHowToOpen] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [copiedType, setCopiedType] = useState<"code" | "link" | null>(null);
+  const [changeGameMode, setChangeGameMode] = useState(false);
+  const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
+  const [hostTransferSecs, setHostTransferSecs] = useState<number | null>(null);
+
+  const self = room.players.find((p) => p.id === room.selfId);
+  const isHost = Boolean(self?.isHost);
+  const currentGame =
+    room.availableGames.find((g) => g.id === room.selectedGameId) ?? room.availableGames[0];
+  const clientMod = getClientGame(room.selectedGameId);
+
+  const inviteUrl = `${window.location.origin}/r/${room.code}`;
+  const canWebShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+
+  useEffect(() => {
+    if (!room.hostTransferDeadline) {
+      setHostTransferSecs(null);
+      return;
+    }
+    const update = () => {
+      const secs = Math.max(0, Math.ceil((room.hostTransferDeadline! - getServerNow()) / 1000));
+      setHostTransferSecs(secs);
+    };
+    update();
+    const id = window.setInterval(update, 500);
+    return () => window.clearInterval(id);
+  }, [room.hostTransferDeadline, getServerNow]);
+
+  const connectedPlayers = useMemo(
+    () => room.players.filter((p) => p.connected),
+    [room.players]
+  );
+
+  const startDisabledReason = useMemo(() => {
+    if (!currentGame.implemented) {
+      return `${currentGame.name} is unavailable.`;
+    }
+    if (
+      (currentGame.id === "imposter" ||
+        currentGame.id === "trivia-blitz" ||
+        currentGame.id === "guess-the-logo" ||
+        currentGame.id === "emoji-decoder") &&
+      Array.isArray(room.settings.categories) &&
+      room.settings.categories.length === 0
+    ) {
+      return "Select at least 1 category to start.";
+    }
+    if (connectedPlayers.length < currentGame.minPlayers) {
+      return `Need at least ${currentGame.minPlayers} players to start (${connectedPlayers.length}/${currentGame.minPlayers}).`;
+    }
+    if (connectedPlayers.length > currentGame.maxPlayers) {
+      return `Maximum ${currentGame.maxPlayers} players allowed.`;
+    }
+    return null;
+  }, [connectedPlayers.length, currentGame, room.settings.categories]);
+
+  const copyText = async (value: string, type: "code" | "link") => {
+    const ok = await copyToClipboard(value);
+    if (ok) {
+      setCopiedType(type);
+      showToast(type === "code" ? "Room code copied" : "Invite link copied", "success");
+      window.setTimeout(() => setCopiedType(null), 1600);
+    } else {
+      showToast("Copy failed", "error");
+    }
+  };
+
+  const handleShare = async () => {
+    if (!canWebShare) return;
+    try {
+      await navigator.share({
+        title: `${currentGame.name} — Join Room ${room.code}`,
+        text: `Join my ${currentGame.name} room with code ${room.code}`,
+        url: inviteUrl,
+      });
+    } catch {
+      // User cancelled share dialog
+    }
+  };
+
+  const handleLeave = async () => {
+    await leaveRoom();
+    navigate("/");
+  };
+
+  const handleChatSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const text = chatInput.trim();
+    if (!text) return;
+    const res = await sendChat(text);
+    if (!res.ok) {
+      showToast(res.error, "error");
+      return;
+    }
+    const matched = matchDefaultComment(text);
+    if (matched) {
+      const commentTheme = getCommentTheme(matched);
+      playSound(commentTheme.sound);
+      sendReaction(matched);
+    }
+    setChatInput("");
+  };
+
+  const handleStart = async () => {
+    const res = await startGame();
+    if (!res.ok) {
+      showToast(res.error, "error");
+    }
+  };
+
+  const SettingsComponent = clientMod?.SettingsPanel ?? SchemaSettingsPanel;
+
+  if (room.status === "PLAYING" && clientMod) {
+    const PlayScreen = clientMod.PlayScreen;
+    return (
+      <div className="space-y-2">
+        <Suspense
+          fallback={
+            <div className="ctp-container py-12">
+              <div className="ctp-card text-center text-sm text-[var(--muted)]">
+                Loading {currentGame.name}...
+              </div>
+            </div>
+          }
+        >
+          <PlayScreen room={room} sendAction={sendGameAction} />
+        </Suspense>
+        <LiveGameChat room={room} />
+      </div>
+    );
+  }
+
+  if (room.status === "RESULTS" && room.lastResult) {
+    const ResultsScreen = clientMod?.ResultsScreen;
+    const isWinner = room.lastResult.rankings.some(
+      (r) => r.playerId === room.selfId && r.isWinner
+    );
+    return (
+      <div className="ctp-container py-8 space-y-8">
+        <Confetti active={isWinner} />
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div>
+            <p className="text-xs font-mono-tabular uppercase tracking-wider text-[var(--muted)]">
+              Room {room.code} · Final Results
+            </p>
+            <h1 className="text-2xl font-semibold tracking-tight">{currentGame.name}</h1>
+          </div>
+          <button type="button" onClick={handleLeave} className="ctp-btn-secondary">
+            <LogOut className="w-4 h-4" />
+            <span>Leave</span>
+          </button>
+        </div>
+
+        {ResultsScreen ? (
+          <Suspense
+            fallback={
+              <div className="ctp-card text-sm text-[var(--muted)]">Loading results...</div>
+            }
+          >
+            <ResultsScreen room={room} result={room.lastResult} />
+          </Suspense>
+        ) : (
+          <ResultsPodium result={room.lastResult} selfId={room.selfId} players={room.players} />
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            {isHost ? (
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-mono-tabular uppercase tracking-wider font-semibold text-[var(--muted)]">
+                    Host Controls
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const res = await playAgain();
+                      if (!res.ok) showToast(res.error, "error");
+                    }}
+                    className="ctp-btn-primary !bg-gradient-to-r from-sky-500 to-cyan-500 !text-white !border-0 px-6 shadow-md shadow-sky-500/20"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                    <span>Play Again</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const res = await backToLobby();
+                      if (!res.ok) showToast(res.error, "error");
+                    }}
+                    className="ctp-btn-secondary px-5"
+                  >
+                    Back to Lobby
+                  </button>
+                  {room.availableGames.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setChangeGameMode((v) => !v)}
+                      className="ctp-btn-secondary px-5"
+                    >
+                      Change Game
+                    </button>
+                  )}
+                </div>
+                {changeGameMode && room.availableGames.length > 1 && (
+                  <div className="pt-3 border-t border-[var(--border)] flex flex-wrap gap-2">
+                    {room.availableGames.map((g) => (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={async () => {
+                          const res = await selectGame(g.id);
+                          if (!res.ok) showToast(res.error, "error");
+                          setChangeGameMode(false);
+                        }}
+                        className="ctp-btn-secondary"
+                      >
+                        {g.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm text-[var(--muted)]">
+                Waiting for host to hit Play Again, switch games, or return to the lobby.
+              </div>
+            )}
+            <ReactionBar />
+          </div>
+          <div className="lg:col-span-5">
+            <Scoreboard
+              entries={room.sessionScores}
+              selfId={room.selfId}
+              title="Session Scoreboard"
+            />
+          </div>
+        </div>
+        <LiveGameChat room={room} />
+      </div>
+    );
+  }
+
+  // LOBBY — Two clean columns on desktop, stacked on mobile
+  return (
+    <div className="ctp-container py-6 space-y-6">
+      {/* Top Bar: Large Room Code + Copy/Share/QR + Actions */}
+      <div className="ctp-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="flex flex-wrap items-center gap-5">
+          <div
+            className="p-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] shrink-0"
+            title="Scan to join room"
+          >
+            <QRCodeSVG
+              value={inviteUrl}
+              size={72}
+              bgColor="transparent"
+              fgColor={theme === "dark" ? "#fafafa" : "#111111"}
+              level="M"
+            />
+          </div>
+
+          <div className="space-y-2 min-w-0">
+            <div className="text-xs uppercase tracking-wider text-[var(--muted)] font-semibold">
+              Room Code
+            </div>
+            <div
+              data-testid="room-code-display"
+              className="font-mono-tabular text-3xl sm:text-4xl font-bold tracking-[0.15em] sm:tracking-[0.22em] leading-none"
+            >
+              {room.code}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => copyText(room.code, "code")}
+                className="ctp-btn-secondary"
+              >
+                {copiedType === "code" ? (
+                  <Check className="w-4 h-4" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+                <span>Copy Code</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => copyText(inviteUrl, "link")}
+                className="ctp-btn-secondary"
+              >
+                {copiedType === "link" ? (
+                  <Check className="w-4 h-4" />
+                ) : (
+                  <LinkIcon className="w-4 h-4" />
+                )}
+                <span>Copy Link</span>
+              </button>
+              {canWebShare && (
+                <button type="button" onClick={handleShare} className="ctp-btn-secondary">
+                  <Share2 className="w-4 h-4" />
+                  <span>Share</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setHowToOpen(true)}
+            className="ctp-btn-secondary"
+          >
+            <HelpCircle className="w-4 h-4" />
+            <span>How to Play</span>
+          </button>
+          <button type="button" onClick={handleLeave} className="ctp-btn-secondary">
+            <LogOut className="w-4 h-4" />
+            <span>Leave</span>
+          </button>
+        </div>
+      </div>
+
+      {hostTransferSecs !== null && (
+        <div
+          role="status"
+          className="ctp-card-solid px-4 py-3 text-sm flex items-center justify-between border-dashed"
+        >
+          <span>Host disconnected. Ownership transfers automatically if they do not return.</span>
+          <span className="font-mono-tabular font-bold">{hostTransferSecs}s</span>
+        </div>
+      )}
+
+      {/* Two-column Lobby Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Players + Chat + Session Scoreboard */}
+        <div className="lg:col-span-5 min-w-0 space-y-6">
+          <div className="ctp-card space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold">
+                Players ({room.players.length}/{currentGame.maxPlayers})
+              </h2>
+              <div className="flex items-center gap-2">
+                {self && (
+                  <button
+                    type="button"
+                    onClick={() => setAvatarPickerOpen((v) => !v)}
+                    className="ctp-btn-secondary min-h-[38px] px-3 py-1.5 text-xs"
+                  >
+                    <Smile className="w-3.5 h-3.5" />
+                    <span>{avatarPickerOpen ? "Close" : "Avatar"}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {avatarPickerOpen && self && (
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+                  Switch Your Avatar
+                </div>
+                <AvatarPicker
+                  value={self.avatarId ?? "initials"}
+                  initialsPreview={self.initials}
+                  compact
+                  onChange={async (id) => {
+                    const res = await updateAvatar(id);
+                    if (!res.ok) {
+                      showToast(res.error, "error");
+                    } else {
+                      setAvatarPickerOpen(false);
+                    }
+                  }}
+                />
+              </div>
+            )}
+
+            <div className="space-y-2" data-testid="lobby-player-list">
+              {room.players.map((player) => (
+                <PlayerChip
+                  key={player.id}
+                  player={player}
+                  isSelf={player.id === room.selfId}
+                  canKick={isHost && player.id !== room.selfId}
+                  onKick={async () => {
+                    const res = await kickPlayer(player.id);
+                    if (!res.ok) showToast(res.error, "error");
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="ctp-card space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold">Lobby Chat</h3>
+            </div>
+            <div className="h-32 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1.5 text-sm">
+              {room.chat.length === 0 ? (
+                <p className="text-xs text-[var(--muted)]">Say hello while everyone joins.</p>
+              ) : (
+                room.chat.map((m) => {
+                  const matched = matchDefaultComment(m.text);
+                  const commentTheme = matched ? getCommentTheme(matched) : null;
+                  return (
+                    <div key={m.id} className="leading-snug flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold">{m.nickname}:</span>
+                      {commentTheme ? (
+                        <motion.span
+                          initial={{ scale: 0.78, opacity: 0.6 }}
+                          animate={{ scale: [0.85, 1.08, 1], opacity: 1 }}
+                          transition={{ duration: 0.35, ease: "easeOut" }}
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-bold ${commentTheme.chatBadgeClasses}`}
+                        >
+                          <DefaultCommentIcon label={commentTheme.label} className="w-3 h-3" />
+                          <span>{m.text}</span>
+                        </motion.span>
+                      ) : (
+                        <span className="break-words">{m.text}</span>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+            <form onSubmit={handleChatSubmit} className="flex gap-2">
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                maxLength={200}
+                placeholder="Type a message..."
+                aria-label="Chat message"
+                className="ctp-input flex-1 min-w-0"
+              />
+              <button
+                type="submit"
+                disabled={!chatInput.trim()}
+                className="ctp-btn-primary shrink-0"
+              >
+                <Send className="w-4 h-4" />
+                <span>Send</span>
+              </button>
+            </form>
+            <ReactionBar />
+          </div>
+
+          <Scoreboard
+            entries={room.sessionScores}
+            selfId={room.selfId}
+            title="Session Scoreboard"
+          />
+        </div>
+
+        {/* Right Column: Game Info + Start + Settings */}
+        <div className="lg:col-span-7 min-w-0 space-y-6">
+          <div className="ctp-card space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="text-xs uppercase tracking-wider text-[var(--muted)] font-semibold">
+                  Selected Game
+                </div>
+                <h2 className="text-2xl font-semibold tracking-tight mt-0.5">
+                  {currentGame.name}
+                </h2>
+                <p className="text-sm text-[var(--muted)] mt-1">{currentGame.description}</p>
+              </div>
+              <span className="text-xs font-mono-tabular px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                {currentGame.minPlayers}-{currentGame.maxPlayers} players
+              </span>
+            </div>
+
+            {isHost && room.availableGames.length > 1 && (
+              <div className="pt-3 border-t border-[var(--border)] space-y-1.5">
+                <label
+                  htmlFor="lobby-game-select"
+                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
+                >
+                  Switch Game (Host)
+                </label>
+                <select
+                  id="lobby-game-select"
+                  value={room.selectedGameId}
+                  onChange={async (e) => {
+                    const res = await selectGame(e.target.value);
+                    if (!res.ok) showToast(res.error, "error");
+                  }}
+                  className="ctp-input w-full"
+                >
+                  {room.availableGames.map((g) => (
+                    <option key={g.id} value={g.id}>
+                      {g.name} ({g.minPlayers}-{g.maxPlayers} players)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {isHost ? (
+              <div className="space-y-2 pt-2 border-t border-[var(--border)]">
+                <button
+                  type="button"
+                  disabled={Boolean(startDisabledReason)}
+                  onClick={handleStart}
+                  className="ctp-btn-primary w-full"
+                >
+                  <Play className="w-4 h-4" />
+                  <span>Start {currentGame.name}</span>
+                </button>
+                {startDisabledReason && (
+                  <p
+                    className="text-xs text-center text-[var(--muted)]"
+                    data-testid="start-disabled-reason"
+                  >
+                    {startDisabledReason}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <p className="text-sm text-[var(--muted)] pt-2 border-t border-[var(--border)]">
+                Waiting for the host to start <strong>{currentGame.name}</strong>...
+              </p>
+            )}
+          </div>
+
+          <SettingsComponent
+            meta={currentGame}
+            settings={room.settings}
+            isHost={isHost}
+            onChange={async (patch) => {
+              const res = await updateSettings(patch);
+              if (!res.ok) showToast(res.error, "error");
+            }}
+          />
+        </div>
+      </div>
+
+      <HowToPlayModal
+        open={howToOpen}
+        onClose={() => setHowToOpen(false)}
+        gameName={currentGame.name}
+        info={currentGame.howToPlay}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,1906 @@
+{
+  "category": "Picture Quiz",
+  "region": "world",
+  "questions": [
+    {
+      "id": "picture-quiz-1",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Identify this wrought-iron lattice tower built for the 1889 World's Fair:",
+      "options": [
+        "Big Ben",
+        "Eiffel Tower",
+        "Tokyo Tower",
+        "CN Tower"
+      ],
+      "answerIndex": 1,
+      "explanation": "Designed by Gustave Eiffel in Paris, it stands 330 meters tall.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "eiffel-tower"
+      }
+    },
+    {
+      "id": "picture-quiz-2",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which ivory-white marble mausoleum on the Yamuna River is pictured above?",
+      "options": [
+        "Humayun's Tomb",
+        "Taj Mahal",
+        "Bibi Ka Maqbara",
+        "Jama Masjid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Commissioned by Mughal Emperor Shah Jahan in Agra in 1632.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "taj-mahal"
+      }
+    },
+    {
+      "id": "picture-quiz-3",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "These ancient limestone tombs near Cairo belong to which iconic Wonder of the Ancient World?",
+      "options": [
+        "Ziggurat of Ur",
+        "Great Pyramids of Giza",
+        "Teotihuacan",
+        "Meroe Pyramids"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Great Pyramid of Khufu is the oldest of the Seven Wonders of the Ancient World.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "pyramids-giza"
+      }
+    },
+    {
+      "id": "picture-quiz-4",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which copper landmark holds a raised torch overlooking New York Harbor?",
+      "options": [
+        "Christ the Redeemer",
+        "Statue of Liberty",
+        "Colossus of Rhodes",
+        "Motherland Calls"
+      ],
+      "answerIndex": 1,
+      "explanation": "A gift from France dedicated in 1886 symbolizing freedom.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "statue-liberty"
+      }
+    },
+    {
+      "id": "picture-quiz-5",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Name this elliptical Roman amphitheater that once hosted gladiator contests:",
+      "options": [
+        "Pantheon",
+        "Roman Colosseum",
+        "Circus Maximus",
+        "Arena of Verona"
+      ],
+      "answerIndex": 1,
+      "explanation": "Completed in 80 CE in central Rome.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "colosseum"
+      }
+    },
+    {
+      "id": "picture-quiz-6",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which harbor landmark features interlocking white shell-shaped roofs?",
+      "options": [
+        "Guggenheim Bilbao",
+        "Sydney Opera House",
+        "Lotus Temple",
+        "Esplanade Singapore"
+      ],
+      "answerIndex": 1,
+      "explanation": "Designed by Jørn Utzon on Bennelong Point in Sydney, Australia.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "sydney-opera"
+      }
+    },
+    {
+      "id": "picture-quiz-7",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which Italian bell tower is famous around the world for its unintended tilt?",
+      "options": [
+        "Campanile of Venice",
+        "Leaning Tower of Pisa",
+        "Giotto's Campanile",
+        "Torre del Mangia"
+      ],
+      "answerIndex": 1,
+      "explanation": "Soft clay subsoil caused Pisa's cathedral campanile to lean ~4 degrees.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "leaning-pisa"
+      }
+    },
+    {
+      "id": "picture-quiz-8",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Name this snow-capped symmetrical stratovolcano iconic in Japanese art:",
+      "options": [
+        "Mount Kilimanjaro",
+        "Mount Fuji",
+        "Mount Etna",
+        "Mount Rainier"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mount Fuji is Japan's tallest peak at 3,776 meters.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "mount-fuji"
+      }
+    },
+    {
+      "id": "picture-quiz-9",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which International Orange suspension bridge spans the strait into San Francisco Bay?",
+      "options": [
+        "Brooklyn Bridge",
+        "Golden Gate Bridge",
+        "Tower Bridge",
+        "Clifton Suspension Bridge"
+      ],
+      "answerIndex": 1,
+      "explanation": "Opened in 1937, its distinctive International Orange paint improves visibility in fog.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "golden-gate"
+      }
+    },
+    {
+      "id": "picture-quiz-10",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Name this 42-meter sandstone war memorial arch standing along Kartavya Path in New Delhi:",
+      "options": [
+        "Gateway of India",
+        "India Gate",
+        "Charminar",
+        "Buland Darwaza"
+      ],
+      "answerIndex": 1,
+      "explanation": "Designed by Edwin Lutyens, India Gate commemorates Indian soldiers of WWI.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "india-gate"
+      }
+    },
+    {
+      "id": "picture-quiz-11",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which basalt coastal arch overlooks the Arabian Sea in Mumbai?",
+      "options": [
+        "India Gate",
+        "Gateway of India",
+        "Teen Darwaza",
+        "Rumi Darwaza"
+      ],
+      "answerIndex": 1,
+      "explanation": "Built in 1924 at Apollo Bunder to commemorate King George V's 1911 visit.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "gateway-india"
+      }
+    },
+    {
+      "id": "picture-quiz-12",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which Art Deco statue stands atop Mount Corcovado overlooking Rio de Janeiro?",
+      "options": [
+        "Statue of Liberty",
+        "Christ the Redeemer",
+        "Angel of Independence",
+        "Statue of Unity"
+      ],
+      "answerIndex": 1,
+      "explanation": "Completed in 1931 overlooking Guanabara Bay in Brazil.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "christ-redeemer"
+      }
+    },
+    {
+      "id": "picture-quiz-13",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Identify this prehistoric ring of massive standing sarsen stones on Salisbury Plain:",
+      "options": [
+        "Carnac Stones",
+        "Stonehenge",
+        "Newgrange",
+        "Avebury"
+      ],
+      "answerIndex": 1,
+      "explanation": "Constructed in Neolithic and Bronze Age phases aligned with solstices.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "stonehenge"
+      }
+    },
+    {
+      "id": "picture-quiz-14",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which Neo-Gothic clock tower stands at the north end of London's Houses of Parliament?",
+      "options": [
+        "Tower of London",
+        "Elizabeth Tower (Big Ben)",
+        "Peace Tower",
+        "Rathaus Clock"
+      ],
+      "answerIndex": 1,
+      "explanation": "Officially renamed Elizabeth Tower in 2012, 'Big Ben' nicknames its Great Bell.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "big-ben"
+      }
+    },
+    {
+      "id": "picture-quiz-15",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which stepped spire skyscraper in Dubai is the tallest structure ever built at 828 meters?",
+      "options": [
+        "Shanghai Tower",
+        "Burj Khalifa",
+        "Taipei 101",
+        "Petronas Towers"
+      ],
+      "answerIndex": 1,
+      "explanation": "Burj Khalifa opened in Dubai in January 2010.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "burj-khalifa"
+      }
+    },
+    {
+      "id": "picture-quiz-16",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "What optical phenomenon does this triangular glass prism demonstrate with white light?",
+      "options": [
+        "Diffraction grating",
+        "Dispersion into the visible spectrum",
+        "Polarization",
+        "Total internal absorption"
+      ],
+      "answerIndex": 1,
+      "explanation": "Different wavelengths refract by slightly different angles, splitting white light into ROYGBIV.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "prism-rainbow"
+      }
+    },
+    {
+      "id": "picture-quiz-17",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Identify the double-helix macromolecule illustrated here:",
+      "options": [
+        "RNA Messenger Strand",
+        "DNA (Deoxyribonucleic Acid)",
+        "Hemoglobin Chain",
+        "ATP Synthase"
+      ],
+      "answerIndex": 1,
+      "explanation": "Watson, Crick, Franklin, and Wilkins revealed DNA's double-helix geometry in 1953.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "dna-helix"
+      }
+    },
+    {
+      "id": "picture-quiz-18",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Counting 6 electrons orbiting 2 in the inner shell and 4 in the outer shell identifies which element?",
+      "options": [
+        "Oxygen (O)",
+        "Carbon (C)",
+        "Nitrogen (N)",
+        "Boron (B)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Atomic number 6 (2,4 configuration) belongs to Carbon, the backbone of organic chemistry.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "bohr-carbon"
+      }
+    },
+    {
+      "id": "picture-quiz-19",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "With 8 electrons (2 inner, 6 outer valence electrons), which life-essential gas is pictured?",
+      "options": [
+        "Carbon",
+        "Nitrogen",
+        "Oxygen",
+        "Neon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Oxygen has atomic number 8 with 6 valence electrons.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "bohr-oxygen"
+      }
+    },
+    {
+      "id": "picture-quiz-20",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which gas giant in our Solar System is immediately recognizable by this icy ring system?",
+      "options": [
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+      ],
+      "answerIndex": 1,
+      "explanation": "Saturn's bright rings are composed mostly of water-ice particles and rocky debris.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "saturn-rings"
+      }
+    },
+    {
+      "id": "picture-quiz-21",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "When Earth sits directly between the Sun and the Moon casting a shadow, which event occurs?",
+      "options": [
+        "Solar Eclipse",
+        "Lunar Eclipse",
+        "Vernal Equinox",
+        "Perihelion"
+      ],
+      "answerIndex": 1,
+      "explanation": "A total lunar eclipse happens during a Full Moon when Earth blocks direct sunlight.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "lunar-eclipse"
+      }
+    },
+    {
+      "id": "picture-quiz-22",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "When the Moon passes directly between the Sun and Earth, which sky event takes place?",
+      "options": [
+        "Lunar Eclipse",
+        "Solar Eclipse",
+        "Aurora Borealis",
+        "Supermoon"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Moon casts its umbra and penumbra onto Earth's surface.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "solar-eclipse"
+      }
+    },
+    {
+      "id": "picture-quiz-23",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "In this classic 3–4–? right-angled triangle, what is the exact length of hypotenuse c?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "√7"
+      ],
+      "answerIndex": 0,
+      "explanation": "By Pythagoras' Theorem: √(3² + 4²) = √25 = 5.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "right-triangle-345"
+      }
+    },
+    {
+      "id": "picture-quiz-24",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "What common chemical compound is shown with 1 Oxygen bonded to 2 Hydrogens at 104.5°?",
+      "options": [
+        "Hydrogen Peroxide (H₂O₂)",
+        "Water (H₂O)",
+        "Carbon Dioxide (CO₂)",
+        "Methane (CH₄)"
+      ],
+      "answerIndex": 1,
+      "explanation": "H₂O's bent polarity makes water a remarkable universal solvent.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "water-molecule"
+      }
+    },
+    {
+      "id": "picture-quiz-25",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "On this compass dial, what cardinal direction lies directly at 270° (9 o'clock)?",
+      "options": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "answerIndex": 3,
+      "explanation": "Clockwise from North (0°): East (90°), South (180°), West (270°).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "compass-rose"
+      }
+    },
+    {
+      "id": "picture-quiz-26",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "In electronic circuit schematics, what passive component does this zigzag symbol represent?",
+      "options": [
+        "Capacitor",
+        "Resistor",
+        "Inductor",
+        "Diode"
+      ],
+      "answerIndex": 1,
+      "explanation": "Measured in Ohms (Ω), resistors limit electric current flow.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "resistor-zigzag"
+      }
+    },
+    {
+      "id": "picture-quiz-27",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which electrical component storing charge across two parallel conductive plates does this symbol represent?",
+      "options": [
+        "Resistor",
+        "Capacitor",
+        "Battery",
+        "Transformer"
+      ],
+      "answerIndex": 1,
+      "explanation": "Capacitance is measured in Farads (F).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "capacitor-plates"
+      }
+    },
+    {
+      "id": "picture-quiz-28",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which semiconductor symbol lets electric current flow primarily in ONE direction along the arrow?",
+      "options": [
+        "Resistor",
+        "Fuse",
+        "Diode",
+        "Inductor"
+      ],
+      "answerIndex": 2,
+      "explanation": "Diodes convert AC to DC in rectifiers, and LEDs emit light when forward-biased.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "diode-arrow"
+      }
+    },
+    {
+      "id": "picture-quiz-29",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Name this musical clef symbol wrapped around the second line from the bottom (G line):",
+      "options": [
+        "Bass Clef",
+        "Treble Clef (G Clef)",
+        "Alto Clef",
+        "Fermata"
+      ],
+      "answerIndex": 1,
+      "explanation": "Used for piano right-hand, violin, flute, and high vocal parts.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "treble-clef"
+      }
+    },
+    {
+      "id": "picture-quiz-30",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Which chess piece moves in an L-shape (two squares one direction, one perpendicular) and jumps pieces?",
+      "options": [
+        "Bishop",
+        "Knight",
+        "Rook",
+        "Queen"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Knight is the only piece on the chessboard able to leap over other pieces.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "chess-knight"
+      }
+    },
+    {
+      "id": "picture-quiz-31",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "How many internal sides and vertices does this regular green polygon have?",
+      "options": [
+        "5 (Pentagon)",
+        "6 (Hexagon)",
+        "7 (Heptagon)",
+        "8 (Octagon)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Honeybees naturally pack cells in regular 6-sided hexagons.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "hexagon-6"
+      }
+    },
+    {
+      "id": "picture-quiz-32",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "An 8-sided regular polygon like this red street sign is known geometrically as an:",
+      "options": [
+        "Heptagon",
+        "Octagon",
+        "Nonagon",
+        "Decagon"
+      ],
+      "answerIndex": 1,
+      "explanation": "Most countries standardize red octagonal plaques exclusively for Stop signs.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "octagon-stop"
+      }
+    },
+    {
+      "id": "picture-quiz-33",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "At standard sea-level pressure, what Celsius temperature marks pure water boiling at the top line?",
+      "options": [
+        "50°C",
+        "90°C",
+        "100°C",
+        "212°C"
+      ],
+      "answerIndex": 2,
+      "explanation": "Anders Celsius scaled 0°C for freezing and 100°C for boiling water (212°F).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "thermometer-boiling"
+      }
+    },
+    {
+      "id": "picture-quiz-34",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "This iconic interlocking emblem of five colored rings represents which global sporting event?",
+      "options": [
+        "FIFA World Cup",
+        "Commonwealth Games",
+        "Olympic Games",
+        "Asian Games"
+      ],
+      "answerIndex": 2,
+      "explanation": "Designed by Pierre de Coubertin in 1913 symbolizing the five inhabited continents.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "traffic-olympic"
+      }
+    },
+    {
+      "id": "picture-quiz-35",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "How many navy-blue spokes radiate inside this Ashoka Chakra wheel?",
+      "options": [
+        "12",
+        "18",
+        "24",
+        "36"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 24-spoke Dharmachakra rests in the white band of India's national flag.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "india-chakra"
+      }
+    },
+    {
+      "id": "picture-quiz-36",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "What warning class is indicated by this three-crescent trefoil symbol?",
+      "options": [
+        "Radiation Hazard",
+        "Biohazard (Biological Hazard)",
+        "High Voltage",
+        "Flammable Liquid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Created in 1966 at Dow Chemical to mark infectious biological waste.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "hazard-bio"
+      }
+    },
+    {
+      "id": "picture-quiz-37",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Identify this classic yellow-and-black three-bladed warning sign:",
+      "options": [
+        "Biohazard",
+        "Ionizing Radiation",
+        "Laser Beam",
+        "Toxic Gas"
+      ],
+      "answerIndex": 1,
+      "explanation": "The radiation trefoil warns of radioactive isotopes or X-ray sources.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "hazard-rad"
+      }
+    },
+    {
+      "id": "picture-quiz-38",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Notice the keyhole painted lane and curved 3-point arc—which sport's court is sketched here?",
+      "options": [
+        "Handball",
+        "Basketball",
+        "Volleyball",
+        "Netball"
+      ],
+      "answerIndex": 1,
+      "explanation": "The painted key, free-throw circle, and 3-point arc define a basketball court.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "basketball-court"
+      }
+    },
+    {
+      "id": "picture-quiz-39",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "Looking at the 22-yard central rectangular strip inside an oval boundary, identify the sport:",
+      "options": [
+        "Baseball",
+        "Cricket",
+        "Golf",
+        "Rugby"
+      ],
+      "answerIndex": 1,
+      "explanation": "Two sets of three wickets sit 22 yards apart at either end of the pitch.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "cricket-pitch"
+      }
+    },
+    {
+      "id": "picture-quiz-40",
+      "category": "Picture Quiz",
+      "difficulty": 1,
+      "question": "What eco-concept does this green three-arrow Möbius loop icon stand for?",
+      "options": [
+        "Nuclear Power",
+        "Recycling",
+        "Bluetooth",
+        "Wind Energy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gary Anderson designed the universal recycling loop in 1970 for the first Earth Day.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "traffic-recycle"
+      }
+    },
+    {
+      "id": "picture-quiz-41",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Name this Doric-columned temple dedicated to Athena atop the Acropolis of Athens:",
+      "options": [
+        "Pantheon",
+        "Parthenon",
+        "Temple of Karnak",
+        "Petra Treasury"
+      ],
+      "answerIndex": 1,
+      "explanation": "Built between 447 and 432 BCE by architects Ictinus and Callicrates.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "parthenon"
+      }
+    },
+    {
+      "id": "picture-quiz-42",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Identify this four-minaret Indo-Islamic monument built in 1591 in the heart of Hyderabad:",
+      "options": [
+        "Gol Gumbaz",
+        "Charminar",
+        "Bara Imambara",
+        "Victoria Memorial"
+      ],
+      "answerIndex": 1,
+      "explanation": "Muhammad Quli Qutb Shah built the Charminar ('Four Towers') near Laad Bazaar.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "charminar"
+      }
+    },
+    {
+      "id": "picture-quiz-43",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which pink sandstone palace in Jaipur features 953 honeycomb lattice windows ('jharokhas')?",
+      "options": [
+        "Amber Fort",
+        "Hawa Mahal",
+        "City Palace",
+        "Umaid Bhawan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Built in 1799 by Maharaja Sawai Pratap Singh to let cool breezes circulate inside.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "hawa-mahal"
+      }
+    },
+    {
+      "id": "picture-quiz-44",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Name this fluted 72.5-meter red sandstone victory tower standing in Mehrauli, Delhi:",
+      "options": [
+        "Chand Minar",
+        "Qutub Minar",
+        "Vijay Stambha",
+        "Buland Darwaza"
+      ],
+      "answerIndex": 1,
+      "explanation": "Begun by Qutb al-Din Aibak around 1199 and completed by Iltutmish.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "qutub-minar"
+      }
+    },
+    {
+      "id": "picture-quiz-45",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which 15th-century terraced stone citadel perches high in Peru's Andes Mountains?",
+      "options": [
+        "Chichen Itza",
+        "Machu Picchu",
+        "Tikal",
+        "Teotihuacan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Built by the Inca Empire overlooking the Urubamba River valley.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "machu-picchu"
+      }
+    },
+    {
+      "id": "picture-quiz-46",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which rose-red facade (Al-Khazneh) is carved directly into sandstone cliffs in Jordan?",
+      "options": [
+        "Abu Simbel",
+        "Petra",
+        "Ajanta Caves",
+        "Palmyra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Petra served as the thriving caravan capital of the Nabataean Kingdom.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "petra-treasury"
+      }
+    },
+    {
+      "id": "picture-quiz-47",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Identify this Victorian combined bascule (drawbridge) and suspension bridge across the River Thames:",
+      "options": [
+        "London Bridge",
+        "Tower Bridge",
+        "Brooklyn Bridge",
+        "Millennium Bridge"
+      ],
+      "answerIndex": 1,
+      "explanation": "Frequently confused with London Bridge, Tower Bridge stands right beside the Tower of London.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "tower-bridge"
+      }
+    },
+    {
+      "id": "picture-quiz-48",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Notice the carved stone chariot wheel—from which 13th-century Odisha UNESCO temple is this iconic motif?",
+      "options": [
+        "Jagannath Temple",
+        "Konark Sun Temple",
+        "Lingaraja Temple",
+        "Shore Temple"
+      ],
+      "answerIndex": 1,
+      "explanation": "King Narasimhadeva I built Konark Sun Temple with 24 sculpted sundial wheels.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "konark-wheel"
+      }
+    },
+    {
+      "id": "picture-quiz-49",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which hemispherical Buddhist dome crowned with carved torana gateways lies in Madhya Pradesh?",
+      "options": [
+        "Dhamek Stupa",
+        "Great Stupa at Sanchi",
+        "Shwedagon Pagoda",
+        "Borobudur"
+      ],
+      "answerIndex": 1,
+      "explanation": "Originally commissioned by Emperor Ashoka in the 3rd century BCE.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "sanchi-stupa"
+      }
+    },
+    {
+      "id": "picture-quiz-50",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Identify this stepped Mayan pyramid ('El Castillo') in Yucatán, Mexico:",
+      "options": [
+        "Teotihuacan",
+        "Chichen Itza",
+        "Machu Picchu",
+        "Coba"
+      ],
+      "answerIndex": 1,
+      "explanation": "At equinoxes, shadows create a feathered serpent slithering down its staircase.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "chichen-itza"
+      }
+    },
+    {
+      "id": "picture-quiz-51",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "With 11 electrons arranged as 2, 8, and 1 lone reactive valence electron, which alkali metal is shown?",
+      "options": [
+        "Lithium (Li)",
+        "Sodium (Na)",
+        "Magnesium (Mg)",
+        "Potassium (K)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sodium (Na, Z=11) readily donates its single outer electron to form Na⁺ ions.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "bohr-sodium"
+      }
+    },
+    {
+      "id": "picture-quiz-52",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "On this 0–14 pH spectrum bar, what region does the green midpoint at pH 7.0 represent?",
+      "options": [
+        "Strong Acid",
+        "Neutral Solution (like pure water at 25°C)",
+        "Strong Base / Alkali",
+        "Buffer Overflow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Values below 7 are acidic, above 7 are alkaline/basic, and 7 is neutral.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "ph-scale"
+      }
+    },
+    {
+      "id": "picture-quiz-53",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Notice duplicated chromosomes lining up strictly along the cell's middle equator—which stage of mitosis is pictured?",
+      "options": [
+        "Prophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
+      ],
+      "answerIndex": 1,
+      "explanation": "Think 'M' for Middle: chromosomes align at the metaphase plate before splitting.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "mitosis-phase"
+      }
+    },
+    {
+      "id": "picture-quiz-54",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "In this wave diagram, what does the vertical distance from the center rest axis up to a crest peak measure?",
+      "options": [
+        "Wavelength (λ)",
+        "Amplitude",
+        "Frequency",
+        "Period"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amplitude determines wave energy (such as loudness for sound or brightness for light).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "wave-transverse"
+      }
+    },
+    {
+      "id": "picture-quiz-55",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "What does the horizontal distance measured cleanly from one crest peak to the next crest peak represent?",
+      "options": [
+        "Amplitude",
+        "Wavelength (λ)",
+        "Speed",
+        "Phase shift"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wavelength equals wave speed divided by frequency (λ = v / f).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "wave-wavelength"
+      }
+    },
+    {
+      "id": "picture-quiz-56",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "In digital electronics schematics, which two-input logic gate (D-shaped flat back, curved front) is shown?",
+      "options": [
+        "OR Gate",
+        "AND Gate",
+        "XOR Gate",
+        "NOT Gate"
+      ],
+      "answerIndex": 1,
+      "explanation": "An AND gate outputs 1 ONLY when both inputs A and B are 1.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "logic-and"
+      }
+    },
+    {
+      "id": "picture-quiz-57",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Identify this pointed curved-back two-input digital logic gate:",
+      "options": [
+        "AND Gate",
+        "OR Gate",
+        "NAND Gate",
+        "NOR Gate"
+      ],
+      "answerIndex": 1,
+      "explanation": "An OR gate outputs 1 whenever at least one input is 1.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "logic-or"
+      }
+    },
+    {
+      "id": "picture-quiz-58",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which single-input triangle-with-bubble logic gate inverts 0 to 1 and 1 to 0?",
+      "options": [
+        "Buffer",
+        "NOT Gate (Inverter)",
+        "XOR Gate",
+        "Flip-Flop"
+      ],
+      "answerIndex": 1,
+      "explanation": "The small circle bubble at the tip denotes logical inversion.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "logic-not"
+      }
+    },
+    {
+      "id": "picture-quiz-59",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Spot the distinctive bright 3-star straight belt flanked by Betelgeuse and Rigel—which winter constellation is this?",
+      "options": [
+        "Ursa Major",
+        "Orion (The Hunter)",
+        "Cassiopeia",
+        "Scorpius"
+      ],
+      "answerIndex": 1,
+      "explanation": "Alnitak, Alnilam, and Mintaka form Orion's famous three-star belt.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "constellation-orion"
+      }
+    },
+    {
+      "id": "picture-quiz-60",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which 7-star 'ladle' asterism inside Ursa Major helps stargazers point directly to Polaris (North Star)?",
+      "options": [
+        "Cassiopeia W",
+        "The Big Dipper (Saptarishi)",
+        "Orion's Belt",
+        "Southern Cross"
+      ],
+      "answerIndex": 1,
+      "explanation": "Known in India as Saptarishi, its two bowl edge stars Merak and Dubhe point straight to Polaris.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "constellation-dipper"
+      }
+    },
+    {
+      "id": "picture-quiz-61",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Count out from the Sun: Mercury (1), Venus (2), Earth (3)... which red rocky planet sits at position 4?",
+      "options": [
+        "Jupiter",
+        "Mars",
+        "Saturn",
+        "Ceres"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mars orbits fourth from the Sun right before the main asteroid belt.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "solar-system-order"
+      }
+    },
+    {
+      "id": "picture-quiz-62",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Notice closed curved field loops emerging outside from N and curving back into S—what device creates this dipole pattern?",
+      "options": [
+        "Point Electric Charge",
+        "Bar Magnet",
+        "Capacitor",
+        "Optical Lens"
+      ],
+      "answerIndex": 1,
+      "explanation": "Magnetic field lines always form closed loops flowing from North pole to South outside a magnet.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "magnetic-field"
+      }
+    },
+    {
+      "id": "picture-quiz-63",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "A biconvex glass lens causes parallel incoming rays to converge cleanly at what point F?",
+      "options": [
+        "Optical Center",
+        "Focal Point",
+        "Virtual Pole",
+        "Normal Plane"
+      ],
+      "answerIndex": 1,
+      "explanation": "Magnifying glasses, camera objectives, and human eye lenses all converge light via convex curvature.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "convex-lens"
+      }
+    },
+    {
+      "id": "picture-quiz-64",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "In mammalian heart cross-sections, which muscular lower chamber pumps oxygenated blood out to the entire body via the aorta?",
+      "options": [
+        "Right Atrium",
+        "Left Ventricle",
+        "Right Ventricle",
+        "Left Atrium"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Left Ventricle has the thickest muscular wall to generate systemic arterial pressure.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "heart-chambers"
+      }
+    },
+    {
+      "id": "picture-quiz-65",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Look at the twin tick marks showing two equal sides and two equal base angles—what triangle type is pictured?",
+      "options": [
+        "Scalene",
+        "Isosceles",
+        "Equilateral",
+        "Obtuse-only"
+      ],
+      "answerIndex": 1,
+      "explanation": "An isosceles triangle has at least two sides of equal length.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "triangle-isosceles"
+      }
+    },
+    {
+      "id": "picture-quiz-66",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "When a transversal crosses two parallel lines, pairs like ∠a and ∠b in matching corners are called:",
+      "options": [
+        "Complementary angles",
+        "Corresponding angles (equal)",
+        "Adjacent supplementary",
+        "Reflex angles"
+      ],
+      "answerIndex": 1,
+      "explanation": "Corresponding angles formed by parallel lines are always congruent.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "parallel-angles"
+      }
+    },
+    {
+      "id": "picture-quiz-67",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Notice the service boxes divided by a center service line and side doubles alleys—name the court sport:",
+      "options": [
+        "Badminton",
+        "Tennis",
+        "Squash",
+        "Pickleball"
+      ],
+      "answerIndex": 1,
+      "explanation": "Singles plays inside the inner sidelines; doubles opens the wider side alleys.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "tennis-court"
+      }
+    },
+    {
+      "id": "picture-quiz-68",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which racquet sport uses this distinctive long doubles alley and short/long service lines around a central net?",
+      "options": [
+        "Tennis",
+        "Badminton",
+        "Table Tennis",
+        "Padel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Badminton singles uses long narrow service courts, while doubles uses wide short-back lines.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "badminton-court"
+      }
+    },
+    {
+      "id": "picture-quiz-69",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Counting the black-key grouping of 2 + 3 across white keys, which note ALWAYS sits just left of the group of two black keys?",
+      "options": [
+        "A",
+        "C",
+        "F",
+        "G"
+      ],
+      "answerIndex": 1,
+      "explanation": "Middle C sits immediately to the left of every pair of two black keys.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "piano-octave"
+      }
+    },
+    {
+      "id": "picture-quiz-70",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Looking from the Northern Hemisphere when the RIGHT vertical crescent side is lit by the Sun, is the Moon:",
+      "options": [
+        "Waning",
+        "Waxing (growing toward Full)",
+        "In Total Eclipse",
+        "At Third Quarter"
+      ],
+      "answerIndex": 1,
+      "explanation": "Remember 'DOC': D-shaped lit right side = Waxing, O = Full, C-shaped left = Waning!",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "crescent-waxing"
+      }
+    },
+    {
+      "id": "picture-quiz-71",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "In a standard Periodic Table tile reading '79 | Au | 196.97', what does '79' signify?",
+      "options": [
+        "Number of Neutrons",
+        "Atomic Number (number of Protons)",
+        "Mass Number",
+        "Valence Electrons"
+      ],
+      "answerIndex": 1,
+      "explanation": "Every gold (Au) atom contains exactly 79 protons in its nucleus.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "periodic-tile"
+      }
+    },
+    {
+      "id": "picture-quiz-72",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Both atoms hold 6 protons, yet one holds 6 neutrons (C-12) and the other holds 8 neutrons (C-14). What are they?",
+      "options": [
+        "Allotropes",
+        "Isotopes",
+        "Isomers",
+        "Ions"
+      ],
+      "answerIndex": 1,
+      "explanation": "Isotopes share atomic number (protons) while differing in neutron count and mass.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "atom-isotopes"
+      }
+    },
+    {
+      "id": "picture-quiz-73",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Looking at this transfusion compatibility diagram, which blood group acts as the Universal Red-Cell Donor?",
+      "options": [
+        "AB+",
+        "O− (O Negative)",
+        "A+",
+        "B−"
+      ],
+      "answerIndex": 1,
+      "explanation": "Type O-negative red blood cells lack A, B, and Rh(D) surface antigens.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "blood-compatible"
+      }
+    },
+    {
+      "id": "picture-quiz-74",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "With 2 supporting rope segments lifting the load smoothly, what is the ideal mechanical advantage of this movable pulley setup?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "0.5"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ideal mechanical advantage equals the number of rope segments pulling upward on the movable pulley.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "pulleys-block"
+      }
+    },
+    {
+      "id": "picture-quiz-75",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which snail-shell spiral structure deep in the inner ear converts fluid vibrations into auditory nerve signals?",
+      "options": [
+        "Tympanic Membrane (Eardrum)",
+        "Cochlea",
+        "Eustachian Tube",
+        "Pinna"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tiny hair cells inside the fluid-filled cochlea respond to different sound frequencies.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "ear-cochlea"
+      }
+    },
+    {
+      "id": "picture-quiz-76",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Spot the rigid rectangular outer border, large central vacuole, and green chloroplasts—what kind of cell is this?",
+      "options": [
+        "Animal Cell",
+        "Plant Cell",
+        "Bacterial Capsule",
+        "Fungal Spore"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cellulose cell walls and chloroplasts distinguish plant cells from animal cells.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "cell-plant-animal"
+      }
+    },
+    {
+      "id": "picture-quiz-77",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Which thin outermost solid rocky shell sits above the thick silicate Mantle and metallic Core?",
+      "options": [
+        "Asthenosphere",
+        "Crust",
+        "Outer Core",
+        "Mesosphere"
+      ],
+      "answerIndex": 1,
+      "explanation": "Oceanic and continental crust form Earth's thin brittle outer shell.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "earth-layers"
+      }
+    },
+    {
+      "id": "picture-quiz-78",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "In this circle diagram, what do we call the line segment connecting two points on the circle WITHOUT passing through the center?",
+      "options": [
+        "Radius",
+        "Chord",
+        "Tangent",
+        "Secant ray"
+      ],
+      "answerIndex": 1,
+      "explanation": "A diameter is simply the longest possible chord passing straight through the center.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "circle-chord"
+      }
+    },
+    {
+      "id": "picture-quiz-79",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "What name describes a line touching a circle's circumference at EXACTLY one perpendicular point?",
+      "options": [
+        "Chord",
+        "Secant",
+        "Tangent",
+        "Arc"
+      ],
+      "answerIndex": 2,
+      "explanation": "A tangent line is always perpendicular (90°) to the radius at the point of contact.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "circle-tangent"
+      }
+    },
+    {
+      "id": "picture-quiz-80",
+      "category": "Picture Quiz",
+      "difficulty": 2,
+      "question": "Translate this international visual distress rhythm (··· ——— ···) in Morse code:",
+      "options": [
+        "OK",
+        "SOS",
+        "MAYDAY",
+        "HELP"
+      ],
+      "answerIndex": 1,
+      "explanation": "Three dots, three dashes, three dots form continuous Morse code SOS.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "morse-sos"
+      }
+    },
+    {
+      "id": "picture-quiz-81",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Identify this granite Chola-dynasty UNESCO temple at Thanjavur topped by a towering 66-meter Vimana:",
+      "options": [
+        "Meenakshi Temple",
+        "Brihadisvara Temple",
+        "Kailasanatha Ellora",
+        "Virupaksha Temple"
+      ],
+      "answerIndex": 1,
+      "explanation": "Built by Rajaraja Chola I in 1010 CE using interlocking granite blocks without mortar.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "brihadisvara"
+      }
+    },
+    {
+      "id": "picture-quiz-82",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Name this intricate 11th-century inverted seven-story subterranean stepwell located in Patan, Gujarat:",
+      "options": [
+        "Chand Baori",
+        "Rani ki Vav",
+        "Adalaj Stepwell",
+        "Agrasen ki Baoli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Commissioned by Queen Udayamati, Rani ki Vav is also featured on India's ₹100 banknote.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "rani-ki-vav"
+      }
+    },
+    {
+      "id": "picture-quiz-83",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Identify this Bijapur mausoleum famed for having one of the largest pre-modern domes and a 'Whispering Gallery':",
+      "options": [
+        "Ibrahim Rauza",
+        "Gol Gumbaz",
+        "Bibi Ka Maqbara",
+        "Sher Shah Tomb"
+      ],
+      "answerIndex": 1,
+      "explanation": "Standing in Vijayapura, Karnataka, its 44-meter dome echoes even faint whispers 10+ times.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "gol-gumbaz"
+      }
+    },
+    {
+      "id": "picture-quiz-84",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Which five-lotus-tower stone temple complex in Cambodia is the largest religious monument in the world?",
+      "options": [
+        "Bagan",
+        "Angkor Wat",
+        "Borobudur",
+        "Prambanan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Constructed in the early 12th century under Khmer King Suryavarman II.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "angkor-wat"
+      }
+    },
+    {
+      "id": "picture-quiz-85",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Which soaring unfinished Catalan Modernist basilica in Barcelona was designed by Antoni Gaudí?",
+      "options": [
+        "Notre-Dame",
+        "Sagrada Família",
+        "Milan Duomo",
+        "Cologne Cathedral"
+      ],
+      "answerIndex": 1,
+      "explanation": "Construction began in 1882 with organic tree-like columns and hyperboloid vaults.",
+      "region": "world",
+      "visual": {
+        "kind": "landmark",
+        "key": "sagrada-familia"
+      }
+    },
+    {
+      "id": "picture-quiz-86",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Identify this iconic hexagonal 6-carbon aromatic ring with alternating/delocalized double bonds (C₆H₆):",
+      "options": [
+        "Cyclohexane",
+        "Benzene Ring",
+        "Phenol",
+        "Toluene"
+      ],
+      "answerIndex": 1,
+      "explanation": "August Kekulé famously deduced Benzene's ring structure in 1865.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "benzene-ring"
+      }
+    },
+    {
+      "id": "picture-quiz-87",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "This closed 4-step P–V loop of two isothermal curves and two adiabatic curves maps which ideal heat engine?",
+      "options": [
+        "Otto Cycle",
+        "Carnot Cycle",
+        "Rankine Cycle",
+        "Diesel Cycle"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sadi Carnot's cycle defines the theoretical maximum efficiency η = 1 − T_c / T_h.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "carnot-pv"
+      }
+    },
+    {
+      "id": "picture-quiz-88",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Notice four resistors arranged in a diamond loop with a central galvanometer reading 0V at R₁/R₂ = R₃/R₄. Name this circuit:",
+      "options": [
+        "Wien Bridge",
+        "Wheatstone Bridge",
+        "Thevenin Norton Loop",
+        "Voltage Doubler"
+      ],
+      "answerIndex": 1,
+      "explanation": "Popularized by Charles Wheatstone in 1843 to measure unknown electrical resistance precisely.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "wheatstone-bridge"
+      }
+    },
+    {
+      "id": "picture-quiz-89",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "What hysteresis symbol sits inside this comparator gate to prevent noisy chatter near switching thresholds?",
+      "options": [
+        "Inductor coil",
+        "Schmitt Trigger Hysteresis loop",
+        "Zener clamp",
+        "Optocoupler"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dual switching thresholds make Schmitt triggers essential for clean digital signal debouncing.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "schmitt-trigger"
+      }
+    },
+    {
+      "id": "picture-quiz-90",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "On this Pressure vs Temperature chart, what name describes point T where Solid, Liquid, and Gas coexist in equilibrium?",
+      "options": [
+        "Critical Point",
+        "Triple Point",
+        "Eutectic Point",
+        "Boyle Point"
+      ],
+      "answerIndex": 1,
+      "explanation": "Water's triple point sits at 273.16 K (0.01°C) and 611.657 Pa.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "phase-diagram"
+      }
+    },
+    {
+      "id": "picture-quiz-91",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "On a standard Bell Curve (Gaussian distribution), roughly what percentage of data falls within ±1 standard deviation (σ)?",
+      "options": [
+        "50%",
+        "68%",
+        "95%",
+        "99.7%"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Empirical Rule follows ~68% (±1σ), 95% (±2σ), and 99.7% (±3σ).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "normal-curve"
+      }
+    },
+    {
+      "id": "picture-quiz-92",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "When 1 steel ball strikes 4 resting spheres and ejects just 1 sphere at equal velocity, which two laws hold simultaneously?",
+      "options": [
+        "Momentum & Gravitational Force",
+        "Conservation of Momentum & Kinetic Energy",
+        "Hooke's Law & Pascal's Principle",
+        "Boyle's Law & Entropy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Only equal outgoing count and speed preserves BOTH mv and ½mv² simultaneously!",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "newton-cradle"
+      }
+    },
+    {
+      "id": "picture-quiz-93",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Each square side adds the previous two (1, 1, 2, 3, 5, 8, 13...) generating quarter-circle arcs approaching which golden ratio φ?",
+      "options": [
+        "2.718",
+        "1.618",
+        "3.141",
+        "1.414"
+      ],
+      "answerIndex": 1,
+      "explanation": "Adjacent Fibonacci ratios converge neatly onto (1 + √5) / 2 ≈ 1.61803.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "fibonacci-spiral"
+      }
+    },
+    {
+      "id": "picture-quiz-94",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "On this astronomy Scatter Plot of Stellar Luminosity vs Temperature (hot blue left to cool red right), where do most stars like our Sun sit?",
+      "options": [
+        "White Dwarf band",
+        "Main Sequence diagonal band",
+        "Red Supergiant corner",
+        "Neutron Trench"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Hertzsprung–Russell (H-R) diagram places hydrogen-fusing stars along the Main Sequence.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "hertzsprung-diagram"
+      }
+    },
+    {
+      "id": "picture-quiz-95",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Notice 4 landmasses linked by 7 bridges—whose 1736 proof that no walk crosses each bridge once founded Graph Theory?",
+      "options": [
+        "Carl Friedrich Gauss",
+        "Leonhard Euler",
+        "Bernhard Riemann",
+        "Blaise Pascal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Euler solved the Seven Bridges of Königsberg by counting odd-degree vertices!",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "konigsberg-bridges"
+      }
+    },
+    {
+      "id": "picture-quiz-96",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "As a light beam enters denser glass (n₂ > n₁) from air, how does the refracted ray bend relative to the dotted Normal line?",
+      "options": [
+        "Away from the Normal",
+        "Toward the Normal",
+        "Straight without bending",
+        "Reflects backward 180°"
+      ],
+      "answerIndex": 1,
+      "explanation": "By Snell's Law (n₁ sin θ₁ = n₂ sin θ₂), higher refractive index bends light toward the normal.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "snell-refraction"
+      }
+    },
+    {
+      "id": "picture-quiz-97",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Notice wavefronts compressed closely ahead of the moving source and stretched behind it—what wave shift occurs in front?",
+      "options": [
+        "Lower frequency (Redshift)",
+        "Higher perceived frequency (Blueshift / Higher pitch)",
+        "Zero frequency",
+        "Standing node"
+      ],
+      "answerIndex": 1,
+      "explanation": "Moving toward an observer compresses wavelengths and raises pitch/frequency (Doppler Effect).",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "doppler-waves"
+      }
+    },
+    {
+      "id": "picture-quiz-98",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "In this shaded two-circle Venn diagram where BOTH circles are shaded EXCEPT their central overlap A ∩ B, which boolean expression is shown?",
+      "options": [
+        "A AND B",
+        "A XOR B (Symmetric Difference)",
+        "A NAND B",
+        "A OR B"
+      ],
+      "answerIndex": 1,
+      "explanation": "Exclusive OR includes elements belonging to A or B, but NOT both.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "venn-xor"
+      }
+    },
+    {
+      "id": "picture-quiz-99",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "At the highest swing extreme before reversing direction, which energy type reaches 100% peak while speed hits zero?",
+      "options": [
+        "Kinetic Energy",
+        "Gravitational Potential Energy",
+        "Thermal Energy",
+        "Magnetic Potential"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mechanical energy oscillates smoothly between gravitational potential at peaks and kinetic at the bottom.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "pendulum-energy"
+      }
+    },
+    {
+      "id": "picture-quiz-100",
+      "category": "Picture Quiz",
+      "difficulty": 3,
+      "question": "Identify this curved-input double-arc digital logic gate symbol:",
+      "options": [
+        "OR Gate",
+        "XOR (Exclusive-OR) Gate",
+        "XNOR Gate",
+        "NOR Gate"
+      ],
+      "answerIndex": 1,
+      "explanation": "An extra curved line on the input side identifies the Exclusive-OR gate.",
+      "region": "world",
+      "visual": {
+        "kind": "diagram",
+        "key": "logic-xor"
+      }
+    }
+  ]
+}

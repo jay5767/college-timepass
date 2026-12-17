@@ -1,0 +1,76 @@
+{
+  "sets": [
+    {
+      "id": "country_population",
+      "name": "Country Population",
+      "unit": "M people",
+      "count": 65
+    },
+    {
+      "id": "city_population",
+      "name": "City Population (Urban Metro)",
+      "unit": "M people",
+      "count": 63
+    },
+    {
+      "id": "mountain_height",
+      "name": "Mountain Heights",
+      "unit": "m",
+      "count": 64
+    },
+    {
+      "id": "animal_lifespan",
+      "name": "Animal Lifespans",
+      "unit": "years",
+      "count": 62
+    },
+    {
+      "id": "movie_budget",
+      "name": "Movie Budgets",
+      "unit": "M USD",
+      "count": 62
+    },
+    {
+      "id": "movie_boxoffice",
+      "name": "Movie Box Office",
+      "unit": "M USD",
+      "count": 62
+    },
+    {
+      "id": "historical_dates",
+      "name": "Historical Dates",
+      "unit": "year CE",
+      "count": 69
+    },
+    {
+      "id": "company_stats",
+      "name": "Company Annual Revenue",
+      "unit": "B USD",
+      "count": 62
+    },
+    {
+      "id": "india_cities",
+      "name": "India: City Populations",
+      "unit": "M people",
+      "count": 63
+    },
+    {
+      "id": "india_ipl",
+      "name": "India: IPL Career Runs",
+      "unit": "runs",
+      "count": 62
+    },
+    {
+      "id": "india_bollywood",
+      "name": "India: Box Office Gross",
+      "unit": "Cr INR",
+      "count": 62
+    },
+    {
+      "id": "india_states",
+      "name": "India: State, UT & District Areas",
+      "unit": "sq km",
+      "count": 64
+    }
+  ]
+}

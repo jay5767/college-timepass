@@ -1,0 +1,1529 @@
+{
+  "countries": [
+    {
+      "code": "in",
+      "name": "India",
+      "aliases": [
+        "bharat"
+      ],
+      "continent": "Asia",
+      "tier": "easy",
+      "lookalikeGroup": "india-niger"
+    },
+    {
+      "code": "us",
+      "name": "United States",
+      "aliases": [
+        "usa",
+        "united states of america",
+        "america"
+      ],
+      "continent": "North America",
+      "tier": "easy",
+      "lookalikeGroup": "stars-stripes"
+    },
+    {
+      "code": "gb",
+      "name": "United Kingdom",
+      "aliases": [
+        "uk",
+        "britain",
+        "great britain",
+        "england"
+      ],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "ca",
+      "name": "Canada",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "easy"
+    },
+    {
+      "code": "jp",
+      "name": "Japan",
+      "aliases": [
+        "nippon"
+      ],
+      "continent": "Asia",
+      "tier": "easy",
+      "lookalikeGroup": "circle-center"
+    },
+    {
+      "code": "cn",
+      "name": "China",
+      "aliases": [
+        "peoples republic of china",
+        "prc"
+      ],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "de",
+      "name": "Germany",
+      "aliases": [
+        "deutschland"
+      ],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "fr",
+      "name": "France",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "it",
+      "name": "Italy",
+      "aliases": [
+        "italia"
+      ],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "ireland-italy-ivory"
+    },
+    {
+      "code": "es",
+      "name": "Spain",
+      "aliases": [
+        "espana"
+      ],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "br",
+      "name": "Brazil",
+      "aliases": [
+        "brasil"
+      ],
+      "continent": "South America",
+      "tier": "easy"
+    },
+    {
+      "code": "au",
+      "name": "Australia",
+      "aliases": [
+        "aussie"
+      ],
+      "continent": "Oceania",
+      "tier": "easy",
+      "lookalikeGroup": "anzac"
+    },
+    {
+      "code": "kr",
+      "name": "South Korea",
+      "aliases": [
+        "republic of korea",
+        "korea"
+      ],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "ru",
+      "name": "Russia",
+      "aliases": [
+        "russian federation"
+      ],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "slavic-tricolor"
+    },
+    {
+      "code": "mx",
+      "name": "Mexico",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "easy"
+    },
+    {
+      "code": "za",
+      "name": "South Africa",
+      "aliases": [
+        "rsa"
+      ],
+      "continent": "Africa",
+      "tier": "easy"
+    },
+    {
+      "code": "ar",
+      "name": "Argentina",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "easy",
+      "lookalikeGroup": "rio-plata"
+    },
+    {
+      "code": "ch",
+      "name": "Switzerland",
+      "aliases": [
+        "swiss"
+      ],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "se",
+      "name": "Sweden",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "no",
+      "name": "Norway",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "dk",
+      "name": "Denmark",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "fi",
+      "name": "Finland",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "nl",
+      "name": "Netherlands",
+      "aliases": [
+        "holland",
+        "the netherlands"
+      ],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "netherlands-luxembourg"
+    },
+    {
+      "code": "be",
+      "name": "Belgium",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "pt",
+      "name": "Portugal",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "gr",
+      "name": "Greece",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "tr",
+      "name": "Turkey",
+      "aliases": [
+        "turkiye"
+      ],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "eg",
+      "name": "Egypt",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "easy",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "sa",
+      "name": "Saudi Arabia",
+      "aliases": [
+        "ksa"
+      ],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "ae",
+      "name": "United Arab Emirates",
+      "aliases": [
+        "uae",
+        "emirates"
+      ],
+      "continent": "Asia",
+      "tier": "easy",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "sg",
+      "name": "Singapore",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "th",
+      "name": "Thailand",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "vn",
+      "name": "Vietnam",
+      "aliases": [
+        "viet nam"
+      ],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "id",
+      "name": "Indonesia",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy",
+      "lookalikeGroup": "indonesia-monaco-poland"
+    },
+    {
+      "code": "my",
+      "name": "Malaysia",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy",
+      "lookalikeGroup": "stars-stripes"
+    },
+    {
+      "code": "ph",
+      "name": "Philippines",
+      "aliases": [
+        "the philippines"
+      ],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "pk",
+      "name": "Pakistan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "bd",
+      "name": "Bangladesh",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy",
+      "lookalikeGroup": "circle-center"
+    },
+    {
+      "code": "lk",
+      "name": "Sri Lanka",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "np",
+      "name": "Nepal",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "nz",
+      "name": "New Zealand",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "easy",
+      "lookalikeGroup": "anzac"
+    },
+    {
+      "code": "ie",
+      "name": "Ireland",
+      "aliases": [
+        "republic of ireland"
+      ],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "ireland-italy-ivory"
+    },
+    {
+      "code": "pl",
+      "name": "Poland",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy",
+      "lookalikeGroup": "indonesia-monaco-poland"
+    },
+    {
+      "code": "ua",
+      "name": "Ukraine",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "easy"
+    },
+    {
+      "code": "il",
+      "name": "Israel",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "easy"
+    },
+    {
+      "code": "jm",
+      "name": "Jamaica",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "easy"
+    },
+    {
+      "code": "ke",
+      "name": "Kenya",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "easy"
+    },
+    {
+      "code": "ng",
+      "name": "Nigeria",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "easy"
+    },
+    {
+      "code": "cu",
+      "name": "Cuba",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "easy"
+    },
+    {
+      "code": "cl",
+      "name": "Chile",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "easy"
+    },
+    {
+      "code": "at",
+      "name": "Austria",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "hu",
+      "name": "Hungary",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "cz",
+      "name": "Czechia",
+      "aliases": [
+        "czech republic"
+      ],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "ro",
+      "name": "Romania",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium",
+      "lookalikeGroup": "romania-chad"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgaria",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "hr",
+      "name": "Croatia",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "rs",
+      "name": "Serbia",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium",
+      "lookalikeGroup": "slavic-tricolor"
+    },
+    {
+      "code": "sk",
+      "name": "Slovakia",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium",
+      "lookalikeGroup": "slavic-tricolor"
+    },
+    {
+      "code": "si",
+      "name": "Slovenia",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium",
+      "lookalikeGroup": "slavic-tricolor"
+    },
+    {
+      "code": "is",
+      "name": "Iceland",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "gb-sct",
+      "name": "Scotland",
+      "aliases": [
+        "gb-sct"
+      ],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "co",
+      "name": "Colombia",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium",
+      "lookalikeGroup": "gran-colombia"
+    },
+    {
+      "code": "pe",
+      "name": "Peru",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium"
+    },
+    {
+      "code": "ve",
+      "name": "Venezuela",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium",
+      "lookalikeGroup": "gran-colombia"
+    },
+    {
+      "code": "ec",
+      "name": "Ecuador",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium",
+      "lookalikeGroup": "gran-colombia"
+    },
+    {
+      "code": "uy",
+      "name": "Uruguay",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium",
+      "lookalikeGroup": "rio-plata"
+    },
+    {
+      "code": "py",
+      "name": "Paraguay",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium"
+    },
+    {
+      "code": "bo",
+      "name": "Bolivia",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "medium"
+    },
+    {
+      "code": "cr",
+      "name": "Costa Rica",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "medium"
+    },
+    {
+      "code": "pa",
+      "name": "Panama",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "medium"
+    },
+    {
+      "code": "do",
+      "name": "Dominican Republic",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "medium"
+    },
+    {
+      "code": "ma",
+      "name": "Morocco",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "dz",
+      "name": "Algeria",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "tn",
+      "name": "Tunisia",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "et",
+      "name": "Ethiopia",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "gh",
+      "name": "Ghana",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium",
+      "lookalikeGroup": "west-africa-tri"
+    },
+    {
+      "code": "tz",
+      "name": "Tanzania",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "ug",
+      "name": "Uganda",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "sn",
+      "name": "Senegal",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium",
+      "lookalikeGroup": "west-africa-tri"
+    },
+    {
+      "code": "cm",
+      "name": "Cameroon",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium",
+      "lookalikeGroup": "west-africa-tri"
+    },
+    {
+      "code": "ao",
+      "name": "Angola",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "zw",
+      "name": "Zimbabwe",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "medium"
+    },
+    {
+      "code": "ir",
+      "name": "Iran",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "iq",
+      "name": "Iraq",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "af",
+      "name": "Afghanistan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "kp",
+      "name": "North Korea",
+      "aliases": [
+        "dprk"
+      ],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "tw",
+      "name": "Taiwan",
+      "aliases": [
+        "republic of china"
+      ],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "hk",
+      "name": "Hong Kong",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "qa",
+      "name": "Qatar",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium",
+      "lookalikeGroup": "gulf"
+    },
+    {
+      "code": "kw",
+      "name": "Kuwait",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "om",
+      "name": "Oman",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "jo",
+      "name": "Jordan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "lb",
+      "name": "Lebanon",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "kz",
+      "name": "Kazakhstan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "uz",
+      "name": "Uzbekistan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "mn",
+      "name": "Mongolia",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "kh",
+      "name": "Cambodia",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "mm",
+      "name": "Myanmar",
+      "aliases": [
+        "burma"
+      ],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "bt",
+      "name": "Bhutan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "mv",
+      "name": "Maldives",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "cy",
+      "name": "Cyprus",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "al",
+      "name": "Albania",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "ba",
+      "name": "Bosnia and Herzegovina",
+      "aliases": [
+        "bosnia"
+      ],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "mk",
+      "name": "North Macedonia",
+      "aliases": [
+        "macedonia"
+      ],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "ge",
+      "name": "Georgia",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "am",
+      "name": "Armenia",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "medium"
+    },
+    {
+      "code": "ee",
+      "name": "Estonia",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "lv",
+      "name": "Latvia",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "lt",
+      "name": "Lithuania",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "by",
+      "name": "Belarus",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "medium"
+    },
+    {
+      "code": "gt",
+      "name": "Guatemala",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "medium",
+      "lookalikeGroup": "central-america"
+    },
+    {
+      "code": "hn",
+      "name": "Honduras",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "medium",
+      "lookalikeGroup": "central-america"
+    },
+    {
+      "code": "ht",
+      "name": "Haiti",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "medium"
+    },
+    {
+      "code": "fj",
+      "name": "Fiji",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "medium",
+      "lookalikeGroup": "anzac"
+    },
+    {
+      "code": "td",
+      "name": "Chad",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "romania-chad"
+    },
+    {
+      "code": "ad",
+      "name": "Andorra",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard",
+      "lookalikeGroup": "romania-chad"
+    },
+    {
+      "code": "md",
+      "name": "Moldova",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard",
+      "lookalikeGroup": "romania-chad"
+    },
+    {
+      "code": "mc",
+      "name": "Monaco",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard",
+      "lookalikeGroup": "indonesia-monaco-poland"
+    },
+    {
+      "code": "ci",
+      "name": "Ivory Coast",
+      "aliases": [
+        "cote d'ivoire",
+        "cote divoire"
+      ],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "ireland-italy-ivory"
+    },
+    {
+      "code": "ne",
+      "name": "Niger",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "india-niger"
+    },
+    {
+      "code": "lu",
+      "name": "Luxembourg",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard",
+      "lookalikeGroup": "netherlands-luxembourg"
+    },
+    {
+      "code": "ml",
+      "name": "Mali",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "west-africa-tri"
+    },
+    {
+      "code": "gn",
+      "name": "Guinea",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "west-africa-tri"
+    },
+    {
+      "code": "bh",
+      "name": "Bahrain",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard",
+      "lookalikeGroup": "gulf"
+    },
+    {
+      "code": "sd",
+      "name": "Sudan",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "ps",
+      "name": "Palestine",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "ye",
+      "name": "Yemen",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "sy",
+      "name": "Syria",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard",
+      "lookalikeGroup": "arab"
+    },
+    {
+      "code": "ly",
+      "name": "Libya",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "sv",
+      "name": "El Salvador",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "hard",
+      "lookalikeGroup": "central-america"
+    },
+    {
+      "code": "ni",
+      "name": "Nicaragua",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "hard",
+      "lookalikeGroup": "central-america"
+    },
+    {
+      "code": "bz",
+      "name": "Belize",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "bb",
+      "name": "Barbados",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "bs",
+      "name": "Bahamas",
+      "aliases": [
+        "the bahamas"
+      ],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "tt",
+      "name": "Trinidad and Tobago",
+      "aliases": [
+        "trinidad"
+      ],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "ag",
+      "name": "Antigua and Barbuda",
+      "aliases": [
+        "antigua"
+      ],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "lc",
+      "name": "Saint Lucia",
+      "aliases": [
+        "st lucia"
+      ],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "vc",
+      "name": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "st vincent"
+      ],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "gd",
+      "name": "Grenada",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "dm",
+      "name": "Dominica",
+      "aliases": [],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "kn",
+      "name": "Saint Kitts and Nevis",
+      "aliases": [
+        "st kitts"
+      ],
+      "continent": "North America",
+      "tier": "hard"
+    },
+    {
+      "code": "sr",
+      "name": "Suriname",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "hard"
+    },
+    {
+      "code": "gy",
+      "name": "Guyana",
+      "aliases": [],
+      "continent": "South America",
+      "tier": "hard"
+    },
+    {
+      "code": "mt",
+      "name": "Malta",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard"
+    },
+    {
+      "code": "li",
+      "name": "Liechtenstein",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard"
+    },
+    {
+      "code": "sm",
+      "name": "San Marino",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard"
+    },
+    {
+      "code": "va",
+      "name": "Vatican City",
+      "aliases": [
+        "holy see"
+      ],
+      "continent": "Europe",
+      "tier": "hard"
+    },
+    {
+      "code": "me",
+      "name": "Montenegro",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard"
+    },
+    {
+      "code": "xk",
+      "name": "Kosovo",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard"
+    },
+    {
+      "code": "fo",
+      "name": "Faroe Islands",
+      "aliases": [],
+      "continent": "Europe",
+      "tier": "hard",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "ax",
+      "name": "Aland Islands",
+      "aliases": [
+        "aland"
+      ],
+      "continent": "Europe",
+      "tier": "hard",
+      "lookalikeGroup": "nordic"
+    },
+    {
+      "code": "sc",
+      "name": "Seychelles",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "mu",
+      "name": "Mauritius",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "km",
+      "name": "Comoros",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "cv",
+      "name": "Cabo Verde",
+      "aliases": [
+        "cape verde"
+      ],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "dj",
+      "name": "Djibouti",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "er",
+      "name": "Eritrea",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "so",
+      "name": "Somalia",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "ss",
+      "name": "South Sudan",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "sz",
+      "name": "Eswatini",
+      "aliases": [
+        "swaziland"
+      ],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "ls",
+      "name": "Lesotho",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "bw",
+      "name": "Botswana",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "na",
+      "name": "Namibia",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "zm",
+      "name": "Zambia",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "mw",
+      "name": "Malawi",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "mz",
+      "name": "Mozambique",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "mg",
+      "name": "Madagascar",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "rw",
+      "name": "Rwanda",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "bi",
+      "name": "Burundi",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "cd",
+      "name": "DR Congo",
+      "aliases": [
+        "democratic republic of the congo",
+        "congo kinshasa"
+      ],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "cg",
+      "name": "Republic of the Congo",
+      "aliases": [
+        "congo brazzaville",
+        "congo"
+      ],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "ga",
+      "name": "Gabon",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "tg",
+      "name": "Togo",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "bj",
+      "name": "Benin",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "bf",
+      "name": "Burkina Faso",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "sl",
+      "name": "Sierra Leone",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard"
+    },
+    {
+      "code": "lr",
+      "name": "Liberia",
+      "aliases": [],
+      "continent": "Africa",
+      "tier": "hard",
+      "lookalikeGroup": "stars-stripes"
+    },
+    {
+      "code": "bn",
+      "name": "Brunei",
+      "aliases": [
+        "brunei darussalam"
+      ],
+      "continent": "Asia",
+      "tier": "hard"
+    },
+    {
+      "code": "tl",
+      "name": "Timor-Leste",
+      "aliases": [
+        "east timor"
+      ],
+      "continent": "Asia",
+      "tier": "hard"
+    },
+    {
+      "code": "la",
+      "name": "Laos",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard"
+    },
+    {
+      "code": "kg",
+      "name": "Kyrgyzstan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard"
+    },
+    {
+      "code": "tj",
+      "name": "Tajikistan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard"
+    },
+    {
+      "code": "tm",
+      "name": "Turkmenistan",
+      "aliases": [],
+      "continent": "Asia",
+      "tier": "hard"
+    },
+    {
+      "code": "pw",
+      "name": "Palau",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard",
+      "lookalikeGroup": "circle-center"
+    },
+    {
+      "code": "nr",
+      "name": "Nauru",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "tv",
+      "name": "Tuvalu",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard",
+      "lookalikeGroup": "anzac"
+    },
+    {
+      "code": "vu",
+      "name": "Vanuatu",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "pg",
+      "name": "Papua New Guinea",
+      "aliases": [
+        "png"
+      ],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "ws",
+      "name": "Samoa",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "to",
+      "name": "Tonga",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "ki",
+      "name": "Kiribati",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "mh",
+      "name": "Marshall Islands",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "fm",
+      "name": "Micronesia",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    },
+    {
+      "code": "sb",
+      "name": "Solomon Islands",
+      "aliases": [],
+      "continent": "Oceania",
+      "tier": "hard"
+    }
+  ]
+}

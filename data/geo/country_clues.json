@@ -1,0 +1,1973 @@
+{
+  "countries": [
+    {
+      "country": "India",
+      "isoNumeric": "356",
+      "lat": 20.59,
+      "lng": 78.96,
+      "continent": "Asia",
+      "climate": "Tropical monsoon to alpine",
+      "populationRange": "1.4B+ people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "bharat"
+      ],
+      "clues": [
+        "Its languages span both the Indo-European and Dravidian language families.",
+        "It shares land borders with seven nations across South Asia.",
+        "It contains both the Thar Desert and wet subtropical foothills in the northeast.",
+        "Its largest financial hub sits on the Arabian Sea coast and anchors a massive film industry.",
+        "It is home to the Taj Mahal and the Ganges River."
+      ]
+    },
+    {
+      "country": "France",
+      "isoNumeric": "250",
+      "lat": 46.23,
+      "lng": 2.21,
+      "continent": "Europe",
+      "climate": "Temperate oceanic & Mediterranean",
+      "populationRange": "65M–70M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Its longest land border is actually with Brazil due to an overseas region.",
+        "Its mainland coastline touches both the Atlantic Ocean and the Mediterranean Sea.",
+        "Mont Blanc sits on its southeastern border with Italy.",
+        "Famous cycling stages sweep past the Pyrenees and Loire Valley châteaux each July.",
+        "Its capital on the Seine features the Eiffel Tower and the Louvre."
+      ]
+    },
+    {
+      "country": "Japan",
+      "isoNumeric": "392",
+      "lat": 36.2,
+      "lng": 138.25,
+      "continent": "Asia",
+      "climate": "Humid subtropical to subarctic",
+      "populationRange": "120M–130M people",
+      "neighborCount": "0 land borders (Island nation)",
+      "difficulty": 1,
+      "aliases": [
+        "nippon"
+      ],
+      "clues": [
+        "An island archipelago sitting along the Pacific Ring of Fire with over 6,800 islands.",
+        "Its writing system combines kanji characters with two phonetic syllabaries.",
+        "High-speed Shinkansen trains connect Honshu to Kyushu and Hokkaido.",
+        "Cherry blossom viewing (hanami) celebrates spring across ancient capitals like Kyoto.",
+        "It is home to Mount Fuji and its capital Tokyo."
+      ]
+    },
+    {
+      "country": "Brazil",
+      "isoNumeric": "076",
+      "lat": -14.23,
+      "lng": -51.92,
+      "continent": "South America",
+      "climate": "Tropical rainforest & savanna",
+      "populationRange": "200M–220M people",
+      "neighborCount": "10 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "brasil"
+      ],
+      "clues": [
+        "The only country in the Americas where Portuguese is the primary official language.",
+        "It borders every South American country except Chile and Ecuador.",
+        "The Pantanal wetlands and vast Cerrado savanna lie south of its equatorial forest.",
+        "Its coastal metropolis hosts the world's largest annual Carnival parade.",
+        "It contains most of the Amazon rainforest and Rio de Janeiro's Christ the Redeemer."
+      ]
+    },
+    {
+      "country": "United States",
+      "isoNumeric": "840",
+      "lat": 37.09,
+      "lng": -95.71,
+      "continent": "North America",
+      "climate": "Arctic tundra to desert & tropical",
+      "populationRange": "330M+ people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "usa",
+        "america"
+      ],
+      "clues": [
+        "It spans six main time zones from Maine to the Pacific archipelago of Hawaii.",
+        "The Mississippi-Missouri river system drains much of its central plains.",
+        "It includes the world's southernmost point among its 50 states in the central Pacific.",
+        "Silicon Valley and Wall Street anchor its two opposite oceanic coasts.",
+        "Its symbols include the Statue of Liberty and Washington, D.C."
+      ]
+    },
+    {
+      "country": "Egypt",
+      "isoNumeric": "818",
+      "lat": 26.82,
+      "lng": 30.8,
+      "continent": "Africa",
+      "climate": "Arid hot desert",
+      "populationRange": "105M–115M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "A transcontinental nation whose Sinai Peninsula lies in Asia.",
+        "Over 95 percent of its citizens live along a single fertile river valley and delta.",
+        "A vital 193-km maritime canal cuts through its northeastern territory.",
+        "Its capital city at the apex of the delta is the Arab world's most populous metropolis.",
+        "Ancient pharaohs built the Great Pyramids and Sphinx near Cairo."
+      ]
+    },
+    {
+      "country": "Australia",
+      "isoNumeric": "036",
+      "lat": -25.27,
+      "lng": 133.77,
+      "continent": "Oceania",
+      "climate": "Arid outback to temperate coast",
+      "populationRange": "25M–30M people",
+      "neighborCount": "0 land borders (Island continent)",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "The flattest inhabited continent, with most of its interior covered by arid outback.",
+        "Its capital city was purpose-built inland as a compromise between two rival coastal hubs.",
+        "Unique marsupials like the echidna and wombat evolved here in long isolation.",
+        "Off its northeastern coast stretches the planet's largest coral reef system.",
+        "Home to kangaroos, Uluru, and the Sydney Opera House."
+      ]
+    },
+    {
+      "country": "Italy",
+      "isoNumeric": "380",
+      "lat": 41.87,
+      "lng": 12.56,
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "58M–62M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "italia"
+      ],
+      "clues": [
+        "This Mediterranean peninsula completely surrounds two independent microstates.",
+        "Active stratovolcanoes Etna and Vesuvius rise along its southern arc.",
+        "The Po Valley forms its main industrial and agricultural heartland below the Alps.",
+        "Venetian canals and Florentine Renaissance art draw millions of travelers yearly.",
+        "Famous for pizza, pasta, and Rome's ancient Colosseum."
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "isoNumeric": "826",
+      "lat": 55.37,
+      "lng": -3.43,
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "65M–70M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "aliases": [
+        "uk",
+        "britain",
+        "great britain"
+      ],
+      "clues": [
+        "An island nation sharing just a single land border on an adjacent island to its west.",
+        "Four constituent nations unite under a single constitutional monarchy.",
+        "Zero degrees longitude passes directly through a historic observatory along its river.",
+        "The Lochs of its northern highlands and Stonehenge's megaliths predate Roman roads.",
+        "Home to Big Ben, Buckingham Palace, and London."
+      ]
+    },
+    {
+      "country": "Canada",
+      "isoNumeric": "124",
+      "lat": 56.13,
+      "lng": -106.34,
+      "continent": "North America",
+      "climate": "Subarctic to temperate coastal",
+      "populationRange": "38M–42M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Possesses the longest coastline of any country on Earth, touching three oceans.",
+        "Contains more freshwater lakes than the rest of the world combined.",
+        "Both English and French hold co-official federal status across its 10 provinces.",
+        "The Rocky Mountains rise in the west while Hudson Bay indents its northern shield.",
+        "Famous for maple syrup, ice hockey, and Niagara Falls."
+      ]
+    },
+    {
+      "country": "Germany",
+      "isoNumeric": "276",
+      "lat": 51.16,
+      "lng": 10.45,
+      "continent": "Europe",
+      "climate": "Temperate seasonal",
+      "populationRange": "80M–86M people",
+      "neighborCount": "9 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "deutschland"
+      ],
+      "clues": [
+        "Borders nine European neighbors, more than any other nation in the EU.",
+        "The Danube rises in its Black Forest before flowing east toward the Black Sea.",
+        "Sixteen federal states span from North Sea mudflats to Bavarian alpine peaks.",
+        "An engineering powerhouse known for the Autobahn and Oktoberfest in Munich.",
+        "Its reunited capital features the Brandenburg Gate."
+      ]
+    },
+    {
+      "country": "China",
+      "isoNumeric": "156",
+      "lat": 35.86,
+      "lng": 104.19,
+      "continent": "Asia",
+      "climate": "Alpine plateau to subtropical",
+      "populationRange": "1.4B+ people",
+      "neighborCount": "14 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Shares land borders with 14 countries, tied for the most on Earth, while spanning one official time zone.",
+        "Two mighty rivers—the Yellow and the Yangtze—flow eastward from its high western plateau.",
+        "Giant pandas inhabit bamboo-covered mountain ranges in Sichuan province.",
+        "Its historic Silk Road terminus holds the life-sized Terracotta Army in Xi'an.",
+        "Home to the Great Wall, the Forbidden City, and Beijing."
+      ]
+    },
+    {
+      "country": "Mexico",
+      "isoNumeric": "484",
+      "lat": 23.63,
+      "lng": -102.55,
+      "continent": "North America",
+      "climate": "Desert north to tropical south",
+      "populationRange": "125M–135M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "The world's most populous Spanish-speaking nation.",
+        "Two major mountain ranges—the Sierra Madre Occidental and Oriental—flank its central plateau.",
+        "Chocolate, tomatoes, and maize were first domesticated in its ancient civilizations.",
+        "Its Yucatán Peninsula holds Mayan step pyramids at Chichen Itza.",
+        "Known for tacos, mariachi music, and Día de los Muertos."
+      ]
+    },
+    {
+      "country": "Russia",
+      "isoNumeric": "643",
+      "lat": 61.52,
+      "lng": 105.31,
+      "continent": "Europe",
+      "climate": "Arctic tundra to continental steppe",
+      "populationRange": "140M–150M people",
+      "neighborCount": "14 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Spans 11 time zones across northern Eurasia, making it the largest nation by area.",
+        "Contains Lake Baikal, the deepest and oldest freshwater lake on Earth.",
+        "Its Ural Mountains traditionally divide two continents from north to south.",
+        "The Trans-Siberian Railway runs over 9,000 kilometers from its western metropolis to the Pacific.",
+        "Its capital features Red Square, the Kremlin, and Saint Basil's Cathedral."
+      ]
+    },
+    {
+      "country": "Spain",
+      "isoNumeric": "724",
+      "lat": 40.46,
+      "lng": -3.74,
+      "continent": "Europe",
+      "climate": "Mediterranean & semi-arid central plateau",
+      "populationRange": "45M–50M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Covers most of the Iberian Peninsula plus two island groups and two North African enclaves.",
+        "Its central Meseta plateau is ringed by mountain chains including the Pyrenees.",
+        "Regional languages like Catalan, Basque, and Galician flourish alongside Castilian.",
+        "Flamenco music and Moorish palaces like Granada's Alhambra showcase its southern heritage.",
+        "Home to Madrid, Barcelona's Sagrada Familia, and bullfighting tradition."
+      ]
+    },
+    {
+      "country": "South Korea",
+      "isoNumeric": "410",
+      "lat": 35.9,
+      "lng": 127.76,
+      "continent": "Asia",
+      "climate": "Temperate monsoon",
+      "populationRange": "50M–55M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "aliases": [
+        "korea"
+      ],
+      "clues": [
+        "A mountainous East Asian peninsula nation bordered by sea on three sides.",
+        "Its scientific alphabet Hangul was promulgated in 1446 under King Sejong.",
+        "Jeju Island to its south features extinct volcanic lava tubes.",
+        "Global electronics giants and K-pop stars hail from its densely wired capital.",
+        "Its capital is Seoul and its iconic dish is kimchi."
+      ]
+    },
+    {
+      "country": "South Africa",
+      "isoNumeric": "710",
+      "lat": -30.55,
+      "lng": 22.93,
+      "continent": "Africa",
+      "climate": "Semi-arid to Mediterranean tip",
+      "populationRange": "58M–64M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Unique for having three separate capital cities for executive, legislative, and judicial branches.",
+        "Completely encloses the mountainous kingdom of Lesotho within its borders.",
+        "Two oceans—Atlantic and Indian—meet along its dramatic rocky southern coastline.",
+        "Kruger National Park protects the Big Five across vast savanna.",
+        "Table Mountain overlooks Cape Town, and Nelson Mandela led its democratic transition."
+      ]
+    },
+    {
+      "country": "Argentina",
+      "isoNumeric": "032",
+      "lat": -38.41,
+      "lng": -63.61,
+      "continent": "South America",
+      "climate": "Subtropical north to subpolar Patagonia",
+      "populationRange": "45M–48M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Stretches from Iguazu's subtropical rainforest down toward Tierra del Fuego near Antarctica.",
+        "Fertile Pampas grasslands make it one of the world's great beef and grain producers.",
+        "Mount Aconcagua, the highest peak outside Asia, rises along its western border.",
+        "Its vibrant port capital birthplace gave the world tango dancing.",
+        "Famous for Buenos Aires and World Cup football legend Lionel Messi."
+      ]
+    },
+    {
+      "country": "Switzerland",
+      "isoNumeric": "756",
+      "lat": 46.81,
+      "lng": 8.22,
+      "continent": "Europe",
+      "climate": "Alpine temperate",
+      "populationRange": "8M–10M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "A landlocked alpine confederation with four national languages including Romansh.",
+        "Maintains strict armed neutrality since 1815 while hosting major UN agencies.",
+        "The Matterhorn and Gotthard Base Tunnel cut through its jagged central Alps.",
+        "Renowned worldwide for precision watchmaking, banking, and Alpine cheese.",
+        "Home to Geneva, Zurich, and Swiss chocolate."
+      ]
+    },
+    {
+      "country": "Greece",
+      "isoNumeric": "300",
+      "lat": 39.07,
+      "lng": 21.82,
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "10M–11M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Over 80 percent mountainous with thousands of islands scattered across the Aegean and Ionian seas.",
+        "Uses a distinct 24-letter alphabet that gave rise to Latin and Cyrillic scripts.",
+        "White-washed cliff villages on volcanic Santorini overlook an ancient caldera.",
+        "The Olympic Games originated in its Peloponnese peninsula nearly 3,000 years ago.",
+        "Its capital Athens is crowned by the Parthenon on the Acropolis."
+      ]
+    },
+    {
+      "country": "Turkey",
+      "isoNumeric": "792",
+      "lat": 38.96,
+      "lng": 35.24,
+      "continent": "Asia",
+      "climate": "Mediterranean coast to continental plateau",
+      "populationRange": "84M–88M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "turkiye"
+      ],
+      "clues": [
+        "Connects Eastern Europe and Western Asia across the Bosphorus Strait.",
+        "Its central Anatolian plateau includes fairy-chimney rock formations in Cappadocia.",
+        "Göbekli Tepe in its southeast holds 11,000-year-old megalithic pillars.",
+        "Its largest city straddles two continents and boasts the Blue Mosque and Grand Bazaar.",
+        "Home to Istanbul, Hagia Sophia, and capital Ankara."
+      ]
+    },
+    {
+      "country": "Saudi Arabia",
+      "isoNumeric": "682",
+      "lat": 23.88,
+      "lng": 45.07,
+      "continent": "Asia",
+      "climate": "Hot arid desert",
+      "populationRange": "34M–38M people",
+      "neighborCount": "7 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "ksa"
+      ],
+      "clues": [
+        "Occupies most of a vast desert peninsula without a single permanent natural river.",
+        "Contains the Rub' al Khali, the largest continuous sand desert on Earth.",
+        "Borders both the Red Sea on the west and the Persian Gulf on the east.",
+        "Millions of pilgrims journey each year to Medina and Mecca.",
+        "World's leading oil exporter with its desert capital Riyadh."
+      ]
+    },
+    {
+      "country": "United Arab Emirates",
+      "isoNumeric": "784",
+      "lat": 23.42,
+      "lng": 53.84,
+      "continent": "Asia",
+      "climate": "Hot arid desert",
+      "populationRange": "9M–11M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "uae"
+      ],
+      "clues": [
+        "A federation of seven semi-autonomous emirates founded in 1971 along the Persian Gulf.",
+        "Its eastern coast uniquely opens onto the Gulf of Oman outside the Strait of Hormuz.",
+        "Artificial palm-shaped archipelagos extend its sandy coastline.",
+        "Abu Dhabi houses the Louvre's regional museum and a massive white marble mosque.",
+        "Home to Dubai and the world's tallest skyscraper, the Burj Khalifa."
+      ]
+    },
+    {
+      "country": "Singapore",
+      "isoNumeric": "702",
+      "lat": 1.35,
+      "lng": 103.81,
+      "continent": "Asia",
+      "climate": "Equatorial tropical rainforest",
+      "populationRange": "5M–6M people",
+      "neighborCount": "0 land borders (Island city-state)",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "One of only three sovereign city-states in the world, lying just north of the equator.",
+        "Sits at the southern tip of a Southeast Asian peninsula overlooking the Strait of Malacca.",
+        "Its four official languages are English, Malay, Mandarin, and Tamil.",
+        "Changi Airport features the world's tallest indoor waterfall beneath a glass dome.",
+        "Famous for Marina Bay Sands, Gardens by the Bay, and the Merlion."
+      ]
+    },
+    {
+      "country": "Thailand",
+      "isoNumeric": "764",
+      "lat": 15.87,
+      "lng": 100.99,
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "68M–72M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "The only Southeast Asian nation never colonized by a European power.",
+        "Uses a traditional solar calendar whose year is 543 ahead of the Gregorian year.",
+        "Limestone karst towers rise from emerald waters in Phang Nga Bay and Krabi.",
+        "Float markets, golden wats, and spicy pad dishes pack its vibrant street life.",
+        "Its capital Bangkok is famous for the Grand Palace and tuk-tuks."
+      ]
+    },
+    {
+      "country": "Indonesia",
+      "isoNumeric": "360",
+      "lat": -0.78,
+      "lng": 113.92,
+      "continent": "Asia",
+      "climate": "Equatorial tropical",
+      "populationRange": "275M–285M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "The largest archipelagic state in the world, stretching across over 17,000 islands.",
+        "Komodo dragons roam wild on rugged eastern islands here.",
+        "Shares island borders with Malaysia, Papua New Guinea, and Timor-Leste.",
+        "Its Javanese Buddhist monument Borobudur is the largest Buddhist temple on Earth.",
+        "Famous for Bali beaches and its bustling capital Jakarta."
+      ]
+    },
+    {
+      "country": "New Zealand",
+      "isoNumeric": "554",
+      "lat": -40.9,
+      "lng": 174.88,
+      "continent": "Oceania",
+      "climate": "Temperate maritime",
+      "populationRange": "5M–6M people",
+      "neighborCount": "0 land borders (Island nation)",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Separated from its nearest continental neighbor by the stormy Tasman Sea.",
+        "Māori culture calls this land Aotearoa—meaning Land of the Long White Cloud.",
+        "Geothermal geysers in Rotorua and icy fjords at Milford Sound define its islands.",
+        "Its national rugby team performs the haka before every match.",
+        "Home to flightless kiwi birds and Middle-earth filming locations."
+      ]
+    },
+    {
+      "country": "Norway",
+      "isoNumeric": "578",
+      "lat": 60.47,
+      "lng": 8.46,
+      "continent": "Europe",
+      "climate": "Subarctic coastal & alpine",
+      "populationRange": "5M–6M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Features the Midnight Sun in summer above the Arctic Circle and shares a brief border with Russia.",
+        "Deep glacial fjords like Geirangerfjord carve far inland from the Atlantic.",
+        "One of Europe's largest oil and sovereign wealth pioneers.",
+        "The Nobel Peace Prize is awarded each December in its capital city.",
+        "Home to Viking ship heritage and Oslo."
+      ]
+    },
+    {
+      "country": "Sweden",
+      "isoNumeric": "752",
+      "lat": 60.12,
+      "lng": 18.64,
+      "continent": "Europe",
+      "climate": "Cold temperate & subarctic",
+      "populationRange": "10M–11M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Produces over half its energy from renewables while spanning deep forests and archipelagos.",
+        "Allemansrätten grants every person the legal right to roam freely in nature.",
+        "Home to iconic flat-pack furniture giant IKEA and pop legends ABBA.",
+        "Nobel Prizes in Physics, Chemistry, and Literature are presented in its capital.",
+        "Its island-built capital is Stockholm."
+      ]
+    },
+    {
+      "country": "Iceland",
+      "isoNumeric": "352",
+      "lat": 64.96,
+      "lng": -19.02,
+      "continent": "Europe",
+      "climate": "Subpolar oceanic",
+      "populationRange": "Under 500k people",
+      "neighborCount": "0 land borders (Island nation)",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Sits directly atop the Mid-Atlantic Ridge, slowly pulling the island apart.",
+        "Has no mosquitoes and heats nearly 90 percent of homes geothermally.",
+        "Geysers, black-sand beaches, and glaciers like Vatnajökull dominate its landscape.",
+        "Its dramatic concrete church Hallgrímskirkja towers over the northernmost capital.",
+        "Called the Land of Fire and Ice with capital Reykjavik."
+      ]
+    },
+    {
+      "country": "Netherlands",
+      "isoNumeric": "528",
+      "lat": 52.13,
+      "lng": 5.29,
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "17M–18M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "aliases": [
+        "holland"
+      ],
+      "clues": [
+        "Around a quarter of its land lies below sea level, protected by massive dikes and polders.",
+        "Contains more bicycles than human residents across remarkably flat terrain.",
+        "The International Court of Justice sits in The Hague.",
+        "Golden Age painters like Vermeer and Van Gogh hailed from here.",
+        "Famous for tulips, windmills, and Amsterdam's canals."
+      ]
+    },
+    {
+      "country": "Portugal",
+      "isoNumeric": "620",
+      "lat": 39.39,
+      "lng": -8.22,
+      "continent": "Europe",
+      "climate": "Mediterranean & Atlantic coastal",
+      "populationRange": "10M–11M people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Houses Europe's westernmost mainland point, Cabo da Roca, facing the Atlantic.",
+        "Leading global producer of natural cork harvested from ancient oak forests.",
+        "Built a vast maritime spice empire following Vasco da Gama's 1498 voyage.",
+        "Yellow hillside trams rattle through tiled Alfama streets while Fado music plays.",
+        "Famous for Lisbon, Porto wine, and footballer Cristiano Ronaldo."
+      ]
+    },
+    {
+      "country": "Ireland",
+      "isoNumeric": "372",
+      "lat": 53.41,
+      "lng": -8.24,
+      "continent": "Europe",
+      "climate": "Temperate oceanic",
+      "populationRange": "5M–6M people",
+      "neighborCount": "1 land border",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "A western European island nation known for limestone Cliffs of Moher and green pastures.",
+        "The harp serves as its official state emblem on coins and passports.",
+        "Its folk heritage gave rise to Halloween traditions and festive dances.",
+        "Guinness stout has been brewed in its capital since 1759.",
+        "Celebrated on St. Patrick's Day with capital Dublin."
+      ]
+    },
+    {
+      "country": "Peru",
+      "isoNumeric": "604",
+      "lat": -9.19,
+      "lng": -75.01,
+      "continent": "South America",
+      "climate": "Arid coast, Andean alpine & Amazon",
+      "populationRange": "33M–35M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "Spans three sharply contrasting bands: dry Pacific coast, towering Andes, and dense Amazon.",
+        "Lake Titicaca on its southeastern plateau is the world's highest navigable lake.",
+        "Mysterious desert geoglyphs stretch across the Nazca plains.",
+        "Ceviche and thousands of native potato varieties anchor its celebrated cuisine.",
+        "Home to Cusco and the Inca citadel Machu Picchu."
+      ]
+    },
+    {
+      "country": "Chile",
+      "isoNumeric": "152",
+      "lat": -35.67,
+      "lng": -71.54,
+      "continent": "South America",
+      "climate": "Hyper-arid desert to glacial south",
+      "populationRange": "19M–20M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "An extraordinarily narrow strip stretching over 4,200 km north to south.",
+        "Contains the Atacama Desert, the driest non-polar desert on Earth.",
+        "Patagonian granite spires rise in Torres del Paine near Cape Horn.",
+        "Administers remote Easter Island far out in the Pacific Ocean.",
+        "Its capital Santiago sits below the snow-capped Andes."
+      ]
+    },
+    {
+      "country": "Colombia",
+      "isoNumeric": "170",
+      "lat": 4.57,
+      "lng": -74.29,
+      "continent": "South America",
+      "climate": "Tropical coast to cool Andean highlands",
+      "populationRange": "50M–53M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "The only South American country bordering both the Pacific Ocean and the Caribbean Sea.",
+        "Second-most biodiverse nation on Earth and top emerald exporter.",
+        "Snowy Andean peaks split into three parallel cordilleras near its highland cities.",
+        "Renowned globally for mild Arabica coffee and colorful Cartagenan colonial walls.",
+        "Its high-altitude capital is Bogotá."
+      ]
+    },
+    {
+      "country": "Kenya",
+      "isoNumeric": "404",
+      "lat": -0.02,
+      "lng": 37.9,
+      "continent": "Africa",
+      "climate": "Tropical coast to temperate highlands",
+      "populationRange": "52M–56M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Bisected horizontally by the equator and vertically by the Great Rift Valley.",
+        "Dominates global middle- and long-distance distance running championships.",
+        "Swahili serves as a national lingua franca along Mombasa's Indian Ocean coast.",
+        "Millions of wildebeest thunder into Maasai Mara reserves during the Great Migration.",
+        "Nairobi is the only capital with a major wild safari park on its doorstep."
+      ]
+    },
+    {
+      "country": "Morocco",
+      "isoNumeric": "504",
+      "lat": 31.79,
+      "lng": -7.09,
+      "continent": "Africa",
+      "climate": "Mediterranean & arid Saharan",
+      "populationRange": "36M–38M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Separates the Atlantic Ocean and Mediterranean Sea at the Strait of Gibraltar.",
+        "Hosts Al-Qarawiyyin in Fez, widely recognized as the oldest continually operating university.",
+        "Blue-washed alleys of Chefchaouen nestle in the Rif Mountains.",
+        "Bustling souks in Marrakech surround the red-clay Medina and Jemaa el-Fnaa.",
+        "Famous for mint tea, tagines, Casablanca, and capital Rabat."
+      ]
+    },
+    {
+      "country": "Tanzania",
+      "isoNumeric": "834",
+      "lat": -6.36,
+      "lng": 34.88,
+      "continent": "Africa",
+      "climate": "Tropical savanna & coastal",
+      "populationRange": "62M–68M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Formed from the 1964 union of a mainland territory and the Spice Island archipelago of Zanzibar.",
+        "Borders Africa's three largest Great Lakes: Victoria, Tanganyika, and Malawi.",
+        "The Ngorongoro Crater forms an intact volcanic caldera teeming with wildlife.",
+        "Serengeti National Park hosts vast annual plains migrations.",
+        "Home to Mount Kilimanjaro, Africa's highest peak."
+      ]
+    },
+    {
+      "country": "Ethiopia",
+      "isoNumeric": "231",
+      "lat": 9.14,
+      "lng": 40.48,
+      "continent": "Africa",
+      "climate": "Tropical highlands & arid rift",
+      "populationRange": "120M–130M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Never colonized except for a brief WWII occupation, preserving an ancient 13-month calendar.",
+        "Uses a unique Ge'ez abugida script and serves as the birthplace of Arabica coffee.",
+        "The Blue Nile flows out of Lake Tana across its high plateau.",
+        "Rock-hewn monolithic churches at Lalibela were carved straight downward into volcanic stone.",
+        "Headquarters of the African Union in Addis Ababa."
+      ]
+    },
+    {
+      "country": "Nigeria",
+      "isoNumeric": "566",
+      "lat": 9.08,
+      "lng": 8.67,
+      "continent": "Africa",
+      "climate": "Tropical rainforest to Sahel savanna",
+      "populationRange": "220M+ people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Africa's most populous country and home to over 500 distinct spoken languages.",
+        "Named after the continent's third-longest river flowing into a broad oil-rich delta.",
+        "Produces Nollywood films—one of the world's largest movie industries by volume.",
+        "Lagos is a sprawling coastal megacity while its administrative seat moved inland.",
+        "Its planned capital city is Abuja."
+      ]
+    },
+    {
+      "country": "Nepal",
+      "isoNumeric": "524",
+      "lat": 28.39,
+      "lng": 84.12,
+      "continent": "Asia",
+      "climate": "Subtropical lowlands to arctic Himalayas",
+      "populationRange": "29M–31M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 1,
+      "aliases": [],
+      "clues": [
+        "The only country in the world with a non-rectangular national flag.",
+        "Landlocked between China and India across dramatic elevation changes.",
+        "Contains eight of the world's ten tallest mountains, plus Lumbini's ancient birthplace site.",
+        "Sagarmatha and Annapurna treks bring mountaineers through Kathmandu Valley.",
+        "Home to Mount Everest and capital Kathmandu."
+      ]
+    },
+    {
+      "country": "Vietnam",
+      "isoNumeric": "704",
+      "lat": 14.05,
+      "lng": 108.27,
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "98M–102M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "An S-shaped Southeast Asian nation containing the world's largest cave passage, Son Doong.",
+        "Uses a Latin-based alphabet modified with tonal marks for every syllable.",
+        "Mekong River delta rice paddies feed millions at its southern end.",
+        "Emerald limestone pillars rise from misty waters in Ha Long Bay.",
+        "Famous for pho noodle soup, Ho Chi Minh City, and capital Hanoi."
+      ]
+    },
+    {
+      "country": "Philippines",
+      "isoNumeric": "608",
+      "lat": 12.87,
+      "lng": 121.77,
+      "continent": "Asia",
+      "climate": "Tropical maritime monsoon",
+      "populationRange": "110M–120M people",
+      "neighborCount": "0 land borders (Archipelago)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Over 7,600 islands in the western Pacific grouped into Luzon, Visayas, and Mindanao.",
+        "Spanish-era surnames mix with Austronesian Tagalog and Cebuano languages.",
+        "Terraced mountain rice fields in the Cordilleras have been farmed for millennia.",
+        "Vibrant jeepneys weave through Manila's sprawling bayfront streets.",
+        "Home to Palawan's underground rivers and capital Manila."
+      ]
+    },
+    {
+      "country": "Malaysia",
+      "isoNumeric": "458",
+      "lat": 4.21,
+      "lng": 101.97,
+      "continent": "Asia",
+      "climate": "Equatorial tropical",
+      "populationRange": "33M–35M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Split into two regions across the South China Sea: a mainland peninsula and part of Borneo.",
+        "Features Sarawak Chamber, the largest underground cave chamber by area on Earth.",
+        "Multicultural cuisine blends Malay, Chinese, and South Indian flavors seamlessly.",
+        "Batu Caves rises outside a bustling federal capital.",
+        "Famous for Kuala Lumpur and the twin Petronas Towers."
+      ]
+    },
+    {
+      "country": "Pakistan",
+      "isoNumeric": "586",
+      "lat": 30.37,
+      "lng": 69.34,
+      "continent": "Asia",
+      "climate": "Arid desert to alpine Karakoram",
+      "populationRange": "235M–245M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Its Indus River feeds one of the largest contiguous irrigation networks on Earth.",
+        "Contains Mohenjo-daro, a major Bronze Age urban center of the Indus Valley Civilization.",
+        "The Karakoram Highway climbs north toward K2, the second-tallest mountain on Earth.",
+        "Lahore is its historic cultural center and Karachi its Arabian Sea port.",
+        "Its green-and-white crescent capital city is Islamabad."
+      ]
+    },
+    {
+      "country": "Bangladesh",
+      "isoNumeric": "050",
+      "lat": 23.68,
+      "lng": 90.35,
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "170M–175M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Formed around the planet's largest river delta where the Ganges and Brahmaputra meet.",
+        "Holds the Sundarbans, the largest mangrove forest on Earth, home to Bengal tigers.",
+        "One of the world's top garment and textile exporters.",
+        "Cox's Bazar stretches along one of the world's longest unbroken sandy sea beaches.",
+        "Its flag shows a red disc on dark green, with capital Dhaka."
+      ]
+    },
+    {
+      "country": "Sri Lanka",
+      "isoNumeric": "144",
+      "lat": 7.87,
+      "lng": 80.77,
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "21M–23M people",
+      "neighborCount": "0 land borders (Island)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Teardrop-shaped island separated from southern India by a shallow chain of shoals.",
+        "Famous ancient rock fortress Sigiriya rises dramatically out of central jungle.",
+        "Exports world-renowned high-grown Ceylon tea and cinnamon.",
+        "Herds of wild elephants gather near ancient reservoirs in Minneriya.",
+        "Its commercial hub is Colombo and constitutional capital Sri Jayawardenepura Kotte."
+      ]
+    },
+    {
+      "country": "Bhutan",
+      "isoNumeric": "064",
+      "lat": 27.51,
+      "lng": 90.43,
+      "continent": "Asia",
+      "climate": "Alpine & subtropical valleys",
+      "populationRange": "Under 1M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "The world's only carbon-negative country, enshrined constitutionally with 60%+ forest cover.",
+        "Measures national progress through Gross National Happiness rather than GDP alone.",
+        "Paro Taktsang (Tiger's Nest) clings precariously to a sheer 900-meter cliff face.",
+        "Known locally as Druk Yul—Land of the Thunder Dragon.",
+        "Its flag features a white dragon holding jewels, with capital Thimphu."
+      ]
+    },
+    {
+      "country": "Maldives",
+      "isoNumeric": "462",
+      "lat": 3.2,
+      "lng": 73.22,
+      "continent": "Asia",
+      "climate": "Equatorial tropical",
+      "populationRange": "Under 1M people",
+      "neighborCount": "0 land borders (Atoll nation)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "The lowest-lying sovereign nation on Earth, averaging just 1.5 meters above sea level.",
+        "Over 1,190 coral islands grouped into 26 natural ring-shaped atolls in the Indian Ocean.",
+        "Dhivehi, an Indo-Aryan language with Thaana script written right-to-left, is spoken here.",
+        "Bioluminescent plankton occasionally glow electric blue along its beaches.",
+        "Famed honeymoon resort paradise with capital Malé."
+      ]
+    },
+    {
+      "country": "Poland",
+      "isoNumeric": "616",
+      "lat": 51.91,
+      "lng": 19.14,
+      "continent": "Europe",
+      "climate": "Temperate",
+      "populationRange": "37M–39M people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Holds Europe's last primeval lowland forest, Białowieża, home to European bison.",
+        "Its medieval salt mines near Kraków feature chapels carved entirely from rock salt.",
+        "Physicist Marie Curie and astronomer Nicolaus Copernicus were born here.",
+        "Pierogi dumplings and Old Town squares anchor its culinary and urban culture.",
+        "Its rebuilt capital along the Vistula River is Warsaw."
+      ]
+    },
+    {
+      "country": "Austria",
+      "isoNumeric": "040",
+      "lat": 47.51,
+      "lng": 14.55,
+      "continent": "Europe",
+      "climate": "Alpine temperate",
+      "populationRange": "8M–10M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Three-fifths of this landlocked European country is covered by the Eastern Alps.",
+        "World's oldest continuously operating zoo stands at Schönbrunn Palace.",
+        "Mozart, Schubert, and Strauss shaped centuries of classical symphonic heritage here.",
+        "Coffeehouse pastries like Sachertorte and Apple Strudel are UNESCO-recognized customs.",
+        "Its imperial capital on the Danube is Vienna."
+      ]
+    },
+    {
+      "country": "Belgium",
+      "isoNumeric": "056",
+      "lat": 50.5,
+      "lng": 4.46,
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "11M–12M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Federally divided along linguistic lines between Dutch-speaking Flanders and French-speaking Wallonia.",
+        "Antwerp serves as a historic global hub for the diamond trade.",
+        "Pralines, crisp waffles, and abbey-brewed Trappist beers anchor its food fame.",
+        "Serves as de facto seat of the European Union and NATO headquarters.",
+        "Its capital features Manneken Pis, the Atomium, and Brussels."
+      ]
+    },
+    {
+      "country": "Denmark",
+      "isoNumeric": "208",
+      "lat": 56.26,
+      "lng": 9.5,
+      "continent": "Europe",
+      "climate": "Temperate maritime",
+      "populationRange": "5M–6M people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Connects to Scandinavia via the soaring Øresund Bridge-Tunnel across coastal straits.",
+        "Governs the autonomous Arctic giant of Greenland far across the North Atlantic.",
+        "Invented colorful interlocking plastic bricks (LEGO) in Jutland.",
+        "Hans Christian Andersen's Little Mermaid statue overlooks its harbor.",
+        "Its cycling-friendly capital city is Copenhagen."
+      ]
+    },
+    {
+      "country": "Finland",
+      "isoNumeric": "246",
+      "lat": 61.92,
+      "lng": 25.74,
+      "continent": "Europe",
+      "climate": "Subarctic & boreal",
+      "populationRange": "5M–6M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Possesses over 180,000 lakes and more saunas than passenger cars.",
+        "Uses a Uralic language unrelated to neighboring Swedish or Russian.",
+        "Lapland in its north draws Santa-seekers beneath winter Aurora Borealis.",
+        "Mobile pioneer that launched Nokia and Angry Birds.",
+        "Its Baltic coastal capital is Helsinki."
+      ]
+    },
+    {
+      "country": "Czechia",
+      "isoNumeric": "203",
+      "lat": 49.81,
+      "lng": 15.47,
+      "continent": "Europe",
+      "climate": "Temperate continental",
+      "populationRange": "10M–11M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "aliases": [
+        "czech republic"
+      ],
+      "clues": [
+        "Historically divided into Bohemia and Moravia inside the heart of Central Europe.",
+        "Boasts more castles per square kilometer than nearly any other European nation.",
+        "World leader in per-capita beer consumption, birthplace of Pilsner.",
+        "Gothic Astronomical Clock and stone Charles Bridge survive intact from the Middle Ages.",
+        "Known as the City of a Hundred Spires: Prague."
+      ]
+    },
+    {
+      "country": "Hungary",
+      "isoNumeric": "348",
+      "lat": 47.16,
+      "lng": 19.5,
+      "continent": "Europe",
+      "climate": "Continental temperate",
+      "populationRange": "9M–10M people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Uses a distinct Finno-Ugric language while surrounded by Slavic and Germanic neighbors.",
+        "Lake Balaton is the largest freshwater lake in Central Europe.",
+        "Contains more thermal hot-spring bathhouses beneath its capital than any other city.",
+        "Paprika stews (goulash) and Rubik's Cube were popularized from here.",
+        "Divided by the Danube into twin historic hills: Budapest."
+      ]
+    },
+    {
+      "country": "Romania",
+      "isoNumeric": "642",
+      "lat": 45.94,
+      "lng": 24.96,
+      "continent": "Europe",
+      "climate": "Temperate continental",
+      "populationRange": "18M–20M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Its Carpathian Mountains curve in an arc around the fertile Transylvanian basin.",
+        "Contains the Danube Delta, Europe's second-largest and best-preserved river delta.",
+        "Medieval fortified hilltop towns like Sighișoara inspired Gothic vampire folklore.",
+        "Bran Castle perches dramatically above mountain passes.",
+        "Its capital city is Bucharest."
+      ]
+    },
+    {
+      "country": "Ukraine",
+      "isoNumeric": "804",
+      "lat": 48.37,
+      "lng": 31.16,
+      "continent": "Europe",
+      "climate": "Temperate continental",
+      "populationRange": "35M–42M people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Largest country lying wholly within Europe, crossed centrally by the Dnieper River.",
+        "Deep black chernozem soils earn it the nickname Europe's Breadbasket.",
+        "Odesa's historic steps overlook the Black Sea coastline.",
+        "Sunflower fields stretch across its plains matching the bottom half of its flag.",
+        "Its ancient golden-domed capital is Kyiv."
+      ]
+    },
+    {
+      "country": "Croatia",
+      "isoNumeric": "191",
+      "lat": 45.1,
+      "lng": 15.2,
+      "continent": "Europe",
+      "climate": "Mediterranean coast & continental interior",
+      "populationRange": "3M–4M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Its jagged Adriatic coastline includes over 1,200 islands and emerald terraced lakes at Plitvice.",
+        "The medieval stone walls of Dubrovnik doubled as King's Landing on screen.",
+        "Gave its name to the necktie (cravat) worn by 17th-century cavalrymen.",
+        "Pula holds one of the best-preserved Roman amphitheaters outside Italy.",
+        "Its capital is Zagreb."
+      ]
+    },
+    {
+      "country": "Cambodia",
+      "isoNumeric": "116",
+      "lat": 12.56,
+      "lng": 104.99,
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "16M–18M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Its Tonlé Sap lake uniquely reverses flow direction twice every year with the monsoon.",
+        "The national flag features a temple silhouette directly in its center.",
+        "Mekong River dolphins and cardamom forests highlight its natural geography.",
+        "Ancient Khmer stone-carved faces smile from Bayon's mossy towers.",
+        "Home to Angkor Wat and capital Phnom Penh."
+      ]
+    },
+    {
+      "country": "Jordan",
+      "isoNumeric": "400",
+      "lat": 30.58,
+      "lng": 36.23,
+      "continent": "Asia",
+      "climate": "Arid desert & Jordan Valley",
+      "populationRange": "10M–12M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Borders the Dead Sea, Earth's lowest land elevation at more than 400 meters below sea level.",
+        "Red sandstone cliffs of Wadi Rum resemble Martian desert canyons.",
+        "Has just 26 kilometers of seacoast at Aqaba on the Red Sea.",
+        "Rose-red Nabataean facades were carved straight into canyon walls here.",
+        "Home to Petra and capital Amman."
+      ]
+    },
+    {
+      "country": "Israel",
+      "isoNumeric": "376",
+      "lat": 31.04,
+      "lng": 34.85,
+      "continent": "Asia",
+      "climate": "Mediterranean & Negev desert",
+      "populationRange": "9M–10M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Its triangular Negev desert spans half of the country's land area south toward Eilat.",
+        "Holds high-tech innovation hubs nicknamed Silicon Wadi along its coastal plain.",
+        "The Sea of Galilee sits below sea level as the world's lowest freshwater lake.",
+        "Tel Aviv's Bauhaus white beaches lie an hour west of ancient limestone hills.",
+        "Its ancient walled Old City holds sacred landmarks in Jerusalem."
+      ]
+    },
+    {
+      "country": "Iran",
+      "isoNumeric": "364",
+      "lat": 32.42,
+      "lng": 53.68,
+      "continent": "Asia",
+      "climate": "Arid plateau & Caspian subtropical",
+      "populationRange": "85M–90M people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Bounded north by the Caspian Sea and south by the Persian Gulf across jagged Zagros peaks.",
+        "Ancient underground qanat aqueducts still water oasis cities like Yazd.",
+        "Known globally for saffron spice, handwoven Persian carpets, and Persepolis ruins.",
+        "Esfahan's turquoise domes shimmer along Imam Square.",
+        "Its snowy Alborz mountain capital is Tehran."
+      ]
+    },
+    {
+      "country": "Cuba",
+      "isoNumeric": "192",
+      "lat": 21.52,
+      "lng": -77.78,
+      "continent": "North America",
+      "climate": "Tropical trade-wind",
+      "populationRange": "10M–12M people",
+      "neighborCount": "0 land borders (Island)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Largest island in the Caribbean Sea, sitting at the entrance to the Gulf of Mexico.",
+        "Unique for preserving thousands of gleaming 1950s American classic cars on its streets.",
+        "Renowned for hand-rolled cigars grown in Viñales Valley and rhythmic salsa music.",
+        "The Malecón seawall curves along its Spanish-colonial harbor.",
+        "Its capital city is Havana."
+      ]
+    },
+    {
+      "country": "Jamaica",
+      "isoNumeric": "388",
+      "lat": 18.1,
+      "lng": -77.29,
+      "continent": "North America",
+      "climate": "Tropical maritime",
+      "populationRange": "2M–3M people",
+      "neighborCount": "0 land borders (Island)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Third-largest Caribbean island, anchored centrally by the misty Blue Mountains.",
+        "World champion factory of Olympic sprinting talent.",
+        "Birthed reggae, ska, and dancehall music across global sound systems.",
+        "Uses a striking diagonal gold saltire across green and black—no red, white, or blue.",
+        "Home to Bob Marley's legacy and capital Kingston."
+      ]
+    },
+    {
+      "country": "Costa Rica",
+      "isoNumeric": "188",
+      "lat": 9.74,
+      "lng": -83.75,
+      "continent": "North America",
+      "climate": "Tropical rainforest & cloud forest",
+      "populationRange": "5M–6M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Permanently abolished its standing military in 1948, investing heavily in education and parks.",
+        "Over 25 percent of its land is protected cloud forest and wildlife reserve.",
+        "Pura Vida serves as the friendly national motto across Pacific surf beaches.",
+        "Resplendent quetzals and Arenal Volcano attract eco-travelers.",
+        "Its central valley capital is San José."
+      ]
+    },
+    {
+      "country": "Panama",
+      "isoNumeric": "591",
+      "lat": 8.53,
+      "lng": -80.78,
+      "continent": "North America",
+      "climate": "Tropical maritime",
+      "populationRange": "4M–5M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Its famous isthmus actually runs east-to-west, allowing ships to transit Pacific-to-Atlantic.",
+        "The sun can remarkably rise over the Pacific Ocean at its capital bay.",
+        "Harpy eagles soar above Darién rainforest reserves.",
+        "Locks raise giant cargo ships over Gatun Lake between two oceans.",
+        "Named for the Panama Canal and capital Panama City."
+      ]
+    },
+    {
+      "country": "Venezuela",
+      "isoNumeric": "862",
+      "lat": 6.42,
+      "lng": -66.58,
+      "continent": "South America",
+      "climate": "Tropical savanna & Andean",
+      "populationRange": "28M–30M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Holds Lake Maracaibo, famed for near-nightly Relámpago lightning storms.",
+        "Possesses the largest proven crude oil reserves in the world.",
+        "Tepui tabletop mountains rise mysteriously above Gran Sabana plains.",
+        "Contains the world's tallest uninterrupted waterfall, Angel Falls.",
+        "Its coastal valley capital is Caracas."
+      ]
+    },
+    {
+      "country": "Ecuador",
+      "isoNumeric": "218",
+      "lat": -1.83,
+      "lng": -78.18,
+      "continent": "South America",
+      "climate": "Tropical coast, Andes & Galápagos",
+      "populationRange": "17M–19M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Named directly after the imaginary latitude line cutting straight across its highlands.",
+        "Mount Chimborazo's peak is the farthest point on Earth from the planet's center.",
+        "Its iconic handwoven toquilla straw hats became misnamed after Panama.",
+        "Giant tortoises and marine iguanas inspired Darwin across its Pacific volcanic islands.",
+        "Home to the Galápagos Islands and capital Quito."
+      ]
+    },
+    {
+      "country": "Bolivia",
+      "isoNumeric": "068",
+      "lat": -16.29,
+      "lng": -63.58,
+      "continent": "South America",
+      "climate": "Andean high plateau to tropical lowlands",
+      "populationRange": "12M–13M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "One of South America's two landlocked countries, co-hosting lofty Lake Titicaca.",
+        "Has both a constitutional capital (Sucre) and the highest administrative seat on Earth.",
+        "Aymara and Quechua remain vibrant official languages alongside Spanish.",
+        "Salar de Uyuni transforms into a giant sky-mirror during rainy season.",
+        "Its dizzyingly high government seat is La Paz."
+      ]
+    },
+    {
+      "country": "Uruguay",
+      "isoNumeric": "858",
+      "lat": -32.52,
+      "lng": -55.76,
+      "continent": "South America",
+      "climate": "Temperate",
+      "populationRange": "3M–4M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Smallest Spanish-speaking nation in South America, tucked between Argentina and Brazil.",
+        "Won the very first FIFA World Cup in 1930 as host nation.",
+        "Generates nearly 98 percent of its electricity from renewable wind, hydro, and solar.",
+        "Yerba mate gourds are carried almost everywhere along Punta del Este beaches.",
+        "Its coastal capital on the Río de la Plata is Montevideo."
+      ]
+    },
+    {
+      "country": "Mongolia",
+      "isoNumeric": "496",
+      "lat": 46.86,
+      "lng": 103.84,
+      "continent": "Asia",
+      "climate": "Semi-arid steppe & Gobi desert",
+      "populationRange": "3M–4M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "The most sparsely populated sovereign country in the world.",
+        "Sandlocked between only two giant neighbors without touching any sea.",
+        "Traditional white felt ger (yurt) dwellings dot vast windswept pastures.",
+        "Horse archery and eagle hunting highlight its annual Naadam festival.",
+        "Homeland of Genghis Khan with capital Ulaanbaatar."
+      ]
+    },
+    {
+      "country": "Kazakhstan",
+      "isoNumeric": "398",
+      "lat": 48.01,
+      "lng": 66.92,
+      "continent": "Asia",
+      "climate": "Continental steppe & arid",
+      "populationRange": "19M–21M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "World's largest landlocked country, spanning an area bigger than Western Europe.",
+        "Contains the Baikonur Cosmodrome, launchpad for Sputnik and Yuri Gagarin.",
+        "Wild ancestors of domestic apples originated in the Tien Shan foothills near Almaty.",
+        "Snow leopards roam its rugged southeastern borders.",
+        "Its futuristic steppe capital is Astana."
+      ]
+    },
+    {
+      "country": "Georgia",
+      "isoNumeric": "268",
+      "lat": 42.31,
+      "lng": 43.35,
+      "continent": "Asia",
+      "climate": "Subtropical Black Sea to alpine Caucasus",
+      "populationRange": "3M–4M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Boasts the oldest archaeological evidence of grape winemaking in clay qvevri vessels.",
+        "Uses the curly Mkhedruli alphabet completely distinct from Cyrillic or Latin.",
+        "Ancient stone watchtowers dot green valleys across the Greater Caucasus range.",
+        "Celebrated for cheese-filled khachapuri bread boats.",
+        "Its picturesque river-valley capital is Tbilisi."
+      ]
+    },
+    {
+      "country": "Madagascar",
+      "isoNumeric": "450",
+      "lat": -18.76,
+      "lng": 46.86,
+      "continent": "Africa",
+      "climate": "Tropical coastal to dry spiny forest",
+      "populationRange": "29M–31M people",
+      "neighborCount": "0 land borders (Island)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "The fourth-largest island in the world, separated from mainland Africa by the Mozambique Channel.",
+        "Over 90 percent of its wildlife is found nowhere else on Earth.",
+        "Giant upside-down-looking baobab trees line an iconic dusty avenue.",
+        "Ring-tailed and dancing lemurs leap through its eastern rainforests.",
+        "Its highland capital is Antananarivo."
+      ]
+    },
+    {
+      "country": "Botswana",
+      "isoNumeric": "072",
+      "lat": -22.32,
+      "lng": 24.68,
+      "continent": "Africa",
+      "climate": "Semi-arid savanna & desert",
+      "populationRange": "2M–3M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Around 70 percent of this landlocked southern African nation is covered by the Kalahari Desert.",
+        "Its national currency is named 'Pula', literally meaning 'Rain'.",
+        "One of Africa's most stable democracies and top diamond producers.",
+        "The Okavango Delta floods inland into the desert creating a lush wildlife oasis.",
+        "Its capital city is Gaborone."
+      ]
+    },
+    {
+      "country": "Namibia",
+      "isoNumeric": "516",
+      "lat": -22.95,
+      "lng": 18.49,
+      "continent": "Africa",
+      "climate": "Hyper-arid coastal desert",
+      "populationRange": "2M–3M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Features the Skeleton Coast where giant Atlantic fog-fed dunes crash into icy surf.",
+        "Houses the world's oldest desert along its entire western Atlantic edge.",
+        "Deadvlei's 900-year-old blackened acacia trees stand inside white clay pans below towering red dunes.",
+        "Protects the largest free-roaming cheetah population on Earth.",
+        "Its highland capital is Windhoek."
+      ]
+    },
+    {
+      "country": "Zimbabwe",
+      "isoNumeric": "716",
+      "lat": -19.01,
+      "lng": 29.15,
+      "continent": "Africa",
+      "climate": "Tropical savanna highlands",
+      "populationRange": "15M–17M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Takes its name from 'dzimba dza mabwe', meaning 'houses of stone', honoring dry-stone ruins.",
+        "Great Zimbabwe's medieval granite towers were built completely without mortar.",
+        "Shares the mighty Zambezi River border along its northern edge.",
+        "Known locally as Mosi-oa-Tunya—'The Smoke That Thunders'—at its western gorge.",
+        "Co-hosts Victoria Falls and capital Harare."
+      ]
+    },
+    {
+      "country": "Oman",
+      "isoNumeric": "512",
+      "lat": 21.47,
+      "lng": 55.97,
+      "continent": "Asia",
+      "climate": "Hot arid desert & monsoon south",
+      "populationRange": "4M–5M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Its northern Musandam enclave guards the strategic Strait of Hormuz.",
+        "Ancient falaj stone irrigation channels nourish date-palm mountain oases.",
+        "Sea turtles nest along Ras al Jinz cliffs while dhows sail emerald wadis.",
+        "Known for frankincense trade along southern Dhofar cliffs.",
+        "Its white-walled coastal capital is Muscat."
+      ]
+    },
+    {
+      "country": "Qatar",
+      "isoNumeric": "634",
+      "lat": 25.35,
+      "lng": 51.18,
+      "continent": "Asia",
+      "climate": "Hot desert peninsula",
+      "populationRange": "2M–3M people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "A thumb-shaped Persian Gulf peninsula bordering only Saudi Arabia on land.",
+        "Home to the Museum of Islamic Art designed by I. M. Pei on a private island.",
+        "Hosted the first FIFA World Cup ever held in the Middle East.",
+        "Skyscrapers gleam along the sweeping crescent waterfront of its Corniche.",
+        "Its capital city is Doha."
+      ]
+    },
+    {
+      "country": "Estonia",
+      "isoNumeric": "233",
+      "lat": 58.59,
+      "lng": 25.01,
+      "continent": "Europe",
+      "climate": "Temperate Baltic",
+      "populationRange": "1M–2M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "One of Europe's flattest and most digitally advanced societies, introducing e-residency.",
+        "Holds over 2,000 Baltic islands and vast untouched peat bogs.",
+        "More than half of its territory is covered by pine and birch forests.",
+        "Red-roofed medieval towers ring Toompea Hill overlooking the Gulf of Finland.",
+        "Its cobbled Baltic capital is Tallinn."
+      ]
+    },
+    {
+      "country": "Luxembourg",
+      "isoNumeric": "442",
+      "lat": 49.81,
+      "lng": 6.12,
+      "continent": "Europe",
+      "climate": "Temperate continental",
+      "populationRange": "Under 1M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "The world's only remaining sovereign Grand Duchy.",
+        "Became the first country to make all public buses, trams, and trains completely free.",
+        "Three official languages—French, German, and its own Germanic tongue—are spoken daily.",
+        "Sandwiched cleanly between Belgium, France, and Germany.",
+        "Its cliffside fortress capital shares the country's exact name."
+      ]
+    },
+    {
+      "country": "Malta",
+      "isoNumeric": "470",
+      "lat": 35.93,
+      "lng": 14.37,
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "Under 1M people",
+      "neighborCount": "0 land borders (Island)",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "An archipelago sitting right in the center of the Mediterranean south of Sicily.",
+        "Contains Megalithic temples older than both Stonehenge and Egypt's pyramids.",
+        "Maltese is the only Semitic official language written in the Latin alphabet.",
+        "Golden limestone bastions guard Grand Harbour.",
+        "Its fortified peninsula capital is Valletta."
+      ]
+    },
+    {
+      "country": "Chad",
+      "isoNumeric": "148",
+      "lat": 15.45,
+      "lng": 18.73,
+      "continent": "Africa",
+      "climate": "Saharan desert to tropical savanna",
+      "populationRange": "17M–19M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Often called the 'Dead Heart of Africa' due to its central landlocked Saharan position.",
+        "Its northern Tibesti Mountains feature towering volcanic Emi Koussi.",
+        "Named after a vast shallow Sahelian lake that once covered thousands of square kilometers.",
+        "Its blue-yellow-red vertical tricolor flag looks nearly identical to Romania's.",
+        "Its capital on the Chari River is N'Djamena."
+      ]
+    },
+    {
+      "country": "Monaco",
+      "isoNumeric": "492",
+      "lat": 43.73,
+      "lng": 7.42,
+      "continent": "Europe",
+      "climate": "Mediterranean",
+      "populationRange": "Under 100k people",
+      "neighborCount": "1 land border",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "The world's most densely populated sovereign state inside just two square kilometers.",
+        "Surrounded on three landward edges by France along the French Riviera.",
+        "Has no personal income tax and relies heavily on glamorous harbor tourism.",
+        "Tight street hairpins host one of Formula 1's most famous Grand Prix circuits.",
+        "Famous for Monte Carlo Casino."
+      ]
+    },
+    {
+      "country": "Andorra",
+      "isoNumeric": "020",
+      "lat": 42.54,
+      "lng": 1.6,
+      "continent": "Europe",
+      "climate": "Alpine Pyrenees",
+      "populationRange": "Under 100k people",
+      "neighborCount": "2 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "A tiny Pyrenean principality co-ruled by a French president and a Spanish bishop.",
+        "Catalan is its sole official national language.",
+        "Possesses zero airports and zero railway tracks in its steep valleys.",
+        "Ski resorts and duty-free shops flourish high between France and Spain.",
+        "Its high-altitude capital is Andorra la Vella."
+      ]
+    },
+    {
+      "country": "Fiji",
+      "isoNumeric": "242",
+      "lat": -17.71,
+      "lng": 178.06,
+      "continent": "Oceania",
+      "climate": "Tropical maritime",
+      "populationRange": "Under 1M people",
+      "neighborCount": "0 land borders (Archipelago)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "An archipelago of over 330 Melanesian islands straddling the 180° meridian.",
+        "The International Date Line bends around its eastern outer islands.",
+        "World champion powerhouse in Rugby Sevens, winning back-to-back Olympic golds.",
+        "Its sky-blue flag features a British Union Jack beside a shield with bananas and coconuts.",
+        "Its capital city on Viti Levu is Suva."
+      ]
+    },
+    {
+      "country": "Myanmar",
+      "isoNumeric": "104",
+      "lat": 21.91,
+      "lng": 95.95,
+      "continent": "Asia",
+      "climate": "Tropical monsoon",
+      "populationRange": "53M–56M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [
+        "burma"
+      ],
+      "clues": [
+        "Borders both India and China while extending southward down the Andaman Sea.",
+        "Inle Lake fishermen famously row wooden boats using one leg wrapped around the oar.",
+        "Over 2,000 ancient red-brick pagodas dot the dusty plain of Bagan.",
+        "Golden Shwedagon Pagoda sparkles over Yangon.",
+        "Its purpose-built administrative capital is Naypyidaw."
+      ]
+    },
+    {
+      "country": "Taiwan",
+      "isoNumeric": "158",
+      "lat": 23.69,
+      "lng": 120.96,
+      "continent": "Asia",
+      "climate": "Subtropical & tropical",
+      "populationRange": "23M–24M people",
+      "neighborCount": "0 land borders (Island)",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "A mountainous island lying off southeastern Asia with marble-walled Taroko Gorge.",
+        "Uses traditional Chinese characters rather than simplified script.",
+        "Produces the vast majority of the world's most advanced semiconductor chips.",
+        "Night markets serve bubble tea, xiao long bao, and beef noodle soup.",
+        "Its skyscraper Taipei 101 towers over capital Taipei."
+      ]
+    },
+    {
+      "country": "Lebanon",
+      "isoNumeric": "422",
+      "lat": 33.85,
+      "lng": 35.86,
+      "continent": "Asia",
+      "climate": "Mediterranean",
+      "populationRange": "5M–6M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "An ancient cedar emblem sits prominently in the center of its red-and-white flag.",
+        "One of the smallest mainland Asian nations, nestled between Mount Lebanon and the Mediterranean.",
+        "Ancient Phoenician port cities like Byblos trace human habitation back 7,000 years.",
+        "Mezze dishes like hummus, tabbouleh, and baklava define its celebrated cuisine.",
+        "Its Mediterranean coastal capital is Beirut."
+      ]
+    },
+    {
+      "country": "Algeria",
+      "isoNumeric": "012",
+      "lat": 28.03,
+      "lng": 1.65,
+      "continent": "Africa",
+      "climate": "Mediterranean north to vast Sahara",
+      "populationRange": "44M–47M people",
+      "neighborCount": "7 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Since 2011, it holds the distinction of being the largest country in Africa by area.",
+        "Over 80 percent of its land lies deep inside the Sahara Desert.",
+        "Tassili n'Ajjer sandstone plateaus hold thousands of prehistoric rock paintings.",
+        "Its coastal capital features the historic white-washed Casbah citadel.",
+        "Its Mediterranean capital shares its name: Algiers."
+      ]
+    },
+    {
+      "country": "Tunisia",
+      "isoNumeric": "788",
+      "lat": 33.88,
+      "lng": 9.53,
+      "continent": "Africa",
+      "climate": "Mediterranean north & arid south",
+      "populationRange": "12M–13M people",
+      "neighborCount": "2 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Africa's northernmost point, Cape Angela, juts out into the Mediterranean here.",
+        "Ancient Carthage rivaled Rome across the sea from its golden bay.",
+        "El Jem contains one of the best-preserved Roman stone amphitheaters outside Italy.",
+        "Blue-and-white hillside alleys of Sidi Bou Said overlook coastal cliffs.",
+        "Its capital city is Tunis."
+      ]
+    },
+    {
+      "country": "Ghana",
+      "isoNumeric": "288",
+      "lat": 7.94,
+      "lng": -1.02,
+      "continent": "Africa",
+      "climate": "Tropical savanna & coastal",
+      "populationRange": "32M–35M people",
+      "neighborCount": "3 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "First sub-Saharan African nation to win independence from colonial rule in 1957.",
+        "Lake Volta forms the largest artificial reservoir by surface area on Earth.",
+        "Handwoven colorful Kente cloth comes from Ashanti and Ewe artisans here.",
+        "Its flag inspired Pan-African colors with a central black star.",
+        "Its coastal capital is Accra."
+      ]
+    },
+    {
+      "country": "Uganda",
+      "isoNumeric": "800",
+      "lat": 1.37,
+      "lng": 32.29,
+      "continent": "Africa",
+      "climate": "Tropical equatorial highlands",
+      "populationRange": "46M–50M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Known as the 'Pearl of Africa', sitting along the equator between two Great Lakes.",
+        "The White Nile exits Lake Victoria here over surging Murchison Falls.",
+        "Bwindi Impenetrable Forest shelters nearly half the world's remaining mountain gorillas.",
+        "Its flag displays a golden Grey Crowned Crane inside a white disc.",
+        "Its capital beside Lake Victoria is Kampala."
+      ]
+    },
+    {
+      "country": "Azerbaijan",
+      "isoNumeric": "031",
+      "lat": 40.14,
+      "lng": 47.57,
+      "continent": "Asia",
+      "climate": "Arid steppe to temperate coast",
+      "populationRange": "10M–11M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Known as the 'Land of Fire' for natural burning gas vents on the Absheron Peninsula.",
+        "Its eastern coastline lies along the world's largest inland lake, the Caspian Sea.",
+        "Contains nearly half of all mud volcanoes on the planet.",
+        "Futuristic Flame Towers glow high above its windy port skyline.",
+        "Its Caspian capital city is Baku."
+      ]
+    },
+    {
+      "country": "Serbia",
+      "isoNumeric": "688",
+      "lat": 44.01,
+      "lng": 21,
+      "continent": "Europe",
+      "climate": "Continental temperate",
+      "populationRange": "6M–7M people",
+      "neighborCount": "8 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Landlocked Balkan nation where the Sava and Danube rivers dramatically merge.",
+        "One of the world's top exporters of fresh raspberries.",
+        "Kalemegdan Fortress crowns the limestone ridge overlooking its riverside skyline.",
+        "Tennis legend Novak Djokovic grew up practicing here.",
+        "Its historic White City capital is Belgrade."
+      ]
+    },
+    {
+      "country": "Slovakia",
+      "isoNumeric": "703",
+      "lat": 48.66,
+      "lng": 19.69,
+      "continent": "Europe",
+      "climate": "Temperate continental & alpine",
+      "populationRange": "5M–6M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Features over 6,000 underground caves and rugged High Tatras alpine peaks.",
+        "World's highest concentration of medieval castles per capita.",
+        "Separated peacefully from its western neighbor in the 1993 Velvet Divorce.",
+        "Its capital sits right along the Danube beside Austrian and Hungarian borders.",
+        "Its capital city is Bratislava."
+      ]
+    },
+    {
+      "country": "Slovenia",
+      "isoNumeric": "705",
+      "lat": 46.15,
+      "lng": 14.99,
+      "continent": "Europe",
+      "climate": "Alpine & Mediterranean coastal",
+      "populationRange": "2M–3M people",
+      "neighborCount": "4 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "Holds a tiny 47-km Adriatic coastline squeezed between Italy and Croatia.",
+        "Lake Bled features an iconic white church perched atop an emerald alpine islet.",
+        "World-famous Postojna and Škocjan limestone caves wind beneath its Karst plateau.",
+        "More than half its landscape is blanketed in lush forest.",
+        "Its dragon-bridged capital is Ljubljana."
+      ]
+    },
+    {
+      "country": "Uzbekistan",
+      "isoNumeric": "860",
+      "lat": 41.37,
+      "lng": 64.58,
+      "continent": "Asia",
+      "climate": "Arid continental desert",
+      "populationRange": "34M–37M people",
+      "neighborCount": "5 land borders",
+      "difficulty": 3,
+      "aliases": [],
+      "clues": [
+        "One of only two doubly landlocked nations on Earth, surrounded entirely by landlocked neighbors.",
+        "Ancient Silk Road oases Samarkand and Bukhara dazzle with turquoise tile domes.",
+        "The Registan square showcases three towering mosaic madrasas.",
+        "Aral Sea's shrinking basin lies along its dry northwestern frontier.",
+        "Its capital city is Tashkent."
+      ]
+    },
+    {
+      "country": "Afghanistan",
+      "isoNumeric": "004",
+      "lat": 33.93,
+      "lng": 67.7,
+      "continent": "Asia",
+      "climate": "Arid to alpine Hindu Kush",
+      "populationRange": "38M–42M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "A rugged landlocked nation bridged eastward by the narrow Wakhan Corridor.",
+        "The towering Hindu Kush mountain range divides its northern plains from southern deserts.",
+        "Rich blue lapis lazuli stone has been mined in Badakhshan for 6,000 years.",
+        "Famous for saffron, pomegranates, and the historic Khyber Pass.",
+        "Its high-altitude capital is Kabul."
+      ]
+    },
+    {
+      "country": "Iraq",
+      "isoNumeric": "368",
+      "lat": 33.22,
+      "lng": 43.67,
+      "continent": "Asia",
+      "climate": "Hot arid desert & fertile river plain",
+      "populationRange": "42M–45M people",
+      "neighborCount": "6 land borders",
+      "difficulty": 2,
+      "aliases": [],
+      "clues": [
+        "Centered around ancient Mesopotamia—the land between the Tigris and Euphrates rivers.",
+        "Early Sumerian cuneiform writing and the Code of Hammurabi arose in these plains.",
+        "Babylon's ancient brick gates stood south of its modern metropolis.",
+        "Reaches the Persian Gulf along the Shatt al-Arab waterway.",
+        "Its capital on the Tigris River is Baghdad."
+      ]
+    }
+  ]
+}

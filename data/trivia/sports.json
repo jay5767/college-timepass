@@ -1,0 +1,1761 @@
+{
+  "category": "Sports",
+  "region": "world",
+  "questions": [
+    {
+      "id": "sports-1",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which city did the former NHL team \"The Nordiques\" originiate from?",
+      "options": [
+        "Houston",
+        "Montreal",
+        "New York",
+        "Quebec City"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Quebec City.",
+      "region": "world"
+    },
+    {
+      "id": "sports-2",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who won the 2016 Formula 1 World Driver's Championship?",
+      "options": [
+        "Lewis Hamilton",
+        "Max Verstappen",
+        "Nico Rosberg",
+        "Kimi Raikkonen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Nico Rosberg.",
+      "region": "world"
+    },
+    {
+      "id": "sports-3",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "In Baseball, how many times does the ball have to be pitched outside of the strike zone before the batter is walked?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 4.",
+      "region": "world"
+    },
+    {
+      "id": "sports-4",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which country produced football players such as Cafu, Roberto Carlos and Pelé?",
+      "options": [
+        "Brazil",
+        "Argentina",
+        "Portugal",
+        "Spain"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Brazil.",
+      "region": "world"
+    },
+    {
+      "id": "sports-5",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "In baseball, how many fouls are an out?",
+      "options": [
+        "0",
+        "5",
+        "3",
+        "2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 0.",
+      "region": "world"
+    },
+    {
+      "id": "sports-6",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who won the UEFA Champions League in 2017?",
+      "options": [
+        "Atletico Madrid",
+        "Real Madrid C.F.",
+        "AS Monaco FC",
+        "Juventus F.C."
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Real Madrid C.F..",
+      "region": "world"
+    },
+    {
+      "id": "sports-7",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which of these NHL teams originally played in Atlanta?",
+      "options": [
+        "St. Louis Blues",
+        "Minnesota Wild",
+        "Vancouver Canucks",
+        "Calgary Flames"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Calgary Flames.",
+      "region": "world"
+    },
+    {
+      "id": "sports-8",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "When was the FC Schalke 04 founded?",
+      "options": [
+        "1909",
+        "2008",
+        "1904",
+        "1999"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 1904.",
+      "region": "world"
+    },
+    {
+      "id": "sports-9",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "This Canadian television sportscaster is known for his \"Hockey Night in Canada\" role, a commentary show during hockey games.",
+      "options": [
+        "Don McKellar",
+        "Don Taylor",
+        "Don Cherry",
+        "Donald Sutherland"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Don Cherry.",
+      "region": "world"
+    },
+    {
+      "id": "sports-10",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who did Steven Gerrard win the Champions League with?",
+      "options": [
+        "Real Madrid",
+        "Liverpool",
+        "Chelsea",
+        "Man City"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Liverpool.",
+      "region": "world"
+    },
+    {
+      "id": "sports-11",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "How many players are there in an association football/soccer team?",
+      "options": [
+        "11",
+        "10",
+        "9",
+        "8"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 11.",
+      "region": "world"
+    },
+    {
+      "id": "sports-12",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "How many soccer players should be on the field at the same time?",
+      "options": [
+        "22",
+        "20",
+        "24",
+        "26"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 22.",
+      "region": "world"
+    },
+    {
+      "id": "sports-13",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which of the following sports is not part of the triathlon?",
+      "options": [
+        "Cycling",
+        "Swimming",
+        "Running",
+        "Horse-Riding"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Horse-Riding.",
+      "region": "world"
+    },
+    {
+      "id": "sports-14",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "In what sport is a \"shuttlecock\" used?",
+      "options": [
+        "Table Tennis",
+        "Rugby",
+        "Badminton",
+        "Cricket"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Badminton.",
+      "region": "world"
+    },
+    {
+      "id": "sports-15",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "What was the final score of the Germany vs. Brazil 2014 FIFA World Cup match?",
+      "options": [
+        "0 - 1",
+        "7 - 1",
+        "3 - 4",
+        "16 - 0"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 7 - 1.",
+      "region": "world"
+    },
+    {
+      "id": "sports-16",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which English football club has the nickname 'The Foxes'?",
+      "options": [
+        "Northampton Town",
+        "Leicester City",
+        "Bradford City",
+        "West Bromwich Albion"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Leicester City.",
+      "region": "world"
+    },
+    {
+      "id": "sports-17",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "How many points did LeBron James score in his first NBA game?",
+      "options": [
+        "19",
+        "69",
+        "41",
+        "25"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 25.",
+      "region": "world"
+    },
+    {
+      "id": "sports-18",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who won the premier league title in the 2015-2016 season following a fairy tale run?",
+      "options": [
+        "Tottenham Hotspur",
+        "Watford",
+        "Stoke City",
+        "Leicester City"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Leicester City.",
+      "region": "world"
+    },
+    {
+      "id": "sports-19",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "What sport features the terms love, deuce, match and volley?",
+      "options": [
+        "Cricket",
+        "Tennis",
+        "Basketball",
+        "Curling"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Tennis.",
+      "region": "world"
+    },
+    {
+      "id": "sports-20",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "What team did England beat to win in the 1966 World Cup final?",
+      "options": [
+        "Soviet Union",
+        "West Germany",
+        "Portugal",
+        "Brazil"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: West Germany.",
+      "region": "world"
+    },
+    {
+      "id": "sports-21",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which wrestler won the 2019 Men's Royal Rumble?",
+      "options": [
+        "Braun Strowman",
+        "AJ Styles",
+        "Seth Rollins",
+        "Andrade"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Seth Rollins.",
+      "region": "world"
+    },
+    {
+      "id": "sports-22",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which year did Jenson Button won his first ever Formula One World Drivers' Championship?",
+      "options": [
+        "2009",
+        "2010",
+        "2007",
+        "2006"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 2009.",
+      "region": "world"
+    },
+    {
+      "id": "sports-23",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who won the 2015 Formula 1 World Championship?",
+      "options": [
+        "Nico Rosberg",
+        "Lewis Hamilton",
+        "Sebastian Vettel",
+        "Jenson Button"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Lewis Hamilton.",
+      "region": "world"
+    },
+    {
+      "id": "sports-24",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which NFL team plays for New England?",
+      "options": [
+        "Chiefs",
+        "Patriots",
+        "Dolphins",
+        "49ers"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Patriots.",
+      "region": "world"
+    },
+    {
+      "id": "sports-25",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which team won the 2015-16 English Premier League?",
+      "options": [
+        "Liverpool",
+        "Cheslea",
+        "Manchester United",
+        "Leicester City"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Leicester City.",
+      "region": "world"
+    },
+    {
+      "id": "sports-26",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "The UEFA Champions League is an annual club football competition featuring clubs from which continent?",
+      "options": [
+        "South America",
+        "Africa",
+        "Asia",
+        "Europe"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Europe.",
+      "region": "world"
+    },
+    {
+      "id": "sports-27",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which driver has been the Formula 1 world champion for a record 7 times?",
+      "options": [
+        "Michael Schumacher",
+        "Ayrton Senna",
+        "Fernando Alonso",
+        "Jim Clark"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Michael Schumacher.",
+      "region": "world"
+    },
+    {
+      "id": "sports-28",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "What is the name of the \"tool\" used to hit the white ball in snooker or billiards?",
+      "options": [
+        "Cue",
+        "Racquet",
+        "Bat",
+        "Mallet"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Cue.",
+      "region": "world"
+    },
+    {
+      "id": "sports-29",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which boxer was banned for taking a bite out of Evander Holyfield's ear in 1997?",
+      "options": [
+        "Roy Jones Jr.",
+        "Evander Holyfield",
+        "Lennox Lewis",
+        "Mike Tyson"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Mike Tyson.",
+      "region": "world"
+    },
+    {
+      "id": "sports-30",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who won the 2017 Formula One World Drivers' Championship?",
+      "options": [
+        "Sebastian Vettel",
+        "Nico Rosberg",
+        "Lewis Hamilton",
+        "Max Verstappen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Lewis Hamilton.",
+      "region": "world"
+    },
+    {
+      "id": "sports-31",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which team won 2014 FIFA World Cup in Brazil?",
+      "options": [
+        "Germany",
+        "Argentina",
+        "Brazil",
+        "Netherlands"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Germany.",
+      "region": "world"
+    },
+    {
+      "id": "sports-32",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who won the UEFA Champions League in 2016?",
+      "options": [
+        "Real Madrid C.F.",
+        "FC Bayern Munich",
+        "Atletico Madrid",
+        "Manchester City F.C."
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Real Madrid C.F..",
+      "region": "world"
+    },
+    {
+      "id": "sports-33",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which two teams played in Super Bowl XLII?",
+      "options": [
+        "The New York Giants & The New England Patriots",
+        "The Green Bay Packers & The Pittsburgh Steelers",
+        "The Philadelphia Eagles & The New England Patriots",
+        "The Seattle Seahawks & The Denver Broncos"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: The New York Giants & The New England Patriots.",
+      "region": "world"
+    },
+    {
+      "id": "sports-34",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Who is often called \"the Maestro\" in the men's tennis circuit?",
+      "options": [
+        "Bill Tilden",
+        "Boris Becker",
+        "Roger Federer",
+        "Pete Sampras"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Roger Federer.",
+      "region": "world"
+    },
+    {
+      "id": "sports-35",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which team has won the most Stanley Cups in the NHL?",
+      "options": [
+        "Chicago Blackhawks",
+        "Toronto Maple Leafs",
+        "Montreal Canadians",
+        "Detroit Red Wings"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Montreal Canadians.",
+      "region": "world"
+    },
+    {
+      "id": "sports-36",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which player holds the NHL record of 2,857 points?",
+      "options": [
+        "Mario Lemieux",
+        "Wayne Gretzky",
+        "Sidney Crosby",
+        "Gordie Howe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Wayne Gretzky.",
+      "region": "world"
+    },
+    {
+      "id": "sports-37",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "What is the name of Manchester United's home stadium?",
+      "options": [
+        "Anfield",
+        "City of Manchester Stadium",
+        "St James Park",
+        "Old Trafford"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Old Trafford.",
+      "region": "world"
+    },
+    {
+      "id": "sports-38",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "When was the first official international game played?",
+      "options": [
+        "1880",
+        "1863",
+        "1865",
+        "1872"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1872.",
+      "region": "world"
+    },
+    {
+      "id": "sports-39",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "The Rio 2016 Summer Olympics held it's closing ceremony on what date?",
+      "options": [
+        "August 23",
+        "August 19",
+        "August 17",
+        "August 21"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: August 21.",
+      "region": "world"
+    },
+    {
+      "id": "sports-40",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which country hosted the 2018 FIFA World Cup?",
+      "options": [
+        "Germany",
+        "United States",
+        "Russia",
+        "Saudi Arabia"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Russia.",
+      "region": "world"
+    },
+    {
+      "id": "sports-41",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "In bowling, what is the term used for getting three consecutive strikes?",
+      "options": [
+        "Flamingo",
+        "Birdie",
+        "Turkey",
+        "Eagle"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Turkey.",
+      "region": "world"
+    },
+    {
+      "id": "sports-42",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "What year did the New Orleans Saints win the Super Bowl?",
+      "options": [
+        "2008",
+        "2009",
+        "2010",
+        "2011"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 2010.",
+      "region": "world"
+    },
+    {
+      "id": "sports-43",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who is regarded as the best Romanian footballer of all time?",
+      "options": [
+        "Gheorghe Hagi",
+        "Cristian Chivu",
+        "Nicolae Dobrin",
+        "Gheorghe Popescu"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Gheorghe Hagi.",
+      "region": "world"
+    },
+    {
+      "id": "sports-44",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who was the top scorer of the 2014 FIFA World Cup?",
+      "options": [
+        "Thomas Müller",
+        "Lionel Messi",
+        "Neymar",
+        "James Rodríguez"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: James Rodríguez.",
+      "region": "world"
+    },
+    {
+      "id": "sports-45",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "The 1988 Formula 1 season had McLaren win all but one race, what race did they not win?",
+      "options": [
+        "Italian Grand Prix",
+        "Japanese Grand Prix",
+        "Monaco Grand Prix",
+        "Brazilian Grand Prix"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Italian Grand Prix.",
+      "region": "world"
+    },
+    {
+      "id": "sports-46",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "What is the name of the AHL affiliate of the Toronto Maple Leafs?",
+      "options": [
+        "Toronto Marlies",
+        "Toronto Rock",
+        "Toronto Argonauts",
+        "Toronto Wolfpack"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Toronto Marlies.",
+      "region": "world"
+    },
+    {
+      "id": "sports-47",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "What is the oldest team in Major League Baseball?",
+      "options": [
+        "Chicago Cubs",
+        "Cincinnati Reds",
+        "St. Louis Cardinals",
+        "Atlanta Braves"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Atlanta Braves.",
+      "region": "world"
+    },
+    {
+      "id": "sports-48",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "A stimpmeter measures the speed of a ball over what surface?",
+      "options": [
+        "Football Pitch",
+        "Golf Putting Green",
+        "Cricket Outfield",
+        "Pinball Table"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Golf Putting Green.",
+      "region": "world"
+    },
+    {
+      "id": "sports-49",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of these track-and-field events is NOT included in the Olympic men's decathlon?",
+      "options": [
+        "Hammer throw",
+        "Pole vault",
+        "Long jump",
+        "Shot put"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Hammer throw.",
+      "region": "world"
+    },
+    {
+      "id": "sports-50",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of the following pitchers was named National League Rookie of the Year for the 2013 season?",
+      "options": [
+        "Jacob deGrom",
+        "Shelby Miller",
+        "Matt Harvey",
+        "Jose Fernandez"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Jose Fernandez.",
+      "region": "world"
+    },
+    {
+      "id": "sports-51",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which Formula 1 driver switched teams in the middle of the 2017 season?",
+      "options": [
+        "Daniil Kvyat",
+        "Jolyon Palmer",
+        "Rio Haryanto",
+        "Carlos Sainz Jr."
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Carlos Sainz Jr..",
+      "region": "world"
+    },
+    {
+      "id": "sports-52",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Josh Mansour is part of what NRL team?",
+      "options": [
+        "Melbourne Storm",
+        "Sydney Roosters",
+        "North Queensland Cowboys",
+        "Penrith Panthers"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Penrith Panthers.",
+      "region": "world"
+    },
+    {
+      "id": "sports-53",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "With which team did Michael Schumacher make his Formula One debut at the 1991 Belgian Grand Prix?",
+      "options": [
+        "Jordan",
+        "Benetton",
+        "Ferrari",
+        "Mercedes"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Jordan.",
+      "region": "world"
+    },
+    {
+      "id": "sports-54",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of these NHL teams have never moved since their inception?",
+      "options": [
+        "St. Louis Blues",
+        "New Jersey Devils",
+        "Carolina Hurricanes",
+        "Dallas Stars"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: St. Louis Blues.",
+      "region": "world"
+    },
+    {
+      "id": "sports-55",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which soccer team won the Copa América Centenario 2016?",
+      "options": [
+        "Argentina",
+        "Chile",
+        "Brazil",
+        "Colombia"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Chile.",
+      "region": "world"
+    },
+    {
+      "id": "sports-56",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which soccer team won the Copa América 2015 Championship ?",
+      "options": [
+        "Chile",
+        "Argentina",
+        "Brazil",
+        "Paraguay"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Chile.",
+      "region": "world"
+    },
+    {
+      "id": "sports-57",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "In 2016, who won the Formula 1 World Constructor's Championship for the third time in a row?",
+      "options": [
+        "Mercedes-AMG Petronas",
+        "Scuderia Ferrari",
+        "McLaren Honda",
+        "Red Bull Racing Renault"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Mercedes-AMG Petronas.",
+      "region": "world"
+    },
+    {
+      "id": "sports-58",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which NBA player has the most games played over the course of their career?",
+      "options": [
+        "Kareem Abdul-Jabbar",
+        "Kevin Garnett",
+        "Robert Parish",
+        "Kobe Bryant"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Robert Parish.",
+      "region": "world"
+    },
+    {
+      "id": "sports-59",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who has played the most tournaments in the German national soccer team?",
+      "options": [
+        "Miroslav Klose",
+        "Philipp Lahm",
+        "Lothar Matthäus",
+        "Oliver Kahn"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Lothar Matthäus.",
+      "region": "world"
+    },
+    {
+      "id": "sports-60",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which country did Kabaddi, a contact sport involving tackling, originate from?",
+      "options": [
+        "India",
+        "Australia",
+        "Turkey",
+        "Cambodia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: India.",
+      "region": "world"
+    },
+    {
+      "id": "sports-61",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "What is the nickname of Northampton town's rugby union club?",
+      "options": [
+        "Saints",
+        "Harlequins",
+        "Saracens",
+        "Wasps"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Saints.",
+      "region": "world"
+    },
+    {
+      "id": "sports-62",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of these teams isn't a member of the NHL's \"Original Six\" era?",
+      "options": [
+        "New York Rangers",
+        "Toronto Maple Leafs",
+        "Philadelphia Flyers",
+        "Boston Bruins"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Philadelphia Flyers.",
+      "region": "world"
+    },
+    {
+      "id": "sports-63",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which sport is NOT traditionally played during the Mongolian Naadam festival?",
+      "options": [
+        "American Football",
+        "Wrestling",
+        "Archery",
+        "Horse-Racing"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: American Football.",
+      "region": "world"
+    },
+    {
+      "id": "sports-64",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "How many games did Arsenal FC go unbeaten during the 2003-2004 season of the English Premier League",
+      "options": [
+        "51",
+        "49",
+        "38",
+        "22"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 38.",
+      "region": "world"
+    },
+    {
+      "id": "sports-65",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "What national team won the 2016 edition of UEFA European Championship?",
+      "options": [
+        "Portugal",
+        "France",
+        "Germany",
+        "England"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Portugal.",
+      "region": "world"
+    },
+    {
+      "id": "sports-66",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which nation hosted the FIFA World Cup in 2006?",
+      "options": [
+        "United Kingdom",
+        "Brazil",
+        "South Africa",
+        "Germany"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Germany.",
+      "region": "world"
+    },
+    {
+      "id": "sports-67",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who won NFL Super Bowl LI? (51)",
+      "options": [
+        "Falcons",
+        "Broncos",
+        "Patriots",
+        "Eagles"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Patriots.",
+      "region": "world"
+    },
+    {
+      "id": "sports-68",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of these English football clubs is based in Liverpool?",
+      "options": [
+        "West Ham United",
+        "Crystal Palace",
+        "Everton",
+        "Arsenal"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Everton.",
+      "region": "world"
+    },
+    {
+      "id": "sports-69",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who was the British professional wrestler Shirley Crabtree better known as?",
+      "options": [
+        "Giant Haystacks",
+        "Kendo Nagasaki",
+        "Masambula",
+        "Big Daddy"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Big Daddy.",
+      "region": "world"
+    },
+    {
+      "id": "sports-70",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which team was the 2015-2016 NBA Champions?",
+      "options": [
+        "Cleveland Cavaliers",
+        "Golden State Warriors",
+        "Toronto Raptors",
+        "Oklahoma City Thunders"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Cleveland Cavaliers.",
+      "region": "world"
+    },
+    {
+      "id": "sports-71",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of the following Grand Slam tennis tournaments occurs LAST?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "Australian Open",
+        "US Open"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: US Open.",
+      "region": "world"
+    },
+    {
+      "id": "sports-72",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "How many scoring zones are there on a conventional dart board?",
+      "options": [
+        "62",
+        "42",
+        "82",
+        "102"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 82.",
+      "region": "world"
+    },
+    {
+      "id": "sports-73",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "What country hosted the 2014 Winter Olympics?",
+      "options": [
+        "Canada",
+        "United States",
+        "Russia",
+        "Germany"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Russia.",
+      "region": "world"
+    },
+    {
+      "id": "sports-74",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who is Manchester United's top premier league goal scorer?",
+      "options": [
+        "Sir Bobby Charlton",
+        "Wayne Rooney",
+        "Ryan Giggs",
+        "David Beckham"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Wayne Rooney.",
+      "region": "world"
+    },
+    {
+      "id": "sports-75",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Edson Arantes do Nascimento is the full name of which legendary football player?",
+      "options": [
+        "Romário",
+        "Zico",
+        "Pelé",
+        "Ronaldinho"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Pelé.",
+      "region": "world"
+    },
+    {
+      "id": "sports-76",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who was the topscorer for England national football team?",
+      "options": [
+        "David Beckham",
+        "Steven Gerrard",
+        "Wayne Rooney",
+        "Michael Owen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Wayne Rooney.",
+      "region": "world"
+    },
+    {
+      "id": "sports-77",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "At which bridge does the annual Oxford and Cambridge boat race start?",
+      "options": [
+        "Hammersmith",
+        "Vauxhall",
+        "Putney",
+        "Battersea"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Putney.",
+      "region": "world"
+    },
+    {
+      "id": "sports-78",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Why was The Green Monster at Fenway Park was originally built?",
+      "options": [
+        "To make getting home runs harder.",
+        "To prevent viewing games from outside the park.",
+        "To display advertisements.",
+        "To provide extra seating."
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: To prevent viewing games from outside the park..",
+      "region": "world"
+    },
+    {
+      "id": "sports-79",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which darts player has won the most World Championship titles?",
+      "options": [
+        "Michael van Gerwen",
+        "Raymond van Barneveld",
+        "Eric Bristow",
+        "Phil Taylor"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Phil Taylor.",
+      "region": "world"
+    },
+    {
+      "id": "sports-80",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "The song \"Three Lions\" by the Lightning Seeds was made for which major football event in 1996?",
+      "options": [
+        "European Championships",
+        "World Cup",
+        "Champions League",
+        "Confederations Cup"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: European Championships.",
+      "region": "world"
+    },
+    {
+      "id": "sports-81",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "In Formula 1, the Virtual Safety Car was introduced following the fatal crash of which driver?",
+      "options": [
+        "Ayrton Senna",
+        "Ronald Ratzenberger",
+        "Jules Bianchi",
+        "Gilles Villeneuve"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Jules Bianchi.",
+      "region": "world"
+    },
+    {
+      "id": "sports-82",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which of these countries' national teams qualified for the 2018 FIFA World Cup in Russia?",
+      "options": [
+        "United States of America",
+        "Italy",
+        "Tunisia",
+        "Netherlands"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Tunisia.",
+      "region": "world"
+    },
+    {
+      "id": "sports-83",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which Formula One driver was nicknamed 'The Professor'?",
+      "options": [
+        "Alain Prost",
+        "Ayrton Senna",
+        "Niki Lauda",
+        "Emerson Fittipaldi"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Alain Prost.",
+      "region": "world"
+    },
+    {
+      "id": "sports-84",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which basketball team has attended the most NBA grand finals?",
+      "options": [
+        "Boston Celtics",
+        "Philadelphia 76ers",
+        "Los Angeles Lakers",
+        "Golden State Warriors"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Los Angeles Lakers.",
+      "region": "world"
+    },
+    {
+      "id": "sports-85",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who won the \"Champions League\" in 1999?",
+      "options": [
+        "Barcelona",
+        "Bayern Munich",
+        "Liverpool",
+        "Manchester United"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Manchester United.",
+      "region": "world"
+    },
+    {
+      "id": "sports-86",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "Which African American is in part responsible for integrating Major League baseball?",
+      "options": [
+        "Curt Flood",
+        "Roy Campanella",
+        "Satchell Paige",
+        "Jackie Robinson"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Jackie Robinson.",
+      "region": "world"
+    },
+    {
+      "id": "sports-87",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which team was the 2014-2015 NBA Champions?",
+      "options": [
+        "Cleveland Cavaliers",
+        "Houston Rockets",
+        "Atlanta Hawks",
+        "Golden State Warriors"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Golden State Warriors.",
+      "region": "world"
+    },
+    {
+      "id": "sports-88",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Who won the 1998 Daytona 500?",
+      "options": [
+        "John Anderson",
+        "Dale Earnhardt",
+        "Jeff Gordon",
+        "Michael Walltrip"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Dale Earnhardt.",
+      "region": "world"
+    },
+    {
+      "id": "sports-89",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "With which doubles partner did John McEnroe have most success?",
+      "options": [
+        "Mark Woodforde",
+        "Michael Stich",
+        "Mary Carillo",
+        "Peter Fleming"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Peter Fleming.",
+      "region": "world"
+    },
+    {
+      "id": "sports-90",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Who is Manchester United's leading appearance maker?",
+      "options": [
+        "Ryan Giggs",
+        "David Beckham",
+        "Wayne Rooney",
+        "Eric Cantona"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ryan Giggs.",
+      "region": "world"
+    },
+    {
+      "id": "sports-91",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "In what country were the 2014 Winter Olympics held in the town of Sochi?",
+      "options": [
+        "Russia",
+        "South Korea",
+        "Norway",
+        "Canada"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Russia.",
+      "region": "world"
+    },
+    {
+      "id": "sports-92",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which male player won the gold medal of table tennis singles in 2016 Olympics Games?",
+      "options": [
+        "Zhang Jike (China)",
+        "Jun Mizutani (Japan)",
+        "Ma Long (China)",
+        "Vladimir Samsonov (Belarus)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Ma Long (China).",
+      "region": "world"
+    },
+    {
+      "id": "sports-93",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "What cricketing term denotes a batsman being dismissed with a score of zero?",
+      "options": [
+        "Bye",
+        "Beamer",
+        "Duck",
+        "Carry"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Duck.",
+      "region": "world"
+    },
+    {
+      "id": "sports-94",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who won the 2011 Stanley Cup?",
+      "options": [
+        "Montreal Canadiens",
+        "New York Rangers",
+        "Toronto Maple Leafs",
+        "Boston Bruins"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Boston Bruins.",
+      "region": "world"
+    },
+    {
+      "id": "sports-95",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "What is \"The Sport of Kings\"?",
+      "options": [
+        "Chess",
+        "Jousting",
+        "Fencing",
+        "Horse Racing"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Horse Racing.",
+      "region": "world"
+    },
+    {
+      "id": "sports-96",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who has played the most tournaments on the Brazilian national soccer team?",
+      "options": [
+        "Ronaldo",
+        "Kaká",
+        "Cafu",
+        "Roberto Carlos"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Cafu.",
+      "region": "world"
+    },
+    {
+      "id": "sports-97",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who won the 2015 College Football Playoff (CFP) National Championship?",
+      "options": [
+        "Alabama Crimson Tide",
+        "Clemson Tigers",
+        "Wisconsin Badgers",
+        "Ohio State Buckeyes"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Ohio State Buckeyes.",
+      "region": "world"
+    },
+    {
+      "id": "sports-98",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Which portuguese island is soccer player Cristiano Ronaldo from?",
+      "options": [
+        "Madeira",
+        "Terceira",
+        "Santa Maria",
+        "Porto Santo"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Madeira.",
+      "region": "world"
+    },
+    {
+      "id": "sports-99",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Hockey player Wayne Gretzky was born in what Canadian province?",
+      "options": [
+        "British Columbia",
+        "Quebec",
+        "Ontario",
+        "Alberta"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Ontario.",
+      "region": "world"
+    },
+    {
+      "id": "sports-100",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "In the 2014 FIFA World Cup, what was the final score in the match Brazil - Germany?",
+      "options": [
+        "1-5",
+        "1-7",
+        "1-6",
+        "2-6"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 1-7.",
+      "region": "world"
+    },
+    {
+      "id": "sports-101",
+      "category": "Sports",
+      "difficulty": 2,
+      "question": "Who won the 1994 San Marino Grand Prix, the race in which Ayrton Senna was killed?",
+      "options": [
+        "Nicola Larini",
+        "Gerhard Berger",
+        "Michael Schumacher",
+        "Mika Häkkinen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Michael Schumacher.",
+      "region": "world"
+    },
+    {
+      "id": "sports-102",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which city features all of their professional sports teams' jersey's with the same color scheme?",
+      "options": [
+        "New York",
+        "Pittsburgh",
+        "Seattle",
+        "Tampa Bay"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Pittsburgh.",
+      "region": "world"
+    },
+    {
+      "id": "sports-103",
+      "category": "Sports",
+      "difficulty": 1,
+      "question": "\"Stadium of Light\" is the home stadium for which soccer team?",
+      "options": [
+        "Sunderland FC",
+        "Barcelona FC",
+        "Paris Saints-Germain",
+        "Manchester United"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Sunderland FC.",
+      "region": "world"
+    },
+    {
+      "id": "sports-104",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "What tool lends it's name to a last-stone advantage in an end in Curling?",
+      "options": [
+        "Wrench",
+        "Drill",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Hammer.",
+      "region": "world"
+    },
+    {
+      "id": "sports-105",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Who won the inaugural FIFA World Cup hosted in Montevideo in 1930?",
+      "options": [
+        "Argentina",
+        "Uruguay",
+        "Brazil",
+        "Italy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hosts Uruguay defeated Argentina 4–2 in the 1930 final.",
+      "region": "world"
+    },
+    {
+      "id": "sports-106",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which country hosted the first modern Olympic Games in 1896?",
+      "options": [
+        "France",
+        "Greece (Athens)",
+        "United Kingdom",
+        "USA"
+      ],
+      "answerIndex": 1,
+      "explanation": "Athens hosted the 1896 Games in the Panathenaic Stadium.",
+      "region": "world"
+    },
+    {
+      "id": "sports-107",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Who was the first woman in Olympic history to score a Perfect 10 in gymnastics (Montreal 1976)?",
+      "options": [
+        "Olga Korbut",
+        "Nadia Comaneci",
+        "Mary Lou Retton",
+        "Larisa Latynina"
+      ],
+      "answerIndex": 1,
+      "explanation": "14-year-old Romanian gymnast Nadia Comaneci scored seven Perfect 10s at Montreal 1976.",
+      "region": "world"
+    },
+    {
+      "id": "sports-108",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "In tennis, who was the last men's singles player to achieve the Calendar Grand Slam (1969)?",
+      "options": [
+        "Björn Borg",
+        "Rod Laver",
+        "Pete Sampras",
+        "Roger Federer"
+      ],
+      "answerIndex": 1,
+      "explanation": "Australian legend Rod Laver achieved the Calendar Grand Slam in 1962 and 1969.",
+      "region": "world"
+    },
+    {
+      "id": "sports-109",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "What is the exact official regulation height of a basketball hoop from the court floor?",
+      "options": [
+        "9 feet",
+        "10 feet (3.05 m)",
+        "11 feet",
+        "12 feet"
+      ],
+      "answerIndex": 1,
+      "explanation": "James Naismith nailed peach baskets onto a 10-foot balcony in Springfield in 1891, setting the permanent height.",
+      "region": "world"
+    },
+    {
+      "id": "sports-110",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "In Olympic archery at 70 meters, what is the diameter of the central gold 10-ring on a 122 cm target face?",
+      "options": [
+        "5.5 cm",
+        "12.2 cm",
+        "20 cm",
+        "24.4 cm"
+      ],
+      "answerIndex": 1,
+      "explanation": "Every scoring ring shrinks by 6.1 cm in radius, leaving the central gold 10-ring 12.2 cm across.",
+      "region": "world"
+    },
+    {
+      "id": "sports-111",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which athlete won four gold medals in track and field at the 1936 Berlin Olympics (100m, 200m, long jump, 4×100m)?",
+      "options": [
+        "Carl Lewis",
+        "Jesse Owens",
+        "Paavo Nurmi",
+        "Jim Thorpe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jesse Owens won four Olympic golds in Berlin despite hostile politics.",
+      "region": "world"
+    },
+    {
+      "id": "sports-112",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which country has won the most Olympic gold medals in Field Hockey overall (men's tournament)?",
+      "options": [
+        "Pakistan",
+        "India",
+        "Netherlands",
+        "Germany"
+      ],
+      "answerIndex": 1,
+      "explanation": "India won 8 Olympic men's field hockey gold medals including six in a row from 1928 to 1956.",
+      "region": "world"
+    },
+    {
+      "id": "sports-113",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Who became the first Indian athlete to win an individual Olympic gold medal (10m Air Rifle at Beijing 2008)?",
+      "options": [
+        "Rajyavardhan Singh Rathore",
+        "Abhinav Bindra",
+        "Neeraj Chopra",
+        "Vijay Kumar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Shooter Abhinav Bindra won India's first individual Olympic gold in 2008; Neeraj Chopra added Athletics gold in 2021.",
+      "region": "world"
+    },
+    {
+      "id": "sports-114",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which chess grandmaster became India's very first Grandmaster in 1988 and later won five World Chess Championships?",
+      "options": [
+        "Pentala Harikrishna",
+        "Viswanathan Anand",
+        "Krishnan Sasikiran",
+        "Manuel Aaron"
+      ],
+      "answerIndex": 1,
+      "explanation": "Viswanathan Anand earned the Grandmaster title in 1988.",
+      "region": "world"
+    },
+    {
+      "id": "sports-115",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "In NBA basketball, how wide is the standard backboard?",
+      "options": [
+        "4 feet",
+        "6 feet (72 inches)",
+        "8 feet",
+        "5 feet"
+      ],
+      "answerIndex": 1,
+      "explanation": "NBA backboards measure 6 feet wide by 3.5 feet tall.",
+      "region": "world"
+    },
+    {
+      "id": "sports-116",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "Which boxer defeated George Foreman in the 1974 'Rumble in the Jungle' in Kinshasa?",
+      "options": [
+        "Joe Frazier",
+        "Muhammad Ali",
+        "Ken Norton",
+        "Larry Holmes"
+      ],
+      "answerIndex": 1,
+      "explanation": "Muhammad Ali used the famous 'rope-a-dope' tactic to knock out Foreman in Round 8.",
+      "region": "world"
+    },
+    {
+      "id": "sports-117",
+      "category": "Sports",
+      "difficulty": 3,
+      "question": "What is the official length of a standard Olympic swimming pool in meters?",
+      "options": [
+        "25 meters",
+        "50 meters",
+        "75 meters",
+        "100 meters"
+      ],
+      "answerIndex": 1,
+      "explanation": "Short-course pools are 25m; Olympic long-course pools measure 50m.",
+      "region": "world"
+    }
+  ]
+}

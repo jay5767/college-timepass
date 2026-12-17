@@ -1,0 +1,1731 @@
+{
+  "category": "Technology",
+  "region": "world",
+  "questions": [
+    {
+      "id": "technology-1",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What does \"LCD\" stand for?",
+      "options": [
+        "Liquid Crystal Display",
+        "Language Control Design",
+        "Last Common Difference",
+        "Long Continuous Design"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Liquid Crystal Display.",
+      "region": "world"
+    },
+    {
+      "id": "technology-2",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "The computer OEM manufacturer Clevo, known for its Sager notebook line, is based in which country?",
+      "options": [
+        "United States",
+        "Germany",
+        "China (People's Republic of)",
+        "Taiwan"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Taiwan.",
+      "region": "world"
+    },
+    {
+      "id": "technology-3",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What does the acronym CDN stand for in terms of networking?",
+      "options": [
+        "Content Distribution Network",
+        "Computational Data Network",
+        "Content Delivery Network",
+        "Compressed Data Network"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Content Delivery Network.",
+      "region": "world"
+    },
+    {
+      "id": "technology-4",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "While Apple was formed in California, in which western state was Microsoft founded?",
+      "options": [
+        "New Mexico",
+        "Washington",
+        "Colorado",
+        "Arizona"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: New Mexico.",
+      "region": "world"
+    },
+    {
+      "id": "technology-5",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Generally, which component of a computer draws the most power?",
+      "options": [
+        "Video Card",
+        "Hard Drive",
+        "Processor",
+        "Power Supply"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Video Card.",
+      "region": "world"
+    },
+    {
+      "id": "technology-6",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Originally used in PCM adapters, what frequency is the standard for sampling audio in the Compact Disc Digital Audio format?",
+      "options": [
+        "32.0 kHz",
+        "1.5 MHz",
+        "44.1 kHz",
+        "20.5 kHz"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 44.1 kHz.",
+      "region": "world"
+    },
+    {
+      "id": "technology-7",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "How many cores does the Intel i7-6950X have?",
+      "options": [
+        "12",
+        "8",
+        "4",
+        "10"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 10.",
+      "region": "world"
+    },
+    {
+      "id": "technology-8",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Linus Torvalds created which of these?",
+      "options": [
+        "Linux",
+        "Microsoft Windows",
+        "Python",
+        "Wikipedia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Linux.",
+      "region": "world"
+    },
+    {
+      "id": "technology-9",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "In the programming language \"Python\", which of these statements would display the string \"Hello World\" correctly?",
+      "options": [
+        "console.log(\"Hello World\")",
+        "echo \"Hello World\"",
+        "print(\"Hello World\")",
+        "printf(\"Hello World\")"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: print(\"Hello World\").",
+      "region": "world"
+    },
+    {
+      "id": "technology-10",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What was Bitcoin's block size limit in 2010?",
+      "options": [
+        "1GB",
+        "1 KB",
+        "1 TB",
+        "1 MB"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1 MB.",
+      "region": "world"
+    },
+    {
+      "id": "technology-11",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "When did the online streaming service \"Mixer\" launch?",
+      "options": [
+        "2013",
+        "2009",
+        "2011",
+        "2016"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 2016.",
+      "region": "world"
+    },
+    {
+      "id": "technology-12",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What does the 'S' in the RSA encryption algorithm stand for?",
+      "options": [
+        "Shamir",
+        "Secure",
+        "Schottky",
+        "Stable"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Shamir.",
+      "region": "world"
+    },
+    {
+      "id": "technology-13",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "How many bytes are in a single Kibibyte?",
+      "options": [
+        "2400",
+        "1024",
+        "1000",
+        "1240"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 1024.",
+      "region": "world"
+    },
+    {
+      "id": "technology-14",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "The teapot often seen in many 3D modeling applications is called what?",
+      "options": [
+        "Pixar Teapot",
+        "3D Teapot",
+        "Utah Teapot",
+        "Tennessee Teapot"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Utah Teapot.",
+      "region": "world"
+    },
+    {
+      "id": "technology-15",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which of these programming languages is a low-level language?",
+      "options": [
+        "Python",
+        "C#",
+        "Pascal",
+        "Assembly"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Assembly.",
+      "region": "world"
+    },
+    {
+      "id": "technology-16",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which one of these is not an official development name for a Ubuntu release?",
+      "options": [
+        "Trusty Tahr",
+        "Utopic Unicorn",
+        "Wily Werewolf",
+        "Mystic Mansion"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Mystic Mansion.",
+      "region": "world"
+    },
+    {
+      "id": "technology-17",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which internet company began life as an online bookstore called 'Cadabra'?",
+      "options": [
+        "eBay",
+        "Amazon",
+        "Overstock",
+        "Shopify"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Amazon.",
+      "region": "world"
+    },
+    {
+      "id": "technology-18",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What was the first Android version specifically optimized for tablets?",
+      "options": [
+        "Eclair",
+        "Honeycomb",
+        "Froyo",
+        "Marshmellow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Honeycomb.",
+      "region": "world"
+    },
+    {
+      "id": "technology-19",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What does RAID stand for?",
+      "options": [
+        "Rapid Access for Indexed Devices",
+        "Redundant Array of Independent Disks",
+        "Range of Applications with Identical Designs",
+        "Randomized Abstract Identification Description"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Redundant Array of Independent Disks.",
+      "region": "world"
+    },
+    {
+      "id": "technology-20",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which operating system was released first?",
+      "options": [
+        "Windows",
+        "Mac OS",
+        "Linux",
+        "OS/2"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Mac OS.",
+      "region": "world"
+    },
+    {
+      "id": "technology-21",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What is the correct term for the metal object in between the CPU and the CPU fan within a computer system?",
+      "options": [
+        "CPU Vent",
+        "Heat Sink",
+        "Temperature Decipator",
+        "Heat Vent"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Heat Sink.",
+      "region": "world"
+    },
+    {
+      "id": "technology-22",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which of the following is a personal computer made by the Japanese company Fujitsu?",
+      "options": [
+        "FM-7",
+        "PC-9801",
+        "Xmillennium",
+        "MSX"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: FM-7.",
+      "region": "world"
+    },
+    {
+      "id": "technology-23",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "All of the following programs are classified as raster graphics editors EXCEPT:",
+      "options": [
+        "Inkscape",
+        "Paint.NET",
+        "GIMP",
+        "Adobe Photoshop"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Inkscape.",
+      "region": "world"
+    },
+    {
+      "id": "technology-24",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Nvidia's headquarters are based in which Silicon Valley city?",
+      "options": [
+        "Palo Alto",
+        "Cupertino",
+        "Mountain View",
+        "Santa Clara"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Santa Clara.",
+      "region": "world"
+    },
+    {
+      "id": "technology-25",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What is largely considered the precursor to the USB format?",
+      "options": [
+        "SVGA",
+        "PCIe",
+        "FireWire",
+        "PS/2"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: PS/2.",
+      "region": "world"
+    },
+    {
+      "id": "technology-26",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What is the name of the default theme that is installed with Windows XP?",
+      "options": [
+        "Neptune",
+        "Luna",
+        "Whistler",
+        "Bliss"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Luna.",
+      "region": "world"
+    },
+    {
+      "id": "technology-27",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What did the name of the Tor Anonymity Network orignially stand for?",
+      "options": [
+        "The Only Router",
+        "The Orange Router",
+        "The Onion Router",
+        "The Ominous Router"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The Onion Router.",
+      "region": "world"
+    },
+    {
+      "id": "technology-28",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Whistler was the codename of this Microsoft Operating System.",
+      "options": [
+        "Windows 2000",
+        "Windows XP",
+        "Windows 7",
+        "Windows 95"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Windows XP.",
+      "region": "world"
+    },
+    {
+      "id": "technology-29",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "In programming, what do you call functions with the same name but different implementations?",
+      "options": [
+        "Overriding",
+        "Abstracting",
+        "Inheriting",
+        "Overloading"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Overloading.",
+      "region": "world"
+    },
+    {
+      "id": "technology-30",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "On which day did the World Wide Web go online?",
+      "options": [
+        "December 17, 1996",
+        "November 12, 1990",
+        "November 24, 1995",
+        "December 20, 1990"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: December 20, 1990.",
+      "region": "world"
+    },
+    {
+      "id": "technology-31",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "The name of technology company HP stands for what?",
+      "options": [
+        "Hewlett-Packard",
+        "Howard Packmann",
+        "Husker-Pollosk",
+        "Hellman-Pohl"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Hewlett-Packard.",
+      "region": "world"
+    },
+    {
+      "id": "technology-32",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What is the number of keys on a standard Windows Keyboard?",
+      "options": [
+        "104",
+        "64",
+        "94",
+        "76"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 104.",
+      "region": "world"
+    },
+    {
+      "id": "technology-33",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which of the following languages is used as a scripting language in the Unity 3D game engine?",
+      "options": [
+        "C#",
+        "Java",
+        "C++",
+        "Objective-C"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: C#.",
+      "region": "world"
+    },
+    {
+      "id": "technology-34",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "When was the programming language \"C#\" released?",
+      "options": [
+        "2000",
+        "1998",
+        "1999",
+        "2001"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 2000.",
+      "region": "world"
+    },
+    {
+      "id": "technology-35",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Laserjet and inkjet printers are both examples of what type of printer?",
+      "options": [
+        "Non-impact printer",
+        "Impact printer",
+        "Daisywheel printer",
+        "Dot matrix printer"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Non-impact printer.",
+      "region": "world"
+    },
+    {
+      "id": "technology-36",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Approximately how many Apple I personal computers were created?",
+      "options": [
+        "100",
+        "200",
+        "500",
+        "1000"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 200.",
+      "region": "world"
+    },
+    {
+      "id": "technology-37",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What was the name given to Android 4.3?",
+      "options": [
+        "Lollipop",
+        "Nutella",
+        "Froyo",
+        "Jelly Bean"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Jelly Bean.",
+      "region": "world"
+    },
+    {
+      "id": "technology-38",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": ".rs is the top-level domain for what country?",
+      "options": [
+        "Romania",
+        "Russia",
+        "Serbia",
+        "Rwanda"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Serbia.",
+      "region": "world"
+    },
+    {
+      "id": "technology-39",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Unix Time is defined as the number of seconds that have elapsed since when?",
+      "options": [
+        "Midnight, July 4, 1976",
+        "Midnight on the creator of Unix's birthday",
+        "Midnight, January 1, 1970",
+        "Midnight, July 4, 1980"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Midnight, January 1, 1970.",
+      "region": "world"
+    },
+    {
+      "id": "technology-40",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "How many bits make up the significand portion of a single precision floating point number?",
+      "options": [
+        "8",
+        "53",
+        "15",
+        "23"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 23.",
+      "region": "world"
+    },
+    {
+      "id": "technology-41",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "How fast is USB 3.1 Gen 2 theoretically?",
+      "options": [
+        "5 Gb/s",
+        "8 Gb/s",
+        "10 Gb/s",
+        "1 Gb/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 10 Gb/s.",
+      "region": "world"
+    },
+    {
+      "id": "technology-42",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "Which of these is the name for the failed key escrow device introduced by the National Security Agency in 1993?",
+      "options": [
+        "Enigma Machine",
+        "Skipjack",
+        "Nautilus",
+        "Clipper Chip"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Clipper Chip.",
+      "region": "world"
+    },
+    {
+      "id": "technology-43",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "In HTML, which non-standard tag used to be be used to make elements scroll across the viewport?",
+      "options": [
+        "<scroll></scroll>",
+        "<marquee></marquee>",
+        "<move></move>",
+        "<slide></slide>"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: <marquee></marquee>.",
+      "region": "world"
+    },
+    {
+      "id": "technology-44",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which of the following is the oldest of these computers by release date?",
+      "options": [
+        "Commodore 64",
+        "ZX Spectrum",
+        "Apple 3",
+        "TRS-80"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: TRS-80.",
+      "region": "world"
+    },
+    {
+      "id": "technology-45",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "On which computer hardware device is the BIOS chip located?",
+      "options": [
+        "Hard Disk Drive",
+        "Central Processing Unit",
+        "Graphics Processing Unit",
+        "Motherboard"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Motherboard.",
+      "region": "world"
+    },
+    {
+      "id": "technology-46",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What is the commonly used keyboard shortcut for the 'Copy' function on Windows OS?",
+      "options": [
+        "Ctrl + C",
+        "Ctrl + X",
+        "Alt + C",
+        "Alt + X"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ctrl + C.",
+      "region": "world"
+    },
+    {
+      "id": "technology-47",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What was the name of the image that features as the default background wallpaper for Windows XP?",
+      "options": [
+        "Azul",
+        "Bliss",
+        "Red moon desert",
+        "Tulips"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Bliss.",
+      "region": "world"
+    },
+    {
+      "id": "technology-48",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "How many bits are commonly in a single byte?",
+      "options": [
+        "Eight bits",
+        "Six bits",
+        "Twelve bits",
+        "Fifteen bits"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Eight bits.",
+      "region": "world"
+    },
+    {
+      "id": "technology-49",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": ".at is the top-level domain for what country?",
+      "options": [
+        "Argentina",
+        "Austria",
+        "Australia",
+        "Angola"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Austria.",
+      "region": "world"
+    },
+    {
+      "id": "technology-50",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does SSD stand for?",
+      "options": [
+        "Solid State Drive",
+        "Solution Source Disk",
+        "Solid State Disk",
+        "Source Solution Drive"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Solid State Drive.",
+      "region": "world"
+    },
+    {
+      "id": "technology-51",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does CPU stand for?",
+      "options": [
+        "Central Processing Unit",
+        "Central Process Unit",
+        "Computer Personal Unit",
+        "Central Processor Unit"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Central Processing Unit.",
+      "region": "world"
+    },
+    {
+      "id": "technology-52",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What was the first commerically available computer processor?",
+      "options": [
+        "Intel 4004",
+        "Intel 486SX",
+        "TMS 1000",
+        "AMD AM386"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Intel 4004.",
+      "region": "world"
+    },
+    {
+      "id": "technology-53",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "If you were to code software in this language you'd only be able to type 0's and 1's.",
+      "options": [
+        "JavaScript",
+        "Binary",
+        "C++",
+        "Python"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Binary.",
+      "region": "world"
+    },
+    {
+      "id": "technology-54",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Dutch computer scientist Mark Overmars is known for creating which game development engine?",
+      "options": [
+        "Stencyl",
+        "Game Maker",
+        "Construct",
+        "Torque 2D"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Game Maker.",
+      "region": "world"
+    },
+    {
+      "id": "technology-55",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which of these is not a key value of Agile software development?",
+      "options": [
+        "Individuals and interactions",
+        "Comprehensive documentation",
+        "Customer collaboration",
+        "Responding to change"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Comprehensive documentation.",
+      "region": "world"
+    },
+    {
+      "id": "technology-56",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which programming language shares its name with an island in Indonesia?",
+      "options": [
+        "Java",
+        "Python",
+        "C",
+        "Jakarta"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Java.",
+      "region": "world"
+    },
+    {
+      "id": "technology-57",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "In programming, the ternary operator is mostly defined with what symbol(s)?",
+      "options": [
+        "??",
+        "if then",
+        "?",
+        "?:"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: ?:.",
+      "region": "world"
+    },
+    {
+      "id": "technology-58",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does GHz stand for?",
+      "options": [
+        "Gigahertz",
+        "Gigahotz",
+        "Gigahetz",
+        "Gigahatz"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Gigahertz.",
+      "region": "world"
+    },
+    {
+      "id": "technology-59",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What is the domain name for the country Tuvalu?",
+      "options": [
+        ".tu",
+        ".tv",
+        ".tt",
+        ".tl"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: .tv.",
+      "region": "world"
+    },
+    {
+      "id": "technology-60",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What kind of memory is used on memory cache?",
+      "options": [
+        "DRAM",
+        "ROM",
+        "SRAM",
+        "Flash"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: SRAM.",
+      "region": "world"
+    },
+    {
+      "id": "technology-61",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which of these names was an actual codename for a cancelled Microsoft project?",
+      "options": [
+        "Enceladus",
+        "Pollux",
+        "Neptune",
+        "Saturn"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Neptune.",
+      "region": "world"
+    },
+    {
+      "id": "technology-62",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Who is the original author of the realtime physics engine called PhysX?",
+      "options": [
+        "NovodeX",
+        "Ageia",
+        "Nvidia",
+        "AMD"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: NovodeX.",
+      "region": "world"
+    },
+    {
+      "id": "technology-63",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which data structure does FILO apply to?",
+      "options": [
+        "Queue",
+        "Heap",
+        "Tree",
+        "Stack"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Stack.",
+      "region": "world"
+    },
+    {
+      "id": "technology-64",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Who invented the \"Spanning Tree Protocol\"?",
+      "options": [
+        "Paul Vixie",
+        "Vint Cerf",
+        "Radia Perlman",
+        "Michael Roberts"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Radia Perlman.",
+      "region": "world"
+    },
+    {
+      "id": "technology-65",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "How many kilobytes in one gigabyte (in decimal)?",
+      "options": [
+        "1024",
+        "1000",
+        "1048576",
+        "1000000"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1000000.",
+      "region": "world"
+    },
+    {
+      "id": "technology-66",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Released in 2001, the first edition of Apple's Mac OS X operating system (version 10.0) was given what animal code name?",
+      "options": [
+        "Puma",
+        "Cheetah",
+        "Tiger",
+        "Leopard"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Cheetah.",
+      "region": "world"
+    },
+    {
+      "id": "technology-67",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Australia, Japan, and Southeast Asia are in which ITU Region?",
+      "options": [
+        "Region 1",
+        "Region 3",
+        "Region 2",
+        "Region 4"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Region 3.",
+      "region": "world"
+    },
+    {
+      "id": "technology-68",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "On Twitter, what was the original character limit for a Tweet?",
+      "options": [
+        "120",
+        "160",
+        "140",
+        "100"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 140.",
+      "region": "world"
+    },
+    {
+      "id": "technology-69",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which of the following computer components can be built using only NAND gates?",
+      "options": [
+        "CPU",
+        "RAM",
+        "Register",
+        "ALU"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: ALU.",
+      "region": "world"
+    },
+    {
+      "id": "technology-70",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "What five letter word is the motto of the IBM Computer company?",
+      "options": [
+        "Click",
+        "Logic",
+        "Pixel",
+        "Think"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Think.",
+      "region": "world"
+    },
+    {
+      "id": "technology-71",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What is the code name for the mobile operating system Android 7.0?",
+      "options": [
+        "Ice Cream Sandwich",
+        "Jelly Bean",
+        "Nougat",
+        "Marshmallow"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Nougat.",
+      "region": "world"
+    },
+    {
+      "id": "technology-72",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which of the following physical typologies are used with Ethernet Networks?",
+      "options": [
+        "Star",
+        "Ring",
+        "Mesh",
+        "Hex"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Star.",
+      "region": "world"
+    },
+    {
+      "id": "technology-73",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "What is the name given to layer 4 of the Open Systems Interconnection (ISO) model?",
+      "options": [
+        "Session",
+        "Transport",
+        "Data link",
+        "Network"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Transport.",
+      "region": "world"
+    },
+    {
+      "id": "technology-74",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does the Prt Sc button do?",
+      "options": [
+        "Captures what's on the screen and copies it to your clipboard",
+        "Nothing",
+        "Saves a .png file of what's on the screen in your screenshots folder in photos",
+        "Closes all windows"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Captures what's on the screen and copies it to your clipboard.",
+      "region": "world"
+    },
+    {
+      "id": "technology-75",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What programming language was GitHub written in?",
+      "options": [
+        "JavaScript",
+        "Ruby",
+        "Python",
+        "Lua"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Ruby.",
+      "region": "world"
+    },
+    {
+      "id": "technology-76",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "In computing terms, typically what does CLI stand for?",
+      "options": [
+        "Command Line Interface",
+        "Common Language Input",
+        "Control Line Interface",
+        "Common Language Interface"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Command Line Interface.",
+      "region": "world"
+    },
+    {
+      "id": "technology-77",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "The Harvard architecture for micro-controllers added which additional bus?",
+      "options": [
+        "Instruction",
+        "Address",
+        "Data",
+        "Control"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Instruction.",
+      "region": "world"
+    },
+    {
+      "id": "technology-78",
+      "category": "Technology",
+      "difficulty": 2,
+      "question": "In the server hosting industry IaaS stands for...",
+      "options": [
+        "Infrastructure as a Service",
+        "Internet as a Service",
+        "Internet and a Server",
+        "Infrastructure as a Server"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Infrastructure as a Service.",
+      "region": "world"
+    },
+    {
+      "id": "technology-79",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Color model CMYK stands for?",
+      "options": [
+        "Cream, Maroon, Yellow, and Black",
+        "Cyan, Magenta, Yellow, and Black",
+        "Cyan, Magenta, Yellow, and Khaki",
+        "Cream, Maroon, Yellow, and Khaki"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Cyan, Magenta, Yellow, and Black.",
+      "region": "world"
+    },
+    {
+      "id": "technology-80",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does CPU stand for in computing?",
+      "options": [
+        "Central Process Unit",
+        "Central Processing Unit",
+        "Computer Personal Unit",
+        "Core Program Unit"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Central Processing Unit executes instructions in a computer.",
+      "region": "world"
+    },
+    {
+      "id": "technology-81",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does HTML stand for?",
+      "options": [
+        "HyperText Markup Language",
+        "High Transfer Machine Language",
+        "Hyperlink Text Management Logic",
+        "Home Tool Markup Language"
+      ],
+      "answerIndex": 0,
+      "explanation": "HTML defines the structure of web pages.",
+      "region": "world"
+    },
+    {
+      "id": "technology-82",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which key combination universally copies selected text on Windows PCs?",
+      "options": [
+        "Ctrl + V",
+        "Ctrl + X",
+        "Ctrl + C",
+        "Ctrl + Z"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ctrl + C copies to the clipboard, Ctrl + V pastes, and Ctrl + X cuts.",
+      "region": "world"
+    },
+    {
+      "id": "technology-83",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does Wi-Fi primarily transmit?",
+      "options": [
+        "Wired fiber pulses",
+        "Wireless radio waves for local networking",
+        "Infrared laser beams",
+        "Satellite television signals"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wi-Fi follows IEEE 802.11 standards over 2.4 GHz, 5 GHz, and 6 GHz radio bands.",
+      "region": "world"
+    },
+    {
+      "id": "technology-84",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "How many bits make up one single Byte?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answerIndex": 1,
+      "explanation": "Eight bits equal one byte, representing 256 possible values.",
+      "region": "world"
+    },
+    {
+      "id": "technology-85",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does URL stand for on the web?",
+      "options": [
+        "Unified Routing Link",
+        "Uniform Resource Locator",
+        "Universal Reference Layer",
+        "User Request Link"
+      ],
+      "answerIndex": 1,
+      "explanation": "A URL specifies the web address of an internet resource.",
+      "region": "world"
+    },
+    {
+      "id": "technology-86",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which company developed the Android mobile operating system before acquiring and releasing it cleanly in 2005?",
+      "options": [
+        "Apple",
+        "Microsoft",
+        "Google (acquired Android Inc.)",
+        "Samsung"
+      ],
+      "answerIndex": 2,
+      "explanation": "Google acquired Android Inc. in 2005 and launched Android 1.0 in 2008.",
+      "region": "world"
+    },
+    {
+      "id": "technology-87",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which programming language shares its name with a famous British comedy troupe ('Monty ...')?",
+      "options": [
+        "Ruby",
+        "Java",
+        "Python",
+        "Perl"
+      ],
+      "answerIndex": 2,
+      "explanation": "Guido van Rossum named Python after Monty Python's Flying Circus.",
+      "region": "world"
+    },
+    {
+      "id": "technology-88",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does SSD stand for in modern laptop storage?",
+      "options": [
+        "System Storage Disk",
+        "Solid State Drive",
+        "Serial Speed Device",
+        "Static Software Data"
+      ],
+      "answerIndex": 1,
+      "explanation": "Solid State Drives use flash memory with no moving spinning platters.",
+      "region": "world"
+    },
+    {
+      "id": "technology-89",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does USB stand for?",
+      "options": [
+        "Universal System Bus",
+        "Universal Serial Bus",
+        "Unified Storage Bridge",
+        "User Software Bus"
+      ],
+      "answerIndex": 1,
+      "explanation": "USB standardized computer peripheral connectors in the mid-1990s.",
+      "region": "world"
+    },
+    {
+      "id": "technology-90",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which binary digits are the only two symbols used in binary code?",
+      "options": [
+        "1 and 2",
+        "0 and 1",
+        "A and B",
+        "True and Null"
+      ],
+      "answerIndex": 1,
+      "explanation": "Computers represent instructions and data internally as sequences of 0s and 1s.",
+      "region": "world"
+    },
+    {
+      "id": "technology-91",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does PDF stand for?",
+      "options": [
+        "Printed Data File",
+        "Portable Document Format",
+        "Public Display Form",
+        "Page Design Frame"
+      ],
+      "answerIndex": 1,
+      "explanation": "Created by Adobe in the early 1990s, PDF preserves fixed document layouts.",
+      "region": "world"
+    },
+    {
+      "id": "technology-92",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which company created the TypeScript language in 2012?",
+      "options": [
+        "Google",
+        "Meta",
+        "Microsoft",
+        "Oracle"
+      ],
+      "answerIndex": 2,
+      "explanation": "Microsoft led by Anders Hejlsberg released TypeScript as a typed superset of JavaScript.",
+      "region": "world"
+    },
+    {
+      "id": "technology-93",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which web protocol adds encryption (TLS) over standard HTTP, indicated by a padlock?",
+      "options": [
+        "FTP",
+        "HTTPS",
+        "SMTP",
+        "DNS"
+      ],
+      "answerIndex": 1,
+      "explanation": "HTTPS stands for HyperText Transfer Protocol Secure.",
+      "region": "world"
+    },
+    {
+      "id": "technology-94",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does DNS translate into numeric IP addresses?",
+      "options": [
+        "Passwords",
+        "Human-readable domain names",
+        "MAC addresses",
+        "File extensions"
+      ],
+      "answerIndex": 1,
+      "explanation": "Domain Name System turns addresses like example.com into IP addresses.",
+      "region": "world"
+    },
+    {
+      "id": "technology-95",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which shortcut undoes the last typing or editing action on Windows?",
+      "options": [
+        "Ctrl + Y",
+        "Ctrl + Z",
+        "Ctrl + R",
+        "Ctrl + A"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ctrl + Z performs Undo across almost all Windows applications.",
+      "region": "world"
+    },
+    {
+      "id": "technology-96",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What kind of software directly manages a computer's hardware and provides services for programs?",
+      "options": [
+        "Browser",
+        "Operating System (OS)",
+        "Compiler",
+        "Spreadsheet"
+      ],
+      "answerIndex": 1,
+      "explanation": "Examples include Linux, Windows, macOS, Android, and iOS.",
+      "region": "world"
+    },
+    {
+      "id": "technology-97",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does RAM stand for?",
+      "options": [
+        "Read Always Memory",
+        "Random Access Memory",
+        "Rapid Array Module",
+        "Run Active Memory"
+      ],
+      "answerIndex": 1,
+      "explanation": "RAM stores active data temporarily while programs run.",
+      "region": "world"
+    },
+    {
+      "id": "technology-98",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What is the name of the open-source operating system kernel originally created by Linus Torvalds in 1991?",
+      "options": [
+        "Unix",
+        "BSD",
+        "Linux",
+        "Solaris"
+      ],
+      "answerIndex": 2,
+      "explanation": "Linus Torvalds announced the Linux kernel while studying at the University of Helsinki.",
+      "region": "world"
+    },
+    {
+      "id": "technology-99",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which common image file format supports lossless transparency via an alpha channel?",
+      "options": [
+        "JPEG",
+        "PNG",
+        "BMP only",
+        "TIFF fax"
+      ],
+      "answerIndex": 1,
+      "explanation": "PNG (Portable Network Graphics) supports alpha transparency and lossless compression.",
+      "region": "world"
+    },
+    {
+      "id": "technology-100",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does GPU stand for?",
+      "options": [
+        "General Processing Unit",
+        "Graphics Processing Unit",
+        "Global Power Unit",
+        "Grid Parallel Utility"
+      ],
+      "answerIndex": 1,
+      "explanation": "GPUs accelerate parallel pixel rendering, 3D graphics, and matrix math.",
+      "region": "world"
+    },
+    {
+      "id": "technology-101",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What is a small text file stored in a web browser by websites to remember session preferences called?",
+      "options": [
+        "Packet",
+        "Cookie",
+        "Thread",
+        "Socket"
+      ],
+      "answerIndex": 1,
+      "explanation": "HTTP cookies store tiny session identifiers or preferences locally in the browser.",
+      "region": "world"
+    },
+    {
+      "id": "technology-102",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which port number is the default for unencrypted standard HTTP web traffic?",
+      "options": [
+        "22",
+        "53",
+        "80",
+        "443"
+      ],
+      "answerIndex": 2,
+      "explanation": "HTTP uses port 80 by default, while HTTPS uses port 443.",
+      "region": "world"
+    },
+    {
+      "id": "technology-103",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which version control system was created by Linus Torvalds in 2005 for Linux kernel development?",
+      "options": [
+        "Subversion (SVN)",
+        "Git",
+        "Mercurial",
+        "CVS"
+      ],
+      "answerIndex": 1,
+      "explanation": "Git powers modern distributed software collaboration including GitHub and GitLab.",
+      "region": "world"
+    },
+    {
+      "id": "technology-104",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "Which markup-and-style language controls colors, fonts, spacing, and layout of HTML web pages?",
+      "options": [
+        "SQL",
+        "CSS",
+        "PHP",
+        "Bash"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cascading Style Sheets (CSS) style web documents.",
+      "region": "world"
+    },
+    {
+      "id": "technology-105",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What does API stand for in software engineering?",
+      "options": [
+        "Automated Program Index",
+        "Application Programming Interface",
+        "Applied Protocol Integration",
+        "Active Process Input"
+      ],
+      "answerIndex": 1,
+      "explanation": "APIs define contracts allowing software components to talk cleanly.",
+      "region": "world"
+    },
+    {
+      "id": "technology-106",
+      "category": "Technology",
+      "difficulty": 1,
+      "question": "What is the standard default port for HTTPS encrypted web connections?",
+      "options": [
+        "21",
+        "80",
+        "443",
+        "8080"
+      ],
+      "answerIndex": 2,
+      "explanation": "Port 443 carries TLS-encrypted HTTPS traffic.",
+      "region": "world"
+    },
+    {
+      "id": "technology-107",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Who designed the concept of the 'Turing Machine' in his landmark 1936 paper 'On Computable Numbers'?",
+      "options": [
+        "Alonzo Church",
+        "Alan Turing",
+        "John von Neumann",
+        "Claude Shannon"
+      ],
+      "answerIndex": 1,
+      "explanation": "Alan Turing formalized algorithms and general-purpose computation in 1936.",
+      "region": "world"
+    },
+    {
+      "id": "technology-108",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "In IEEE 754 standard double-precision (64-bit) floating point numbers, how many bits are dedicated to the significand/mantissa fraction?",
+      "options": [
+        "23 bits",
+        "52 bits",
+        "11 bits",
+        "32 bits"
+      ],
+      "answerIndex": 1,
+      "explanation": "IEEE 754 binary64 allocates 1 sign bit, 11 exponent bits, and 52 fraction bits.",
+      "region": "world"
+    },
+    {
+      "id": "technology-109",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which sorting algorithm has a guaranteed O(n log n) worst-case time complexity while remaining comparison-based?",
+      "options": [
+        "Quicksort",
+        "Merge Sort",
+        "Insertion Sort",
+        "Bubble Sort"
+      ],
+      "answerIndex": 1,
+      "explanation": "Standard Quicksort degrades to O(n²) on adversarial pivots, whereas Merge Sort guarantees O(n log n).",
+      "region": "world"
+    },
+    {
+      "id": "technology-110",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "In relational databases, what does the 'I' in ACID properties stand for?",
+      "options": [
+        "Integrity",
+        "Isolation",
+        "Indexing",
+        "Idempotency"
+      ],
+      "answerIndex": 1,
+      "explanation": "ACID stands for Atomicity, Consistency, Isolation, and Durability.",
+      "region": "world"
+    },
+    {
+      "id": "technology-111",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "What does the CAP Theorem state a distributed data store can simultaneously guarantee at most two of?",
+      "options": [
+        "Consistency, Availability, Partition Tolerance",
+        "Concurrency, Atomicity, Persistence",
+        "Caching, Authentication, Speed",
+        "Completeness, Access, Privacy"
+      ],
+      "answerIndex": 0,
+      "explanation": "Formulated by Eric Brewer, a networked system under a partition must choose between Consistency and Availability.",
+      "region": "world"
+    },
+    {
+      "id": "technology-112",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which cryptographic key exchange protocol published in 1976 allowed two strangers to establish a shared secret over an insecure channel?",
+      "options": [
+        "RSA-2048",
+        "Diffie–Hellman Key Exchange",
+        "AES-GCM",
+        "SHA-256"
+      ],
+      "answerIndex": 1,
+      "explanation": "Whitfield Diffie and Martin Hellman revolutionized public-key cryptography in 1976.",
+      "region": "world"
+    },
+    {
+      "id": "technology-113",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Who authored 'A Mathematical Theory of Communication' (1948), founding modern information theory and coining the 'bit' usage?",
+      "options": [
+        "John Tukey / Claude Shannon",
+        "Claude Shannon",
+        "Norbert Wiener",
+        "Vannevar Bush"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bell Labs engineer Claude Shannon defined channel capacity and information entropy.",
+      "region": "world"
+    },
+    {
+      "id": "technology-114",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "In TCP networking, what is the three-step sequence used to establish a reliable connection called?",
+      "options": [
+        "SYN -> SYN-ACK -> ACK handshake",
+        "GET -> PUT -> DELETE",
+        "ACK -> FIN -> RST",
+        "ARP -> DNS -> Ping"
+      ],
+      "answerIndex": 0,
+      "explanation": "The TCP three-way handshake synchronizes initial sequence numbers between client and server.",
+      "region": "world"
+    },
+    {
+      "id": "technology-115",
+      "category": "Technology",
+      "difficulty": 3,
+      "question": "Which pioneering computer scientist led the team that built the first compiler and championed machine-independent programming languages leading to COBOL?",
+      "options": [
+        "Ada Lovelace",
+        "Grace Hopper",
+        "Margaret Hamilton",
+        "Barbara Liskov"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rear Admiral Grace Hopper built the A-0 linker/compiler and popularized 'debugging'.",
+      "region": "world"
+    }
+  ]
+}

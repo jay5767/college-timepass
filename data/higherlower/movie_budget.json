@@ -1,0 +1,627 @@
+{
+  "id": "movie_budget",
+  "name": "Movie Budgets",
+  "unit": "M USD",
+  "items": [
+    {
+      "id": "movie_budget-1",
+      "name": "Star Wars: The Force Awakens",
+      "value": 447,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Net production cost",
+      "imageUrl": "/hl/movie_budget/movie_budget-1.jpg"
+    },
+    {
+      "id": "movie_budget-2",
+      "name": "Jurassic World: Fallen Kingdom",
+      "value": 432,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Universal Pictures",
+      "imageUrl": "/hl/movie_budget/movie_budget-2.png"
+    },
+    {
+      "id": "movie_budget-3",
+      "name": "Star Wars: The Rise of Skywalker",
+      "value": 416,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Lucasfilm",
+      "imageUrl": "/hl/movie_budget/movie_budget-3.jpg"
+    },
+    {
+      "id": "movie_budget-4",
+      "name": "Fast X",
+      "value": 379,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Universal Pictures",
+      "imageUrl": "/hl/movie_budget/movie_budget-4.jpg"
+    },
+    {
+      "id": "movie_budget-5",
+      "name": "Pirates of the Caribbean: On Stranger Tides",
+      "value": 378,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Disney",
+      "imageUrl": "/hl/movie_budget/movie_budget-5.png"
+    },
+    {
+      "id": "movie_budget-6",
+      "name": "Avengers: Age of Ultron",
+      "value": 365,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Marvel Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-6.jpg"
+    },
+    {
+      "id": "movie_budget-7",
+      "name": "Avengers: Endgame",
+      "value": 356,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Marvel Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-7.jpg"
+    },
+    {
+      "id": "movie_budget-8",
+      "name": "Avatar: The Way of Water",
+      "value": 350,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "20th Century Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-8.jpg"
+    },
+    {
+      "id": "movie_budget-9",
+      "name": "Avengers: Infinity War",
+      "value": 325,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Marvel Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-9.jpg"
+    },
+    {
+      "id": "movie_budget-10",
+      "name": "Justice League",
+      "value": 300,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-10.jpg"
+    },
+    {
+      "id": "movie_budget-11",
+      "name": "Indiana Jones and the Dial of Destiny",
+      "value": 387,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Lucasfilm",
+      "imageUrl": "/hl/movie_budget/movie_budget-11.jpg"
+    },
+    {
+      "id": "movie_budget-12",
+      "name": "Mission: Impossible – Dead Reckoning",
+      "value": 291,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Paramount",
+      "imageUrl": "/hl/movie_budget/movie_budget-12.jpg"
+    },
+    {
+      "id": "movie_budget-13",
+      "name": "Ant-Man and the Wasp: Quantumania",
+      "value": 388,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Marvel Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-13.jpg"
+    },
+    {
+      "id": "movie_budget-14",
+      "name": "Solo: A Star Wars Story",
+      "value": 275,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Lucasfilm",
+      "imageUrl": "/hl/movie_budget/movie_budget-14.jpg"
+    },
+    {
+      "id": "movie_budget-15",
+      "name": "Tangled",
+      "value": 260,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Walt Disney Animation",
+      "imageUrl": "/hl/movie_budget/movie_budget-15.jpg"
+    },
+    {
+      "id": "movie_budget-16",
+      "name": "John Carter",
+      "value": 263.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Disney",
+      "imageUrl": "/hl/movie_budget/movie_budget-16.jpg"
+    },
+    {
+      "id": "movie_budget-17",
+      "name": "Spider-Man 3",
+      "value": 258,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Columbia Pictures",
+      "imageUrl": "/hl/movie_budget/movie_budget-17.jpg"
+    },
+    {
+      "id": "movie_budget-18",
+      "name": "The Lion King (2019)",
+      "value": 255,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Disney",
+      "imageUrl": "/hl/movie_budget/movie_budget-18.jpg"
+    },
+    {
+      "id": "movie_budget-19",
+      "name": "Batman v Superman",
+      "value": 250,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-19.jpg"
+    },
+    {
+      "id": "movie_budget-20",
+      "name": "Harry Potter and the Half-Blood Prince",
+      "value": 254,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-20.jpg"
+    },
+    {
+      "id": "movie_budget-21",
+      "name": "Avatar",
+      "value": 237,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "James Cameron",
+      "imageUrl": "/hl/movie_budget/movie_budget-21.jpg"
+    },
+    {
+      "id": "movie_budget-22",
+      "name": "No Time to Die",
+      "value": 249,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "MGM / Eon",
+      "imageUrl": "/hl/movie_budget/movie_budget-22.jpg"
+    },
+    {
+      "id": "movie_budget-23",
+      "name": "Captain America: Civil War",
+      "value": 248,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Marvel Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-23.jpg"
+    },
+    {
+      "id": "movie_budget-24",
+      "name": "The Hobbit: Battle of the Five Armies",
+      "value": 247,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "New Line Cinema",
+      "imageUrl": "/hl/movie_budget/movie_budget-24.png"
+    },
+    {
+      "id": "movie_budget-25",
+      "name": "Furious 7",
+      "value": 190,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Universal",
+      "imageUrl": "/hl/movie_budget/movie_budget-25.jpg"
+    },
+    {
+      "id": "movie_budget-26",
+      "name": "Toy Story 4",
+      "value": 200,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Pixar",
+      "imageUrl": "/hl/movie_budget/movie_budget-26.jpg"
+    },
+    {
+      "id": "movie_budget-27",
+      "name": "Black Panther",
+      "value": 202,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Marvel Studios",
+      "imageUrl": "/hl/movie_budget/movie_budget-27.jpg"
+    },
+    {
+      "id": "movie_budget-28",
+      "name": "Spider-Man: No Way Home",
+      "value": 201,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Sony / Marvel",
+      "imageUrl": "/hl/movie_budget/movie_budget-28.jpg"
+    },
+    {
+      "id": "movie_budget-29",
+      "name": "Top Gun: Maverick",
+      "value": 170,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Paramount",
+      "imageUrl": "/hl/movie_budget/movie_budget-29.jpg"
+    },
+    {
+      "id": "movie_budget-30",
+      "name": "The Dark Knight",
+      "value": 185,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-30.jpg"
+    },
+    {
+      "id": "movie_budget-31",
+      "name": "Interstellar",
+      "value": 165,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Paramount / WB",
+      "imageUrl": "/hl/movie_budget/movie_budget-31.jpg"
+    },
+    {
+      "id": "movie_budget-32",
+      "name": "Inception",
+      "value": 160,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-32.jpg"
+    },
+    {
+      "id": "movie_budget-33",
+      "name": "Frozen",
+      "value": 150,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Disney Animation",
+      "imageUrl": "/hl/movie_budget/movie_budget-33.jpg"
+    },
+    {
+      "id": "movie_budget-34",
+      "name": "Oppenheimer",
+      "value": 100,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Universal",
+      "imageUrl": "/hl/movie_budget/movie_budget-34.jpg"
+    },
+    {
+      "id": "movie_budget-35",
+      "name": "Barbie",
+      "value": 145,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-35.jpg"
+    },
+    {
+      "id": "movie_budget-36",
+      "name": "Dune (2021)",
+      "value": 166,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Legendary",
+      "imageUrl": "/hl/movie_budget/movie_budget-36.jpg"
+    },
+    {
+      "id": "movie_budget-37",
+      "name": "Mad Max: Fury Road",
+      "value": 155,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-37.jpg"
+    },
+    {
+      "id": "movie_budget-38",
+      "name": "Titanic",
+      "value": 205,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "1997 record-breaker",
+      "imageUrl": "/hl/movie_budget/movie_budget-38.png"
+    },
+    {
+      "id": "movie_budget-39",
+      "name": "The Matrix",
+      "value": 63,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "1999 sci-fi landmark",
+      "imageUrl": "/hl/movie_budget/movie_budget-39.png"
+    },
+    {
+      "id": "movie_budget-40",
+      "name": "Jurassic Park",
+      "value": 63.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "1993 classic",
+      "imageUrl": "/hl/movie_budget/movie_budget-40.jpg"
+    },
+    {
+      "id": "movie_budget-41",
+      "name": "Joker (2019)",
+      "value": 55,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_budget/movie_budget-41.jpg"
+    },
+    {
+      "id": "movie_budget-42",
+      "name": "Forrest Gump",
+      "value": 56,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Paramount",
+      "imageUrl": "/hl/movie_budget/movie_budget-42.jpg"
+    },
+    {
+      "id": "movie_budget-43",
+      "name": "The Lord of the Rings: Return of the King",
+      "value": 94,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "New Line",
+      "imageUrl": "/hl/movie_budget/movie_budget-43.jpg"
+    },
+    {
+      "id": "movie_budget-44",
+      "name": "Gladiator",
+      "value": 103,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "DreamWorks",
+      "imageUrl": "/hl/movie_budget/movie_budget-44.jpg"
+    },
+    {
+      "id": "movie_budget-45",
+      "name": "Pulp Fiction",
+      "value": 8.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Miramax indie",
+      "imageUrl": "/hl/movie_budget/movie_budget-45.jpg"
+    },
+    {
+      "id": "movie_budget-46",
+      "name": "Parasite",
+      "value": 11.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Oscar Best Picture",
+      "imageUrl": "/hl/movie_budget/movie_budget-46.png"
+    },
+    {
+      "id": "movie_budget-47",
+      "name": "Everything Everywhere All at Once",
+      "value": 25,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "A24 sci-fi",
+      "imageUrl": "/hl/movie_budget/movie_budget-47.jpg"
+    },
+    {
+      "id": "movie_budget-48",
+      "name": "Deadpool (2016)",
+      "value": 58,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "20th Century Fox",
+      "imageUrl": "/hl/movie_budget/movie_budget-48.png"
+    },
+    {
+      "id": "movie_budget-49",
+      "name": "John Wick (2014)",
+      "value": 20,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Summit Entertainment",
+      "imageUrl": "/hl/movie_budget/movie_budget-49.jpg"
+    },
+    {
+      "id": "movie_budget-50",
+      "name": "Get Out",
+      "value": 4.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Blumhouse",
+      "imageUrl": "/hl/movie_budget/movie_budget-50.png"
+    },
+    {
+      "id": "movie_budget-51",
+      "name": "Whiplash",
+      "value": 3.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Sony Pictures Classics",
+      "imageUrl": "/hl/movie_budget/movie_budget-51.jpg"
+    },
+    {
+      "id": "movie_budget-52",
+      "name": "Moonlight",
+      "value": 4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "A24 Best Picture",
+      "imageUrl": "/hl/movie_budget/movie_budget-52.png"
+    },
+    {
+      "id": "movie_budget-53",
+      "name": "Mad Max (1979)",
+      "value": 0.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Australian indie",
+      "imageUrl": "/hl/movie_budget/movie_budget-53.jpg"
+    },
+    {
+      "id": "movie_budget-54",
+      "name": "The Blair Witch Project",
+      "value": 0.06,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Micro-budget hit",
+      "imageUrl": "/hl/movie_budget/movie_budget-54.jpg"
+    },
+    {
+      "id": "movie_budget-55",
+      "name": "Paranormal Activity",
+      "value": 0.015,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Ultra low budget",
+      "imageUrl": "/hl/movie_budget/movie_budget-55.jpg"
+    },
+    {
+      "id": "movie_budget-56",
+      "name": "Terminator (1984)",
+      "value": 6.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Orion Pictures",
+      "imageUrl": "/hl/movie_budget/movie_budget-56.png"
+    },
+    {
+      "id": "movie_budget-57",
+      "name": "Rocky (1976)",
+      "value": 1.1,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "United Artists",
+      "imageUrl": "/hl/movie_budget/movie_budget-57.jpg"
+    },
+    {
+      "id": "movie_budget-58",
+      "name": "Jaws (1975)",
+      "value": 9,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Universal",
+      "imageUrl": "/hl/movie_budget/movie_budget-58.jpg"
+    },
+    {
+      "id": "movie_budget-59",
+      "name": "Star Wars (1977)",
+      "value": 11,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Original Space Opera",
+      "imageUrl": "/hl/movie_budget/movie_budget-59.jpg"
+    },
+    {
+      "id": "movie_budget-60",
+      "name": "The Godfather",
+      "value": 6.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Paramount",
+      "imageUrl": "/hl/movie_budget/movie_budget-60.jpg"
+    },
+    {
+      "id": "movie_budget-61",
+      "name": "Spirited Away",
+      "value": 19,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Studio Ghibli",
+      "imageUrl": "/hl/movie_budget/movie_budget-61.png"
+    },
+    {
+      "id": "movie_budget-62",
+      "name": "Slumdog Millionaire",
+      "value": 15,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo / Studio Reports",
+      "description": "Searchlight",
+      "imageUrl": "/hl/movie_budget/movie_budget-62.png"
+    }
+  ]
+}

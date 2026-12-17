@@ -1,0 +1,512 @@
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import express from "express";
+import { Server, type Socket } from "socket.io";
+import {
+  SITE_CONFIG,
+  SOCKET_EVENTS,
+  chatMessageSchema,
+  clockPingSchema,
+  createRoomSchema,
+  gameActionSchema,
+  joinRoomSchema,
+  kickPlayerSchema,
+  reactionSchema,
+  reconnectRoomSchema,
+  selectGameSchema,
+  toggleReadySchema,
+  updateAvatarSchema,
+  updateSettingsSchema,
+  type ClientToServerEvents,
+  type ReactionBurst,
+  type ServerToClientEvents,
+} from "@ctp/shared";
+import { GameRegistry } from "./core/GameRegistry.js";
+import { RateLimiter } from "./core/RateLimiter.js";
+import { RoomManager } from "./core/RoomManager.js";
+import { REPO_ROOT, loadAboutInfo } from "./data/DataLoader.js";
+import { registerAllServerGames } from "./games/index.js";
+import { MemoryRoomStore } from "./store/MemoryRoomStore.js";
+import type { RoomRecord } from "./store/IRoomStore.js";
+
+export function createAppServer() {
+  const app = express();
+  const httpServer = http.createServer(app);
+
+  const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
+    transports: ["websocket", "polling"],
+    cors: {
+      origin: true,
+      credentials: true,
+    },
+  });
+
+  const store = new MemoryRoomStore();
+  const registry = new GameRegistry();
+  registerAllServerGames(registry);
+  const roomManager = new RoomManager(store, registry);
+  const rateLimiter = new RateLimiter();
+
+  app.use(express.json());
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Credentials", "true");
+      res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    }
+    if (req.method === "OPTIONS") {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
+  const healthPayload = () => ({
+    ok: true,
+    site: SITE_CONFIG.name,
+    rooms: store.all().length,
+  });
+
+  app.get("/health", (_req, res) => {
+    res.json(healthPayload());
+  });
+
+  app.get("/api/health", (_req, res) => {
+    res.json(healthPayload());
+  });
+
+  app.get("/api/rooms/:code", (req, res) => {
+    const room = roomManager.getRoom(req.params.code);
+    if (!room) {
+      res.status(404).json({ exists: false, reason: "not_found" });
+      return;
+    }
+    const gameMeta = registry.listCatalog().find((g) => g.id === room.selectedGameId);
+    res.json({
+      exists: true,
+      code: room.code,
+      status: room.status,
+      playerCount: room.players.length,
+      maxPlayers: SITE_CONFIG.maxPlayersPerRoom,
+      isFull: room.players.length >= SITE_CONFIG.maxPlayersPerRoom,
+      gameName: gameMeta?.name ?? room.selectedGameId,
+    });
+  });
+
+  app.get("/api/about", (_req, res) => {
+    res.json(loadAboutInfo());
+  });
+
+  app.get("/api/games", (_req, res) => {
+    res.json(registry.listCatalog());
+  });
+
+  const clientDistDir = path.join(REPO_ROOT, "client", "dist");
+  const clientIndexHtml = path.join(clientDistDir, "index.html");
+  if (fs.existsSync(clientIndexHtml)) {
+    app.use(express.static(clientDistDir));
+    app.get("*", (req, res, next) => {
+      if (req.path.startsWith("/api") || req.path.startsWith("/socket.io")) {
+        return next();
+      }
+      res.sendFile(clientIndexHtml);
+    });
+  }
+
+  function broadcastRoom(room: RoomRecord) {
+    for (const player of room.players) {
+      if (!player.socketId || !player.connected) continue;
+      const targetSocket = io.sockets.sockets.get(player.socketId);
+      if (targetSocket) {
+        targetSocket.emit(SOCKET_EVENTS.ROOM_STATE, roomManager.buildSnapshot(room, player.id));
+      }
+    }
+  }
+
+  function checkGeneralRate(socket: Socket): boolean {
+    const binding = roomManager.getBinding(socket.id);
+    const key = binding ? `ev:${binding.playerId}` : `ev:${socket.id}`;
+    return rateLimiter.allowWindow(key, SITE_CONFIG.eventRateLimitPerSec, 1000);
+  }
+
+  io.on("connection", (socket) => {
+    socket.on(SOCKET_EVENTS.CLOCK_PING, (raw, cb) => {
+      const parsed = clockPingSchema.safeParse(raw);
+      if (!parsed.success || typeof cb !== "function") return;
+      cb({
+        clientSentAt: parsed.data.clientSentAt,
+        serverNow: Date.now(),
+      });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_CREATE, (raw, cb) => {
+      if (typeof cb !== "function") return;
+      if (!checkGeneralRate(socket)) return cb({ ok: false, error: "Too many requests." });
+      const parsed = createRoomSchema.safeParse(raw);
+      if (!parsed.success) return cb({ ok: false, error: "Invalid create room payload." });
+
+      const res = roomManager.createRoom(
+        socket.id,
+        parsed.data.nickname,
+        parsed.data.gameId,
+        Date.now(),
+        parsed.data.avatarId
+      );
+      if (!res.ok) return cb({ ok: false, error: res.error });
+
+      socket.join(res.room.code);
+      const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
+      cb({
+        ok: true,
+        code: res.room.code,
+        sessionToken: res.player.sessionToken,
+        playerId: res.player.id,
+        snapshot,
+      });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_JOIN, (raw, cb) => {
+      if (typeof cb !== "function") return;
+      if (!checkGeneralRate(socket)) return cb({ ok: false, error: "Too many requests." });
+      const parsed = joinRoomSchema.safeParse(raw);
+      if (!parsed.success) return cb({ ok: false, error: "Invalid join payload." });
+
+      const res = roomManager.joinRoom(
+        socket.id,
+        parsed.data.code,
+        parsed.data.nickname,
+        Date.now(),
+        parsed.data.avatarId
+      );
+      if (!res.ok) return cb({ ok: false, error: res.error });
+
+      socket.join(res.room.code);
+      const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
+      cb({
+        ok: true,
+        code: res.room.code,
+        sessionToken: res.player.sessionToken,
+        playerId: res.player.id,
+        snapshot,
+      });
+      broadcastRoom(res.room);
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_RECONNECT, (raw, cb) => {
+      if (typeof cb !== "function") return;
+      const parsed = reconnectRoomSchema.safeParse(raw);
+      if (!parsed.success) return cb({ ok: false, error: "Invalid reconnect payload." });
+
+      const res = roomManager.reconnectRoom(
+        socket.id,
+        parsed.data.code,
+        parsed.data.sessionToken
+      );
+      if (!res.ok) return cb({ ok: false, error: res.error });
+
+      socket.join(res.room.code);
+      const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
+      cb({
+        ok: true,
+        code: res.room.code,
+        sessionToken: res.player.sessionToken,
+        playerId: res.player.id,
+        snapshot,
+      });
+      broadcastRoom(res.room);
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_LEAVE, (cb) => {
+      const { room, code } = roomManager.leaveRoom(socket.id);
+      if (code) socket.leave(code);
+      if (room) broadcastRoom(room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_SELECT_GAME, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const parsed = selectGameSchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") cb({ ok: false, error: "Invalid game selection." });
+        return;
+      }
+      const res = roomManager.selectGame(socket.id, parsed.data.gameId);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_UPDATE_SETTINGS, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const parsed = updateSettingsSchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") cb({ ok: false, error: "Invalid settings payload." });
+        return;
+      }
+      const res = roomManager.updateSettings(socket.id, parsed.data.settings);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_UPDATE_AVATAR, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const parsed = updateAvatarSchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") cb({ ok: false, error: "Invalid avatar payload." });
+        return;
+      }
+      const res = roomManager.updateAvatar(socket.id, parsed.data.avatarId);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_TOGGLE_READY, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const parsed = toggleReadySchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") cb({ ok: false, error: "Invalid ready payload." });
+        return;
+      }
+      const res = roomManager.toggleReady(socket.id, parsed.data.ready);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_KICK, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const parsed = kickPlayerSchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") cb({ ok: false, error: "Invalid kick payload." });
+        return;
+      }
+      const res = roomManager.kickPlayer(socket.id, parsed.data.targetPlayerId);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      if (res.kickedSocketId) {
+        const kickedSocket = io.sockets.sockets.get(res.kickedSocketId);
+        if (kickedSocket) {
+          kickedSocket.leave(res.room.code);
+          kickedSocket.emit(SOCKET_EVENTS.ROOM_KICKED, {
+            reason: "You were removed from the room by the host.",
+          });
+        }
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_START_GAME, (cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const res = roomManager.startGame(socket.id);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_PLAY_AGAIN, (cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const res = roomManager.playAgain(socket.id);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.ROOM_BACK_TO_LOBBY, (cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Rate limited." });
+        return;
+      }
+      const res = roomManager.backToLobby(socket.id);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      broadcastRoom(res.room);
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.CHAT_SEND, (raw, cb) => {
+      const binding = roomManager.getBinding(socket.id);
+      if (!binding) {
+        if (typeof cb === "function") cb({ ok: false, error: "Not in a room." });
+        return;
+      }
+      if (!rateLimiter.allowWindow(`chat:${binding.playerId}`, 3, 2500)) {
+        if (typeof cb === "function") {
+          cb({ ok: false, error: "Slow down — sending messages too fast." });
+        }
+        return;
+      }
+      const parsed = chatMessageSchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") {
+          cb({ ok: false, error: `Message must be 1-${SITE_CONFIG.maxChatLength} characters.` });
+        }
+        return;
+      }
+      const res = roomManager.addChatMessage(socket.id, parsed.data.text);
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      for (const p of res.room.players) {
+        if (!p.socketId || !p.connected) continue;
+        const targetSocket = io.sockets.sockets.get(p.socketId);
+        if (targetSocket) {
+          targetSocket.emit(SOCKET_EVENTS.CHAT_MESSAGE, res.message);
+        }
+      }
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on(SOCKET_EVENTS.REACTION_SEND, (raw) => {
+      const binding = roomManager.getBinding(socket.id);
+      if (!binding) return;
+      if (!rateLimiter.allowWindow(`react:${binding.playerId}`, 5, 2000)) return;
+      const parsed = reactionSchema.safeParse(raw);
+      if (!parsed.success) return;
+      const room = roomManager.getRoom(binding.code);
+      const player = room?.players.find((p) => p.id === binding.playerId);
+      if (!room || !player) return;
+
+      const burst: ReactionBurst = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        playerId: player.id,
+        nickname: player.nickname,
+        emoji: parsed.data.emoji,
+        timestamp: Date.now(),
+      };
+      for (const p of room.players) {
+        if (!p.socketId || !p.connected) continue;
+        const targetSocket = io.sockets.sockets.get(p.socketId);
+        if (targetSocket) {
+          targetSocket.emit(SOCKET_EVENTS.REACTION_BURST, burst);
+        }
+      }
+    });
+
+    socket.on(SOCKET_EVENTS.GAME_ACTION, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Too fast!" });
+        return;
+      }
+      const parsed = gameActionSchema.safeParse(raw);
+      if (!parsed.success) {
+        if (typeof cb === "function") cb({ ok: false, error: "Invalid action." });
+        return;
+      }
+      const res = roomManager.handleGameAction(
+        socket.id,
+        parsed.data.type,
+        parsed.data.payload
+      );
+      if (!res.ok) {
+        if (typeof cb === "function") cb({ ok: false, error: res.error });
+        return;
+      }
+      if (res.changed) {
+        broadcastRoom(res.room);
+      }
+      if (typeof cb === "function") cb({ ok: true });
+    });
+
+    socket.on("disconnect", () => {
+      const room = roomManager.detachSocket(socket.id);
+      if (room) {
+        broadcastRoom(room);
+      }
+    });
+  });
+
+  const tickTimer = setInterval(() => {
+    const { updatedRooms } = roomManager.tick(Date.now());
+    for (const room of updatedRooms) {
+      broadcastRoom(room);
+    }
+  }, 250);
+
+  return {
+    app,
+    httpServer,
+    io,
+    store,
+    registry,
+    roomManager,
+    close: () => {
+      clearInterval(tickTimer);
+      io.close();
+      httpServer.close();
+    },
+  };
+}
+
+const isEntrypoint =
+  process.argv[1] &&
+  (process.argv[1].endsWith("index.ts") || process.argv[1].endsWith("index.js"));
+
+if (isEntrypoint) {
+  const port = Number(process.env.PORT || 3001);
+  const host = process.env.HOST || "0.0.0.0";
+  const { httpServer } = createAppServer();
+  httpServer.listen(port, host, () => {
+    console.log(`${SITE_CONFIG.name} server listening on http://localhost:${port}`);
+    const nets = os.networkInterfaces();
+    for (const iface of Object.values(nets)) {
+      if (!iface) continue;
+      for (const addr of iface) {
+        if (addr.family === "IPv4" && !addr.internal) {
+          console.log(`Share with people on your Wi-Fi: http://${addr.address}:${port}`);
+        }
+      }
+    }
+  });
+}

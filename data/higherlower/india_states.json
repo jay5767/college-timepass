@@ -1,0 +1,644 @@
+{
+  "id": "india_states",
+  "name": "India: State, UT & District Areas",
+  "unit": "sq km",
+  "items": [
+    {
+      "id": "india_states-1",
+      "name": "Rajasthan (State)",
+      "value": 342239,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Largest Indian state by area",
+      "imageUrl": "/hl/india_states/india_states-1.jpg"
+    },
+    {
+      "id": "india_states-2",
+      "name": "Madhya Pradesh (State)",
+      "value": 308252,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Central India",
+      "imageUrl": "/hl/india_states/india_states-2.jpg"
+    },
+    {
+      "id": "india_states-3",
+      "name": "Maharashtra (State)",
+      "value": 307713,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Western India",
+      "imageUrl": "/hl/india_states/india_states-3.jpg"
+    },
+    {
+      "id": "india_states-4",
+      "name": "Uttar Pradesh (State)",
+      "value": 240928,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Most populous state",
+      "imageUrl": "/hl/india_states/india_states-4.jpg"
+    },
+    {
+      "id": "india_states-5",
+      "name": "Gujarat (State)",
+      "value": 196244,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Western coast",
+      "imageUrl": "/hl/india_states/india_states-5.jpg"
+    },
+    {
+      "id": "india_states-6",
+      "name": "Karnataka (State)",
+      "value": 191791,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Deccan plateau",
+      "imageUrl": "/hl/india_states/india_states-6.jpg"
+    },
+    {
+      "id": "india_states-7",
+      "name": "Andhra Pradesh (State)",
+      "value": 162975,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Post-2014 bifurcation",
+      "imageUrl": "/hl/india_states/india_states-7.jpg"
+    },
+    {
+      "id": "india_states-8",
+      "name": "Odisha (State)",
+      "value": 155707,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Eastern coast",
+      "imageUrl": "/hl/india_states/india_states-8.jpg"
+    },
+    {
+      "id": "india_states-9",
+      "name": "Chhattisgarh (State)",
+      "value": 135192,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Central India",
+      "imageUrl": "/hl/india_states/india_states-9.jpg"
+    },
+    {
+      "id": "india_states-10",
+      "name": "Tamil Nadu (State)",
+      "value": 130060,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Southernmost mainland state",
+      "imageUrl": "/hl/india_states/india_states-10.jpg"
+    },
+    {
+      "id": "india_states-11",
+      "name": "Telangana (State)",
+      "value": 112077,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Formed 2014",
+      "imageUrl": "/hl/india_states/india_states-11.jpg"
+    },
+    {
+      "id": "india_states-12",
+      "name": "Bihar (State)",
+      "value": 94163,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Gangetic plains",
+      "imageUrl": "/hl/india_states/india_states-12.jpg"
+    },
+    {
+      "id": "india_states-13",
+      "name": "West Bengal (State)",
+      "value": 88752,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Himalayas to Sundarbans",
+      "imageUrl": "/hl/india_states/india_states-13.jpg"
+    },
+    {
+      "id": "india_states-14",
+      "name": "Arunachal Pradesh (State)",
+      "value": 83743,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Largest Northeast state",
+      "imageUrl": "/hl/india_states/india_states-14.jpg"
+    },
+    {
+      "id": "india_states-15",
+      "name": "Jharkhand (State)",
+      "value": 79716,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Chota Nagpur plateau",
+      "imageUrl": "/hl/india_states/india_states-15.jpg"
+    },
+    {
+      "id": "india_states-16",
+      "name": "Assam (State)",
+      "value": 78438,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Brahmaputra valley",
+      "imageUrl": "/hl/india_states/india_states-16.jpg"
+    },
+    {
+      "id": "india_states-17",
+      "name": "Ladakh (UT)",
+      "value": 59146,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Largest Union Territory",
+      "imageUrl": "/hl/india_states/india_states-17.jpg"
+    },
+    {
+      "id": "india_states-18",
+      "name": "Himachal Pradesh (State)",
+      "value": 55673,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Western Himalayas",
+      "imageUrl": "/hl/india_states/india_states-18.jpg"
+    },
+    {
+      "id": "india_states-19",
+      "name": "Uttarakhand (State)",
+      "value": 53483,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Himalayan state",
+      "imageUrl": "/hl/india_states/india_states-19.jpg"
+    },
+    {
+      "id": "india_states-20",
+      "name": "Punjab (State)",
+      "value": 50362,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Land of five rivers",
+      "imageUrl": "/hl/india_states/india_states-20.png"
+    },
+    {
+      "id": "india_states-21",
+      "name": "Haryana (State)",
+      "value": 44212,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Northern plains",
+      "imageUrl": "/hl/india_states/india_states-21.jpg"
+    },
+    {
+      "id": "india_states-22",
+      "name": "Jammu and Kashmir (UT)",
+      "value": 42241,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Union Territory"
+    },
+    {
+      "id": "india_states-23",
+      "name": "Kerala (State)",
+      "value": 38852,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Malabar Coast",
+      "imageUrl": "/hl/india_states/india_states-23.jpg"
+    },
+    {
+      "id": "india_states-24",
+      "name": "Meghalaya (State)",
+      "value": 22429,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Abode of clouds",
+      "imageUrl": "/hl/india_states/india_states-24.jpg"
+    },
+    {
+      "id": "india_states-25",
+      "name": "Manipur (State)",
+      "value": 22327,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Loktak Lake state",
+      "imageUrl": "/hl/india_states/india_states-25.jpg"
+    },
+    {
+      "id": "india_states-26",
+      "name": "Mizoram (State)",
+      "value": 21081,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Northeast hills",
+      "imageUrl": "/hl/india_states/india_states-26.jpg"
+    },
+    {
+      "id": "india_states-27",
+      "name": "Nagaland (State)",
+      "value": 16579,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Northeast hills",
+      "imageUrl": "/hl/india_states/india_states-27.jpg"
+    },
+    {
+      "id": "india_states-28",
+      "name": "Tripura (State)",
+      "value": 10491,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Northeast state",
+      "imageUrl": "/hl/india_states/india_states-28.jpg"
+    },
+    {
+      "id": "india_states-29",
+      "name": "Andaman & Nicobar Islands (UT)",
+      "value": 8249,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Bay of Bengal",
+      "imageUrl": "/hl/india_states/india_states-29.jpg"
+    },
+    {
+      "id": "india_states-30",
+      "name": "Sikkim (State)",
+      "value": 7096,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Home of Kangchenjunga",
+      "imageUrl": "/hl/india_states/india_states-30.jpg"
+    },
+    {
+      "id": "india_states-31",
+      "name": "Goa (State)",
+      "value": 3702,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Smallest state by area",
+      "imageUrl": "/hl/india_states/india_states-31.jpg"
+    },
+    {
+      "id": "india_states-32",
+      "name": "Delhi (NCT UT)",
+      "value": 1483,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "National Capital Territory",
+      "imageUrl": "/hl/india_states/india_states-32.jpg"
+    },
+    {
+      "id": "india_states-33",
+      "name": "Dadra & Nagar Haveli and Daman & Diu (UT)",
+      "value": 603,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Western UT",
+      "imageUrl": "/hl/india_states/india_states-33.jpg"
+    },
+    {
+      "id": "india_states-34",
+      "name": "Puducherry (UT)",
+      "value": 490,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Coastal UT",
+      "imageUrl": "/hl/india_states/india_states-34.jpg"
+    },
+    {
+      "id": "india_states-35",
+      "name": "Chandigarh (UT)",
+      "value": 114,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Joint capital city",
+      "imageUrl": "/hl/india_states/india_states-35.jpg"
+    },
+    {
+      "id": "india_states-36",
+      "name": "Lakshadweep (UT)",
+      "value": 32,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Smallest UT of India",
+      "imageUrl": "/hl/india_states/india_states-36.jpg"
+    },
+    {
+      "id": "india_states-37",
+      "name": "Kachchh District (Gujarat)",
+      "value": 45674,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "India's largest district",
+      "imageUrl": "/hl/india_states/india_states-37.jpg"
+    },
+    {
+      "id": "india_states-38",
+      "name": "Leh District (Ladakh)",
+      "value": 45110,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Second largest district",
+      "imageUrl": "/hl/india_states/india_states-38.jpg"
+    },
+    {
+      "id": "india_states-39",
+      "name": "Jaisalmer District (Rajasthan)",
+      "value": 38401,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Thar Desert district",
+      "imageUrl": "/hl/india_states/india_states-39.jpg"
+    },
+    {
+      "id": "india_states-40",
+      "name": "Bikaner District (Rajasthan)",
+      "value": 30247,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Rajasthan district",
+      "imageUrl": "/hl/india_states/india_states-40.jpg"
+    },
+    {
+      "id": "india_states-41",
+      "name": "Barmer District (Rajasthan)",
+      "value": 28387,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Rajasthan district",
+      "imageUrl": "/hl/india_states/india_states-41.jpg"
+    },
+    {
+      "id": "india_states-42",
+      "name": "Jodhpur District (Rajasthan)",
+      "value": 22850,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Marwar district",
+      "imageUrl": "/hl/india_states/india_states-42.jpg"
+    },
+    {
+      "id": "india_states-43",
+      "name": "Anantapur District (AP)",
+      "value": 19130,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Rayalaseema region",
+      "imageUrl": "/hl/india_states/india_states-43.jpg"
+    },
+    {
+      "id": "india_states-44",
+      "name": "Mahabubnagar District (Telangana)",
+      "value": 18432,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Historic area",
+      "imageUrl": "/hl/india_states/india_states-44.jpg"
+    },
+    {
+      "id": "india_states-45",
+      "name": "Nagaur District (Rajasthan)",
+      "value": 17718,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Central Rajasthan",
+      "imageUrl": "/hl/india_states/india_states-45.jpg"
+    },
+    {
+      "id": "india_states-46",
+      "name": "Kurnool District (AP)",
+      "value": 17658,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Andhra Pradesh",
+      "imageUrl": "/hl/india_states/india_states-46.jpg"
+    },
+    {
+      "id": "india_states-47",
+      "name": "Prakasam District (AP)",
+      "value": 17626,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Coastal AP",
+      "imageUrl": "/hl/india_states/india_states-47.jpg"
+    },
+    {
+      "id": "india_states-48",
+      "name": "Gadchiroli District (Maharashtra)",
+      "value": 14412,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Eastern Vidarbha",
+      "imageUrl": "/hl/india_states/india_states-48.jpg"
+    },
+    {
+      "id": "india_states-49",
+      "name": "Lahaul & Spiti District (HP)",
+      "value": 13841,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "High Himalayas",
+      "imageUrl": "/hl/india_states/india_states-49.jpg"
+    },
+    {
+      "id": "india_states-50",
+      "name": "Yavatmal District (Maharashtra)",
+      "value": 13582,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Vidarbha",
+      "imageUrl": "/hl/india_states/india_states-50.jpg"
+    },
+    {
+      "id": "india_states-51",
+      "name": "Belagavi District (Karnataka)",
+      "value": 13415,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "North Karnataka",
+      "imageUrl": "/hl/india_states/india_states-51.jpg"
+    },
+    {
+      "id": "india_states-52",
+      "name": "Tumakuru District (Karnataka)",
+      "value": 10597,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "South Karnataka"
+    },
+    {
+      "id": "india_states-53",
+      "name": "Bastar District (Chhattisgarh)",
+      "value": 10470,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Southern Chhattisgarh",
+      "imageUrl": "/hl/india_states/india_states-53.jpg"
+    },
+    {
+      "id": "india_states-54",
+      "name": "Mayurbhanj District (Odisha)",
+      "value": 10418,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Simlipal region",
+      "imageUrl": "/hl/india_states/india_states-54.jpg"
+    },
+    {
+      "id": "india_states-55",
+      "name": "Sundargarh District (Odisha)",
+      "value": 9712,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Northwest Odisha",
+      "imageUrl": "/hl/india_states/india_states-55.jpg"
+    },
+    {
+      "id": "india_states-56",
+      "name": "Dibang Valley District (Arunachal)",
+      "value": 9129,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Least dense district",
+      "imageUrl": "/hl/india_states/india_states-56.jpg"
+    },
+    {
+      "id": "india_states-57",
+      "name": "Koraput District (Odisha)",
+      "value": 8807,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Eastern Ghats",
+      "imageUrl": "/hl/india_states/india_states-57.jpg"
+    },
+    {
+      "id": "india_states-58",
+      "name": "Chamoli District (Uttarakhand)",
+      "value": 8030,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Garhwal Himalayas",
+      "imageUrl": "/hl/india_states/india_states-58.jpg"
+    },
+    {
+      "id": "india_states-59",
+      "name": "Uttarkashi District (Uttarakhand)",
+      "value": 8016,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Source of Ganga/Yamuna",
+      "imageUrl": "/hl/india_states/india_states-59.jpg"
+    },
+    {
+      "id": "india_states-60",
+      "name": "West Singhbhum District (Jharkhand)",
+      "value": 7224,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Saranda forest"
+    },
+    {
+      "id": "india_states-61",
+      "name": "Pithoragarh District (Uttarakhand)",
+      "value": 7090,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Kumaon border",
+      "imageUrl": "/hl/india_states/india_states-61.jpg"
+    },
+    {
+      "id": "india_states-62",
+      "name": "Upper Subansiri District (Arunachal)",
+      "value": 7032,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Eastern Himalayas",
+      "imageUrl": "/hl/india_states/india_states-62.png"
+    },
+    {
+      "id": "india_states-63",
+      "name": "Sonbhadra District (UP)",
+      "value": 6788,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Four-state trijunction",
+      "imageUrl": "/hl/india_states/india_states-63.jpg"
+    },
+    {
+      "id": "india_states-64",
+      "name": "Kinnaur District (HP)",
+      "value": 6401,
+      "unit": "sq km",
+      "year": "2011",
+      "source": "Census of India",
+      "description": "Sutlej valley",
+      "imageUrl": "/hl/india_states/india_states-64.jpg"
+    }
+  ]
+}

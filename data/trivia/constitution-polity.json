@@ -1,0 +1,1506 @@
+{
+  "category": "Constitution & Polity",
+  "region": "india",
+  "questions": [
+    {
+      "id": "constitution-polity-1",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "On which date did the Constitution of India come into effect?",
+      "options": [
+        "15 August 1947",
+        "26 November 1949",
+        "26 January 1950",
+        "2 October 1950"
+      ],
+      "answerIndex": 2,
+      "explanation": "India celebrates Republic Day every 26 January to mark the Constitution taking effect in 1950.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-2",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who was the Chairman of the Drafting Committee of the Indian Constitution?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Dr. B. R. Ambedkar",
+        "Dr. Rajendra Prasad",
+        "K. M. Munshi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Bhimrao Ramji Ambedkar chaired the seven-member Drafting Committee.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-3",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who was the permanent President of the Constituent Assembly of India?",
+      "options": [
+        "Dr. Sachchidananda Sinha",
+        "Dr. Rajendra Prasad",
+        "B. N. Rau",
+        "H. C. Mookerjee"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Rajendra Prasad was elected permanent President on 11 December 1946.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-4",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the minimum age required to vote in general elections in India?",
+      "options": [
+        "16 years",
+        "18 years",
+        "21 years",
+        "25 years"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 61st Constitutional Amendment reduced the voting age from 21 to 18 in 1988.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-5",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "How many Houses make up the Parliament of India (excluding the President)?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answerIndex": 1,
+      "explanation": "India's Parliament is bicameral: the Lok Sabha and the Rajya Sabha.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-6",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the Upper House of the Parliament of India called?",
+      "options": [
+        "Lok Sabha",
+        "Rajya Sabha",
+        "Vidhan Sabha",
+        "Vidhan Parishad"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Rajya Sabha (Council of States) is the permanent Upper House.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-7",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the maximum normal term of an elected Lok Sabha?",
+      "options": [
+        "4 years",
+        "5 years",
+        "6 years",
+        "7 years"
+      ],
+      "answerIndex": 1,
+      "explanation": "Members of the Lok Sabha are elected for a five-year term unless dissolved earlier.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-8",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the minimum age to become a member of the Lok Sabha?",
+      "options": [
+        "18 years",
+        "21 years",
+        "25 years",
+        "30 years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 84 sets 25 years as the minimum age for Lok Sabha membership.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-9",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the minimum age to be eligible for election as President of India?",
+      "options": [
+        "25 years",
+        "30 years",
+        "35 years",
+        "40 years"
+      ],
+      "answerIndex": 2,
+      "explanation": "A presidential candidate must have completed 35 years of age under Article 58.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-10",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who is the Supreme Commander of the Indian Armed Forces?",
+      "options": [
+        "Prime Minister",
+        "Chief of Defence Staff",
+        "President of India",
+        "Defence Minister"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 53(2) vests supreme command of the Defence Forces in the President.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-11",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who administers the oath of office to the President of India?",
+      "options": [
+        "Prime Minister",
+        "Chief Justice of India",
+        "Vice President",
+        "Lok Sabha Speaker"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 60 states the Chief Justice of India administers the presidential oath.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-12",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which Fundamental Right is covered under Article 21 of the Indian Constitution?",
+      "options": [
+        "Right to Equality",
+        "Right to Freedom of Religion",
+        "Protection of Life and Personal Liberty",
+        "Right against Exploitation"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 21 guarantees that no person shall be deprived of life or personal liberty except by procedure established by law.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-13",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which document forms the introductory statement explaining the guiding principles of India's Constitution?",
+      "options": [
+        "First Schedule",
+        "Preamble",
+        "Directive Principles",
+        "Union List"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Preamble outlines India as Sovereign, Socialist, Secular, Democratic Republic.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-14",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "How many Fundamental Rights are currently recognized in Part III of the Indian Constitution?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answerIndex": 1,
+      "explanation": "There are six Fundamental Rights after the Right to Property was moved out of Part III.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-15",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who is the ex-officio Chairman of the Rajya Sabha?",
+      "options": [
+        "Prime Minister",
+        "President of India",
+        "Vice President of India",
+        "Speaker"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 64 makes the Vice President the ex-officio Chairman of the Rajya Sabha.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-16",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the term of office of a member of the Rajya Sabha?",
+      "options": [
+        "4 years",
+        "5 years",
+        "6 years",
+        "7 years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rajya Sabha members serve 6-year terms, with one-third retiring every two years.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-17",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who appoints the Prime Minister of India?",
+      "options": [
+        "Lok Sabha Speaker",
+        "President of India",
+        "Chief Justice of India",
+        "Election Commission"
+      ],
+      "answerIndex": 1,
+      "explanation": "Under Article 75, the President appoints the Prime Minister.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-18",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which body conducts national and state legislature elections in India?",
+      "options": [
+        "NITI Aayog",
+        "Election Commission of India",
+        "Finance Commission",
+        "UPSC"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 324 establishes the independent Election Commission of India.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-19",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Where is the Supreme Court of India located?",
+      "options": [
+        "Mumbai",
+        "Kolkata",
+        "New Delhi",
+        "Prayagraj"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Supreme Court sits in New Delhi under Article 130.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-20",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the minimum age to stand in Panchayat (local body) elections in India?",
+      "options": [
+        "18 years",
+        "21 years",
+        "25 years",
+        "30 years"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 243F prescribes 21 years as the minimum age for Panchayat membership.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-21",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which constitutional body recruits civil servants such as IAS and IPS officers?",
+      "options": [
+        "SSC",
+        "UPSC",
+        "RBI",
+        "CBI"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Union Public Service Commission conducts Civil Services Examinations under Article 315.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-22",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "How many spokes are there in the Ashoka Chakra on India's national flag?",
+      "options": [
+        "12",
+        "18",
+        "24",
+        "32"
+      ],
+      "answerIndex": 2,
+      "explanation": "The navy-blue Dharmachakra has 24 evenly spaced spokes.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-23",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the normal retirement age of a Supreme Court judge in India?",
+      "options": [
+        "60 years",
+        "62 years",
+        "65 years",
+        "70 years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Under Article 124(2), a Supreme Court judge holds office until age 65.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-24",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who presides over the sittings of the Lok Sabha?",
+      "options": [
+        "Vice President",
+        "Prime Minister",
+        "Speaker of the Lok Sabha",
+        "President"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Speaker is elected by Lok Sabha members to preside over its sessions.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-25",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which article abolishes 'Untouchability' in India?",
+      "options": [
+        "Article 14",
+        "Article 17",
+        "Article 19",
+        "Article 23"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 17 abolishes untouchability and forbids its practice in any form.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-26",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which national symbol of India comes from the Lion Capital of Ashoka at Sarnath?",
+      "options": [
+        "National Flag",
+        "State Emblem of India",
+        "National Calendar",
+        "National Song"
+      ],
+      "answerIndex": 1,
+      "explanation": "The State Emblem features four Asiatic lions standing back-to-back with 'Satyameva Jayate'.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-27",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "From which Upanishad is India's national motto 'Satyameva Jayate' taken?",
+      "options": [
+        "Katha Upanishad",
+        "Mundaka Upanishad",
+        "Chandogya Upanishad",
+        "Brihadaranyaka Upanishad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Satyameva Jayate ('Truth Alone Triumphs') is drawn from the Mundaka Upanishad.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-28",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which state legislature's Lower House is called the Vidhan Sabha?",
+      "options": [
+        "Central Parliament",
+        "State Legislative Assembly",
+        "Supreme Court",
+        "Municipal Corporation"
+      ],
+      "answerIndex": 1,
+      "explanation": "Vidhan Sabha is the directly elected Legislative Assembly in Indian states.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-29",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who is the constitutional head of a State Government in India?",
+      "options": [
+        "Chief Minister",
+        "Governor",
+        "Advocate General",
+        "High Court Chief Justice"
+      ],
+      "answerIndex": 1,
+      "explanation": "Under Article 154, executive power of the state is vested in the Governor.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-30",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "In which year was the Constitution of India adopted by the Constituent Assembly?",
+      "options": [
+        "1947",
+        "1948",
+        "1949",
+        "1950"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Constituent Assembly adopted the Constitution on 26 November 1949 (Constitution Day).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-31",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What is the minimum age to become a member of the Rajya Sabha?",
+      "options": [
+        "21 years",
+        "25 years",
+        "30 years",
+        "35 years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 84 requires a Rajya Sabha candidate to be at least 30 years old.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-32",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "To whom does the President of India address a written letter of resignation?",
+      "options": [
+        "Prime Minister",
+        "Chief Justice of India",
+        "Vice President of India",
+        "Speaker of Lok Sabha"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 56(1)(a) states the President resigns in writing addressed to the Vice President.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-33",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which single citizenship system does India follow?",
+      "options": [
+        "Dual US-style state citizenship",
+        "Single national citizenship",
+        "Regional block citizenship",
+        "Municipal citizenship"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Indian Constitution provides single citizenship for the entire country.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-34",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Which article guarantees Equality Before Law?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "answerIndex": 0,
+      "explanation": "Article 14 ensures equality before the law and equal protection of the laws.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-35",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who appoints the Governors of Indian states?",
+      "options": [
+        "Chief Ministers",
+        "Prime Minister alone",
+        "President of India",
+        "Supreme Court"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 155 provides that the Governor of a State is appointed by the President.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-36",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What was the Right to Property before the 44th Constitutional Amendment of 1978?",
+      "options": [
+        "A Directive Principle",
+        "A Fundamental Right",
+        "A Fundamental Duty",
+        "Not mentioned"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 44th Amendment shifted Right to Property from Article 31 to a legal right under Article 300A.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-37",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "What does 'Secular' mean in the Indian Constitutional context?",
+      "options": [
+        "State follows one official religion",
+        "State bans all religions",
+        "State treats all religions neutrally without an official religion",
+        "Only Parliament manages temples"
+      ],
+      "answerIndex": 2,
+      "explanation": "India has no official state religion and guarantees freedom of conscience under Articles 25–28.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-38",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who acts as President of India if both the President and Vice President offices fall vacant simultaneously?",
+      "options": [
+        "Prime Minister",
+        "Speaker of the Lok Sabha",
+        "Chief Justice of India",
+        "Attorney General"
+      ],
+      "answerIndex": 2,
+      "explanation": "Under the President (Discharge of Functions) Act 1969, the Chief Justice of India discharges presidential duties.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-39",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "How many languages are currently listed in the Eighth Schedule of India's Constitution?",
+      "options": [
+        "14",
+        "18",
+        "22",
+        "24"
+      ],
+      "answerIndex": 2,
+      "explanation": "Following the 92nd Amendment (2003), the Eighth Schedule lists 22 official languages.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-40",
+      "category": "Constitution & Polity",
+      "difficulty": 1,
+      "question": "Who was the first woman Speaker of the Lok Sabha?",
+      "options": [
+        "Sumitra Mahajan",
+        "Meira Kumar",
+        "Sushma Swaraj",
+        "Sarojini Naidu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Meira Kumar served as the 15th Speaker of the Lok Sabha from 2009 to 2014.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-41",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Constitutional Amendment is known as the 'Mini-Constitution' because of its sweeping changes?",
+      "options": [
+        "24th Amendment",
+        "42nd Amendment",
+        "44th Amendment",
+        "73rd Amendment"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 42nd Amendment Act of 1976 added 'Socialist', 'Secular', 'Integrity', and Fundamental Duties.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-42",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Constitutional Amendment added Fundamental Duties (Article 51A) to the Constitution?",
+      "options": [
+        "42nd Amendment",
+        "44th Amendment",
+        "52nd Amendment",
+        "86th Amendment"
+      ],
+      "answerIndex": 0,
+      "explanation": "Acting on the Swaran Singh Committee's recommendations, the 42nd Amendment inserted Part IVA.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-43",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Schedule of the Indian Constitution contains the Anti-Defection Law?",
+      "options": [
+        "Eighth Schedule",
+        "Ninth Schedule",
+        "Tenth Schedule",
+        "Eleventh Schedule"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 52nd Amendment (1985) added the Tenth Schedule to curb political defections.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-44",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "From which country's constitution did India borrow Directive Principles of State Policy (DPSP)?",
+      "options": [
+        "USA",
+        "Ireland",
+        "Canada",
+        "Australia"
+      ],
+      "answerIndex": 1,
+      "explanation": "Part IV (Directive Principles) was inspired by the 1937 Constitution of Ireland.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-45",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "From which country's constitution did India adopt the concept of Fundamental Rights and Judicial Review?",
+      "options": [
+        "United Kingdom",
+        "United States of America",
+        "France",
+        "Germany"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fundamental Rights and judicial review derive mainly from the US Bill of Rights and jurisprudence.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-46",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which article of the Constitution did Dr. B. R. Ambedkar call the 'heart and soul of the Constitution'?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "answerIndex": 3,
+      "explanation": "Article 32 grants the Right to Constitutional Remedies via writs in the Supreme Court.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-47",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Constitutional Amendment gave constitutional status to Panchayati Raj institutions?",
+      "options": [
+        "44th Amendment",
+        "61st Amendment",
+        "73rd Amendment",
+        "74th Amendment"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 73rd Amendment Act (1992) inserted Part IX and the Eleventh Schedule for Panchayats.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-48",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Constitutional Amendment deals with Urban Local Bodies (Municipalities)?",
+      "options": [
+        "71st Amendment",
+        "73rd Amendment",
+        "74th Amendment",
+        "86th Amendment"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 74th Amendment Act (1992) added Part IXA and the Twelfth Schedule.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-49",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Under which article is the Finance Commission of India constituted every five years?",
+      "options": [
+        "Article 265",
+        "Article 280",
+        "Article 312",
+        "Article 352"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 280 sets up the Finance Commission to recommend tax revenue sharing between Centre and States.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-50",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which article empowers the President to proclaim a National Emergency?",
+      "options": [
+        "Article 352",
+        "Article 356",
+        "Article 360",
+        "Article 368"
+      ],
+      "answerIndex": 0,
+      "explanation": "Article 352 covers National Emergency due to war, external aggression, or armed rebellion.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-51",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which article relates to Financial Emergency in India?",
+      "options": [
+        "Article 352",
+        "Article 356",
+        "Article 360",
+        "Article 365"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 360 deals with Financial Emergency, which has never been proclaimed in India.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-52",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who certifies whether a Bill introduced in Parliament is a 'Money Bill'?",
+      "options": [
+        "President",
+        "Finance Minister",
+        "Speaker of the Lok Sabha",
+        "Prime Minister"
+      ],
+      "answerIndex": 2,
+      "explanation": "Under Article 110(3), the Speaker of the Lok Sabha has final authority to certify a Money Bill.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-53",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Within how many days must the Rajya Sabha return a Money Bill to the Lok Sabha?",
+      "options": [
+        "7 days",
+        "14 days",
+        "30 days",
+        "60 days"
+      ],
+      "answerIndex": 1,
+      "explanation": "Under Article 109, the Rajya Sabha can hold a Money Bill for at most 14 days.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-54",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who summons a joint sitting of both Houses of Parliament in case of deadlock on an ordinary bill?",
+      "options": [
+        "Speaker",
+        "Prime Minister",
+        "President of India",
+        "Vice President"
+      ],
+      "answerIndex": 2,
+      "explanation": "Under Article 108, the President summons a joint sitting, and the Lok Sabha Speaker presides.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-55",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who is the highest law officer of the Government of India?",
+      "options": [
+        "Chief Justice of India",
+        "Attorney General for India",
+        "Solicitor General",
+        "Law Secretary"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 76 establishes the Attorney General for India as the Union government's chief legal advisor.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-56",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Fundamental Right was made Article 21A (Right to Education) by the 86th Amendment (2002)?",
+      "options": [
+        "Free & compulsory education ages 6–14",
+        "Higher education subsidy",
+        "Adult literacy guarantee",
+        "Vocational training"
+      ],
+      "answerIndex": 0,
+      "explanation": "Article 21A mandates free and compulsory education for all children aged 6 to 14.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-57",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who was the Constitutional Advisor to the Constituent Assembly of India?",
+      "options": [
+        "B. R. Ambedkar",
+        "Sir B. N. Rau",
+        "Alladi Krishnaswami Ayyar",
+        "T. T. Krishnamachari"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sir Benegal Narsing Rau prepared the initial draft of the Constitution in 1947.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-58",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Supreme Court writ is issued to inquire into the legality of a person holding a public office?",
+      "options": [
+        "Habeas Corpus",
+        "Mandamus",
+        "Certiorari",
+        "Quo Warranto"
+      ],
+      "answerIndex": 3,
+      "explanation": "Quo Warranto literally asks 'By what warrant or authority?' a public office is held.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-59",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Supreme Court writ literally means 'We command' and orders a public official to perform a duty?",
+      "options": [
+        "Habeas Corpus",
+        "Mandamus",
+        "Prohibition",
+        "Quo Warranto"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mandamus compels a public authority to carry out a statutory duty it failed to perform.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-60",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Supreme Court case established the 'Basic Structure' doctrine in 1973?",
+      "options": [
+        "Golaknath case",
+        "Kesavananda Bharati case",
+        "Minerva Mills case",
+        "Maneka Gandhi case"
+      ],
+      "answerIndex": 1,
+      "explanation": "A 13-judge Bench in Kesavananda Bharati v. State of Kerala ruled Parliament cannot alter the Basic Structure.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-61",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who has the exclusive power to audit accounts of the Union and State governments under Article 148?",
+      "options": [
+        "Finance Commission",
+        "Comptroller and Auditor General (CAG)",
+        "Reserve Bank of India",
+        "Solicitor General"
+      ],
+      "answerIndex": 1,
+      "explanation": "The CAG acts as the guardian of the public purse.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-62",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "In which Schedule is the allocation of powers among Union, State, and Concurrent Lists found?",
+      "options": [
+        "Fifth Schedule",
+        "Sixth Schedule",
+        "Seventh Schedule",
+        "Ninth Schedule"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Seventh Schedule divides legislative subjects under Article 246.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-63",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Under which article does Parliament derive the power to amend the Constitution?",
+      "options": [
+        "Article 352",
+        "Article 360",
+        "Article 368",
+        "Article 370"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 368 outlines the procedures for constitutional amendments.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-64",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "What is the normal retirement age of a High Court judge in India?",
+      "options": [
+        "60 years",
+        "62 years",
+        "65 years",
+        "68 years"
+      ],
+      "answerIndex": 1,
+      "explanation": "Following the 15th Amendment (1963), High Court judges retire at age 62.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-65",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "How many members can the President nominate to the Rajya Sabha?",
+      "options": [
+        "2",
+        "6",
+        "12",
+        "14"
+      ],
+      "answerIndex": 2,
+      "explanation": "Under Article 80, the President nominates 12 members distinguished in literature, science, art, or social service.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-66",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which amendment abolished the nomination of two Anglo-Indian members to the Lok Sabha?",
+      "options": [
+        "101st Amendment",
+        "103rd Amendment",
+        "104th Amendment",
+        "105th Amendment"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 104th Amendment Act (2019/2020) ended reserved nominated Anglo-Indian seats.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-67",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "What is the quorum required to hold a sitting in either House of Parliament?",
+      "options": [
+        "1/4th of total strength",
+        "1/5th of total strength",
+        "1/10th of total strength",
+        "50 members"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 100(3) fixes quorum at one-tenth of the total membership of the House.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-68",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which country inspired the Concurrent List and Joint Sitting of Parliament in India?",
+      "options": [
+        "Canada",
+        "Australia",
+        "Japan",
+        "Weimar Germany"
+      ],
+      "answerIndex": 1,
+      "explanation": "India drew the Concurrent List and Article 108 joint sitting from the Australian Constitution.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-69",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which country inspired India's federal system with a strong Centre?",
+      "options": [
+        "USA",
+        "Switzerland",
+        "Canada",
+        "Ireland"
+      ],
+      "answerIndex": 2,
+      "explanation": "Quasi-federal division with residual powers at the Centre follows the Canadian model.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-70",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Constitutional Amendment introduced Goods and Services Tax (GST) in India?",
+      "options": [
+        "99th Amendment",
+        "100th Amendment",
+        "101st Amendment",
+        "102nd Amendment"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 101st Amendment Act (2016) paved the way for nationwide GST implementation in July 2017.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-71",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which commission recommended setting up the Inter-State Council to improve Centre-State ties?",
+      "options": [
+        "Mandal Commission",
+        "Sarkaria Commission",
+        "Shah Commission",
+        "Nanavati Commission"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Sarkaria Commission (1983–1988) reviewed Centre-State relations and led to the Inter-State Council under Article 263.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-72",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who was the temporary (interim) President of the Constituent Assembly at its first meeting on 9 December 1946?",
+      "options": [
+        "Dr. Rajendra Prasad",
+        "Dr. Sachchidananda Sinha",
+        "H. C. Mookerjee",
+        "G. V. Mavalankar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dr. Sachchidananda Sinha, the oldest member, served as interim Chair following French practice.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-73",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who was the first Speaker of the Lok Sabha in independent India?",
+      "options": [
+        "M. A. Ayyangar",
+        "G. V. Mavalankar",
+        "Hukam Singh",
+        "Neelam Sanjiva Reddy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ganesh Vasudev Mavalankar served as the first Lok Sabha Speaker from 1952 to 1956.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-74",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which article guarantees Freedom of Speech and Expression to Indian citizens?",
+      "options": [
+        "Article 14",
+        "Article 19(1)(a)",
+        "Article 21",
+        "Article 25"
+      ],
+      "answerIndex": 1,
+      "explanation": "Article 19(1)(a) guarantees freedom of speech and expression subject to reasonable restrictions under 19(2).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-75",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Under Article 123, who has the power to promulgate Ordinances when Parliament is not in session?",
+      "options": [
+        "Prime Minister",
+        "Chief Justice",
+        "President of India",
+        "Speaker"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ordinances issued under Article 123 have temporary law status and must be laid before Parliament within 6 weeks of reassembly.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-76",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which Constitutional Amendment added the 11th Fundamental Duty regarding parents providing education?",
+      "options": [
+        "42nd Amendment",
+        "86th Amendment",
+        "91st Amendment",
+        "97th Amendment"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 86th Amendment (2002) added Article 51A(k).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-77",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which body decides disputes arising out of the election of the President or Vice President of India?",
+      "options": [
+        "Election Commission",
+        "Parliament",
+        "Supreme Court of India",
+        "Delhi High Court"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 71 assigns exclusive and final jurisdiction over presidential/VP election disputes to the Supreme Court.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-78",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Under the 91st Constitutional Amendment (2003), what is the cap on the size of the Union Council of Ministers?",
+      "options": [
+        "10% of Lok Sabha strength",
+        "15% of Lok Sabha strength",
+        "20% of Lok Sabha strength",
+        "15% of both Houses"
+      ],
+      "answerIndex": 1,
+      "explanation": "Total ministers including the PM cannot exceed 15% of total Lok Sabha strength under Article 75(1A).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-79",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Which part of the Indian Constitution deals with Citizenship?",
+      "options": [
+        "Part I",
+        "Part II",
+        "Part III",
+        "Part IV"
+      ],
+      "answerIndex": 1,
+      "explanation": "Part II (Articles 5–11) governs citizenship provisions at the commencement of the Constitution.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-80",
+      "category": "Constitution & Polity",
+      "difficulty": 2,
+      "question": "Who is empowered to declare Scheduled Areas in Indian states under the Fifth Schedule?",
+      "options": [
+        "Governor",
+        "Prime Minister",
+        "President of India",
+        "Ministry of Tribal Affairs"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Fifth Schedule gives the President power to declare and modify Scheduled Areas.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-81",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which was the very first Constitutional Amendment Act passed in 1951?",
+      "options": [
+        "Adding the Ninth Schedule",
+        "Creating Andhra Pradesh",
+        "Abolishing Privy Purses",
+        "Setting voting age to 18"
+      ],
+      "answerIndex": 0,
+      "explanation": "The First Amendment (1951) added the Ninth Schedule (Article 31B) and Article 15(4).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-82",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which article gives the President power to consult the Supreme Court on questions of law or fact?",
+      "options": [
+        "Article 131",
+        "Article 136",
+        "Article 142",
+        "Article 143"
+      ],
+      "answerIndex": 3,
+      "explanation": "Article 143 confers advisory jurisdiction on the Supreme Court.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-83",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Under which article can the Rajya Sabha create a new All-India Service by a two-thirds majority?",
+      "options": [
+        "Article 249",
+        "Article 310",
+        "Article 312",
+        "Article 315"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 312 lets the Rajya Sabha authorize creation of new All-India Services common to Union and States.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-84",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which article empowers the Supreme Court to pass decrees necessary for doing 'complete justice'?",
+      "options": [
+        "Article 136",
+        "Article 141",
+        "Article 142",
+        "Article 144"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 142 enables the Supreme Court to issue orders enforceable across India for complete justice.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-85",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "In which year was the First Backward Classes Commission (Kaka Kalelkar Commission) appointed?",
+      "options": [
+        "1950",
+        "1953",
+        "1979",
+        "1990"
+      ],
+      "answerIndex": 1,
+      "explanation": "Appointed under Article 340 on 29 January 1953, it predated the 1979 Mandal Commission.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-86",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Who moved the historic 'Objectives Resolution' in the Constituent Assembly on 13 December 1946?",
+      "options": [
+        "Mahatma Gandhi",
+        "Jawaharlal Nehru",
+        "Sardar Patel",
+        "B. R. Ambedkar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nehru's Objectives Resolution formed the philosophical foundation of the Preamble.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-87",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which Constitutional Amendment abolished the Privy Purses paid to former rulers of princely states?",
+      "options": [
+        "24th Amendment",
+        "26th Amendment",
+        "42nd Amendment",
+        "44th Amendment"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 26th Constitutional Amendment Act (1971) derecognized rulers and abolished privy purses.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-88",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which Supreme Court verdict in 1994 curtailed the arbitrary misuse of President's Rule under Article 356?",
+      "options": [
+        "A. K. Gopalan case",
+        "S. R. Bommai v. Union of India",
+        "Indra Sawhney case",
+        "I. R. Coelho case"
+      ],
+      "answerIndex": 1,
+      "explanation": "In S. R. Bommai (1994), a 9-judge Bench made Article 356 proclamations subject to judicial review.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-89",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Under Article 359, which two Fundamental Rights CANNOT be suspended even during a National Emergency?",
+      "options": [
+        "Articles 14 and 19",
+        "Articles 19 and 21",
+        "Articles 20 and 21",
+        "Articles 21 and 25"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 44th Amendment (1978) shielded Articles 20 and 21 from suspension during an emergency.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-90",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which Schedule of the Constitution governs administration of tribal areas specifically in Assam, Meghalaya, Tripura, and Mizoram?",
+      "options": [
+        "Fourth Schedule",
+        "Fifth Schedule",
+        "Sixth Schedule",
+        "Seventh Schedule"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Sixth Schedule provides Autonomous District Councils for those four northeastern states.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-91",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "In the Indian Constitution, 'Procedure Established by Law' in Article 21 was originally borrowed from which constitution?",
+      "options": [
+        "USA",
+        "Japan",
+        "United Kingdom",
+        "Canada"
+      ],
+      "answerIndex": 1,
+      "explanation": "The framers took 'procedure established by law' from Article 31 of the Japanese Constitution.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-92",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which Constitutional Amendment established the National Commission for Scheduled Tribes separately from SC?",
+      "options": [
+        "65th Amendment",
+        "89th Amendment",
+        "93rd Amendment",
+        "102nd Amendment"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 89th Amendment (2003) bifurcated the commission into NCSC (Article 338) and NCST (Article 338A).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-93",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Who headed the Constituent Assembly's Provincial Constitution Committee?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Sardar Vallabhbhai Patel",
+        "Rajendra Prasad",
+        "J. B. Kripalani"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sardar Patel chaired both the Provincial Constitution Committee and the Advisory Committee on Fundamental Rights.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-94",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "How many total days did the Constituent Assembly sit across 11 sessions to frame India's Constitution?",
+      "options": [
+        "115 days",
+        "165 days",
+        "210 days",
+        "365 days"
+      ],
+      "answerIndex": 1,
+      "explanation": "Spanning 2 years, 11 months, and 18 days, the Assembly met on 165 actual sitting days.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-95",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Who was the first Indian Chief Justice of the Supreme Court of India?",
+      "options": [
+        "M. Patanjali Sastri",
+        "H. J. Kania",
+        "Mehr Chand Mahajan",
+        "B. K. Mukherjea"
+      ],
+      "answerIndex": 1,
+      "explanation": "Justice Harilal Jekisundas Kania served as India's first Chief Justice in 1950–1951.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-96",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Who calligraphed the original hand-written English edition of the Indian Constitution?",
+      "options": [
+        "Nandalal Bose",
+        "Prem Behari Narain Raizada",
+        "Beohar Rammanohar Sinha",
+        "Vasant Krishan Vaidya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Calligrapher Prem Behari Narain Raizada wrote the English text in flowing italic script; Nandalal Bose illuminated its borders.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-97",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which constitutional body can resolve disputes strictly between states and the Union under Original Jurisdiction?",
+      "options": [
+        "Supreme Court of India",
+        "Rajya Sabha",
+        "Law Commission",
+        "Finance Commission"
+      ],
+      "answerIndex": 0,
+      "explanation": "Article 131 vests original federal dispute jurisdiction exclusively in the Supreme Court.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-98",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which Amendment restricted Parliament's 'unlimited' amending power as clarified later, while establishing Co-operative Societies in 2011?",
+      "options": [
+        "95th Amendment",
+        "97th Amendment",
+        "98th Amendment",
+        "100th Amendment"
+      ],
+      "answerIndex": 1,
+      "explanation": "The 97th Amendment Act (2011) added Part IXB and 'cooperative societies' to Article 19(1)(c).",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-99",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "In which year was the States Reorganisation Act enacted, reorganizing states largely on linguistic lines?",
+      "options": [
+        "1950",
+        "1953",
+        "1956",
+        "1960"
+      ],
+      "answerIndex": 2,
+      "explanation": "Enacted in 1956 following the Fazl Ali Commission, it created 14 states and 6 union territories.",
+      "region": "india"
+    },
+    {
+      "id": "constitution-polity-100",
+      "category": "Constitution & Polity",
+      "difficulty": 3,
+      "question": "Which article requires the Prime Minister to communicate all Cabinet decisions to the President?",
+      "options": [
+        "Article 74",
+        "Article 75",
+        "Article 78",
+        "Article 85"
+      ],
+      "answerIndex": 2,
+      "explanation": "Article 78 defines the duties of the Prime Minister to furnish executive and legislative information to the President.",
+      "region": "india"
+    }
+  ]
+}

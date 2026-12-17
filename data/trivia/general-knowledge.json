@@ -1,0 +1,1596 @@
+{
+  "category": "General Knowledge",
+  "region": "world",
+  "questions": [
+    {
+      "id": "general-knowledge-1",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the shape of the toy invented by Hungarian professor Ernő Rubik?",
+      "options": [
+        "Cube",
+        "Sphere",
+        "Cylinder",
+        "Pyramid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Cube.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-2",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Which of the three astronauts of the Apollo 11 spaceflight did NOT walk on the moon?",
+      "options": [
+        "Michael Collins",
+        "Buzz Aldrin",
+        "Neil Armstrong",
+        "None of them"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Michael Collins.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-3",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is on display in the Madame Tussaud's museum in London?",
+      "options": [
+        "Designer clothing",
+        "Wax sculptures",
+        "Unreleased film reels",
+        "Vintage cars"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Wax sculptures.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-4",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Trypophobia is the fear of",
+      "options": [
+        "swimming in deep water",
+        "public speaking",
+        "groups of holes",
+        "eating too much"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: groups of holes.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-5",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "In which year did Ghana gain independence?",
+      "options": [
+        "1957",
+        "1947",
+        "1960",
+        "1958"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 1957.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-6",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the French word for \"fish\"?",
+      "options": [
+        "fiche",
+        "escargot",
+        "poisson",
+        "mer"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: poisson.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-7",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Foie gras is a French delicacy typically made from what part of a duck or goose?",
+      "options": [
+        "Liver",
+        "Heart",
+        "Stomach",
+        "Intestines"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Liver.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-8",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Who is depicted on the US hundred dollar bill?",
+      "options": [
+        "George Washington",
+        "Abraham Lincoln",
+        "Benjamin Franklin",
+        "Thomas Jefferson"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Benjamin Franklin.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-9",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Which one of the following rhythm games was made by Harmonix?",
+      "options": [
+        "Meat Beat Mania",
+        "Guitar Hero Live",
+        "Rock Band",
+        "Dance Dance Revolution"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Rock Band.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-10",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Why is the night sky dark?",
+      "options": [
+        "The universe is finite in age and size",
+        "Dust clouds absorb light",
+        "Redshift doesn't let us see distant stars",
+        "Quantum mechanics"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: The universe is finite in age and size.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-11",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "In which cardinal direction does the Sun rise from?",
+      "options": [
+        "West",
+        "North",
+        "East",
+        "South"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: East.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-12",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the French word for \"hat\"?",
+      "options": [
+        "Bonnet",
+        "Écharpe",
+        "Casque",
+        "Chapeau"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Chapeau.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-13",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "When someone is inexperienced they are said to be what color?",
+      "options": [
+        "Red",
+        "Blue",
+        "Yellow",
+        "Green"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Green.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-14",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "In a standard Gregorian calendar, how many months begin with the letter 'J'?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Two"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Three.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-15",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Which American president appears on a one dollar bill?",
+      "options": [
+        "Thomas Jefferson",
+        "George Washington",
+        "Abraham Lincoln",
+        "Benjamin Franklin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: George Washington.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-16",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Terry Gilliam was an animator that worked with which British comedy group?",
+      "options": [
+        "The Goodies&lrm;",
+        "The League of Gentlemen&lrm;",
+        "Monty Python",
+        "The Penny Dreadfuls"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Monty Python.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-17",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What nuts are used in the production of marzipan?",
+      "options": [
+        "Peanuts",
+        "Almonds",
+        "Walnuts",
+        "Pistachios"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Almonds.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-18",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "The file hosting service, \"Google Drive\" was launched on what day?",
+      "options": [
+        "January 12, 2014",
+        "November 14, 2008",
+        "January 20, 2010",
+        "April 24, 2012"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: April 24, 2012.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-19",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What geometric shape is generally used for stop signs?",
+      "options": [
+        "Octagon",
+        "Hexagon",
+        "Circle",
+        "Triangle"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Octagon.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-20",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What are Panama hats made out of?",
+      "options": [
+        "Straw",
+        "Silk",
+        "Hemp",
+        "Flax"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Straw.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-21",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "If you are caught \"Goldbricking\", what are you doing wrong?",
+      "options": [
+        "Smoking",
+        "Slacking",
+        "Stealing",
+        "Cheating"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Slacking.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-22",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What alcoholic drink is made from molasses?",
+      "options": [
+        "Gin",
+        "Vodka",
+        "Whisky",
+        "Rum"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Rum.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-23",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "In \"Shrek\", what comedic actor voices Donkey?",
+      "options": [
+        "Chris Rock",
+        "Richard Pryor",
+        "Bernie Mac",
+        "Eddie Murphy"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Eddie Murphy.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-24",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the currency of India and Pakistan as well as a few other Asian countries?",
+      "options": [
+        "Riyal",
+        "Peso",
+        "Dinar",
+        "Rupee"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Rupee.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-25",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What do sailors call the front of a boat?",
+      "options": [
+        "Stern",
+        "Port",
+        "Bow",
+        "Starboard"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Bow.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-26",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "According to the nursery rhyme, what fruit did Little Jack Horner pull out of his Christmas pie?",
+      "options": [
+        "Apple",
+        "Peach",
+        "Pear",
+        "Plum"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Plum.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-27",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "The word \"dozen\" usually refers to a group of how many objects?",
+      "options": [
+        "6",
+        "20",
+        "12",
+        "10"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 12.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-28",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Which language is most widely spoken in Switzerland?",
+      "options": [
+        "French",
+        "Italian",
+        "German",
+        "Swiss"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: German.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-29",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Which type of cutlery is most suited for eating soup?",
+      "options": [
+        "Fork",
+        "Spoon",
+        "Knife",
+        "Chopsticks"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Spoon.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-30",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the famous Papa John's last name?",
+      "options": [
+        "Chowder",
+        "Williams",
+        "ANDERSON",
+        "Schnatter"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Schnatter.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-31",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Virgin Trains, Virgin Atlantic and Virgin Racing, are all companies owned by which famous entrepreneur?",
+      "options": [
+        "Alan Sugar",
+        "Donald Trump",
+        "Richard Branson",
+        "Bill Gates"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Richard Branson.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-32",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "The likeness of which president is featured on the rare $2 bill of USA currency?",
+      "options": [
+        "Martin Van Buren",
+        "Thomas Jefferson",
+        "Ulysses Grant",
+        "John Quincy Adams"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Thomas Jefferson.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-33",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the Spanish word for \"donkey\"?",
+      "options": [
+        "Caballo",
+        "Toro",
+        "Perro",
+        "Burro"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Burro.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-34",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "When someone is cowardly, they are said to have what color belly?",
+      "options": [
+        "Green",
+        "Yellow",
+        "Red",
+        "Blue"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Yellow.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-35",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "According to Sherlock Holmes, \"If you eliminate the impossible, whatever remains, however improbable, must be the...\"",
+      "options": [
+        "Truth",
+        "Answer",
+        "Cause",
+        "Source"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Truth.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-36",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Antibiotics are generally taken to combat what?",
+      "options": [
+        "Bacterial infections",
+        "Viruses",
+        "Migraines",
+        "Muscular pains"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Bacterial infections.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-37",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What does a funambulist walk on?",
+      "options": [
+        "A Tight Rope",
+        "Broken Glass",
+        "Balls",
+        "The Moon"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: A Tight Rope.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-38",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "How many colors are there in a rainbow?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "7"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 7.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-39",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Who is the author of Jurassic Park?",
+      "options": [
+        "Michael Crichton",
+        "Peter Benchley",
+        "Chuck Paluhniuk",
+        "Irvine Welsh"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Michael Crichton.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-40",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What does the F stand for in the FBI?",
+      "options": [
+        "Foreign",
+        "Federal",
+        "Formal",
+        "First"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Federal.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-41",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "Which is the capital of Spain?",
+      "options": [
+        "Paris",
+        "Barcelona",
+        "Madrid",
+        "Lisboa"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Madrid.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-42",
+      "category": "General Knowledge",
+      "difficulty": 1,
+      "question": "What is the name of the antagonist group in Danganronpa Another Episode: Ultra Despair Girls?",
+      "options": [
+        "Warriors of Hope",
+        "The Monokubs",
+        "Warriors of Despair",
+        "The Ultimate Despair"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Warriors of Hope.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-43",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Who is a co-founder of music streaming service Spotify?",
+      "options": [
+        "Daniel Ek",
+        "Sean Parker",
+        "Felix Miller",
+        "Michael Breidenbruecker"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Daniel Ek.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-44",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which country drives on the left side of the road?",
+      "options": [
+        "Japan",
+        "Germany",
+        "Russia",
+        "China"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Japan.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-45",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "According to the BBPA, what is the most common pub name in the UK?",
+      "options": [
+        "Red Lion",
+        "Royal Oak",
+        "White Hart",
+        "King's Head"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Red Lion.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-46",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the romanized Russian word for \"winter\"?",
+      "options": [
+        "Leto",
+        "Vesna",
+        "Zima",
+        "Osen'"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Zima.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-47",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What character was once considered to be the 27th letter of the alphabet?",
+      "options": [
+        "Ampersand",
+        "Interrobang",
+        "Tilde",
+        "Pilcrow"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ampersand.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-48",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the German word for \"spoon\"?",
+      "options": [
+        "Gabel",
+        "Messer",
+        "Löffel",
+        "Essstäbchen"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Löffel.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-49",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is a Burgee?",
+      "options": [
+        "A flag",
+        "A rope",
+        "A window",
+        "A type of food"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: A flag.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-50",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What year was Walt Disney born?",
+      "options": [
+        "1902",
+        "1903",
+        "1901",
+        "1900"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 1901.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-51",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the defining characteristic of someone who is described as hirsute?",
+      "options": [
+        "Hairy",
+        "Rude",
+        "Funny",
+        "Tall"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Hairy.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-52",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Out of these four buildings, which one is the tallest, with a height of 1,483 ft (451.9 m)?",
+      "options": [
+        "Zifeng Tower, China",
+        "Trump Intl. Hotel & Tower, United States",
+        "Al Hamra Tower, Kuwait",
+        "Petronas Twin Towers, Malaysia"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Petronas Twin Towers, Malaysia.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-53",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Only 9% of US Households owned a television in",
+      "options": [
+        "1965",
+        "1913",
+        "1969",
+        "1950"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1950.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-54",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the highest number of Michelin stars a restaurant can receive?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Three.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-55",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which of these companies does NOT manufacture automobiles?",
+      "options": [
+        "Nissan",
+        "Ducati",
+        "GMC",
+        "Fiat"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Ducati.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-56",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "When was the Declaration of Independence approved by the Second Continental Congress?",
+      "options": [
+        "July 4, 1776",
+        "May 4, 1776",
+        "June 4, 1776",
+        "July 2, 1776"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: July 4, 1776.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-57",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "In 2013 how much money was lost by Nigerian scams?",
+      "options": [
+        "$12.7 Billion",
+        "$95 Million",
+        "$956 Million",
+        "$2.7 Billion"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: $12.7 Billion.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-58",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Directly between the Washington Monument and the Reflecting Pool is a memorial to which war?",
+      "options": [
+        "Vietnam War",
+        "American Civil War",
+        "American Revolutionary War",
+        "World War II"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: World War II.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-59",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Frank Lloyd Wright was the architect behind what famous building?",
+      "options": [
+        "Villa Savoye",
+        "Sydney Opera House",
+        "The Space Needle",
+        "The Guggenheim"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: The Guggenheim.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-60",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Out of these four buildings, which one is the tallest, with a height of 2,717 ft (828 m)?",
+      "options": [
+        "Shanghai Tower, China",
+        "Lotte World Tower, South Korea",
+        "Ping An Finance Centre, China",
+        "Burj Khalifa, United Arab Emirates"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Burj Khalifa, United Arab Emirates.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-61",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which of the following Ivy League universities has its official motto in Hebrew as well as in Latin?",
+      "options": [
+        "Princeton University",
+        "Yale University",
+        "Harvard University",
+        "Columbia University"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Yale University.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-62",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Coleslaw originated from which European country?",
+      "options": [
+        "United Kingdom",
+        "Denmark",
+        "The Netherlands",
+        "Germany"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The Netherlands.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-63",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What does the \"G\" mean in \"G-Man\"?",
+      "options": [
+        "Government",
+        "Going",
+        "Ghost",
+        "Geronimo"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Government.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-64",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is real haggis made of?",
+      "options": [
+        "Sheep's Heart, Kidneys and Lungs",
+        "Sheep's Liver, Kidneys and Eyes",
+        "Whole Sheep",
+        "Sheep's Heart, Liver and Lungs"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Sheep's Heart, Liver and Lungs.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-65",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Computer manufacturer Compaq was acquired for $25 billion dollars in 2002 by which company?",
+      "options": [
+        "Toshiba",
+        "Asus",
+        "Hewlett-Packard",
+        "Dell"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Hewlett-Packard.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-66",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which mountain has the highest peak in South America?",
+      "options": [
+        "Ojos del Salado, Argentina/Chile border",
+        "Monte Pissis, Argentina",
+        "Aconcagua, Argentina",
+        "Huascarán, Peru"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Aconcagua, Argentina.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-67",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "In which country was the 1992 Summer Olympics Games held?",
+      "options": [
+        "Russia",
+        "Korea",
+        "Spain",
+        "USA"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Spain.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-68",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the real name of viral internet meme Grumpy Cat?",
+      "options": [
+        "Lil Bub",
+        "Tardar Sauce",
+        "Maru",
+        "Colonel Meow"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Tardar Sauce.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-69",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "The term \"scientist\" was coined in which year?",
+      "options": [
+        "1933",
+        "1942",
+        "1833",
+        "1796"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 1833.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-70",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which Italian automobile manufacturer gained majority control of U.S. automobile manufacturer Chrysler in 2011?",
+      "options": [
+        "Maserati",
+        "Alfa Romeo",
+        "Fiat",
+        "Ferrari"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Fiat.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-71",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the average life span of a garden ant?",
+      "options": [
+        "24 hours",
+        "1 week",
+        "15 years",
+        "3 years"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 15 years.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-72",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What nation produces roughly 40% of the world's vanilla?",
+      "options": [
+        "Indonesia",
+        "Madagascar",
+        "China",
+        "Mexico"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Madagascar.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-73",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Macintosh has named six of its operating systems after big cats. What big cat did Macintosh name their 2007 release after?",
+      "options": [
+        "Leopard",
+        "Tiger",
+        "Panther",
+        "Puma"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Leopard.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-74",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Whose greyscale face is on the kappa emoticon on Twitch?",
+      "options": [
+        "Justin DeSeno",
+        "John DeSeno",
+        "Jimmy DeSeno",
+        "Josh DeSeno"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Josh DeSeno.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-75",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the Italian word for \"tomato\"?",
+      "options": [
+        "Aglio",
+        "Cipolla",
+        "Peperoncino",
+        "Pomodoro"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Pomodoro.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-76",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which of these words means \"idle spectator\"?",
+      "options": [
+        "Gossypiboma",
+        "Jentacular",
+        "Gongoozler",
+        "Meupareunia"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Gongoozler.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-77",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the official language in Barcelona beside Spanish?",
+      "options": [
+        "Catalan",
+        "Galician",
+        "French",
+        "Basque"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Catalan.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-78",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "The website \"Shut Up & Sit Down\" reviews which form of media?",
+      "options": [
+        "Television Shows",
+        "Video Games",
+        "Films",
+        "Board Games"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Board Games.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-79",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "The early part of which decade, did the Goth Subculture begin?",
+      "options": [
+        "1990s",
+        "2000s",
+        "1970s",
+        "1980s"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1980s.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-80",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "When was Hubba Bubba first introduced?",
+      "options": [
+        "1984",
+        "1972",
+        "1980",
+        "1979"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 1979.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-81",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What is the full title of the Prime Minister of the UK?",
+      "options": [
+        "Duke of Cambridge",
+        "Her Majesty's Loyal Opposition",
+        "Manager of the Crown Estate",
+        "First Lord of the Treasury"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: First Lord of the Treasury.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-82",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "What are the three starter Pokemon available in Pokemon Black and White?",
+      "options": [
+        "Snivy, Tepig, Oshawott",
+        "Snivy, Fennekin, Froakie",
+        "Chespin, Tepig, Froakie",
+        "Chespin, Fennekin, Oshawott"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Snivy, Tepig, Oshawott.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-83",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "Which of the following correctly describes Japanese word order?",
+      "options": [
+        "Subject Verb Object",
+        "Verb Subject Object",
+        "Verb Object Subject",
+        "Subject Object Verb"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Subject Object Verb.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-84",
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "question": "In what year did Halley's Comet, which will not appear again until the year 2061, previously approach Earth?",
+      "options": [
+        "1986",
+        "2001",
+        "1942",
+        "1909"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 1986.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-85",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "What type of dog is 'Handsome Dan', the mascot of Yale University?",
+      "options": [
+        "Yorkshire Terrier",
+        "Boxer",
+        "Pug",
+        "Bulldog"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Bulldog.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-86",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "What does the Latin phrase \"Veni, vidi, vici\" translate into English?",
+      "options": [
+        "I came, I saw, I conquered",
+        "See no evil, hear no evil, speak no evil",
+        "Life, liberty, and happiness",
+        "Past, present, and future"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: I came, I saw, I conquered.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-87",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "What is the most commonly used noun in the English language?",
+      "options": [
+        "Home",
+        "Water",
+        "Time",
+        "Man"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Time.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-88",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Chartreuse is a color between yellow and what?",
+      "options": [
+        "Red",
+        "Green",
+        "Black",
+        "Purple"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Green.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-89",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Electronic music producer Kygo's popularity skyrocketed after a certain remix. Which song did he remix?",
+      "options": [
+        "Ed Sheeran - I See Fire",
+        "Marvin Gaye - Sexual Healing",
+        "Coldplay - Midnight",
+        "a-ha - Take On Me"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ed Sheeran - I See Fire.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-90",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Which of these Indian languages is not part of the Indo-European language family?",
+      "options": [
+        "Tamil",
+        "Hindi",
+        "Punjabi",
+        "Urdu"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Tamil.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-91",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Which church's interior in Vatican City was designed in 1503 by renaissance architects including Bramante, Michelangelo and Bernini?",
+      "options": [
+        "Catania Cathedral",
+        "St. Peter's Basilica",
+        "St. Mark's Basilica",
+        "The Duomo of Florence"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: St. Peter's Basilica.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-92",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "In \"Battle Cats\", what is Moneko / MISS Moneko's critical percentage rate?",
+      "options": [
+        "20%",
+        "15%",
+        "10%",
+        "25%"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 15%.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-93",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "The word \"aprosexia\" means which of the following?",
+      "options": [
+        "The inability to make decisions",
+        "A feverish desire to rip one's clothes off",
+        "The inability to concentrate on anything",
+        "The inability to stand up"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The inability to concentrate on anything.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-94",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "If someone said \"you are olid\", what would they mean?",
+      "options": [
+        "You are out of shape/weak.",
+        "Your appearance is repulsive.",
+        "You are incomprehensible/an idiot.",
+        "You smell extremely unpleasant."
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: You smell extremely unpleasant..",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-95",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "How many notes are there on a standard grand piano?",
+      "options": [
+        "98",
+        "88",
+        "108",
+        "78"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 88.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-96",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Where in La Coruña (Spain) is the headquarters of \"Inditex\", the biggest fashion group in the world?",
+      "options": [
+        "Sanjenjo",
+        "Mugía",
+        "Arteijo",
+        "&Oacute;rdenes"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Arteijo.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-97",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Nephelococcygia is the practice of doing what?",
+      "options": [
+        "Sleeping with your eyes open",
+        "Finding shapes in clouds",
+        "Breaking glass with your voice",
+        "Swimming in freezing water"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Finding shapes in clouds.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-98",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "\"Nephelococcygia\" is the practice of doing what?",
+      "options": [
+        "Sleeping with your eyes open",
+        "Finding shapes in clouds",
+        "Breaking glass with your voice",
+        "Swimming in freezing water"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Finding shapes in clouds.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-99",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Where is Apple Inc. headquartered?",
+      "options": [
+        "Redwood City, California",
+        "Redmond, Washington",
+        "Santa Monica, CA",
+        "Cupertino, California"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Cupertino, California.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-100",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "The Panama Canal was officially opened by which US president?",
+      "options": [
+        "Calvin Coolidge",
+        "Herbert Hoover",
+        "Woodrow Wilson",
+        "Theodore Roosevelt"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Woodrow Wilson.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-101",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Which of the following is not another name for the eggplant?",
+      "options": [
+        "Brinjal",
+        "Guinea Squash",
+        "Melongene",
+        "Potimarron"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Potimarron.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-102",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "What is the weight of a Gold Bar in Fallout: New Vegas?",
+      "options": [
+        "30 Pounds",
+        "35 Pounds",
+        "40 Pounds",
+        "32.50 Pounds"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: 35 Pounds.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-103",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Originally another word for poppy, coquelicot is a shade of what?",
+      "options": [
+        "Green",
+        "Blue",
+        "Red",
+        "Pink"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Red.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-104",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Which musician has collaborated with American producer Porter Robinson and released the 2016 song \"Shelter\"?",
+      "options": [
+        "Mat Zo",
+        "deadmau5",
+        "Zedd",
+        "Madeon"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Madeon.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-105",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "When was \"YouTube\" founded?",
+      "options": [
+        "May 22, 2004",
+        "September 12, 2005",
+        "July 19, 2009",
+        "February 14, 2005"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: February 14, 2005.",
+      "region": "world"
+    },
+    {
+      "id": "general-knowledge-106",
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "question": "Before the 19th Century, the \"Living Room\" was originally called the...",
+      "options": [
+        "Open Room",
+        "Sitting Room",
+        "Parlor",
+        "Loft"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Parlor.",
+      "region": "world"
+    }
+  ]
+}

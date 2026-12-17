@@ -1,0 +1,618 @@
+{
+  "id": "company_stats",
+  "name": "Company Annual Revenue",
+  "unit": "B USD",
+  "items": [
+    {
+      "id": "company_stats-1",
+      "name": "Walmart",
+      "value": 648.1,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Largest global retailer by revenue",
+      "imageUrl": "/hl/company_stats/company_stats-1.png"
+    },
+    {
+      "id": "company_stats-2",
+      "name": "Amazon",
+      "value": 574.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "E-commerce & AWS",
+      "imageUrl": "/hl/company_stats/company_stats-2.jpg"
+    },
+    {
+      "id": "company_stats-3",
+      "name": "State Grid",
+      "value": 545.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "China electric utility",
+      "imageUrl": "/hl/company_stats/company_stats-3.jpg"
+    },
+    {
+      "id": "company_stats-4",
+      "name": "Saudi Aramco",
+      "value": 494.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Energy & chemicals",
+      "imageUrl": "/hl/company_stats/company_stats-4.jpg"
+    },
+    {
+      "id": "company_stats-5",
+      "name": "Sinopec",
+      "value": 429.7,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Energy & petrochemicals",
+      "imageUrl": "/hl/company_stats/company_stats-5.png"
+    },
+    {
+      "id": "company_stats-6",
+      "name": "PetroChina (CNPC)",
+      "value": 421.7,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Oil & gas"
+    },
+    {
+      "id": "company_stats-7",
+      "name": "Apple",
+      "value": 383.3,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Consumer tech",
+      "imageUrl": "/hl/company_stats/company_stats-7.png"
+    },
+    {
+      "id": "company_stats-8",
+      "name": "UnitedHealth Group",
+      "value": 371.6,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Healthcare"
+    },
+    {
+      "id": "company_stats-9",
+      "name": "Berkshire Hathaway",
+      "value": 364.5,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Conglomerate",
+      "imageUrl": "/hl/company_stats/company_stats-9.jpg"
+    },
+    {
+      "id": "company_stats-10",
+      "name": "CVS Health",
+      "value": 357.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Pharmacy & healthcare"
+    },
+    {
+      "id": "company_stats-11",
+      "name": "Volkswagen Group",
+      "value": 348.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive",
+      "imageUrl": "/hl/company_stats/company_stats-11.jpg"
+    },
+    {
+      "id": "company_stats-12",
+      "name": "ExxonMobil",
+      "value": 344.6,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Oil & gas",
+      "imageUrl": "/hl/company_stats/company_stats-12.png"
+    },
+    {
+      "id": "company_stats-13",
+      "name": "Shell",
+      "value": 323.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Energy"
+    },
+    {
+      "id": "company_stats-14",
+      "name": "Toyota Motor",
+      "value": 312,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive leader",
+      "imageUrl": "/hl/company_stats/company_stats-14.jpg"
+    },
+    {
+      "id": "company_stats-15",
+      "name": "Alphabet (Google)",
+      "value": 307.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Search, YouTube & Cloud",
+      "imageUrl": "/hl/company_stats/company_stats-15.jpg"
+    },
+    {
+      "id": "company_stats-16",
+      "name": "McKesson",
+      "value": 309,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Healthcare supply"
+    },
+    {
+      "id": "company_stats-17",
+      "name": "Cencora",
+      "value": 262.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Pharmaceutical distribution",
+      "imageUrl": "/hl/company_stats/company_stats-17.jpg"
+    },
+    {
+      "id": "company_stats-18",
+      "name": "Costco",
+      "value": 242.3,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Warehouse retail",
+      "imageUrl": "/hl/company_stats/company_stats-18.jpg"
+    },
+    {
+      "id": "company_stats-19",
+      "name": "JPMorgan Chase",
+      "value": 239.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Global banking",
+      "imageUrl": "/hl/company_stats/company_stats-19.jpg"
+    },
+    {
+      "id": "company_stats-20",
+      "name": "Microsoft",
+      "value": 211.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Software & Azure",
+      "imageUrl": "/hl/company_stats/company_stats-20.jpg"
+    },
+    {
+      "id": "company_stats-21",
+      "name": "Glencore",
+      "value": 217.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Commodities"
+    },
+    {
+      "id": "company_stats-22",
+      "name": "BP",
+      "value": 213,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Energy",
+      "imageUrl": "/hl/company_stats/company_stats-22.png"
+    },
+    {
+      "id": "company_stats-23",
+      "name": "TotalEnergies",
+      "value": 218.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Energy",
+      "imageUrl": "/hl/company_stats/company_stats-23.png"
+    },
+    {
+      "id": "company_stats-24",
+      "name": "Samsung Electronics",
+      "value": 198.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Semiconductors & phones",
+      "imageUrl": "/hl/company_stats/company_stats-24.jpg"
+    },
+    {
+      "id": "company_stats-25",
+      "name": "Stellantis",
+      "value": 204.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive"
+    },
+    {
+      "id": "company_stats-26",
+      "name": "Mercedes-Benz",
+      "value": 165.6,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Luxury automotive",
+      "imageUrl": "/hl/company_stats/company_stats-26.png"
+    },
+    {
+      "id": "company_stats-27",
+      "name": "BMW Group",
+      "value": 168.1,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive",
+      "imageUrl": "/hl/company_stats/company_stats-27.png"
+    },
+    {
+      "id": "company_stats-28",
+      "name": "Meta Platforms",
+      "value": 134.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Social & VR",
+      "imageUrl": "/hl/company_stats/company_stats-28.png"
+    },
+    {
+      "id": "company_stats-29",
+      "name": "Home Depot",
+      "value": 152.7,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Home improvement",
+      "imageUrl": "/hl/company_stats/company_stats-29.png"
+    },
+    {
+      "id": "company_stats-30",
+      "name": "Ford Motor",
+      "value": 176.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive",
+      "imageUrl": "/hl/company_stats/company_stats-30.jpg"
+    },
+    {
+      "id": "company_stats-31",
+      "name": "General Motors",
+      "value": 171.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive",
+      "imageUrl": "/hl/company_stats/company_stats-31.jpg"
+    },
+    {
+      "id": "company_stats-32",
+      "name": "AT&T",
+      "value": 122.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Telecommunications",
+      "imageUrl": "/hl/company_stats/company_stats-32.jpg"
+    },
+    {
+      "id": "company_stats-33",
+      "name": "Verizon",
+      "value": 134,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Telecommunications",
+      "imageUrl": "/hl/company_stats/company_stats-33.jpg"
+    },
+    {
+      "id": "company_stats-34",
+      "name": "Reliance Industries",
+      "value": 108.5,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "India's largest private conglomerate",
+      "imageUrl": "/hl/company_stats/company_stats-34.png"
+    },
+    {
+      "id": "company_stats-35",
+      "name": "Honda Motor",
+      "value": 142.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Automotive & bikes",
+      "imageUrl": "/hl/company_stats/company_stats-35.jpg"
+    },
+    {
+      "id": "company_stats-36",
+      "name": "Sony Group",
+      "value": 89.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "PlayStation & entertainment",
+      "imageUrl": "/hl/company_stats/company_stats-36.jpg"
+    },
+    {
+      "id": "company_stats-37",
+      "name": "Tesla",
+      "value": 96.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "EVs & energy",
+      "imageUrl": "/hl/company_stats/company_stats-37.png"
+    },
+    {
+      "id": "company_stats-38",
+      "name": "Nestle",
+      "value": 103.5,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Global food & beverage",
+      "imageUrl": "/hl/company_stats/company_stats-38.png"
+    },
+    {
+      "id": "company_stats-39",
+      "name": "Procter & Gamble",
+      "value": 82,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Consumer staples",
+      "imageUrl": "/hl/company_stats/company_stats-39.png"
+    },
+    {
+      "id": "company_stats-40",
+      "name": "Johnson & Johnson",
+      "value": 85.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "MedTech & pharma",
+      "imageUrl": "/hl/company_stats/company_stats-40.jpg"
+    },
+    {
+      "id": "company_stats-41",
+      "name": "Walmart (Target US)",
+      "value": 107.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Target Corporation US retail",
+      "imageUrl": "/hl/company_stats/company_stats-41.jpg"
+    },
+    {
+      "id": "company_stats-42",
+      "name": "PepsiCo",
+      "value": 91.5,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Snacks & drinks",
+      "imageUrl": "/hl/company_stats/company_stats-42.jpg"
+    },
+    {
+      "id": "company_stats-43",
+      "name": "Walt Disney",
+      "value": 88.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Media & parks",
+      "imageUrl": "/hl/company_stats/company_stats-43.jpg"
+    },
+    {
+      "id": "company_stats-44",
+      "name": "Boeing",
+      "value": 77.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Aerospace",
+      "imageUrl": "/hl/company_stats/company_stats-44.jpg"
+    },
+    {
+      "id": "company_stats-45",
+      "name": "Airbus",
+      "value": 70.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Aerospace",
+      "imageUrl": "/hl/company_stats/company_stats-45.jpg"
+    },
+    {
+      "id": "company_stats-46",
+      "name": "Intel",
+      "value": 54.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Chipmakers",
+      "imageUrl": "/hl/company_stats/company_stats-46.jpg"
+    },
+    {
+      "id": "company_stats-47",
+      "name": "IBM",
+      "value": 61.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Enterprise tech",
+      "imageUrl": "/hl/company_stats/company_stats-47.jpg"
+    },
+    {
+      "id": "company_stats-48",
+      "name": "NVIDIA",
+      "value": 60.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "AI GPUs (FY24)",
+      "imageUrl": "/hl/company_stats/company_stats-48.jpg"
+    },
+    {
+      "id": "company_stats-49",
+      "name": "Oracle",
+      "value": 50,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Database & cloud",
+      "imageUrl": "/hl/company_stats/company_stats-49.jpg"
+    },
+    {
+      "id": "company_stats-50",
+      "name": "Tata Motors",
+      "value": 52.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Tata Group automotive (FY24)"
+    },
+    {
+      "id": "company_stats-51",
+      "name": "Coca-Cola",
+      "value": 45.8,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Beverages",
+      "imageUrl": "/hl/company_stats/company_stats-51.jpg"
+    },
+    {
+      "id": "company_stats-52",
+      "name": "Nike",
+      "value": 51.2,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Sportswear",
+      "imageUrl": "/hl/company_stats/company_stats-52.jpg"
+    },
+    {
+      "id": "company_stats-53",
+      "name": "Netflix",
+      "value": 33.7,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Streaming",
+      "imageUrl": "/hl/company_stats/company_stats-53.jpg"
+    },
+    {
+      "id": "company_stats-54",
+      "name": "Salesforce",
+      "value": 34.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "CRM cloud",
+      "imageUrl": "/hl/company_stats/company_stats-54.png"
+    },
+    {
+      "id": "company_stats-55",
+      "name": "Starbucks",
+      "value": 36,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Coffee chain",
+      "imageUrl": "/hl/company_stats/company_stats-55.png"
+    },
+    {
+      "id": "company_stats-56",
+      "name": "McDonald's",
+      "value": 25.5,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Fast food",
+      "imageUrl": "/hl/company_stats/company_stats-56.png"
+    },
+    {
+      "id": "company_stats-57",
+      "name": "Tata Consultancy Services (TCS)",
+      "value": 29.1,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "IT services"
+    },
+    {
+      "id": "company_stats-58",
+      "name": "Infosys",
+      "value": 18.6,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "IT services",
+      "imageUrl": "/hl/company_stats/company_stats-58.jpg"
+    },
+    {
+      "id": "company_stats-59",
+      "name": "Adobe",
+      "value": 19.4,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Creative software",
+      "imageUrl": "/hl/company_stats/company_stats-59.jpg"
+    },
+    {
+      "id": "company_stats-60",
+      "name": "Uber",
+      "value": 37.3,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Mobility & delivery",
+      "imageUrl": "/hl/company_stats/company_stats-60.jpg"
+    },
+    {
+      "id": "company_stats-61",
+      "name": "Spotify",
+      "value": 14.3,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Audio streaming",
+      "imageUrl": "/hl/company_stats/company_stats-61.jpg"
+    },
+    {
+      "id": "company_stats-62",
+      "name": "Airbnb",
+      "value": 9.9,
+      "unit": "B USD",
+      "year": "2023",
+      "source": "Fortune Global 500 / Company FY23 Filings",
+      "description": "Travel marketplace",
+      "imageUrl": "/hl/company_stats/company_stats-62.jpg"
+    }
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "id": "movie_boxoffice",
+  "name": "Movie Box Office",
+  "unit": "M USD",
+  "items": [
+    {
+      "id": "movie_boxoffice-1",
+      "name": "Avatar",
+      "value": 2923.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Highest-grossing film of all time",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-1.jpg"
+    },
+    {
+      "id": "movie_boxoffice-2",
+      "name": "Avengers: Endgame",
+      "value": 2799.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2019 Marvel finale",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-2.jpg"
+    },
+    {
+      "id": "movie_boxoffice-3",
+      "name": "Avatar: The Way of Water",
+      "value": 2320.2,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2022 sequel",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-3.jpg"
+    },
+    {
+      "id": "movie_boxoffice-4",
+      "name": "Titanic",
+      "value": 2264.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "1997 + re-releases",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-4.png"
+    },
+    {
+      "id": "movie_boxoffice-5",
+      "name": "Star Wars: The Force Awakens",
+      "value": 2071.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2015 Star Wars",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-5.jpg"
+    },
+    {
+      "id": "movie_boxoffice-6",
+      "name": "Avengers: Infinity War",
+      "value": 2052.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2018 Marvel",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-6.jpg"
+    },
+    {
+      "id": "movie_boxoffice-7",
+      "name": "Spider-Man: No Way Home",
+      "value": 1922.6,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2021 multiverse",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-7.jpg"
+    },
+    {
+      "id": "movie_boxoffice-8",
+      "name": "Inside Out 2",
+      "value": 1698.8,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Highest animated film 2024",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-8.jpg"
+    },
+    {
+      "id": "movie_boxoffice-9",
+      "name": "Jurassic World",
+      "value": 1671.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2015 dino revival",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-9.jpg"
+    },
+    {
+      "id": "movie_boxoffice-10",
+      "name": "The Lion King (2019)",
+      "value": 1662,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Photoreal remake",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-10.jpg"
+    },
+    {
+      "id": "movie_boxoffice-11",
+      "name": "The Avengers (2012)",
+      "value": 1520.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "First Avengers team-up",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-11.jpg"
+    },
+    {
+      "id": "movie_boxoffice-12",
+      "name": "Furious 7",
+      "value": 1515.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2015 action hit",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-12.jpg"
+    },
+    {
+      "id": "movie_boxoffice-13",
+      "name": "Top Gun: Maverick",
+      "value": 1495.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2022 sequel",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-13.jpg"
+    },
+    {
+      "id": "movie_boxoffice-14",
+      "name": "Frozen II",
+      "value": 1453.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2019 Disney",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-14.jpg"
+    },
+    {
+      "id": "movie_boxoffice-15",
+      "name": "Barbie",
+      "value": 1446.9,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2023 phenomenon",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-15.jpg"
+    },
+    {
+      "id": "movie_boxoffice-16",
+      "name": "Avengers: Age of Ultron",
+      "value": 1405,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2015 Marvel",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-16.jpg"
+    },
+    {
+      "id": "movie_boxoffice-17",
+      "name": "The Super Mario Bros. Movie",
+      "value": 1362,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2023 animated",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-17.jpg"
+    },
+    {
+      "id": "movie_boxoffice-18",
+      "name": "Black Panther",
+      "value": 1349.9,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2018 Marvel",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-18.jpg"
+    },
+    {
+      "id": "movie_boxoffice-19",
+      "name": "Harry Potter: Deathly Hallows Part 2",
+      "value": 1342.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2011 finale"
+    },
+    {
+      "id": "movie_boxoffice-20",
+      "name": "Deadpool & Wolverine",
+      "value": 1338.1,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2024 R-rated record",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-20.jpg"
+    },
+    {
+      "id": "movie_boxoffice-21",
+      "name": "Star Wars: The Last Jedi",
+      "value": 1334.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2017",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-21.jpg"
+    },
+    {
+      "id": "movie_boxoffice-22",
+      "name": "Jurassic World: Fallen Kingdom",
+      "value": 1310.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2018",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-22.png"
+    },
+    {
+      "id": "movie_boxoffice-23",
+      "name": "Frozen",
+      "value": 1285.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2013 original",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-23.jpg"
+    },
+    {
+      "id": "movie_boxoffice-24",
+      "name": "Beauty and the Beast (2017)",
+      "value": 1266.1,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Disney live-action",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-24.jpg"
+    },
+    {
+      "id": "movie_boxoffice-25",
+      "name": "Incredibles 2",
+      "value": 1243.2,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2018 Pixar",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-25.jpg"
+    },
+    {
+      "id": "movie_boxoffice-26",
+      "name": "The Fate of the Furious",
+      "value": 1236,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2017",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-26.jpg"
+    },
+    {
+      "id": "movie_boxoffice-27",
+      "name": "Iron Man 3",
+      "value": 1215.6,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2013",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-27.jpg"
+    },
+    {
+      "id": "movie_boxoffice-28",
+      "name": "Minions",
+      "value": 1159.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2015 Illumination",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-28.jpg"
+    },
+    {
+      "id": "movie_boxoffice-29",
+      "name": "Captain America: Civil War",
+      "value": 1155,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2016",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-29.jpg"
+    },
+    {
+      "id": "movie_boxoffice-30",
+      "name": "Aquaman",
+      "value": 1152,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2018 DC",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-30.jpg"
+    },
+    {
+      "id": "movie_boxoffice-31",
+      "name": "The Lord of the Rings: Return of the King",
+      "value": 1148,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2003",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-31.jpg"
+    },
+    {
+      "id": "movie_boxoffice-32",
+      "name": "Spider-Man: Far From Home",
+      "value": 1132.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2019",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-32.jpg"
+    },
+    {
+      "id": "movie_boxoffice-33",
+      "name": "Captain Marvel",
+      "value": 1131.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2019",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-33.jpg"
+    },
+    {
+      "id": "movie_boxoffice-34",
+      "name": "Transformers: Dark of the Moon",
+      "value": 1123.8,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2011",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-34.jpg"
+    },
+    {
+      "id": "movie_boxoffice-35",
+      "name": "Skyfall",
+      "value": 1108.6,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2012 James Bond",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-35.jpg"
+    },
+    {
+      "id": "movie_boxoffice-36",
+      "name": "Transformers: Age of Extinction",
+      "value": 1104,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2014",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-36.jpg"
+    },
+    {
+      "id": "movie_boxoffice-37",
+      "name": "The Dark Knight Rises",
+      "value": 1085.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2012 Nolan",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-37.jpg"
+    },
+    {
+      "id": "movie_boxoffice-38",
+      "name": "Joker (2019)",
+      "value": 1078.9,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Warner Bros",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-38.jpg"
+    },
+    {
+      "id": "movie_boxoffice-39",
+      "name": "Star Wars: The Rise of Skywalker",
+      "value": 1077,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2019",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-39.jpg"
+    },
+    {
+      "id": "movie_boxoffice-40",
+      "name": "Toy Story 4",
+      "value": 1073.8,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2019 Pixar",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-40.jpg"
+    },
+    {
+      "id": "movie_boxoffice-41",
+      "name": "Toy Story 3",
+      "value": 1067.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2010 Pixar",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-41.jpg"
+    },
+    {
+      "id": "movie_boxoffice-42",
+      "name": "Pirates: Dead Man's Chest",
+      "value": 1066.2,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2006",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-42.jpg"
+    },
+    {
+      "id": "movie_boxoffice-43",
+      "name": "Rogue One",
+      "value": 1058.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2016",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-43.png"
+    },
+    {
+      "id": "movie_boxoffice-44",
+      "name": "Aladdin (2019)",
+      "value": 1054.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Disney",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-44.png"
+    },
+    {
+      "id": "movie_boxoffice-45",
+      "name": "Pirates: On Stranger Tides",
+      "value": 1046.7,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2011",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-45.png"
+    },
+    {
+      "id": "movie_boxoffice-46",
+      "name": "Jurassic Park",
+      "value": 1046,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "1993 + re-releases",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-46.jpg"
+    },
+    {
+      "id": "movie_boxoffice-47",
+      "name": "Despicable Me 3",
+      "value": 1034.8,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2017",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-47.jpg"
+    },
+    {
+      "id": "movie_boxoffice-48",
+      "name": "Finding Dory",
+      "value": 1029.3,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2016 Pixar",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-48.jpg"
+    },
+    {
+      "id": "movie_boxoffice-49",
+      "name": "Star Wars Episode I",
+      "value": 1027,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "1999",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-49.jpg"
+    },
+    {
+      "id": "movie_boxoffice-50",
+      "name": "Alice in Wonderland (2010)",
+      "value": 1025.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Tim Burton",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-50.jpg"
+    },
+    {
+      "id": "movie_boxoffice-51",
+      "name": "Zootopia",
+      "value": 1025,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2016 Disney",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-51.jpg"
+    },
+    {
+      "id": "movie_boxoffice-52",
+      "name": "The Hobbit: An Unexpected Journey",
+      "value": 1017,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2012",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-52.jpg"
+    },
+    {
+      "id": "movie_boxoffice-53",
+      "name": "Harry Potter: Philosopher's Stone",
+      "value": 1024,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2001"
+    },
+    {
+      "id": "movie_boxoffice-54",
+      "name": "The Dark Knight",
+      "value": 1006.2,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2008 classic",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-54.jpg"
+    },
+    {
+      "id": "movie_boxoffice-55",
+      "name": "Oppenheimer",
+      "value": 976.9,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2023 biopic",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-55.jpg"
+    },
+    {
+      "id": "movie_boxoffice-56",
+      "name": "Despicable Me 4",
+      "value": 969.1,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2024",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-56.jpg"
+    },
+    {
+      "id": "movie_boxoffice-57",
+      "name": "The Lion King (1994)",
+      "value": 968.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "Original animated",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-57.jpg"
+    },
+    {
+      "id": "movie_boxoffice-58",
+      "name": "Jumanji: Welcome to the Jungle",
+      "value": 962.5,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2017",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-58.png"
+    },
+    {
+      "id": "movie_boxoffice-59",
+      "name": "Inception",
+      "value": 839,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2010 Nolan",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-59.jpg"
+    },
+    {
+      "id": "movie_boxoffice-60",
+      "name": "Interstellar",
+      "value": 731,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2014 sci-fi",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-60.jpg"
+    },
+    {
+      "id": "movie_boxoffice-61",
+      "name": "Dune: Part Two",
+      "value": 714.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2024",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-61.jpg"
+    },
+    {
+      "id": "movie_boxoffice-62",
+      "name": "Slumdog Millionaire",
+      "value": 378.4,
+      "unit": "M USD",
+      "year": "2024",
+      "source": "Box Office Mojo",
+      "description": "2008 Oscar winner",
+      "imageUrl": "/hl/movie_boxoffice/movie_boxoffice-62.png"
+    }
+  ]
+}

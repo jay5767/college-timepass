@@ -1,0 +1,1506 @@
+{
+  "category": "Geography of India",
+  "region": "india",
+  "questions": [
+    {
+      "id": "geography-of-india-1",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which is the largest state in India by land area?",
+      "options": [
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Rajasthan",
+        "Uttar Pradesh"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rajasthan covers about 342,239 sq km, making it India's largest state.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-2",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which is the smallest state in India by area?",
+      "options": [
+        "Sikkim",
+        "Tripura",
+        "Goa",
+        "Nagaland"
+      ],
+      "answerIndex": 2,
+      "explanation": "Goa covers roughly 3,702 sq km on India's western Konkan coast.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-3",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which river is considered the longest river flowing wholly or predominantly within India?",
+      "options": [
+        "Brahmaputra",
+        "Ganga",
+        "Godavari",
+        "Yamuna"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Ganga flows about 2,525 km from Uttarakhand to the Bay of Bengal.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-4",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which is the largest desert in India?",
+      "options": [
+        "Rann of Kutch",
+        "Thar Desert",
+        "Ladakh Cold Desert",
+        "Deccan Dry Zone"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Thar Desert (Great Indian Desert) stretches primarily across western Rajasthan.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-5",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which city is known as the 'Pink City' of India?",
+      "options": [
+        "Udaipur",
+        "Jodhpur",
+        "Jaipur",
+        "Bikaner"
+      ],
+      "answerIndex": 2,
+      "explanation": "Jaipur's old city walls and palaces were painted terracotta pink in 1876.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-6",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which mountain range forms India's northern boundary?",
+      "options": [
+        "Western Ghats",
+        "Himalayas",
+        "Vindhyas",
+        "Aravallis"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Himalayas stretch across northern and northeastern India.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-7",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Into which body of water does the Ganga empty?",
+      "options": [
+        "Arabian Sea",
+        "Indian Ocean directly",
+        "Bay of Bengal",
+        "Gulf of Khambhat"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Ganga forms the Sundarbans delta and empties into the Bay of Bengal.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-8",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Into which sea do west-flowing Indian rivers like Narmada and Tapi drain?",
+      "options": [
+        "Bay of Bengal",
+        "Arabian Sea",
+        "Red Sea",
+        "Andaman Sea"
+      ],
+      "answerIndex": 1,
+      "explanation": "Narmada and Tapi flow west through Gujarat into the Arabian Sea.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-9",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which state is famous as the 'Land of Five Rivers'?",
+      "options": [
+        "Haryana",
+        "Punjab",
+        "Himachal Pradesh",
+        "Uttar Pradesh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Punjab gets its name from 'Panj' (five) and 'Ab' (water/rivers).",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-10",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which is the southernmost tip of the Indian mainland?",
+      "options": [
+        "Indira Point",
+        "Kanyakumari (Cape Comorin)",
+        "Rameswaram",
+        "Kovalam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kanyakumari in Tamil Nadu sits at the southern tip of mainland India (Indira Point is in Great Nicobar).",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-11",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which city is called the 'Silicon Valley of India'?",
+      "options": [
+        "Hyderabad",
+        "Pune",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "answerIndex": 2,
+      "explanation": "Bengaluru is India's largest technology and startup hub.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-12",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "In which state is the Kaziranga National Park (famous for one-horned rhinos) located?",
+      "options": [
+        "West Bengal",
+        "Assam",
+        "Arunachal Pradesh",
+        "Meghalaya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kaziranga lies along the Brahmaputra floodplains in Assam.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-13",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which state is separated from Nepal by the Kali (Sharda) river border and hosts Naini Lake?",
+      "options": [
+        "Himachal Pradesh",
+        "Uttarakhand",
+        "Sikkim",
+        "Bihar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Uttarakhand is home to Nainital and borders both Nepal and Tibet.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-14",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which strait separates India from Sri Lanka?",
+      "options": [
+        "Malacca Strait",
+        "Palk Strait",
+        "Strait of Hormuz",
+        "Ten Degree Channel"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Palk Strait connects the Bay of Bengal with the Gulf of Mannar between Tamil Nadu and Sri Lanka.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-15",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which city stands on the banks of the Hooghly River?",
+      "options": [
+        "Patna",
+        "Varanasi",
+        "Kolkata",
+        "Cuttack"
+      ],
+      "answerIndex": 2,
+      "explanation": "Kolkata sits along the eastern bank of the Hooghly River (a distributary of the Ganga).",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-16",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which plateau covers most of peninsular southern India?",
+      "options": [
+        "Chota Nagpur Plateau",
+        "Malwa Plateau",
+        "Deccan Plateau",
+        "Bundelkhand Plateau"
+      ],
+      "answerIndex": 2,
+      "explanation": "The volcanic Deccan Plateau spans Maharashtra, Telangana, Karnataka, and neighboring states.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-17",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which river is known as the 'Dakshin Ganga' (Ganga of the South)?",
+      "options": [
+        "Krishna",
+        "Kaveri",
+        "Godavari",
+        "Tungabhadra"
+      ],
+      "answerIndex": 2,
+      "explanation": "At 1,465 km, the Godavari is peninsular India's longest river.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-18",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which Indian state receives some of the highest rainfall in the world at Mawsynram?",
+      "options": [
+        "Assam",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mawsynram and Cherrapunji sit in the Khasi Hills of Meghalaya.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-19",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which island group of India lies in the Arabian Sea?",
+      "options": [
+        "Andaman Islands",
+        "Nicobar Islands",
+        "Lakshadweep",
+        "Majuli"
+      ],
+      "answerIndex": 2,
+      "explanation": "Lakshadweep is an archipelago of coral atolls off Kerala's coast in the Arabian Sea.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-20",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which is the highest mountain peak located entirely or undisputedly administered inside India (excluding PoK)?",
+      "options": [
+        "Mount Everest",
+        "Kangchenjunga",
+        "Nanda Devi",
+        "Kamet"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kangchenjunga (8,586 m) on the Sikkim–Nepal border is the highest peak in India (Nanda Devi is highest wholly inside India).",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-21",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which Indian state has the longest coastline?",
+      "options": [
+        "Maharashtra",
+        "Tamil Nadu",
+        "Gujarat",
+        "Andhra Pradesh"
+      ],
+      "answerIndex": 2,
+      "explanation": "Gujarat has India's longest mainland coastline (~1,600 km) due to Kutch and Kathiawar peninsulas.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-22",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "In which state is the Sundarbans mangrove forest predominantly located in India?",
+      "options": [
+        "Odisha",
+        "West Bengal",
+        "Andhra Pradesh",
+        "Tamil Nadu"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Indian Sundarbans lie in South 24 Parganas and North 24 Parganas in West Bengal.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-23",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which city is known as the 'City of Lakes' in Rajasthan?",
+      "options": [
+        "Jaipur",
+        "Udaipur",
+        "Ajmer",
+        "Kota"
+      ],
+      "answerIndex": 1,
+      "explanation": "Udaipur is famed for Lake Pichola and Fateh Sagar Lake.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-24",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "What is the capital of Sikkim?",
+      "options": [
+        "Itanagar",
+        "Gangtok",
+        "Kohima",
+        "Aizawl"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gangtok is the capital city of Sikkim in the eastern Himalayas.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-25",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which city is the capital of Himachal Pradesh?",
+      "options": [
+        "Manali",
+        "Dharamshala",
+        "Shimla",
+        "Solan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Shimla serves as Himachal Pradesh's capital.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-26",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which river flows through the capital city New Delhi?",
+      "options": [
+        "Ganga",
+        "Yamuna",
+        "Gomti",
+        "Sutlej"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Yamuna flows southward along eastern Delhi.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-27",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "In which state is the Gir National Park, the only natural habitat of Asiatic lions, located?",
+      "options": [
+        "Rajasthan",
+        "Madhya Pradesh",
+        "Gujarat",
+        "Maharashtra"
+      ],
+      "answerIndex": 2,
+      "explanation": "Gir Forest in Gujarat is the sole wild home of the Asiatic lion.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-28",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which city is famous for its backwaters in Kerala and is dubbed the 'Venice of the East'?",
+      "options": [
+        "Kochi",
+        "Alappuzha (Alleppey)",
+        "Thiruvananthapuram",
+        "Kozhikode"
+      ],
+      "answerIndex": 1,
+      "explanation": "Alappuzha's interconnected canals and lagoons form Kerala's iconic backwaters.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-29",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which state in India is famous for Darjeeling tea gardens?",
+      "options": [
+        "Assam",
+        "West Bengal",
+        "Sikkim",
+        "Tripura"
+      ],
+      "answerIndex": 1,
+      "explanation": "Darjeeling district lies in northern West Bengal.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-30",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which latitude line passes right through central India (8 states including Gujarat, MP, and Mizoram)?",
+      "options": [
+        "Equator",
+        "Tropic of Cancer",
+        "Tropic of Capricorn",
+        "Arctic Circle"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Tropic of Cancer (23.5° N) passes across 8 Indian states.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-31",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "What is the standard meridian longitude used for Indian Standard Time (IST)?",
+      "options": [
+        "75° E",
+        "82.5° E",
+        "88.5° E",
+        "90° E"
+      ],
+      "answerIndex": 1,
+      "explanation": "IST is based on 82°30' E longitude passing near Mirzapur in Uttar Pradesh (UTC+5:30).",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-32",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which Indian lake in Odisha is the largest brackish-water lagoon in Asia?",
+      "options": [
+        "Pulicat Lake",
+        "Chilika Lake",
+        "Vembanad Lake",
+        "Wular Lake"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chilika Lake in Odisha hosts vast migratory bird populations each winter.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-33",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which is India's largest freshwater lake?",
+      "options": [
+        "Dal Lake",
+        "Wular Lake",
+        "Loktak Lake",
+        "Sambhar Lake"
+      ],
+      "answerIndex": 1,
+      "explanation": "Wular Lake in Jammu & Kashmir is fed by the Jhelum River and is India's largest freshwater lake.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-34",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which two Indian states share Hyderabad and Amaravati region historically, and share Nagarjuna Sagar Dam?",
+      "options": [
+        "Maharashtra and Karnataka",
+        "Telangana and Andhra Pradesh",
+        "Kerala and Tamil Nadu",
+        "Odisha and Chhattisgarh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nagarjuna Sagar Dam spans the Krishna River between Telangana and Andhra Pradesh.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-35",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "In which state is the Corbett National Park (India's first national park) located?",
+      "options": [
+        "Himachal Pradesh",
+        "Uttarakhand",
+        "Uttar Pradesh",
+        "Madhya Pradesh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jim Corbett National Park was established in 1936 (originally Hailey National Park) in Uttarakhand.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-36",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which Indian state is bordered by Bhutan, Assam, and Myanmar and sits at the easternmost corner?",
+      "options": [
+        "Nagaland",
+        "Manipur",
+        "Arunachal Pradesh",
+        "Mizoram"
+      ],
+      "answerIndex": 2,
+      "explanation": "Arunachal Pradesh holds Dong, the easternmost town in India.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-37",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which river originates at Amarkantak Plateau in Madhya Pradesh and flows westward in a rift valley?",
+      "options": [
+        "Son",
+        "Mahanadi",
+        "Narmada",
+        "Chambal"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Narmada flows west through a rift valley between the Vindhya and Satpura ranges.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-38",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which mountain range is considered the oldest fold mountain system in India?",
+      "options": [
+        "Himalayas",
+        "Eastern Ghats",
+        "Aravalli Range",
+        "Satpura Range"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Aravallis span from Gujarat across Rajasthan toward Delhi and are among Earth's oldest fold mountains.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-39",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which Indian city is situated at the confluence (Triveni Sangam) of the Ganga, Yamuna, and mythical Saraswati?",
+      "options": [
+        "Varanasi",
+        "Kanpur",
+        "Prayagraj (Allahabad)",
+        "Haridwar"
+      ],
+      "answerIndex": 2,
+      "explanation": "Prayagraj hosts the Triveni Sangam and the Kumbh Mela.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-40",
+      "category": "Geography of India",
+      "difficulty": 1,
+      "question": "Which state has the highest population in India according to the 2011 Census?",
+      "options": [
+        "Maharashtra",
+        "Bihar",
+        "Uttar Pradesh",
+        "West Bengal"
+      ],
+      "answerIndex": 2,
+      "explanation": "Uttar Pradesh had nearly 200 million residents in the 2011 Census.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-41",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which pass connects Srinagar in Kashmir Valley with Leh in Ladakh?",
+      "options": [
+        "Rohtang Pass",
+        "Zoji La",
+        "Nathu La",
+        "Shipki La"
+      ],
+      "answerIndex": 1,
+      "explanation": "Zoji La lies along NH-1 between Sonamarg and Dras/Kargil.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-42",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which mountain pass connects Sikkim with Tibet (China)?",
+      "options": [
+        "Bomdi La",
+        "Jelep La / Nathu La",
+        "Lipulekh Pass",
+        "Bara Lacha La"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nathu La sits in the Dongkya Range of Sikkim at 4,310 m altitude.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-43",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which dam is the highest dam in India?",
+      "options": [
+        "Bhakra Dam",
+        "Sardar Sarovar Dam",
+        "Tehri Dam",
+        "Hirakud Dam"
+      ],
+      "answerIndex": 2,
+      "explanation": "Tehri Dam on the Bhagirathi River in Uttarakhand stands 260.5 meters tall.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-44",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which dam built across the Mahanadi River in Odisha is the longest earthen dam in the world?",
+      "options": [
+        "Bhakra Nangal",
+        "Hirakud Dam",
+        "Nagarjuna Sagar",
+        "Mettur Dam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hirakud Dam spans roughly 25.8 km including dykes across the Mahanadi.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-45",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "What is Loktak Lake in Manipur uniquely famous for?",
+      "options": [
+        "Saline soda pans",
+        "Floating phumdis & Keibul Lamjao National Park",
+        "Hot geysers",
+        "Glacial cirque tarns"
+      ],
+      "answerIndex": 1,
+      "explanation": "Keibul Lamjao on Loktak Lake is the world's only floating national park, home to the Sangai deer.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-46",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which channel separates the Andaman Islands from the Nicobar Islands?",
+      "options": [
+        "Eight Degree Channel",
+        "Nine Degree Channel",
+        "Ten Degree Channel",
+        "Duncan Passage"
+      ],
+      "answerIndex": 2,
+      "explanation": "The 10° N latitude line runs through the Ten Degree Channel between Little Andaman and Car Nicobar.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-47",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which channel separates Lakshadweep (Minicoy) from the Maldives?",
+      "options": [
+        "Eight Degree Channel",
+        "Nine Degree Channel",
+        "Ten Degree Channel",
+        "Great Channel"
+      ],
+      "answerIndex": 0,
+      "explanation": "The Eight Degree Channel lies between Minicoy Island (India) and Maldives.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-48",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which river island on the Brahmaputra in Assam is among the world's largest river islands?",
+      "options": [
+        "Sagar Island",
+        "Majuli",
+        "Divar",
+        "Bhavani Island"
+      ],
+      "answerIndex": 1,
+      "explanation": "Majuli in Assam is an iconic Vaishnavite cultural hub and district island.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-49",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Where do the Bhagirathi and Alaknanda rivers meet to form the Ganga?",
+      "options": [
+        "Vishnuprayag",
+        "Karnaprayag",
+        "Rudraprayag",
+        "Devprayag"
+      ],
+      "answerIndex": 3,
+      "explanation": "At Devprayag in Uttarakhand, the Bhagirathi and Alaknanda converge as the Ganga.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-50",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which is the highest peak of peninsular (South) India?",
+      "options": [
+        "Doddabetta",
+        "Anamudi",
+        "Kalsubai",
+        "Mahendragiri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Anamudi (2,695 m) sits in Eravikulam National Park in the Western Ghats of Kerala.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-51",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which is the highest peak in the Nilgiri Hills?",
+      "options": [
+        "Anamudi",
+        "Doddabetta",
+        "Mullayanagiri",
+        "Pushpagiri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Doddabetta (2,637 m) overlooks Ooty in Tamil Nadu.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-52",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which waterfall in Karnataka is formed by the Sharavati River?",
+      "options": [
+        "Dudhsagar Falls",
+        "Jog Falls",
+        "Shivanasamudra Falls",
+        "Athirappilly Falls"
+      ],
+      "answerIndex": 1,
+      "explanation": "Jog Falls (Gersoppa Falls) plunges 253 meters in Shimoga district.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-53",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which type of soil, also called 'Regur soil', covers the Deccan trap and is ideal for cotton?",
+      "options": [
+        "Alluvial soil",
+        "Black soil",
+        "Laterite soil",
+        "Arid soil"
+      ],
+      "answerIndex": 1,
+      "explanation": "Moisture-retentive black cotton soil (Vertisol) derives from weathered basalt lava.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-54",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which Indian state is NOT touched by the Tropic of Cancer?",
+      "options": [
+        "Tripura",
+        "Mizoram",
+        "Manipur",
+        "Chhattisgarh"
+      ],
+      "answerIndex": 2,
+      "explanation": "Manipur lies north of Tripura and Mizoram and is not crossed by the Tropic of Cancer.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-55",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which state holds India's largest reserves of coal along the Damodar River valley (Jharia, Raniganj)?",
+      "options": [
+        "Odisha and Chhattisgarh",
+        "Jharkhand and West Bengal",
+        "Telangana",
+        "Maharashtra"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Chota Nagpur plateau hosts Jharia (Jharkhand) and Raniganj (West Bengal) coalfields.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-56",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Through which state does the Brahmaputra enter India under the name 'Siang' or 'Dihang'?",
+      "options": [
+        "Assam",
+        "Sikkim",
+        "Arunachal Pradesh",
+        "Nagaland"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Yarlung Tsangpo bends sharply at Namcha Barwa into Arunachal Pradesh as the Siang.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-57",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which city is located on the banks of the Sabarmati River?",
+      "options": [
+        "Surat",
+        "Vadodara",
+        "Ahmedabad",
+        "Rajkot"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ahmedabad and Gandhinagar both sit along the Sabarmati River in Gujarat.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-58",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which region in India receives most of its annual rainfall during October–December from the retreating Northeast Monsoon?",
+      "options": [
+        "Konkan Coast",
+        "Malabar Coast",
+        "Coromandel Coast (Tamil Nadu)",
+        "Punjab Plains"
+      ],
+      "answerIndex": 2,
+      "explanation": "Winds picking up moisture over the Bay of Bengal bring winter rains to coastal Tamil Nadu.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-59",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which mountain range lies directly between the Narmada and Tapi rivers?",
+      "options": [
+        "Vindhya Range",
+        "Satpura Range",
+        "Ajanta Range",
+        "Sahyadri Range"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Satpura Range separates the Narmada valley to its north from the Tapi valley to its south.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-60",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "In which Union Territory is India's only confirmed active volcano (Barren Island) situated?",
+      "options": [
+        "Lakshadweep",
+        "Puducherry",
+        "Andaman and Nicobar Islands",
+        "Ladakh"
+      ],
+      "answerIndex": 2,
+      "explanation": "Barren Island lies in the Andaman Sea about 135 km northeast of Port Blair.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-61",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which coastal state has the famous 'Konkan' coastline along its northern coast and 'Malabar' further south?",
+      "options": [
+        "Goa to Kerala",
+        "Maharashtra (Konkan) and Kerala (Malabar)",
+        "Gujarat and Maharashtra",
+        "Karnataka and Tamil Nadu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Konkan covers Maharashtra–Goa, Canara covers Karnataka, and Malabar covers Kerala.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-62",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which famous gorge in India is carved by the Narmada River near Jabalpur, Madhya Pradesh?",
+      "options": [
+        "Gandikota Gorge",
+        "Bhedaghat Marble Rocks",
+        "Hogenakkal",
+        "Satkosia Gorge"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dhuandhar Falls and 100-foot white Marble Rocks sit at Bhedaghat.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-63",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which Indian lake in Rajasthan is the largest inland saltwater lake in India?",
+      "options": [
+        "Didwana Lake",
+        "Sambhar Salt Lake",
+        "Pachpadra Lake",
+        "Pushkar Lake"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sambhar Lake near Jaipur accounts for a large share of Rajasthan's salt production.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-64",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which state shares international borders with three countries: Bhutan, Nepal, and Tibet (China)?",
+      "options": [
+        "Arunachal Pradesh",
+        "Sikkim",
+        "Assam",
+        "Uttarakhand"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sikkim borders Nepal to the west, Tibet to the north/east, and Bhutan to the southeast.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-65",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which river drains into the Rann of Kutch and disappears without reaching the open sea (inland drainage)?",
+      "options": [
+        "Mahi",
+        "Luni",
+        "Sabarmati",
+        "Banas"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Luni River rises near Ajmer in the Aravallis and terminates in the marshy Rann of Kutch.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-66",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which mountain pass in Himachal Pradesh links the Kullu Valley to Lahaul and Spiti?",
+      "options": [
+        "Rohtang Pass",
+        "Shipki La",
+        "Kunzum Pass",
+        "Zoji La"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rohtang Pass (3,978 m) sits in the Pir Panjal Range above Manali.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-67",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which Indian port in Gujarat was renamed Deendayal Port and is a major tidal port in the Gulf of Kutch?",
+      "options": [
+        "Mundra",
+        "Kandla",
+        "Pipavav",
+        "Okha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kandla Port was developed in the 1950s to replace Karachi Port for northwest India.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-68",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which is the southernmost river port / major river island state boundary in India where Kaveri forms a massive delta?",
+      "options": [
+        "Godavari-Krishna Basin",
+        "Thanjavur (Tamil Nadu)",
+        "Nellore",
+        "Erode"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Thanjavur delta earned the nickname 'Rice Bowl of Tamil Nadu'.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-69",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which city is known as the 'Manchester of South India' due to its textile industry?",
+      "options": [
+        "Madurai",
+        "Coimbatore",
+        "Salem",
+        "Tiruchirappalli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Coimbatore sits at the foothills of the Nilgiris and thrives on textiles and engineering.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-70",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Where do the Eastern Ghats and Western Ghats converge geographically?",
+      "options": [
+        "Cardamom Hills",
+        "Nilgiri Hills",
+        "Anaimalai Hills",
+        "Palani Hills"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Nilgiri biosphere marks the junction where Eastern and Western Ghats meet.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-71",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which river flows past the city of Lucknow?",
+      "options": [
+        "Yamuna",
+        "Gomti",
+        "Ghaghara",
+        "Betwa"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Gomti River, a tributary of the Ganga, flows through Lucknow and Jaunpur.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-72",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which river flows past the city of Cuttack and empties near Paradip?",
+      "options": [
+        "Godavari",
+        "Subarnarekha",
+        "Mahanadi",
+        "Brahmani"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cuttack lies at the apex of the Mahanadi delta in Odisha.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-73",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "In which state is India's deepest natural port, Visakhapatnam (Gangavaram), located?",
+      "options": [
+        "Odisha",
+        "Andhra Pradesh",
+        "Tamil Nadu",
+        "Maharashtra"
+      ],
+      "answerIndex": 1,
+      "explanation": "Visakhapatnam sits on the east coast of Andhra Pradesh sheltered by Dolphin's Nose.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-74",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which plateau in eastern India is often called the 'Ruhr of India' for its rich iron and coal deposits?",
+      "options": [
+        "Malwa Plateau",
+        "Chota Nagpur Plateau",
+        "Meghalaya Plateau",
+        "Deccan Plateau"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chota Nagpur spans Jharkhand and adjoining belts of Odisha, Bihar, and West Bengal.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-75",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which Indian state is completely surrounded by Bangladesh on three sides (north, west, and south)?",
+      "options": [
+        "Meghalaya",
+        "Mizoram",
+        "Tripura",
+        "Assam"
+      ],
+      "answerIndex": 2,
+      "explanation": "Tripura shares an 856-km international border with Bangladesh on three sides.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-76",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which river crosses the Tropic of Cancer TWICE as it loops through Madhya Pradesh, Rajasthan, and Gujarat?",
+      "options": [
+        "Narmada",
+        "Mahi",
+        "Chambal",
+        "Tapi"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Mahi River flows north into Rajasthan and turns southwest into Gujarat, crossing 23.5° N twice.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-77",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which famous glacial lake at 4,350 m stretches between Ladakh and Tibet?",
+      "options": [
+        "Tso Moriri",
+        "Pangong Tso",
+        "Gurudongmar",
+        "Suraj Tal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pangong Tso is a 134-km long endorheic saltwater lake.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-78",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which state has the highest forest cover percentage relative to its geographical area (excluding smaller UTs)?",
+      "options": [
+        "Madhya Pradesh",
+        "Arunachal Pradesh",
+        "Mizoram",
+        "Chhattisgarh"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mizoram consistently ranks highest in India by percentage of land under forest cover (>80%).",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-79",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which state has the largest total area under forest cover in India?",
+      "options": [
+        "Arunachal Pradesh",
+        "Madhya Pradesh",
+        "Chhattisgarh",
+        "Odisha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Madhya Pradesh holds the largest total forest area in square kilometers.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-80",
+      "category": "Geography of India",
+      "difficulty": 2,
+      "question": "Which Indian state is known as the 'Spice Garden of India'?",
+      "options": [
+        "Karnataka",
+        "Tamil Nadu",
+        "Kerala",
+        "Assam"
+      ],
+      "answerIndex": 2,
+      "explanation": "Kerala's Western Ghats slopes produce black pepper, cardamom, cinnamon, and nutmeg.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-81",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which peak at 7,816 m is the highest mountain located ENTIRELY within territory administered solely by India?",
+      "options": [
+        "Kangchenjunga",
+        "Nanda Devi",
+        "Kamet",
+        "Trisul"
+      ],
+      "answerIndex": 1,
+      "explanation": "While Kangchenjunga lies on the Sikkim–Nepal border, Nanda Devi in Uttarakhand stands wholly inside India.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-82",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "What is the name of the highest motorable road pass in Ladakh at over 5,798 m?",
+      "options": [
+        "Khardung La",
+        "Umling La",
+        "Chang La",
+        "Taglang La"
+      ],
+      "answerIndex": 1,
+      "explanation": "Constructed by BRO, Umling La (~19,024 ft) surpassed Khardung La in altitude.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-83",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which canyon on the Pennar River in Andhra Pradesh is nicknamed the 'Grand Canyon of India'?",
+      "options": [
+        "Bhedaghat",
+        "Gandikota",
+        "Satkosia",
+        "Chitrakote"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gandikota Fort overlooks a dramatic red quartzite gorge carved by the Pennar River.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-84",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which river is the longest tributary of the Yamuna?",
+      "options": [
+        "Betwa",
+        "Ken",
+        "Chambal",
+        "Sindh"
+      ],
+      "answerIndex": 2,
+      "explanation": "The Chambal flows roughly 960 km through MP, Rajasthan, and UP into the Yamuna.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-85",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "At which confluence in Uttarakhand do the Mandakini and Alaknanda rivers meet?",
+      "options": [
+        "Vishnuprayag",
+        "Nandaprayag",
+        "Karnaprayag",
+        "Rudraprayag"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rudraprayag marks the meeting of Mandakini (from Kedarnath) and Alaknanda.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-86",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "What is the southernmost point of the Indian Union (submerged partly in the 2004 tsunami) located on Great Nicobar?",
+      "options": [
+        "Cape Comorin",
+        "Indira Point (Pygmalion Point)",
+        "Point Calimere",
+        "Dhanushkodi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Indira Point sits at roughly 6°45' N latitude in Great Nicobar.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-87",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which meteorite impact crater lake in Maharashtra lies in basaltic Deccan Trap rock?",
+      "options": [
+        "Sambhar",
+        "Lonar Lake",
+        "Tso Kar",
+        "Pookode Lake"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lonar Crater Lake in Buldhana district was formed by a hypervelocity meteor impact ~50,000 years ago.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-88",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which range contains Guru Shikhar (1,722 m), its highest summit near Mount Abu?",
+      "options": [
+        "Vindhya Range",
+        "Aravalli Range",
+        "Satpura Range",
+        "Rajmahal Hills"
+      ],
+      "answerIndex": 1,
+      "explanation": "Guru Shikhar in Rajasthan is the highest peak of the Aravalli Range.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-89",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which Indian district shares a border with FOUR other states (UP, Chhattisgarh, Jharkhand, and Bihar)?",
+      "options": [
+        "Mirzapur",
+        "Sonbhadra",
+        "Singrauli",
+        "Balrampur"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sonbhadra in southeastern Uttar Pradesh is the only Indian district bordering four states.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-90",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which state has the highest peak of the Eastern Ghats, Arma Konda (Sitamma Konda)?",
+      "options": [
+        "Odisha",
+        "Andhra Pradesh",
+        "Tamil Nadu",
+        "Telangana"
+      ],
+      "answerIndex": 1,
+      "explanation": "Arma Konda (1,680 m) lies in the Visakhapatnam belt of Andhra Pradesh.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-91",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which national park in Madhya Pradesh was the inspiration for Rudyard Kipling's 'The Jungle Book' settings?",
+      "options": [
+        "Kanha / Pench National Park",
+        "Bandhavgarh",
+        "Panna",
+        "Satpura"
+      ],
+      "answerIndex": 0,
+      "explanation": "The Seoni hills and Pench/Kanha forests inspired Mowgli's Wolf Pack territory.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-92",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Through which two states does the Tungabhadra River primarily flow before joining the Krishna River?",
+      "options": [
+        "Maharashtra and Karnataka",
+        "Karnataka and Telangana / Andhra Pradesh",
+        "Kerala and Karnataka",
+        "Goa and Karnataka"
+      ],
+      "answerIndex": 1,
+      "explanation": "Formed by Tunga and Bhadra in Karnataka, it forms the boundary between Telangana and AP near Kurnool.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-93",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which plateau region in northeastern India (Garo, Khasi, Jaintia hills) is geologically an extension of the Peninsular block rather than Himalayas?",
+      "options": [
+        "Mikhir Hills",
+        "Meghalaya (Shillong) Plateau",
+        "Patkai Bum",
+        "Barail Range"
+      ],
+      "answerIndex": 1,
+      "explanation": "Separated by the Malda fault gap, the Shillong plateau shares Precambrian rocks with Chota Nagpur.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-94",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which waterfall in Chhattisgarh on the Indravati River is nicknamed the 'Niagara of India'?",
+      "options": [
+        "Dhuandhar Falls",
+        "Chitrakote Falls",
+        "Duduma Falls",
+        "Hundru Falls"
+      ],
+      "answerIndex": 1,
+      "explanation": "During monsoon, Chitrakote spans nearly 300 meters wide in a horseshoe arc.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-95",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which town in Tamil Nadu marks the southern end of the Pamban Bridge and borders the Gulf of Mannar?",
+      "options": [
+        "Tuticorin",
+        "Rameswaram",
+        "Nagapattinam",
+        "Kanyakumari"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rameswaram sits on Pamban Island connected to mainland India by the Pamban Rail & Road Bridges.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-96",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "What is the northernmost mountain pass separating India's Jammu & Kashmir/Ladakh region in historical Silk Road maps (near Siachen/Karakoram)?",
+      "options": [
+        "Zoji La",
+        "Karakoram Pass",
+        "Lipulekh Pass",
+        "Nathu La"
+      ],
+      "answerIndex": 1,
+      "explanation": "The Karakoram Pass (5,540 m) connects Ladakh with Yarkand in the Tarim Basin.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-97",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which river drains westward through a narrow gap in the Western Ghats near Palakkad (Palghat Gap)?",
+      "options": [
+        "Periyar / Bharathapuzha",
+        "Kaveri",
+        "Vaigai",
+        "Godavari"
+      ],
+      "answerIndex": 0,
+      "explanation": "The Bharathapuzha (Nila) originates in the Anaimalai hills and flows west through the Palakkad Gap.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-98",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which major city sits at the exact latitude closest to 13° N on the Coromandel Coast?",
+      "options": [
+        "Kochi",
+        "Chennai",
+        "Visakhapatnam",
+        "Puducherry"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chennai lies right around 13.08° N, 80.27° E.",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-99",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "What is the only Indian state that shares its land border with just ONE other Indian state (besides Sikkim)?",
+      "options": [
+        "Goa",
+        "Meghalaya",
+        "Tripura",
+        "Mizoram"
+      ],
+      "answerIndex": 1,
+      "explanation": "Meghalaya borders only Assam internally, and Sikkim borders only West Bengal internally!",
+      "region": "india"
+    },
+    {
+      "id": "geography-of-india-100",
+      "category": "Geography of India",
+      "difficulty": 3,
+      "question": "Which river in Bihar is famously called the 'Sorrow of Bihar' due to frequent shifting courses and floods?",
+      "options": [
+        "Gandak",
+        "Kosi",
+        "Son",
+        "Punpun"
+      ],
+      "answerIndex": 1,
+      "explanation": "Originating in Tibet/Nepal, the braided Kosi River carries heavy Himalayan silt across northern Bihar.",
+      "region": "india"
+    }
+  ]
+}

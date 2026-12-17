@@ -1,0 +1,28 @@
+{
+  "name": "college-timepass",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT \"npm run dev -w @ctp/server\" \"npm run dev -w @ctp/client\"",
+    "build": "npm run build -w @ctp/shared && npm run build -w @ctp/client && npm run build -w @ctp/server",
+    "start": "npm run start -w @ctp/server",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "validate-data": "tsx data/validate.ts",
+    "typecheck": "npm run typecheck -w @ctp/shared && npm run typecheck -w @ctp/server && npm run typecheck -w @ctp/client"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

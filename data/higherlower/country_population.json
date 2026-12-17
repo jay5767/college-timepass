@@ -1,0 +1,635 @@
+{
+  "id": "country_population",
+  "name": "Country Population",
+  "unit": "M people",
+  "items": [
+    {
+      "id": "country_population-1",
+      "name": "India",
+      "value": 1450.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "World's most populous nation",
+      "imageUrl": "/hl/country_population/country_population-1.png"
+    },
+    {
+      "id": "country_population-2",
+      "name": "China",
+      "value": 1419.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Asia",
+      "imageUrl": "/hl/country_population/country_population-2.png"
+    },
+    {
+      "id": "country_population-3",
+      "name": "United States",
+      "value": 345.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "North America",
+      "imageUrl": "/hl/country_population/country_population-3.png"
+    },
+    {
+      "id": "country_population-4",
+      "name": "Indonesia",
+      "value": 283.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Asia archipelago"
+    },
+    {
+      "id": "country_population-5",
+      "name": "Pakistan",
+      "value": 251.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "South Asia",
+      "imageUrl": "/hl/country_population/country_population-5.png"
+    },
+    {
+      "id": "country_population-6",
+      "name": "Nigeria",
+      "value": 232.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Most populous African nation"
+    },
+    {
+      "id": "country_population-7",
+      "name": "Brazil",
+      "value": 212,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Largest South American country",
+      "imageUrl": "/hl/country_population/country_population-7.png"
+    },
+    {
+      "id": "country_population-8",
+      "name": "Bangladesh",
+      "value": 173.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "South Asia delta nation",
+      "imageUrl": "/hl/country_population/country_population-8.png"
+    },
+    {
+      "id": "country_population-9",
+      "name": "Russia",
+      "value": 144.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Largest country by land area"
+    },
+    {
+      "id": "country_population-10",
+      "name": "Ethiopia",
+      "value": 132.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Horn of Africa",
+      "imageUrl": "/hl/country_population/country_population-10.png"
+    },
+    {
+      "id": "country_population-11",
+      "name": "Mexico",
+      "value": 130.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "North America",
+      "imageUrl": "/hl/country_population/country_population-11.png"
+    },
+    {
+      "id": "country_population-12",
+      "name": "Japan",
+      "value": 123.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Asia island nation",
+      "imageUrl": "/hl/country_population/country_population-12.png"
+    },
+    {
+      "id": "country_population-13",
+      "name": "Egypt",
+      "value": 116.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Northeast Africa",
+      "imageUrl": "/hl/country_population/country_population-13.png"
+    },
+    {
+      "id": "country_population-14",
+      "name": "Philippines",
+      "value": 115.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Asia",
+      "imageUrl": "/hl/country_population/country_population-14.png"
+    },
+    {
+      "id": "country_population-15",
+      "name": "DR Congo",
+      "value": 109.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Central Africa",
+      "imageUrl": "/hl/country_population/country_population-15.png"
+    },
+    {
+      "id": "country_population-16",
+      "name": "Vietnam",
+      "value": 101,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Asia",
+      "imageUrl": "/hl/country_population/country_population-16.png"
+    },
+    {
+      "id": "country_population-17",
+      "name": "Iran",
+      "value": 91.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Western Asia",
+      "imageUrl": "/hl/country_population/country_population-17.png"
+    },
+    {
+      "id": "country_population-18",
+      "name": "Turkey",
+      "value": 87.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Transcontinental nation",
+      "imageUrl": "/hl/country_population/country_population-18.png"
+    },
+    {
+      "id": "country_population-19",
+      "name": "Germany",
+      "value": 84.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Most populous EU state"
+    },
+    {
+      "id": "country_population-20",
+      "name": "Thailand",
+      "value": 71.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Asia"
+    },
+    {
+      "id": "country_population-21",
+      "name": "United Kingdom",
+      "value": 69.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "British Isles"
+    },
+    {
+      "id": "country_population-22",
+      "name": "Tanzania",
+      "value": 68.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Africa"
+    },
+    {
+      "id": "country_population-23",
+      "name": "France",
+      "value": 66.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Western Europe"
+    },
+    {
+      "id": "country_population-24",
+      "name": "South Africa",
+      "value": 64,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southern Africa"
+    },
+    {
+      "id": "country_population-25",
+      "name": "Italy",
+      "value": 59.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southern Europe"
+    },
+    {
+      "id": "country_population-26",
+      "name": "Kenya",
+      "value": 56.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Africa",
+      "imageUrl": "/hl/country_population/country_population-26.png"
+    },
+    {
+      "id": "country_population-27",
+      "name": "Myanmar",
+      "value": 54.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Asia",
+      "imageUrl": "/hl/country_population/country_population-27.png"
+    },
+    {
+      "id": "country_population-28",
+      "name": "Colombia",
+      "value": 52.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "South America"
+    },
+    {
+      "id": "country_population-29",
+      "name": "South Korea",
+      "value": 51.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Asia",
+      "imageUrl": "/hl/country_population/country_population-29.png"
+    },
+    {
+      "id": "country_population-30",
+      "name": "Sudan",
+      "value": 50.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Northeast Africa"
+    },
+    {
+      "id": "country_population-31",
+      "name": "Uganda",
+      "value": 50,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Africa",
+      "imageUrl": "/hl/country_population/country_population-31.png"
+    },
+    {
+      "id": "country_population-32",
+      "name": "Spain",
+      "value": 47.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Iberian Peninsula",
+      "imageUrl": "/hl/country_population/country_population-32.png"
+    },
+    {
+      "id": "country_population-33",
+      "name": "Algeria",
+      "value": 46.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "North Africa",
+      "imageUrl": "/hl/country_population/country_population-33.png"
+    },
+    {
+      "id": "country_population-34",
+      "name": "Iraq",
+      "value": 46,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Middle East",
+      "imageUrl": "/hl/country_population/country_population-34.png"
+    },
+    {
+      "id": "country_population-35",
+      "name": "Argentina",
+      "value": 45.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "South America",
+      "imageUrl": "/hl/country_population/country_population-35.png"
+    },
+    {
+      "id": "country_population-36",
+      "name": "Afghanistan",
+      "value": 42.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Central/South Asia",
+      "imageUrl": "/hl/country_population/country_population-36.png"
+    },
+    {
+      "id": "country_population-37",
+      "name": "Yemen",
+      "value": 40.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Arabian Peninsula"
+    },
+    {
+      "id": "country_population-38",
+      "name": "Canada",
+      "value": 39.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "North America",
+      "imageUrl": "/hl/country_population/country_population-38.png"
+    },
+    {
+      "id": "country_population-39",
+      "name": "Poland",
+      "value": 38.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Central Europe"
+    },
+    {
+      "id": "country_population-40",
+      "name": "Morocco",
+      "value": 38.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "North Africa",
+      "imageUrl": "/hl/country_population/country_population-40.png"
+    },
+    {
+      "id": "country_population-41",
+      "name": "Angola",
+      "value": 37.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southern Africa",
+      "imageUrl": "/hl/country_population/country_population-41.png"
+    },
+    {
+      "id": "country_population-42",
+      "name": "Ukraine",
+      "value": 37.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Eastern Europe"
+    },
+    {
+      "id": "country_population-43",
+      "name": "Uzbekistan",
+      "value": 36.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Central Asia",
+      "imageUrl": "/hl/country_population/country_population-43.png"
+    },
+    {
+      "id": "country_population-44",
+      "name": "Malaysia",
+      "value": 35.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Asia",
+      "imageUrl": "/hl/country_population/country_population-44.png"
+    },
+    {
+      "id": "country_population-45",
+      "name": "Mozambique",
+      "value": 34.6,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Africa",
+      "imageUrl": "/hl/country_population/country_population-45.png"
+    },
+    {
+      "id": "country_population-46",
+      "name": "Ghana",
+      "value": 34.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "West Africa",
+      "imageUrl": "/hl/country_population/country_population-46.png"
+    },
+    {
+      "id": "country_population-47",
+      "name": "Peru",
+      "value": 34.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Andean South America"
+    },
+    {
+      "id": "country_population-48",
+      "name": "Saudi Arabia",
+      "value": 34,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Arabian Peninsula",
+      "imageUrl": "/hl/country_population/country_population-48.png"
+    },
+    {
+      "id": "country_population-49",
+      "name": "Madagascar",
+      "value": 31.9,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Indian Ocean island"
+    },
+    {
+      "id": "country_population-50",
+      "name": "Ivory Coast",
+      "value": 31.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "West Africa"
+    },
+    {
+      "id": "country_population-51",
+      "name": "Nepal",
+      "value": 29.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Himalayan nation",
+      "imageUrl": "/hl/country_population/country_population-51.png"
+    },
+    {
+      "id": "country_population-52",
+      "name": "Cameroon",
+      "value": 29.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Central Africa",
+      "imageUrl": "/hl/country_population/country_population-52.png"
+    },
+    {
+      "id": "country_population-53",
+      "name": "Venezuela",
+      "value": 28.4,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "South America",
+      "imageUrl": "/hl/country_population/country_population-53.png"
+    },
+    {
+      "id": "country_population-54",
+      "name": "Niger",
+      "value": 27,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "West Africa"
+    },
+    {
+      "id": "country_population-55",
+      "name": "Australia",
+      "value": 26.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Oceania continent",
+      "imageUrl": "/hl/country_population/country_population-55.png"
+    },
+    {
+      "id": "country_population-56",
+      "name": "North Korea",
+      "value": 26.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "East Asia",
+      "imageUrl": "/hl/country_population/country_population-56.png"
+    },
+    {
+      "id": "country_population-57",
+      "name": "Syria",
+      "value": 24.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Western Asia",
+      "imageUrl": "/hl/country_population/country_population-57.png"
+    },
+    {
+      "id": "country_population-58",
+      "name": "Mali",
+      "value": 24.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "West Africa"
+    },
+    {
+      "id": "country_population-59",
+      "name": "Burkina Faso",
+      "value": 23.5,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "West Africa",
+      "imageUrl": "/hl/country_population/country_population-59.png"
+    },
+    {
+      "id": "country_population-60",
+      "name": "Sri Lanka",
+      "value": 23.1,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Indian Ocean island",
+      "imageUrl": "/hl/country_population/country_population-60.png"
+    },
+    {
+      "id": "country_population-61",
+      "name": "Malawi",
+      "value": 21.7,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeast Africa",
+      "imageUrl": "/hl/country_population/country_population-61.png"
+    },
+    {
+      "id": "country_population-62",
+      "name": "Zambia",
+      "value": 21.3,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southern Africa",
+      "imageUrl": "/hl/country_population/country_population-62.png"
+    },
+    {
+      "id": "country_population-63",
+      "name": "Romania",
+      "value": 19,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Southeastern Europe"
+    },
+    {
+      "id": "country_population-64",
+      "name": "Chile",
+      "value": 19.8,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "South America",
+      "imageUrl": "/hl/country_population/country_population-64.png"
+    },
+    {
+      "id": "country_population-65",
+      "name": "Netherlands",
+      "value": 18.2,
+      "unit": "M people",
+      "year": "2024",
+      "source": "UN World Population Prospects",
+      "description": "Western Europe"
+    }
+  ]
+}

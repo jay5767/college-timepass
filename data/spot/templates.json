@@ -1,0 +1,4629 @@
+{
+  "objects": [
+    {
+      "id": "oak-tree",
+      "name": "Oak Tree",
+      "similarGroup": "tree",
+      "zones": [
+        "ground",
+        "horizon"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": 4,
+          "w": 6,
+          "h": 18,
+          "rx": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -5,
+          "r": 13,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -9,
+          "cy": 1,
+          "r": 9,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 1,
+          "r": 8,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 2,
+          "cy": -9,
+          "r": 5,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "pine-tree",
+      "name": "Pine Tree",
+      "similarGroup": "tree",
+      "zones": [
+        "ground",
+        "horizon"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": 8,
+          "w": 6,
+          "h": 14,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "polygon",
+          "points": "0,-22 -15,10 15,10",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "0,-14 -12,2 12,2",
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "0,-22 -8,-6 8,-6",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "palm-tree",
+      "name": "Palm Tree",
+      "similarGroup": "tree",
+      "zones": [
+        "ground",
+        "horizon"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M-2,22 Q4,8 0,-8 L4,-8 Q9,8 3,22 Z",
+          "role": "detail"
+        },
+        {
+          "kind": "path",
+          "d": "M1,-8 Q-14,-14 -18,-4 Q-9,-7 1,-8 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "path",
+          "d": "M1,-8 Q16,-14 19,-4 Q9,-7 1,-8 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "path",
+          "d": "M1,-9 Q-10,-21 2,-22 Q0,-15 1,-9 Z",
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -2,
+          "cy": -6,
+          "r": 3,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "bush",
+      "name": "Berry Bush",
+      "similarGroup": "foliage",
+      "zones": [
+        "ground",
+        "horizon",
+        "underwater"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": -8,
+          "cy": 6,
+          "r": 10,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": 6,
+          "r": 10,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 12,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -4,
+          "cy": 2,
+          "r": 2.5,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 5,
+          "cy": 4,
+          "r": 2.5,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cactus",
+      "name": "Cactus",
+      "similarGroup": "foliage",
+      "zones": [
+        "ground",
+        "horizon"
+      ],
+      "defaultScale": 1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": -18,
+          "w": 8,
+          "h": 38,
+          "rx": 4,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -8,
+          "w": 10,
+          "h": 6,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -16,
+          "w": 6,
+          "h": 12,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 4,
+          "y": -4,
+          "w": 10,
+          "h": 6,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 8,
+          "y": -14,
+          "w": 6,
+          "h": 14,
+          "rx": 3,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "flower-daisy",
+      "name": "Daisy",
+      "similarGroup": "flower",
+      "zones": [
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 2,
+          "x2": 0,
+          "y2": 20,
+          "role": "primary",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": -6,
+          "r": 4.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -6,
+          "r": 4.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -11,
+          "r": 4.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -1,
+          "r": 4.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -6,
+          "r": 4,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "flower-tulip",
+      "name": "Tulip",
+      "similarGroup": "flower",
+      "zones": [
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 0,
+          "y2": 20,
+          "role": "secondary",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "path",
+          "d": "M0,12 Q-8,7 -7,2 Q-2,6 0,12 Z",
+          "role": "secondary"
+        },
+        {
+          "kind": "path",
+          "d": "M-8,-14 L-8,-3 A8,8 0 0,0 8,-3 L8,-14 L3,-9 L0,-14 L-3,-9 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -5,
+          "r": 2,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "mushroom",
+      "name": "Toadstool",
+      "similarGroup": "flower",
+      "zones": [
+        "ground",
+        "underwater"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": 0,
+          "w": 8,
+          "h": 18,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "path",
+          "d": "M-16,2 A16,15 0 0,1 16,2 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": -5,
+          "r": 2.5,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 5,
+          "cy": -7,
+          "r": 3,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "similarGroup": "flower",
+      "zones": [
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 2,
+          "x2": 0,
+          "y2": 20,
+          "role": "secondary",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -6,
+          "r": 11,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -6,
+          "r": 6.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -2,
+          "cy": -8,
+          "r": 1.5,
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "fern",
+      "name": "Fern Leaf",
+      "similarGroup": "foliage",
+      "zones": [
+        "ground",
+        "underwater",
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M0,18 Q-2,0 8,-16",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "ellipse",
+          "cx": -5,
+          "cy": 6,
+          "rx": 6,
+          "ry": 3,
+          "role": "primary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 6,
+          "cy": 2,
+          "rx": 6,
+          "ry": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": -2,
+          "cy": -4,
+          "rx": 6,
+          "ry": 3,
+          "role": "primary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 6,
+          "cy": -9,
+          "rx": 5,
+          "ry": 2.5,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "clover",
+      "name": "Four-Leaf Clover",
+      "similarGroup": "flower",
+      "zones": [
+        "ground",
+        "underwater"
+      ],
+      "defaultScale": 0.85,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 0,
+          "y2": 18,
+          "role": "secondary",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": -6,
+          "r": 5,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -6,
+          "r": 5,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": 4,
+          "r": 5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": 4,
+          "r": 5,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "bonsai",
+      "name": "Bonsai Pot",
+      "similarGroup": "tree",
+      "zones": [
+        "indoor",
+        "ground"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-12,8 12,8 9,18 -9,18",
+          "role": "detail"
+        },
+        {
+          "kind": "path",
+          "d": "M0,8 Q-5,0 3,-7",
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 4
+        },
+        {
+          "kind": "ellipse",
+          "cx": 4,
+          "cy": -10,
+          "rx": 10,
+          "ry": 6,
+          "role": "primary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": -6,
+          "cy": -4,
+          "rx": 7,
+          "ry": 5,
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "similarGroup": "celestial",
+      "zones": [
+        "sky",
+        "space",
+        "underwater"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 11,
+          "role": "accent"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -19,
+          "x2": 0,
+          "y2": -14,
+          "role": "accent",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 14,
+          "x2": 0,
+          "y2": 19,
+          "role": "accent",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": -19,
+          "y1": 0,
+          "x2": -14,
+          "y2": 0,
+          "role": "accent",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 0,
+          "x2": 19,
+          "y2": 0,
+          "role": "accent",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": -13,
+          "y1": -13,
+          "x2": -10,
+          "y2": -10,
+          "role": "primary",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": 10,
+          "y1": 10,
+          "x2": 13,
+          "y2": 13,
+          "role": "primary",
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "crescent-moon",
+      "name": "Crescent Moon",
+      "similarGroup": "celestial",
+      "zones": [
+        "sky",
+        "space",
+        "indoor"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M4,-16 A16,16 0 1,0 16,10 A12,12 0 1,1 4,-16 Z",
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": -4,
+          "r": 2,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "fluffy-cloud",
+      "name": "Fluffy Cloud",
+      "similarGroup": "cloud",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -13,
+          "y": 0,
+          "w": 26,
+          "h": 11,
+          "rx": 5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": -2,
+          "r": 8,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 4,
+          "cy": -5,
+          "r": 10,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 10,
+          "cy": 2,
+          "r": 6,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "storm-cloud",
+      "name": "Storm Cloud",
+      "similarGroup": "cloud",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -13,
+          "y": -6,
+          "w": 26,
+          "h": 10,
+          "rx": 5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -4,
+          "cy": -9,
+          "r": 8,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -8,
+          "r": 7,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-2,4 -7,14 -1,14 -4,21 6,11 0,11",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "star-five",
+      "name": "Shining Star",
+      "similarGroup": "celestial",
+      "zones": [
+        "sky",
+        "space",
+        "underwater",
+        "indoor"
+      ],
+      "defaultScale": 0.9,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "0,-18 5,-5 18,-5 7,4 11,17 0,9 -11,17 -7,4 -18,-5 -5,-5",
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 4,
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "rainbow-arc",
+      "name": "Rainbow Arc",
+      "similarGroup": "cloud",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M-18,10 A18,18 0 0,1 18,10",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 4
+        },
+        {
+          "kind": "path",
+          "d": "M-13,10 A13,13 0 0,1 13,10",
+          "role": "accent",
+          "strokeOnly": true,
+          "strokeWidth": 4
+        },
+        {
+          "kind": "path",
+          "d": "M-8,10 A8,8 0 0,1 8,10",
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        }
+      ]
+    },
+    {
+      "id": "kite",
+      "name": "Diamond Kite",
+      "similarGroup": "aerial",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "0,-18 12,-2 0,12 -12,-2",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "0,-18 12,-2 0,-2",
+          "role": "accent"
+        },
+        {
+          "kind": "path",
+          "d": "M0,12 Q6,18 -3,22",
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "hot-air-balloon",
+      "name": "Hot Air Balloon",
+      "similarGroup": "aerial",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1.1,
+      "radius": 22,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -5,
+          "r": 13,
+          "role": "accent"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": -5,
+          "rx": 6,
+          "ry": 13,
+          "role": "primary"
+        },
+        {
+          "kind": "line",
+          "x1": -5,
+          "y1": 7,
+          "x2": -4,
+          "y2": 13,
+          "role": "detail",
+          "strokeWidth": 1.5
+        },
+        {
+          "kind": "line",
+          "x1": 5,
+          "y1": 7,
+          "x2": 4,
+          "y2": 13,
+          "role": "detail",
+          "strokeWidth": 1.5
+        },
+        {
+          "kind": "rect",
+          "x": -5,
+          "y": 13,
+          "w": 10,
+          "h": 7,
+          "rx": 1,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "paper-plane",
+      "name": "Paper Plane",
+      "similarGroup": "aerial",
+      "zones": [
+        "sky",
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-18,2 18,-10 4,12",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-4,6 18,-10 0,14",
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": -4,
+          "y1": 6,
+          "x2": 18,
+          "y2": -10,
+          "role": "detail",
+          "strokeWidth": 1.5
+        }
+      ]
+    },
+    {
+      "id": "ufo",
+      "name": "Flying Saucer",
+      "similarGroup": "aerial",
+      "zones": [
+        "sky",
+        "space"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M-9,-2 A9,9 0 0,1 9,-2 Z",
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 2,
+          "rx": 18,
+          "ry": 6,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -9,
+          "cy": 2,
+          "r": 2,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 3,
+          "r": 2,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 2,
+          "r": 2,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cottage",
+      "name": "Cottage",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -2,
+          "w": 28,
+          "h": 20,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-18,-2 0,-18 18,-2",
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": 6,
+          "w": 8,
+          "h": 12,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -11,
+          "y": 3,
+          "w": 5,
+          "h": 5,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": 8,
+          "y": -15,
+          "w": 4,
+          "h": 9,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "apartment-block",
+      "name": "Apartment Tower",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.2,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -12,
+          "y": -20,
+          "w": 24,
+          "h": 40,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": -15,
+          "w": 5,
+          "h": 5,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": -15,
+          "w": 5,
+          "h": 5,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": -5,
+          "w": 5,
+          "h": 5,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": -5,
+          "w": 5,
+          "h": 5,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": 10,
+          "w": 8,
+          "h": 10,
+          "rx": 1,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "windmill",
+      "name": "Windmill",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-8,20 -5,-6 5,-6 8,20",
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -6,
+          "r": 4,
+          "role": "detail"
+        },
+        {
+          "kind": "line",
+          "x1": -14,
+          "y1": -18,
+          "x2": 14,
+          "y2": 6,
+          "role": "accent",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": -18,
+          "x2": -14,
+          "y2": 6,
+          "role": "primary",
+          "strokeWidth": 3
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-8,20 -5,-10 5,-10 8,20",
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -6,
+          "y": 4,
+          "w": 12,
+          "h": 5,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -6,
+          "y": -16,
+          "w": 12,
+          "h": 6,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "polygon",
+          "points": "-7,-16 0,-22 7,-16",
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "barn",
+      "name": "Farm Barn",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -15,
+          "y": -2,
+          "w": 30,
+          "h": 20,
+          "rx": 1,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-17,-2 -10,-15 0,-19 10,-15 17,-2",
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -6,
+          "y": 5,
+          "w": 12,
+          "h": 13,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": -6,
+          "y1": 5,
+          "x2": 6,
+          "y2": 18,
+          "role": "detail",
+          "strokeWidth": 1.5
+        }
+      ]
+    },
+    {
+      "id": "tent",
+      "name": "Camping Tent",
+      "similarGroup": "building",
+      "zones": [
+        "ground",
+        "horizon"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-18,14 0,-16 18,14",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-6,14 0,-4 6,14",
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -1,
+          "y": -18,
+          "w": 6,
+          "h": 4,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "castle-tower",
+      "name": "Castle Tower",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -10,
+          "y": -10,
+          "w": 20,
+          "h": 30,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -12,
+          "y": -16,
+          "w": 6,
+          "h": 6,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": -16,
+          "w": 6,
+          "h": 6,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": -16,
+          "w": 6,
+          "h": 6,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": 8,
+          "w": 8,
+          "h": 12,
+          "rx": 4,
+          "role": "detail"
+        },
+        {
+          "kind": "polygon",
+          "points": "0,-22 8,-19 0,-16",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "bridge-arch",
+      "name": "Stone Bridge",
+      "similarGroup": "building",
+      "zones": [
+        "horizon",
+        "ground"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -18,
+          "y": -4,
+          "w": 36,
+          "h": 8,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "path",
+          "d": "M-18,14 L-18,2 L18,2 L18,14 L10,14 A10,9 0 0,0 -10,14 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "line",
+          "x1": -18,
+          "y1": -6,
+          "x2": 18,
+          "y2": -6,
+          "role": "detail",
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "doghouse",
+      "name": "Doghouse",
+      "similarGroup": "building",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -13,
+          "y": -2,
+          "w": 26,
+          "h": 18,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-16,-2 0,-16 16,-2",
+          "role": "primary"
+        },
+        {
+          "kind": "path",
+          "d": "M-6,16 L-6,6 A6,6 0 0,1 6,6 L6,16 Z",
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "fountain",
+      "name": "Park Fountain",
+      "similarGroup": "building",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -16,
+          "y": 8,
+          "w": 32,
+          "h": 8,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": -4,
+          "w": 8,
+          "h": 12,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "path",
+          "d": "M0,-4 Q-10,-18 -14,-6",
+          "role": "accent",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "path",
+          "d": "M0,-4 Q10,-18 14,-6",
+          "role": "accent",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "sedan",
+      "name": "Sedan Car",
+      "similarGroup": "vehicle",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -18,
+          "y": 0,
+          "w": 36,
+          "h": 11,
+          "rx": 3,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-12,0 -7,-10 8,-10 13,0",
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -10,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 10,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -10,
+          "cy": 12,
+          "r": 2,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "pickup-truck",
+      "name": "Pickup Truck",
+      "similarGroup": "vehicle",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -18,
+          "y": 1,
+          "w": 22,
+          "h": 10,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": -9,
+          "w": 16,
+          "h": 20,
+          "rx": 2,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 5,
+          "y": -6,
+          "w": 8,
+          "h": 7,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": -10,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 10,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "city-bus",
+      "name": "City Bus",
+      "similarGroup": "vehicle",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -19,
+          "y": -8,
+          "w": 38,
+          "h": 19,
+          "rx": 3,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -15,
+          "y": -4,
+          "w": 8,
+          "h": 7,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": -4,
+          "w": 8,
+          "h": 7,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 7,
+          "y": -4,
+          "w": 8,
+          "h": 7,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -11,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 11,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "bicycle",
+      "name": "Bicycle",
+      "similarGroup": "vehicle",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": -11,
+          "cy": 8,
+          "r": 7,
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "circle",
+          "cx": 11,
+          "cy": 8,
+          "r": 7,
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "polygon",
+          "points": "-11,8 -2,-4 8,-4 0,8",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": -4,
+          "x2": 11,
+          "y2": 8,
+          "role": "primary",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": -5,
+          "y1": -6,
+          "x2": 1,
+          "y2": -6,
+          "role": "accent",
+          "strokeWidth": 3
+        }
+      ]
+    },
+    {
+      "id": "sailboat",
+      "name": "Sailboat",
+      "similarGroup": "boat",
+      "zones": [
+        "horizon",
+        "underwater"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-16,6 16,6 11,16 -11,16",
+          "role": "detail"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -18,
+          "x2": 0,
+          "y2": 6,
+          "role": "detail",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "polygon",
+          "points": "1,-17 1,-2 14,3",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-1,-14 -1,3 -11,3",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "speedboat",
+      "name": "Speedboat",
+      "similarGroup": "boat",
+      "zones": [
+        "horizon",
+        "underwater"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-18,4 18,4 13,13 -14,13",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-6,4 0,-5 8,4",
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -16,
+          "y": 6,
+          "w": 20,
+          "h": 2.5,
+          "rx": 1,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "train-car",
+      "name": "Train Engine",
+      "similarGroup": "vehicle",
+      "zones": [
+        "ground",
+        "horizon"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -18,
+          "y": -4,
+          "w": 24,
+          "h": 15,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": -12,
+          "w": 14,
+          "h": 23,
+          "rx": 2,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 10,
+          "y": -15,
+          "w": 5,
+          "h": 11,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -12,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 11,
+          "cy": 12,
+          "r": 4.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "rocket",
+      "name": "Space Rocket",
+      "similarGroup": "spacecraft",
+      "zones": [
+        "sky",
+        "space"
+      ],
+      "defaultScale": 1.05,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M0,-20 C8,-8 8,8 5,14 L-5,14 C-8,8 -8,-8 0,-20 Z",
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-6,6 -14,16 -5,14",
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "6,6 14,16 5,14",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -4,
+          "r": 4,
+          "role": "accent"
+        },
+        {
+          "kind": "polygon",
+          "points": "-4,14 0,22 4,14",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "helicopter",
+      "name": "Helicopter",
+      "similarGroup": "aerial",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": -16,
+          "y1": -12,
+          "x2": 16,
+          "y2": -12,
+          "role": "detail",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -12,
+          "x2": 0,
+          "y2": -6,
+          "role": "detail",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "ellipse",
+          "cx": -2,
+          "cy": 0,
+          "rx": 11,
+          "ry": 7,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": 7,
+          "y": -3,
+          "w": 12,
+          "h": 4,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": -10,
+          "y1": 11,
+          "x2": 8,
+          "y2": 11,
+          "role": "detail",
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "prop-plane",
+      "name": "Propeller Plane",
+      "similarGroup": "aerial",
+      "zones": [
+        "sky"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 0,
+          "rx": 17,
+          "ry": 5,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": -14,
+          "w": 7,
+          "h": 28,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-16,-1 -11,-9 -8,-1",
+          "role": "accent"
+        },
+        {
+          "kind": "line",
+          "x1": 18,
+          "y1": -7,
+          "x2": 18,
+          "y2": 7,
+          "role": "detail",
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "submarine",
+      "name": "Submarine",
+      "similarGroup": "boat",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 4,
+          "rx": 17,
+          "ry": 9,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -4,
+          "y": -10,
+          "w": 9,
+          "h": 7,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -7,
+          "cy": 4,
+          "r": 2.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 4,
+          "r": 2.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": 4,
+          "r": 2.5,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "tractor",
+      "name": "Farm Tractor",
+      "similarGroup": "vehicle",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -4,
+          "w": 18,
+          "h": 12,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -2,
+          "y": -14,
+          "w": 12,
+          "h": 12,
+          "rx": 2,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 8,
+          "cy": 9,
+          "r": 8,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -10,
+          "cy": 12,
+          "r": 5,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 8,
+          "cy": 9,
+          "r": 3.5,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "songbird",
+      "name": "Songbird",
+      "similarGroup": "bird",
+      "zones": [
+        "sky",
+        "ground",
+        "horizon",
+        "indoor"
+      ],
+      "defaultScale": 0.85,
+      "radius": 16,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 2,
+          "rx": 10,
+          "ry": 7,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": -5,
+          "r": 5,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "11,-6 16,-4 11,-2",
+          "role": "accent"
+        },
+        {
+          "kind": "polygon",
+          "points": "-9,1 -16,-3 -13,4",
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 8,
+          "cy": -6,
+          "r": 1.3,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "owl",
+      "name": "Owl",
+      "similarGroup": "bird",
+      "zones": [
+        "ground",
+        "horizon",
+        "indoor"
+      ],
+      "defaultScale": 0.9,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 2,
+          "rx": 10,
+          "ry": 13,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -4,
+          "cy": -5,
+          "r": 4,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 4,
+          "cy": -5,
+          "r": 4,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -4,
+          "cy": -5,
+          "r": 1.8,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 4,
+          "cy": -5,
+          "r": 1.8,
+          "role": "detail"
+        },
+        {
+          "kind": "polygon",
+          "points": "-2,-1 2,-1 0,3",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "similarGroup": "bird",
+      "zones": [
+        "ground",
+        "horizon",
+        "underwater"
+      ],
+      "defaultScale": 0.9,
+      "radius": 17,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": -2,
+          "cy": 5,
+          "rx": 11,
+          "ry": 7,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -5,
+          "r": 5.5,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "11,-6 17,-4 11,-2",
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": -6,
+          "r": 1.4,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly",
+      "similarGroup": "bug",
+      "zones": [
+        "sky",
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 0.85,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": -7,
+          "cy": -5,
+          "r": 7,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": -5,
+          "r": 7,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -6,
+          "cy": 6,
+          "r": 5,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": 6,
+          "r": 5,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -1.5,
+          "y": -10,
+          "w": 3,
+          "h": 20,
+          "rx": 1.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "honeybee",
+      "name": "Honeybee",
+      "similarGroup": "bug",
+      "zones": [
+        "sky",
+        "ground"
+      ],
+      "defaultScale": 0.85,
+      "radius": 16,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": -4,
+          "cy": -7,
+          "rx": 6,
+          "ry": 4,
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 4,
+          "cy": -7,
+          "rx": 6,
+          "ry": 4,
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 2,
+          "rx": 11,
+          "ry": 7,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": -4,
+          "w": 3,
+          "h": 12,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": -4,
+          "w": 3,
+          "h": 12,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "House Cat",
+      "similarGroup": "pet",
+      "zones": [
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": -2,
+          "cy": 6,
+          "rx": 9,
+          "ry": 8,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -4,
+          "r": 6.5,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "1,-8 4,-15 7,-9",
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "7,-9 10,-15 12,-8",
+          "role": "secondary"
+        },
+        {
+          "kind": "path",
+          "d": "M-10,6 Q-17,2 -14,-6",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "circle",
+          "cx": 8,
+          "cy": -5,
+          "r": 1.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "name": "Playful Dog",
+      "similarGroup": "pet",
+      "zones": [
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -10,
+          "y": 0,
+          "w": 17,
+          "h": 11,
+          "rx": 5,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": -5,
+          "r": 6.5,
+          "role": "primary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 3,
+          "cy": -4,
+          "rx": 2.5,
+          "ry": 5,
+          "role": "detail"
+        },
+        {
+          "kind": "line",
+          "x1": -7,
+          "y1": 10,
+          "x2": -7,
+          "y2": 17,
+          "role": "primary",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "line",
+          "x1": 4,
+          "y1": 10,
+          "x2": 4,
+          "y2": 17,
+          "role": "primary",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "circle",
+          "cx": 10,
+          "cy": -6,
+          "r": 1.4,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "Reef Fish",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 0.95,
+      "radius": 17,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": -1,
+          "cy": 0,
+          "rx": 12,
+          "ry": 8,
+          "role": "primary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-11,0 -19,-7 -19,7",
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 5,
+          "cy": -2,
+          "r": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": -1,
+          "rx": 4,
+          "ry": 3,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "clownfish",
+      "name": "Striped Fish",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 0.95,
+      "radius": 17,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 0,
+          "rx": 12,
+          "ry": 7.5,
+          "role": "accent"
+        },
+        {
+          "kind": "polygon",
+          "points": "-11,0 -18,-6 -18,6",
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": -7,
+          "w": 4,
+          "h": 14,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -2,
+          "r": 1.8,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "crab",
+      "name": "Crab",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater",
+        "ground"
+      ],
+      "defaultScale": 0.9,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 4,
+          "rx": 11,
+          "ry": 7,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": -12,
+          "cy": -6,
+          "r": 4.5,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 12,
+          "cy": -6,
+          "r": 4.5,
+          "role": "primary"
+        },
+        {
+          "kind": "line",
+          "x1": -8,
+          "y1": 8,
+          "x2": -14,
+          "y2": 14,
+          "role": "detail",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 8,
+          "x2": 14,
+          "y2": 14,
+          "role": "detail",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "circle",
+          "cx": -4,
+          "cy": -1,
+          "r": 1.8,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 4,
+          "cy": -1,
+          "r": 1.8,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "octopus",
+      "name": "Octopus",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 1,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -5,
+          "r": 10,
+          "role": "primary"
+        },
+        {
+          "kind": "path",
+          "d": "M-8,3 Q-14,13 -8,17",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "path",
+          "d": "M-2,4 Q-4,14 0,18",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "path",
+          "d": "M4,4 Q7,14 4,18",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "path",
+          "d": "M9,3 Q15,12 10,16",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "circle",
+          "cx": -3,
+          "cy": -5,
+          "r": 2,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 3,
+          "cy": -5,
+          "r": 2,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "whale",
+      "name": "Whale",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 1.15,
+      "radius": 22,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M-16,4 A16,13 0 0,1 14,2 L18,-6 L12,4 L18,10 L-14,10 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -7,
+          "cy": 2,
+          "r": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "path",
+          "d": "M-4,-8 Q-8,-16 -12,-14",
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        },
+        {
+          "kind": "path",
+          "d": "M-4,-8 Q0,-16 4,-14",
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "sea-turtle",
+      "name": "Sea Turtle",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 2,
+          "rx": 11,
+          "ry": 8,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 13,
+          "cy": -1,
+          "r": 4.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": -4,
+          "cy": -7,
+          "rx": 4,
+          "ry": 2.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 5,
+          "cy": -7,
+          "rx": 4,
+          "ry": 2.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 2,
+          "rx": 6,
+          "ry": 4,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "snail",
+      "name": "Garden Snail",
+      "similarGroup": "bug",
+      "zones": [
+        "ground",
+        "underwater"
+      ],
+      "defaultScale": 0.85,
+      "radius": 16,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -13,
+          "y": 6,
+          "w": 26,
+          "h": 7,
+          "rx": 3.5,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -2,
+          "cy": -1,
+          "r": 9,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -2,
+          "cy": -1,
+          "r": 4.5,
+          "role": "accent"
+        },
+        {
+          "kind": "line",
+          "x1": 9,
+          "y1": 6,
+          "x2": 12,
+          "y2": -2,
+          "role": "detail",
+          "strokeWidth": 1.8
+        }
+      ]
+    },
+    {
+      "id": "street-lamp",
+      "name": "Street Lamp",
+      "similarGroup": "street-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.15,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -2,
+          "y": -12,
+          "w": 4,
+          "h": 32,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -6,
+          "y": 17,
+          "w": 12,
+          "h": 4,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -2,
+          "y": -14,
+          "w": 12,
+          "h": 3,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 8,
+          "cy": -9,
+          "r": 4.5,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "park-bench",
+      "name": "Park Bench",
+      "similarGroup": "furniture",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -16,
+          "y": -6,
+          "w": 32,
+          "h": 7,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -17,
+          "y": 3,
+          "w": 34,
+          "h": 5,
+          "rx": 2,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": 8,
+          "w": 3.5,
+          "h": 9,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": 10.5,
+          "y": 8,
+          "w": 3.5,
+          "h": 9,
+          "rx": 1,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "trash-bin",
+      "name": "Litter Bin",
+      "similarGroup": "street-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 0.95,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-9,-8 9,-8 7,15 -7,15",
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -11,
+          "y": -12,
+          "w": 22,
+          "h": 4,
+          "rx": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "line",
+          "x1": -3,
+          "y1": -4,
+          "x2": -3,
+          "y2": 11,
+          "role": "secondary",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "line",
+          "x1": 3,
+          "y1": -4,
+          "x2": 3,
+          "y2": 11,
+          "role": "secondary",
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "fire-hydrant",
+      "name": "Fire Hydrant",
+      "similarGroup": "street-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 0.9,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -6,
+          "y": -6,
+          "w": 12,
+          "h": 20,
+          "rx": 2,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -10,
+          "y": -2,
+          "w": 4,
+          "h": 6,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": -2,
+          "w": 4,
+          "h": 6,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -8,
+          "r": 6,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": 13,
+          "w": 16,
+          "h": 4,
+          "rx": 1,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "traffic-cone",
+      "name": "Traffic Cone",
+      "similarGroup": "street-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-11,14 -4,-14 4,-14 11,14",
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -7,
+          "y": -2,
+          "w": 14,
+          "h": 4,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": 14,
+          "w": 28,
+          "h": 4,
+          "rx": 1.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "mailbox",
+      "name": "Mailbox",
+      "similarGroup": "street-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -2,
+          "y": 2,
+          "w": 4,
+          "h": 17,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "path",
+          "d": "M-11,2 L-11,-9 A8,8 0 0,1 5,-9 L5,2 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": 5,
+          "y": -8,
+          "w": 6,
+          "h": 10,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": 1,
+          "y1": -10,
+          "x2": 1,
+          "y2": -17,
+          "role": "accent",
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "stop-sign",
+      "name": "Stop Sign",
+      "similarGroup": "street-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -1.5,
+          "y": 0,
+          "w": 3,
+          "h": 20,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "polygon",
+          "points": "-5,-17 5,-17 11,-11 11,-1 5,5 -5,5 -11,-1 -11,-11",
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -6,
+          "y": -7,
+          "w": 12,
+          "h": 2.5,
+          "rx": 1,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "wooden-fence",
+      "name": "Fence Post",
+      "similarGroup": "farm-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.05,
+      "radius": 19,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-12,15 -12,-10 -8,-15 -4,-10 -4,15",
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "4,15 4,-10 8,-15 12,-10 12,15",
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -16,
+          "y": -3,
+          "w": 32,
+          "h": 4,
+          "rx": 1,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -16,
+          "y": 6,
+          "w": 32,
+          "h": 4,
+          "rx": 1,
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hay-bale",
+      "name": "Hay Bale",
+      "similarGroup": "farm-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 2,
+          "r": 13,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 2,
+          "r": 7,
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 2,
+          "r": 2.5,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "name": "Scarecrow",
+      "similarGroup": "farm-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -10,
+          "x2": 0,
+          "y2": 20,
+          "role": "detail",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "line",
+          "x1": -16,
+          "y1": -2,
+          "x2": 16,
+          "y2": -2,
+          "role": "detail",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "polygon",
+          "points": "-9,-4 9,-4 7,10 -7,10",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -10,
+          "r": 5,
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-9,-13 0,-21 9,-13",
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "picnic-basket",
+      "name": "Picnic Basket",
+      "similarGroup": "park-prop",
+      "zones": [
+        "ground",
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -13,
+          "y": 0,
+          "w": 26,
+          "h": 14,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -15,
+          "y": -3,
+          "w": 30,
+          "h": 4,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "path",
+          "d": "M-8,-3 A8,10 0 0,1 8,-3",
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "watering-can",
+      "name": "Watering Can",
+      "similarGroup": "park-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": -2,
+          "w": 16,
+          "h": 15,
+          "rx": 2,
+          "role": "primary"
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 6,
+          "x2": 17,
+          "y2": -4,
+          "role": "secondary",
+          "strokeWidth": 3.5
+        },
+        {
+          "kind": "path",
+          "d": "M-8,2 A6,6 0 0,1 -8,-6 L2,-6",
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        }
+      ]
+    },
+    {
+      "id": "armchair",
+      "name": "Armchair",
+      "similarGroup": "furniture",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -13,
+          "y": -12,
+          "w": 26,
+          "h": 16,
+          "rx": 4,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -16,
+          "y": -2,
+          "w": 32,
+          "h": 12,
+          "rx": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -11,
+          "y": 10,
+          "w": 4,
+          "h": 6,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": 7,
+          "y": 10,
+          "w": 4,
+          "h": 6,
+          "rx": 1,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "table-lamp",
+      "name": "Table Lamp",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-12,-2 12,-2 8,-15 -8,-15",
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -2,
+          "y": -2,
+          "w": 4,
+          "h": 15,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": 12,
+          "w": 16,
+          "h": 4,
+          "rx": 2,
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "wall-clock",
+      "name": "Wall Clock",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 14,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 11,
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 0,
+          "y2": -7,
+          "role": "detail",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 6,
+          "y2": 2,
+          "role": "accent",
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "name": "Bookshelf",
+      "similarGroup": "furniture",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -16,
+          "w": 28,
+          "h": 32,
+          "rx": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -11,
+          "y": -13,
+          "w": 22,
+          "h": 11,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -11,
+          "y": 2,
+          "w": 22,
+          "h": 11,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -9,
+          "y": -11,
+          "w": 4,
+          "h": 9,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": -11,
+          "w": 4,
+          "h": 9,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": 4,
+          "w": 5,
+          "h": 9,
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "potted-plant",
+      "name": "Potted Plant",
+      "similarGroup": "foliage",
+      "zones": [
+        "indoor",
+        "ground"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-9,2 9,2 6,16 -6,16",
+          "role": "accent"
+        },
+        {
+          "kind": "ellipse",
+          "cx": -6,
+          "cy": -6,
+          "rx": 6,
+          "ry": 9,
+          "role": "primary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 6,
+          "cy": -6,
+          "rx": 6,
+          "ry": 9,
+          "role": "primary"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": -10,
+          "rx": 5,
+          "ry": 10,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "coffee-mug",
+      "name": "Coffee Mug",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 0.85,
+      "radius": 15,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -9,
+          "y": -6,
+          "w": 16,
+          "h": 18,
+          "rx": 3,
+          "role": "primary"
+        },
+        {
+          "kind": "path",
+          "d": "M7,-2 A5,5 0 0,1 7,8",
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "path",
+          "d": "M-4,-11 Q-2,-15 -5,-17",
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 1.8
+        }
+      ]
+    },
+    {
+      "id": "framed-art",
+      "name": "Framed Painting",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -11,
+          "w": 28,
+          "h": 22,
+          "rx": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "rect",
+          "x": -10,
+          "y": -7,
+          "w": 20,
+          "h": 14,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-9,6 -2,-2 4,6",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 5,
+          "cy": -3,
+          "r": 2.5,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "alarm-clock",
+      "name": "Alarm Clock",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": -9,
+          "cy": -10,
+          "r": 4,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": -10,
+          "r": 4,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 1,
+          "r": 11,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 1,
+          "r": 8,
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 1,
+          "x2": 4,
+          "y2": -3,
+          "role": "detail",
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "globe",
+      "name": "Desk Globe",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor",
+        "space"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -3,
+          "r": 10,
+          "role": "primary"
+        },
+        {
+          "kind": "path",
+          "d": "M-3,-10 Q3,-4 -1,3",
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "path",
+          "d": "M-12,-3 A12,12 0 0,0 12,-3",
+          "role": "detail",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        },
+        {
+          "kind": "rect",
+          "x": -7,
+          "y": 11,
+          "w": 14,
+          "h": 4,
+          "rx": 1,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "guitar",
+      "name": "Acoustic Guitar",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 7,
+          "r": 9,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -2,
+          "r": 6.5,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -2,
+          "y": -19,
+          "w": 4,
+          "h": 14,
+          "rx": 1,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 4,
+          "r": 3,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "teddy-bear",
+      "name": "Teddy Bear",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": -7,
+          "cy": -11,
+          "r": 4,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 7,
+          "cy": -11,
+          "r": 4,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -6,
+          "r": 8,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 7,
+          "r": 9,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -5,
+          "r": 3,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 7,
+          "r": 4.5,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "open-book",
+      "name": "Open Book",
+      "similarGroup": "indoor-prop",
+      "zones": [
+        "indoor"
+      ],
+      "defaultScale": 0.95,
+      "radius": 17,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-16,-6 -1,-9 -1,10 -16,13",
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "1,-9 16,-6 16,13 1,10",
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": -13,
+          "y1": -1,
+          "x2": -4,
+          "y2": -3,
+          "role": "detail",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "line",
+          "x1": 4,
+          "y1": -3,
+          "x2": 13,
+          "y2": -1,
+          "role": "detail",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "rect",
+          "x": -17,
+          "y": -7,
+          "w": 34,
+          "h": 21,
+          "rx": 2,
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "saturn",
+      "name": "Ringed Planet",
+      "similarGroup": "planet",
+      "zones": [
+        "space",
+        "sky"
+      ],
+      "defaultScale": 1.1,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 10,
+          "role": "accent"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 0,
+          "cy": 0,
+          "rx": 19,
+          "ry": 5,
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        }
+      ]
+    },
+    {
+      "id": "ringed-moon",
+      "name": "Crater Planet",
+      "similarGroup": "planet",
+      "zones": [
+        "space"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 13,
+          "role": "secondary"
+        },
+        {
+          "kind": "circle",
+          "cx": -4,
+          "cy": -4,
+          "r": 3,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": 5,
+          "cy": 3,
+          "r": 4,
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -3,
+          "cy": 6,
+          "r": 2,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "comet",
+      "name": "Comet",
+      "similarGroup": "spacecraft",
+      "zones": [
+        "space",
+        "sky"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-18,-10 0,-3 -8,5",
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-14,2 0,-1 -4,9",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": 0,
+          "r": 6,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "astronaut-helmet",
+      "name": "Space Helmet",
+      "similarGroup": "spacecraft",
+      "zones": [
+        "space"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 13,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": -5,
+          "w": 16,
+          "h": 10,
+          "rx": 4,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": -3,
+          "cy": -2,
+          "r": 2,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "asteroid",
+      "name": "Asteroid",
+      "similarGroup": "planet",
+      "zones": [
+        "space"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "polygon",
+          "points": "-12,-6 -2,-14 11,-8 14,5 2,13 -11,8",
+          "role": "detail"
+        },
+        {
+          "kind": "circle",
+          "cx": -3,
+          "cy": -3,
+          "r": 3,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 5,
+          "cy": 4,
+          "r": 2.5,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "umbrella-beach",
+      "name": "Beach Umbrella",
+      "similarGroup": "beach-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1.05,
+      "radius": 20,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -12,
+          "x2": 0,
+          "y2": 18,
+          "role": "detail",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "path",
+          "d": "M-16,-2 A16,13 0 0,1 16,-2 Z",
+          "role": "accent"
+        },
+        {
+          "kind": "path",
+          "d": "M-7,-2 A7,13 0 0,1 7,-2 Z",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "beach-ball",
+      "name": "Beach Ball",
+      "similarGroup": "beach-prop",
+      "zones": [
+        "ground",
+        "underwater"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 12,
+          "role": "secondary"
+        },
+        {
+          "kind": "path",
+          "d": "M0,-12 A12,12 0 0,1 12,0 L0,0 Z",
+          "role": "accent"
+        },
+        {
+          "kind": "path",
+          "d": "M0,12 A12,12 0 0,1 -12,0 L0,0 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 3,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "sandcastle",
+      "name": "Sandcastle",
+      "similarGroup": "beach-prop",
+      "zones": [
+        "ground"
+      ],
+      "defaultScale": 1,
+      "radius": 19,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": 0,
+          "w": 28,
+          "h": 14,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -9,
+          "y": -10,
+          "w": 18,
+          "h": 12,
+          "rx": 1,
+          "role": "secondary"
+        },
+        {
+          "kind": "polygon",
+          "points": "-9,-10 0,-18 9,-10",
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": 5,
+          "w": 6,
+          "h": 9,
+          "rx": 3,
+          "role": "detail"
+        }
+      ]
+    },
+    {
+      "id": "seashell",
+      "name": "Seashell",
+      "similarGroup": "beach-prop",
+      "zones": [
+        "ground",
+        "underwater"
+      ],
+      "defaultScale": 0.85,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "path",
+          "d": "M-12,6 A13,13 0 0,1 12,6 L5,12 L-5,12 Z",
+          "role": "secondary"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 12,
+          "x2": -6,
+          "y2": -4,
+          "role": "primary",
+          "strokeWidth": 1.8
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 12,
+          "x2": 6,
+          "y2": -4,
+          "role": "primary",
+          "strokeWidth": 1.8
+        }
+      ]
+    },
+    {
+      "id": "anchor",
+      "name": "Ship Anchor",
+      "similarGroup": "beach-prop",
+      "zones": [
+        "underwater",
+        "ground"
+      ],
+      "defaultScale": 0.95,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -12,
+          "x2": 0,
+          "y2": 12,
+          "role": "detail",
+          "strokeWidth": 3
+        },
+        {
+          "kind": "line",
+          "x1": -8,
+          "y1": -6,
+          "x2": 8,
+          "y2": -6,
+          "role": "detail",
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "path",
+          "d": "M-12,4 A12,10 0 0,0 12,4",
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 3
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -14,
+          "r": 3,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "coral-branch",
+      "name": "Coral Branch",
+      "similarGroup": "foliage",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 16,
+          "x2": 0,
+          "y2": -6,
+          "role": "accent",
+          "strokeWidth": 4
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 4,
+          "x2": -10,
+          "y2": -10,
+          "role": "accent",
+          "strokeWidth": 3.5
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": -2,
+          "x2": 10,
+          "y2": -12,
+          "role": "primary",
+          "strokeWidth": 3.5
+        },
+        {
+          "kind": "circle",
+          "cx": -10,
+          "cy": -10,
+          "r": 3,
+          "role": "accent"
+        },
+        {
+          "kind": "circle",
+          "cx": 10,
+          "cy": -12,
+          "r": 3,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": -6,
+          "r": 3,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "bubble-cluster",
+      "name": "Sea Bubbles",
+      "similarGroup": "sea-creature",
+      "zones": [
+        "underwater"
+      ],
+      "defaultScale": 0.9,
+      "radius": 16,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": -5,
+          "cy": 4,
+          "r": 6,
+          "role": "secondary",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        },
+        {
+          "kind": "circle",
+          "cx": 6,
+          "cy": -3,
+          "r": 4.5,
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        },
+        {
+          "kind": "circle",
+          "cx": -2,
+          "cy": -10,
+          "r": 3,
+          "role": "accent",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        }
+      ]
+    },
+    {
+      "id": "treasure-chest",
+      "name": "Treasure Chest",
+      "similarGroup": "beach-prop",
+      "zones": [
+        "underwater",
+        "ground"
+      ],
+      "defaultScale": 1,
+      "radius": 19,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -2,
+          "w": 28,
+          "h": 15,
+          "rx": 2,
+          "role": "detail"
+        },
+        {
+          "kind": "path",
+          "d": "M-14,-2 A14,10 0 0,1 14,-2 Z",
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": -14,
+          "y": -4,
+          "w": 28,
+          "h": 4,
+          "rx": 1,
+          "role": "accent"
+        },
+        {
+          "kind": "rect",
+          "x": -3,
+          "y": -4,
+          "w": 6,
+          "h": 8,
+          "rx": 1,
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "satellite",
+      "name": "Orbit Satellite",
+      "similarGroup": "spacecraft",
+      "zones": [
+        "space"
+      ],
+      "defaultScale": 1,
+      "radius": 19,
+      "canFlip": true,
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": -5,
+          "y": -6,
+          "w": 10,
+          "h": 12,
+          "rx": 2,
+          "role": "secondary"
+        },
+        {
+          "kind": "rect",
+          "x": -18,
+          "y": -4,
+          "w": 11,
+          "h": 8,
+          "rx": 1,
+          "role": "primary"
+        },
+        {
+          "kind": "rect",
+          "x": 7,
+          "y": -4,
+          "w": 11,
+          "h": 8,
+          "rx": 1,
+          "role": "primary"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 9,
+          "r": 2.5,
+          "role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "black-hole",
+      "name": "Space Vortex",
+      "similarGroup": "planet",
+      "zones": [
+        "space"
+      ],
+      "defaultScale": 1,
+      "radius": 18,
+      "canFlip": false,
+      "shapes": [
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 14,
+          "role": "primary",
+          "strokeOnly": true,
+          "strokeWidth": 2.5
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 9,
+          "role": "accent",
+          "strokeOnly": true,
+          "strokeWidth": 2
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5,
+          "role": "detail"
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "park",
+      "name": "Sunny Park",
+      "skyColor": "#E0F2FE",
+      "groundColor": "#DCFCE7",
+      "horizonY": 220,
+      "palette": [
+        "#15803D",
+        "#EAB308",
+        "#0284C7",
+        "#EC4899",
+        "#334155"
+      ],
+      "zonesAllowed": [
+        "sky",
+        "horizon",
+        "ground"
+      ],
+      "backdropPath": "M0,220 Q160,165 340,220 T640,210 L640,225 L0,225 Z",
+      "backdropColor": "#BBF7D0"
+    },
+    {
+      "id": "beach",
+      "name": "Coastal Beach",
+      "skyColor": "#E0F2FE",
+      "groundColor": "#FEF3C7",
+      "horizonY": 230,
+      "palette": [
+        "#0284C7",
+        "#F97316",
+        "#FACC15",
+        "#14B8A6",
+        "#1E293B"
+      ],
+      "zonesAllowed": [
+        "sky",
+        "horizon",
+        "ground"
+      ],
+      "backdropPath": "M0,200 L640,200 L640,235 L0,235 Z",
+      "backdropColor": "#7DD3FC"
+    },
+    {
+      "id": "street",
+      "name": "City Street",
+      "skyColor": "#F1F5F9",
+      "groundColor": "#E2E8F0",
+      "horizonY": 215,
+      "palette": [
+        "#E11D48",
+        "#2563EB",
+        "#F59E0B",
+        "#0F766E",
+        "#1E293B"
+      ],
+      "zonesAllowed": [
+        "sky",
+        "horizon",
+        "ground"
+      ],
+      "backdropPath": "M0,215 L640,215 L640,248 L0,248 Z",
+      "backdropColor": "#CBD5E1"
+    },
+    {
+      "id": "farm",
+      "name": "Country Farm",
+      "skyColor": "#FEF9C3",
+      "groundColor": "#ECFCCB",
+      "horizonY": 215,
+      "palette": [
+        "#DC2626",
+        "#65A30D",
+        "#D97706",
+        "#0EA5E9",
+        "#451A03"
+      ],
+      "zonesAllowed": [
+        "sky",
+        "horizon",
+        "ground"
+      ],
+      "backdropPath": "M0,215 Q200,150 420,215 T640,205 L640,222 L0,222 Z",
+      "backdropColor": "#D9F99D"
+    },
+    {
+      "id": "room",
+      "name": "Cozy Living Room",
+      "skyColor": "#FAF5FF",
+      "groundColor": "#F5F5F4",
+      "horizonY": 235,
+      "palette": [
+        "#7C3AED",
+        "#D97706",
+        "#059669",
+        "#E11D48",
+        "#292524"
+      ],
+      "zonesAllowed": [
+        "indoor"
+      ],
+      "floorLines": true,
+      "backdropPath": "M0,232 L640,232 L640,238 L0,238 Z",
+      "backdropColor": "#D6D3D1"
+    },
+    {
+      "id": "space",
+      "name": "Deep Space",
+      "skyColor": "#0F172A",
+      "groundColor": "#1E293B",
+      "horizonY": 290,
+      "palette": [
+        "#38BDF8",
+        "#FACC15",
+        "#F472B6",
+        "#A78BFA",
+        "#E2E8F0"
+      ],
+      "zonesAllowed": [
+        "space",
+        "sky"
+      ],
+      "backdropPath": "M0,290 Q320,245 640,290 L640,320 L0,320 Z",
+      "backdropColor": "#334155"
+    },
+    {
+      "id": "underwater",
+      "name": "Coral Reef",
+      "skyColor": "#CFFAFE",
+      "groundColor": "#BAE6FD",
+      "horizonY": 320,
+      "palette": [
+        "#0284C7",
+        "#F97316",
+        "#EC4899",
+        "#10B981",
+        "#164E63"
+      ],
+      "zonesAllowed": [
+        "underwater"
+      ],
+      "backdropPath": "M0,320 Q160,295 320,320 T640,315 L640,480 L0,480 Z",
+      "backdropColor": "#7DD3FC"
+    },
+    {
+      "id": "harbor",
+      "name": "Sunset Harbor",
+      "skyColor": "#FFEDD5",
+      "groundColor": "#BAE6FD",
+      "horizonY": 225,
+      "palette": [
+        "#EA580C",
+        "#0369A1",
+        "#FACC15",
+        "#0D9488",
+        "#1E293B"
+      ],
+      "zonesAllowed": [
+        "sky",
+        "horizon",
+        "ground"
+      ],
+      "backdropPath": "M0,225 L640,225 L640,250 L0,250 Z",
+      "backdropColor": "#93C5FD"
+    },
+    {
+      "id": "skyline",
+      "name": "Metro Skyline",
+      "skyColor": "#EDE9FE",
+      "groundColor": "#E4E4E7",
+      "horizonY": 215,
+      "palette": [
+        "#4F46E5",
+        "#F59E0B",
+        "#06B6D4",
+        "#E11D48",
+        "#18181B"
+      ],
+      "zonesAllowed": [
+        "sky",
+        "horizon",
+        "ground"
+      ],
+      "backdropPath": "M0,215 L640,215 L640,235 L0,235 Z",
+      "backdropColor": "#C4B5FD"
+    }
+  ]
+}

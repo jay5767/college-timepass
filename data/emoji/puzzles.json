@@ -1,0 +1,3593 @@
+{
+  "puzzles": [
+    {
+      "id": "emj-001",
+      "emojis": "🦁👑",
+      "answer": "The Lion King",
+      "aliases": [
+        "lion king"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "👑 stands for King",
+      "explanation": "🦁 (Lion) + 👑 (King) = The Lion King"
+    },
+    {
+      "id": "emj-002",
+      "emojis": "🕷️🧑",
+      "answer": "Spider-Man",
+      "aliases": [
+        "spiderman",
+        "spider man"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🕷️ represents a Spider",
+      "explanation": "🕷️ (Spider) + 🧑 (Man) = Spider-Man"
+    },
+    {
+      "id": "emj-003",
+      "emojis": "❄️👸",
+      "answer": "Frozen",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "❄️ means Ice or Cold",
+      "explanation": "❄️ (Ice/Frozen) + 👸 (Queen Elsa) = Frozen"
+    },
+    {
+      "id": "emj-004",
+      "emojis": "🐼🥋",
+      "answer": "Kung Fu Panda",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🥋 represents martial arts",
+      "explanation": "🐼 (Panda) + 🥋 (Kung Fu) = Kung Fu Panda"
+    },
+    {
+      "id": "emj-005",
+      "emojis": "🚢❄️💔",
+      "answer": "Titanic",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🚢 stands for the famous ocean liner",
+      "explanation": "🚢 (Ship) + ❄️ (Iceberg) + 💔 (Tragedy) = Titanic"
+    },
+    {
+      "id": "emj-006",
+      "emojis": "🦖🏞️",
+      "answer": "Jurassic Park",
+      "aliases": [
+        "jurassic world"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🦖 stands for dinosaurs",
+      "explanation": "🦖 (Dinosaur) + 🏞️ (Park) = Jurassic Park"
+    },
+    {
+      "id": "emj-007",
+      "emojis": "🧙‍♂️💍",
+      "answer": "The Lord of the Rings",
+      "aliases": [
+        "lord of the rings",
+        "lotr"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "💍 is the One Ring",
+      "explanation": "🧙‍♂️ (Gandalf) + 💍 (Ring) = The Lord of the Rings"
+    },
+    {
+      "id": "emj-008",
+      "emojis": "⚡👓🧹",
+      "answer": "Harry Potter",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "⚡ is the forehead scar",
+      "explanation": "⚡ (Scar) + 👓 (Glasses) + 🧹 (Broomstick) = Harry Potter"
+    },
+    {
+      "id": "emj-009",
+      "emojis": "🤠🚀🧸",
+      "answer": "Toy Story",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🤠 is Woody and 🚀 is Buzz",
+      "explanation": "🤠 (Woody) + 🚀 (Buzz Lightyear) + 🧸 (Toys) = Toy Story"
+    },
+    {
+      "id": "emj-010",
+      "emojis": "🐠🔍🌊",
+      "answer": "Finding Nemo",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🔍 means searching for someone",
+      "explanation": "🐠 (Clownfish) + 🔍 (Finding) + 🌊 (Ocean) = Finding Nemo"
+    },
+    {
+      "id": "emj-011",
+      "emojis": "🎈🏠👴",
+      "answer": "Up",
+      "aliases": [
+        "up movie"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🎈 lifts the house into the sky",
+      "explanation": "🎈 (Balloons) + 🏠 (House) + 👴 (Carl) = Up"
+    },
+    {
+      "id": "emj-012",
+      "emojis": "🦇🃏🌃",
+      "answer": "The Dark Knight",
+      "aliases": [
+        "batman",
+        "dark knight"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🃏 stands for The Joker",
+      "explanation": "🦇 (Batman) + 🃏 (Joker) + 🌃 (Gotham Night) = The Dark Knight"
+    },
+    {
+      "id": "emj-013",
+      "emojis": "🐀👨‍🍳🍲",
+      "answer": "Ratatouille",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "👨‍🍳 means Parisian chef",
+      "explanation": "🐀 (Remy the Rat) + 👨‍🍳 (Chef) + 🍲 (Stew) = Ratatouille"
+    },
+    {
+      "id": "emj-014",
+      "emojis": "🤖🌱🗑️",
+      "answer": "WALL-E",
+      "aliases": [
+        "walle",
+        "wall e"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🗑️ means trash compactor robot",
+      "explanation": "🤖 (Robot) + 🌱 (Plant) + 🗑️ (Trash Planet) = WALL-E"
+    },
+    {
+      "id": "emj-015",
+      "emojis": "🦈🏊‍♂️⚠️",
+      "answer": "Jaws",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🦈 is a great white shark",
+      "explanation": "🦈 (Shark) + 🏊‍♂️ (Swimmer) + ⚠️ (Danger) = Jaws"
+    },
+    {
+      "id": "emj-016",
+      "emojis": "👽📞🏠",
+      "answer": "E.T.",
+      "aliases": [
+        "et",
+        "et the extra terrestrial"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "📞 means phone home",
+      "explanation": "👽 (Alien) + 📞 (Phone) + 🏠 (Home) = E.T."
+    },
+    {
+      "id": "emj-017",
+      "emojis": "⭐⚔️🌌",
+      "answer": "Star Wars",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "⭐ means Star and ⚔️ means Wars",
+      "explanation": "⭐ (Star) + ⚔️ (Wars) + 🌌 (Galaxy) = Star Wars"
+    },
+    {
+      "id": "emj-018",
+      "emojis": "👻🔫🚗",
+      "answer": "Ghostbusters",
+      "aliases": [
+        "ghost busters"
+      ],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "👻 represents ghosts",
+      "explanation": "👻 (Ghosts) + 🔫 (Proton Pack) + 🚗 (Ecto-1) = Ghostbusters"
+    },
+    {
+      "id": "emj-019",
+      "emojis": "🕶️💊🟢",
+      "answer": "The Matrix",
+      "aliases": [
+        "matrix"
+      ],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "💊 refers to red pill / blue pill",
+      "explanation": "🕶️ (Neo) + 💊 (Pills) + 🟢 (Green Code) = The Matrix"
+    },
+    {
+      "id": "emj-020",
+      "emojis": "🚗⚡🕰️",
+      "answer": "Back to the Future",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🕰️ represents time travel",
+      "explanation": "🚗 (DeLorean) + ⚡ (1.21 Gigawatts) + 🕰️ (Time) = Back to the Future"
+    },
+    {
+      "id": "emj-021",
+      "emojis": "💤🌀🛌",
+      "answer": "Inception",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🌀 represents a dream within a dream",
+      "explanation": "💤 (Sleep) + 🌀 (Totem Spin) + 🛌 (Dreaming) = Inception"
+    },
+    {
+      "id": "emj-022",
+      "emojis": "👨‍🚀🕳️⏳",
+      "answer": "Interstellar",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🕳️ is a black hole / wormhole",
+      "explanation": "👨‍🚀 (Astronaut) + 🕳️ (Black Hole) + ⏳ (Relativity) = Interstellar"
+    },
+    {
+      "id": "emj-023",
+      "emojis": "🎩🏭🍫",
+      "answer": "Charlie and the Chocolate Factory",
+      "aliases": [
+        "willy wonka"
+      ],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🍫 stands for chocolate",
+      "explanation": "🎩 (Willy Wonka) + 🏭 (Factory) + 🍫 (Chocolate) = Charlie and the Chocolate Factory"
+    },
+    {
+      "id": "emj-024",
+      "emojis": "🚗🏁⚡",
+      "answer": "Cars",
+      "aliases": [
+        "lightning mcqueen"
+      ],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "⚡ refers to Lightning McQueen",
+      "explanation": "🚗 (Race Car) + 🏁 (Finish Line) + ⚡ (Lightning) = Cars"
+    },
+    {
+      "id": "emj-025",
+      "emojis": "🐉👦🛡️",
+      "answer": "How to Train Your Dragon",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🐉 is Toothless the dragon",
+      "explanation": "🐉 (Dragon) + 👦 (Hiccup) + 🛡️ (Viking) = How to Train Your Dragon"
+    },
+    {
+      "id": "emj-026",
+      "emojis": "👹🟢🧅",
+      "answer": "Shrek",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🧅 refers to ogres have layers",
+      "explanation": "👹 (Ogre) + 🟢 (Green) + 🧅 (Onions have layers) = Shrek"
+    },
+    {
+      "id": "emj-027",
+      "emojis": "🧠😀😢😡",
+      "answer": "Inside Out",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "😀😢😡 represent core emotions",
+      "explanation": "🧠 (Mind) + 😀😢😡 (Joy, Sadness, Anger) = Inside Out"
+    },
+    {
+      "id": "emj-028",
+      "emojis": "🎸💀🌼",
+      "answer": "Coco",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "💀 refers to Día de los Muertos",
+      "explanation": "🎸 (Guitar) + 💀 (Land of the Dead) + 🌼 (Marigolds) = Coco"
+    },
+    {
+      "id": "emj-029",
+      "emojis": "🥊🪜🔔",
+      "answer": "Rocky",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🥊 represents boxing",
+      "explanation": "🥊 (Boxing) + 🪜 (Museum Steps) + 🔔 (Round Bell) = Rocky"
+    },
+    {
+      "id": "emj-030",
+      "emojis": "🏴‍☠️⛵🧭",
+      "answer": "Pirates of the Caribbean",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🏴‍☠️ stands for pirates",
+      "explanation": "🏴‍☠️ (Pirate) + ⛵ (Black Pearl) + 🧭 (Jack's Compass) = Pirates of the Caribbean"
+    },
+    {
+      "id": "emj-031",
+      "emojis": "🏃🍫🪶",
+      "answer": "Forrest Gump",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🍫 stands for a box of chocolates",
+      "explanation": "🏃 (Run Forrest) + 🍫 (Box of Chocolates) + 🪶 (Floating Feather) = Forrest Gump"
+    },
+    {
+      "id": "emj-032",
+      "emojis": "🔪🚿😱",
+      "answer": "Psycho",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🚿 points to the famous shower scene",
+      "explanation": "🔪 (Knife) + 🚿 (Shower) + 😱 (Scream) = Psycho"
+    },
+    {
+      "id": "emj-033",
+      "emojis": "🕰️🍊🥛",
+      "answer": "A Clockwork Orange",
+      "aliases": [
+        "clockwork orange"
+      ],
+      "category": "Movies",
+      "difficulty": 3,
+      "hintText": "🍊 literally stands for Orange",
+      "explanation": "🕰️ (Clockwork) + 🍊 (Orange) + 🥛 (Korova Milk) = A Clockwork Orange"
+    },
+    {
+      "id": "emj-034",
+      "emojis": "🎭🤡🌆",
+      "answer": "Joker",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🤡 is Arthur Fleck",
+      "explanation": "🎭 (Comedy/Tragedy) + 🤡 (Joker) + 🌆 (Gotham) = Joker"
+    },
+    {
+      "id": "emj-035",
+      "emojis": "🚀🥔👨‍🚀",
+      "answer": "The Martian",
+      "aliases": [
+        "martian"
+      ],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🥔 refers to growing potatoes on Mars",
+      "explanation": "🚀 (Ares Mission) + 🥔 (Mars Potatoes) + 👨‍🚀 (Mark Watney) = The Martian"
+    },
+    {
+      "id": "emj-036",
+      "emojis": "🏜️🪱👑",
+      "answer": "Dune",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🪱 stands for giant sandworms",
+      "explanation": "🏜️ (Arrakis Desert) + 🪱 (Sandworm) + 👑 (Muad'Dib) = Dune"
+    },
+    {
+      "id": "emj-037",
+      "emojis": "💣⚛️🎩",
+      "answer": "Oppenheimer",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "⚛️ represents atomic physics",
+      "explanation": "💣 (Trinity Test) + ⚛️ (Atom) + 🎩 (Fedora Hat) = Oppenheimer"
+    },
+    {
+      "id": "emj-038",
+      "emojis": "👠💖🏠",
+      "answer": "Barbie",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "💖 stands for Barbie Pink",
+      "explanation": "👠 (Heels) + 💖 (Pink World) + 🏠 (Dreamhouse) = Barbie"
+    },
+    {
+      "id": "emj-039",
+      "emojis": "🐺📈💰",
+      "answer": "The Wolf of Wall Street",
+      "aliases": [
+        "wolf of wall street"
+      ],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "📈 stands for the stock market",
+      "explanation": "🐺 (Wolf) + 📈 (Stocks) + 💰 (Wall Street Wealth) = The Wolf of Wall Street"
+    },
+    {
+      "id": "emj-040",
+      "emojis": "🧊🚢🏔️",
+      "answer": "Ice Age",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 1,
+      "hintText": "🧊 literally means Ice",
+      "explanation": "🧊 (Ice) + 🚢 (Glacier Drift) + 🏔️ (Frozen Peaks) = Ice Age"
+    },
+    {
+      "id": "emj-041",
+      "emojis": "🎩🐇🕳️",
+      "answer": "Alice in Wonderland",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🐇 is the White Rabbit",
+      "explanation": "🎩 (Mad Hatter) + 🐇 (White Rabbit) + 🕳️ (Rabbit Hole) = Alice in Wonderland"
+    },
+    {
+      "id": "emj-042",
+      "emojis": "🎹🌟💃",
+      "answer": "La La Land",
+      "aliases": [],
+      "category": "Movies",
+      "difficulty": 2,
+      "hintText": "🎹 stands for jazz piano",
+      "explanation": "🎹 (Jazz Piano) + 🌟 (City of Stars) + 💃 (Dance) = La La Land"
+    },
+    {
+      "id": "emj-043",
+      "emojis": "3️⃣🤪🤪",
+      "answer": "3 Idiots",
+      "aliases": [
+        "three idiots"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "3️⃣ literally means 3",
+      "explanation": "3️⃣ (3) + 🤪🤪 (Idiots) = 3 Idiots"
+    },
+    {
+      "id": "emj-044",
+      "emojis": "❤️👰🏃‍♂️🚂",
+      "answer": "Dilwale Dulhania Le Jayenge",
+      "aliases": [
+        "ddlj"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "❤️ is Dilwale and 👰 is Dulhania",
+      "explanation": "❤️ (Dilwale) + 👰 (Dulhania) + 🏃‍♂️🚂 (Le Jayenge) = Dilwale Dulhania Le Jayenge"
+    },
+    {
+      "id": "emj-045",
+      "emojis": "🤼‍♀️🏟️🥇",
+      "answer": "Dangal",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🤼‍♀️ stands for wrestling",
+      "explanation": "🤼‍♀️ (Wrestling) + 🏟️ (Arena) + 🥇 (Gold Medal) = Dangal"
+    },
+    {
+      "id": "emj-046",
+      "emojis": "👽❓📻",
+      "answer": "PK",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "👽 represents Aamir Khan's alien",
+      "explanation": "👽 (Alien) + ❓ (Asking Questions) + 📻 (Transistor) = PK"
+    },
+    {
+      "id": "emj-047",
+      "emojis": "🔥🪵💥",
+      "answer": "Sholay",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🔥 represents glowing embers (Sholay)",
+      "explanation": "🔥 (Embers/Flames) + 🪵 (Firewood) + 💥 (Explosions) = Sholay"
+    },
+    {
+      "id": "emj-048",
+      "emojis": "💰🌾🏏",
+      "answer": "Lagaan",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "💰🌾 means farm tax",
+      "explanation": "💰🌾 (Land Tax / Lagaan) + 🏏 (Cricket Match) = Lagaan"
+    },
+    {
+      "id": "emj-049",
+      "emojis": "💪👑⚔️",
+      "answer": "Baahubali",
+      "aliases": [
+        "bahubali"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "💪 means strong arms (Baahu)",
+      "explanation": "💪 (Baahu / Strong) + 👑⚔️ (King) = Baahubali"
+    },
+    {
+      "id": "emj-050",
+      "emojis": "❤️💭✨",
+      "answer": "Dil Chahta Hai",
+      "aliases": [
+        "dch"
+      ],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "❤️ means Dil (Heart)",
+      "explanation": "❤️ (Dil) + 💭 (Chahta / Wish) + ✨ = Dil Chahta Hai"
+    },
+    {
+      "id": "emj-051",
+      "emojis": "🌱🚫🤝2️⃣",
+      "answer": "Zindagi Na Milegi Dobara",
+      "aliases": [
+        "znmd"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🌱 means Zindagi (Life) and 🚫 means Na (No)",
+      "explanation": "🌱 (Zindagi) + 🚫 (Na) + 🤝 (Milegi) + 2️⃣ (Dobara / Second Time) = Zindagi Na Milegi Dobara"
+    },
+    {
+      "id": "emj-052",
+      "emojis": "👀❌🎶",
+      "answer": "Andhadhun",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "👀❌ means Andha (Blind)",
+      "explanation": "👀❌ (Andha / Blind) + 🎶 (Dhun / Tune) = Andhadhun"
+    },
+    {
+      "id": "emj-053",
+      "emojis": "🌴📍🚆💨",
+      "answer": "Chennai Express",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🚆💨 literally means Express Train",
+      "explanation": "🌴📍 (Chennai) + 🚆💨 (Express) = Chennai Express"
+    },
+    {
+      "id": "emj-054",
+      "emojis": "5️⃣🪑🌳",
+      "answer": "Panchayat",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 3,
+      "hintText": "5️⃣ stands for Panch (Five)",
+      "explanation": "5️⃣ (Panch) + 🪑🌳 (Village Council) = Panchayat"
+    },
+    {
+      "id": "emj-055",
+      "emojis": "⭐🌍⬇️",
+      "answer": "Taare Zameen Par",
+      "aliases": [
+        "taare zameen par"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "⭐ means Taare (Stars)",
+      "explanation": "⭐ (Taare / Stars) + 🌍⬇️ (Zameen Par / On Earth) = Taare Zameen Par"
+    },
+    {
+      "id": "emj-056",
+      "emojis": "🦁👮‍♂️",
+      "answer": "Singham",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🦁 means Singh / Lion",
+      "explanation": "🦁 (Lion / Singh) + 👮‍♂️ (Cop) = Singham"
+    },
+    {
+      "id": "emj-057",
+      "emojis": "🪨⭐🎸",
+      "answer": "Rockstar",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🪨 means Rock and ⭐ means Star",
+      "explanation": "🪨 (Rock) + ⭐ (Star) + 🎸 = Rockstar"
+    },
+    {
+      "id": "emj-058",
+      "emojis": "💃🕺🕌",
+      "answer": "Bajirao Mastani",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🕌 represents royal palace",
+      "explanation": "💃🕺 (Bajirao & Mastani) + 🕌 (Palace) = Bajirao Mastani"
+    },
+    {
+      "id": "emj-059",
+      "emojis": "🍬🤫🚕",
+      "answer": "Barfi",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🍬 literally is the Indian sweet Barfi",
+      "explanation": "🍬 (Barfi Sweet) + 🤫 (Silent) + 🚕 (Kolkata) = Barfi"
+    },
+    {
+      "id": "emj-060",
+      "emojis": "👮‍♂️🕶️💪",
+      "answer": "Dabangg",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🕶️ is worn on the back collar",
+      "explanation": "👮‍♂️ (Cop) + 🕶️ (Back-Collar Shades) + 💪 (Fearless) = Dabangg"
+    },
+    {
+      "id": "emj-061",
+      "emojis": "👉🧑🥳🤪",
+      "answer": "Yeh Jawaani Hai Deewani",
+      "aliases": [
+        "yjhd"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🧑🥳 means Jawaani (Youth)",
+      "explanation": "👉 (Yeh) + 🧑🥳 (Jawaani / Youth) + 🤪 (Deewani / Crazy) = Yeh Jawaani Hai Deewani"
+    },
+    {
+      "id": "emj-062",
+      "emojis": "👸✈️👑",
+      "answer": "Queen",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "👸👑 literally stands for Queen",
+      "explanation": "👸 (Bride) + ✈️ (Solo Paris Trip) + 👑 (Queen) = Queen"
+    },
+    {
+      "id": "emj-063",
+      "emojis": "🏏🧤🇮🇳",
+      "answer": "MS Dhoni: The Untold Story",
+      "aliases": [
+        "ms dhoni",
+        "dhoni"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🧤 stands for wicketkeeper gloves",
+      "explanation": "🏏 (Cricket) + 🧤 (Keeper Gloves) + 🇮🇳 (Team India) = MS Dhoni: The Untold Story"
+    },
+    {
+      "id": "emj-064",
+      "emojis": "👩👻🏘️",
+      "answer": "Stree",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "👩 means Woman (Stree)",
+      "explanation": "👩 (Stree / Woman) + 👻 (Ghost) + 🏘️ (Town) = Stree"
+    },
+    {
+      "id": "emj-065",
+      "emojis": "🎓🍻👬",
+      "answer": "Chhichhore",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🎓 represents college hostel life",
+      "explanation": "🎓 (College) + 🍻 (Hostel) + 👬 (Friends) = Chhichhore"
+    },
+    {
+      "id": "emj-066",
+      "emojis": "1️⃣🕰️🐅",
+      "answer": "Ek Tha Tiger",
+      "aliases": [
+        "tiger"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "1️⃣ means Ek (One) and 🐅 is Tiger",
+      "explanation": "1️⃣ (Ek) + 🕰️ (Tha / Was) + 🐅 (Tiger) = Ek Tha Tiger"
+    },
+    {
+      "id": "emj-067",
+      "emojis": "💥🏍️🚨",
+      "answer": "Dhoom",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🏍️🚨 represents superbike chase",
+      "explanation": "💥 (Dhoom / Blast) + 🏍️ (Superbike) + 🚨 (Chase) = Dhoom"
+    },
+    {
+      "id": "emj-068",
+      "emojis": "❤️💓🚢",
+      "answer": "Dil Dhadakne Do",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "❤️ is Dil and 💓 is Dhadakne (Heartbeat)",
+      "explanation": "❤️ (Dil) + 💓 (Dhadakne / Beat) + 🚢 (Cruise) = Dil Dhadakne Do"
+    },
+    {
+      "id": "emj-069",
+      "emojis": "🎒🎓📅",
+      "answer": "Student of the Year",
+      "aliases": [
+        "soty"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🎒🎓 means Student and 📅 means Year",
+      "explanation": "🎒🎓 (Student) + 📅 (Year) = Student of the Year"
+    },
+    {
+      "id": "emj-070",
+      "emojis": "👦🤝🩺",
+      "answer": "Munna Bhai M.B.B.S.",
+      "aliases": [
+        "munna bhai mbbs",
+        "munna bhai"
+      ],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🩺 stands for MBBS Doctor",
+      "explanation": "👦 (Munna) + 🤝 (Bhai) + 🩺 (M.B.B.S. Doctor) = Munna Bhai M.B.B.S."
+    },
+    {
+      "id": "emj-071",
+      "emojis": "🌺🔥🪓",
+      "answer": "Pushpa",
+      "aliases": [
+        "pushpa the rise"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🌺 literally means Pushpa (Flower)",
+      "explanation": "🌺 (Pushpa / Flower) + 🔥 (Fire!) + 🪓 (Axe) = Pushpa"
+    },
+    {
+      "id": "emj-072",
+      "emojis": "🙏🐒👦🤝",
+      "answer": "Bajrangi Bhaijaan",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🙏🐒 stands for Bajrangi (Hanuman)",
+      "explanation": "🙏🐒 (Bajrangi) + 👦🤝 (Bhaijaan) = Bajrangi Bhaijaan"
+    },
+    {
+      "id": "emj-073",
+      "emojis": "🏒💥🇮🇳",
+      "answer": "Chak De! India",
+      "aliases": [
+        "chak de india",
+        "chak de"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🏒 means Hockey and 🇮🇳 is India",
+      "explanation": "🏒💥 (Chak De Hockey) + 🇮🇳 (India) = Chak De! India"
+    },
+    {
+      "id": "emj-074",
+      "emojis": "👀🧠🕵️",
+      "answer": "Drishyam",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "👀 means Drishya (Sight/Visual)",
+      "explanation": "👀 (Drishya / Sight) + 🧠 (Masterplan) + 🕵️ (Investigation) = Drishyam"
+    },
+    {
+      "id": "emj-075",
+      "emojis": "🎷🥁💒",
+      "answer": "Band Baaja Baaraat",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🎷 is Band and 🥁 is Baaja",
+      "explanation": "🎷 (Band) + 🥁 (Baaja) + 💒 (Baaraat / Wedding) = Band Baaja Baaraat"
+    },
+    {
+      "id": "emj-076",
+      "emojis": "🏃‍♂️🥛🏃‍♂️",
+      "answer": "Bhaag Milkha Bhaag",
+      "aliases": [
+        "milkha singh"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🏃‍♂️ means Bhaag (Run) and 🥛 is Milk",
+      "explanation": "🏃‍♂️ (Bhaag) + 🥛 (Milk-ha) + 🏃‍♂️ (Bhaag) = Bhaag Milkha Bhaag"
+    },
+    {
+      "id": "emj-077",
+      "emojis": "🦁🌊🔥🏹",
+      "answer": "RRR",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🌊🔥 represent Bheem (Water) and Raju (Fire)",
+      "explanation": "🦁🌊 (Bheem) + 🔥🏹 (Raju) = RRR"
+    },
+    {
+      "id": "emj-078",
+      "emojis": "👨‍🏫💼📈",
+      "answer": "Guru",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 3,
+      "hintText": "👨‍🏫 means Teacher/Master (Guru)",
+      "explanation": "👨‍🏫 (Guru) + 💼📈 (Business Tycoon) = Guru"
+    },
+    {
+      "id": "emj-079",
+      "emojis": "❤️🎶2️⃣",
+      "answer": "Aashiqui 2",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "❤️🎶 means Romance/Music and 2️⃣ is 2",
+      "explanation": "❤️🎶 (Aashiqui) + 2️⃣ (2) = Aashiqui 2"
+    },
+    {
+      "id": "emj-080",
+      "emojis": "🎯🚀🔴🪐",
+      "answer": "Mission Mangal",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 2,
+      "hintText": "🔴🪐 is Mangal (Mars)",
+      "explanation": "🎯🚀 (Mission) + 🔴🪐 (Mangal / Mars) = Mission Mangal"
+    },
+    {
+      "id": "emj-081",
+      "emojis": "😵‍💫🌀🏰",
+      "answer": "Bhool Bhulaiyaa",
+      "aliases": [],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "😵‍💫 means Bhool (Forget) and 🌀 means Maze",
+      "explanation": "😵‍💫 (Bhool) + 🌀 (Bhulaiyaa / Maze) + 🏰 (Haveli) = Bhool Bhulaiyaa"
+    },
+    {
+      "id": "emj-082",
+      "emojis": "👀🔄😂",
+      "answer": "Hera Pheri",
+      "aliases": [
+        "phir hera pheri"
+      ],
+      "category": "Bollywood",
+      "difficulty": 1,
+      "hintText": "🔄 means switching around (Hera Pheri)",
+      "explanation": "👀🔄 (Switching / Tricks) + 😂 (Comedy) = Hera Pheri"
+    },
+    {
+      "id": "emj-083",
+      "emojis": "🔨⚡🦸‍♂️",
+      "answer": "Thor",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🔨 is Mjolnir the hammer",
+      "explanation": "🔨 (Mjolnir) + ⚡ (Thunder) + 🦸‍♂️ (Avenger) = Thor"
+    },
+    {
+      "id": "emj-084",
+      "emojis": "🛡️🇺🇸⭐",
+      "answer": "Captain America",
+      "aliases": [
+        "steve rogers"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🛡️ is the vibranium shield",
+      "explanation": "🛡️ (Shield) + 🇺🇸 (USA) + ⭐ (Star) = Captain America"
+    },
+    {
+      "id": "emj-085",
+      "emojis": "🤖❤️💛",
+      "answer": "Iron Man",
+      "aliases": [
+        "tony stark"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "❤️💛 are the red and gold armor colors",
+      "explanation": "🤖 (Suit) + ❤️💛 (Red & Gold) = Iron Man"
+    },
+    {
+      "id": "emj-086",
+      "emojis": "💚💪😡",
+      "answer": "The Hulk",
+      "aliases": [
+        "hulk",
+        "bruce banner"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "💚 stands for green gamma skin",
+      "explanation": "💚 (Green) + 💪 (Strength) + 😡 (Rage) = The Hulk"
+    },
+    {
+      "id": "emj-087",
+      "emojis": "⚡🟡🐭",
+      "answer": "Pikachu",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🐭 stands for Electric Mouse Pokémon",
+      "explanation": "⚡ (Thunderbolt) + 🟡 (Yellow) + 🐭 (Mouse) = Pikachu"
+    },
+    {
+      "id": "emj-088",
+      "emojis": "🍄🔴🔧",
+      "answer": "Mario",
+      "aliases": [
+        "super mario"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🔧 stands for plumber",
+      "explanation": "🍄 (Mushroom) + 🔴 (Red Cap) + 🔧 (Plumber) = Mario"
+    },
+    {
+      "id": "emj-089",
+      "emojis": "🕵️‍♂️🔍🚬",
+      "answer": "Sherlock Holmes",
+      "aliases": [
+        "sherlock"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🔍 is the famous Baker Street detective",
+      "explanation": "🕵️‍♂️ (Detective) + 🔍 (Magnifier) + 🚬 (Pipe) = Sherlock Holmes"
+    },
+    {
+      "id": "emj-090",
+      "emojis": "🏴‍☠️🥃🧭",
+      "answer": "Jack Sparrow",
+      "aliases": [
+        "captain jack sparrow"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🧭 points to what you want most",
+      "explanation": "🏴‍☠️ (Pirate) + 🥃 (Rum) + 🧭 (Broken Compass) = Jack Sparrow"
+    },
+    {
+      "id": "emj-091",
+      "emojis": "🧛‍♂️🩸🦇",
+      "answer": "Dracula",
+      "aliases": [
+        "count dracula"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🩸 represents drinking blood",
+      "explanation": "🧛‍♂️ (Vampire) + 🩸 (Blood) + 🦇 (Bat Form) = Dracula"
+    },
+    {
+      "id": "emj-092",
+      "emojis": "❄️⛄🥕",
+      "answer": "Olaf",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🥕 is the snowman's nose",
+      "explanation": "❄️ (Snow) + ⛄ (Snowman) + 🥕 (Carrot Nose) = Olaf"
+    },
+    {
+      "id": "emj-093",
+      "emojis": "🌊🔱👑",
+      "answer": "Aquaman",
+      "aliases": [
+        "poseidon"
+      ],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "🔱 is the royal trident",
+      "explanation": "🌊 (Ocean) + 🔱 (Trident) + 👑 (King of Atlantis) = Aquaman"
+    },
+    {
+      "id": "emj-094",
+      "emojis": "🧚‍♀️✨🟢",
+      "answer": "Tinker Bell",
+      "aliases": [
+        "tinkerbell"
+      ],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "✨ represents pixie dust",
+      "explanation": "🧚‍♀️ (Fairy) + ✨ (Pixie Dust) + 🟢 (Green Dress) = Tinker Bell"
+    },
+    {
+      "id": "emj-095",
+      "emojis": "🐱👢⚔️",
+      "answer": "Puss in Boots",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "👢 literally means Boots",
+      "explanation": "🐱 (Cat) + 👢 (Boots) + ⚔️ (Sword) = Puss in Boots"
+    },
+    {
+      "id": "emj-096",
+      "emojis": "🧽🍍🌊",
+      "answer": "SpongeBob SquarePants",
+      "aliases": [
+        "spongebob"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🍍 stands for pineapple under the sea",
+      "explanation": "🧽 (Sponge) + 🍍 (Pineapple) + 🌊 (Bikini Bottom) = SpongeBob SquarePants"
+    },
+    {
+      "id": "emj-097",
+      "emojis": "🍯🐻🎈",
+      "answer": "Winnie the Pooh",
+      "aliases": [
+        "pooh"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🍯 means jar of honey",
+      "explanation": "🍯 (Honey) + 🐻 (Bear) + 🎈 (Red Balloon) = Winnie the Pooh"
+    },
+    {
+      "id": "emj-098",
+      "emojis": "🐒🥋☁️",
+      "answer": "Goku",
+      "aliases": [
+        "son goku"
+      ],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "☁️ is the Flying Nimbus",
+      "explanation": "🐒 (Saiyan Tail) + 🥋 (Gi) + ☁️ (Flying Nimbus) = Goku"
+    },
+    {
+      "id": "emj-099",
+      "emojis": "🍜🍥🦊",
+      "answer": "Naruto",
+      "aliases": [
+        "naruto uzumaki"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🦊 is the Nine-Tailed Fox",
+      "explanation": "🍜 (Ichiraku Ramen) + 🍥 (Fishcake) + 🦊 (Kurama) = Naruto"
+    },
+    {
+      "id": "emj-100",
+      "emojis": "🎩🃏💜",
+      "answer": "Willy Wonka",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "💜 stands for his purple velvet coat",
+      "explanation": "🎩 (Top Hat) + 🃏 (Eccentric Tricks) + 💜 (Purple Coat) = Willy Wonka"
+    },
+    {
+      "id": "emj-101",
+      "emojis": "🤖🔵🚪",
+      "answer": "Doraemon",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🚪 is the Anywhere Door",
+      "explanation": "🤖 (Robot Cat) + 🔵 (Blue) + 🚪 (Anywhere Door) = Doraemon"
+    },
+    {
+      "id": "emj-102",
+      "emojis": "📚✨🧙‍♀️",
+      "answer": "Hermione Granger",
+      "aliases": [
+        "hermione"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "📚 represents endless Hogwarts studying",
+      "explanation": "📚 (Books) + ✨ (Spells) + 🧙‍♀️ (Witch) = Hermione Granger"
+    },
+    {
+      "id": "emj-103",
+      "emojis": "👧🦊🎒",
+      "answer": "Dora the Explorer",
+      "aliases": [
+        "dora"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🎒 is her talking backpack",
+      "explanation": "👧 (Dora) + 🦊 (Swiper) + 🎒 (Backpack) = Dora the Explorer"
+    },
+    {
+      "id": "emj-104",
+      "emojis": "🐼🍜💨",
+      "answer": "Po",
+      "aliases": [
+        "po panda"
+      ],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "🐼 is the Dragon Warrior",
+      "explanation": "🐼 (Panda) + 🍜 (Noodle Shop) + 💨 (Skadoosh) = Po"
+    },
+    {
+      "id": "emj-105",
+      "emojis": "🧜‍♀️🐚🦀",
+      "answer": "Ariel",
+      "aliases": [
+        "the little mermaid"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🦀 represents Sebastian the crab",
+      "explanation": "🧜‍♀️ (Mermaid) + 🐚 (Seashell) + 🦀 (Sebastian) = Ariel"
+    },
+    {
+      "id": "emj-106",
+      "emojis": "🍎🪞👸",
+      "answer": "Snow White",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🍎 is the poisoned apple",
+      "explanation": "🍎 (Poison Apple) + 🪞 (Magic Mirror) + 👸 (Princess) = Snow White"
+    },
+    {
+      "id": "emj-107",
+      "emojis": "👠🕛🎃",
+      "answer": "Cinderella",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🕛 means midnight curfew",
+      "explanation": "👠 (Glass Slipper) + 🕛 (Midnight) + 🎃 (Carriage) = Cinderella"
+    },
+    {
+      "id": "emj-108",
+      "emojis": "🦔🔵💨",
+      "answer": "Sonic the Hedgehog",
+      "aliases": [
+        "sonic"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "💨 means supersonic speed",
+      "explanation": "🦔 (Hedgehog) + 🔵 (Blue) + 💨 (Speed) = Sonic the Hedgehog"
+    },
+    {
+      "id": "emj-109",
+      "emojis": "🔫🕶️🍸",
+      "answer": "James Bond",
+      "aliases": [
+        "007"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🍸 is shaken, not stirred",
+      "explanation": "🔫 (007) + 🕶️ (Secret Agent) + 🍸 (Martini) = James Bond"
+    },
+    {
+      "id": "emj-110",
+      "emojis": "🧙‍♂️🔥💍",
+      "answer": "Gandalf",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "🧙‍♂️ is the grey/white wizard",
+      "explanation": "🧙‍♂️ (Wizard) + 🔥 (Balrog) + 💍 (Ring Lore) = Gandalf"
+    },
+    {
+      "id": "emj-111",
+      "emojis": "👾🟡🍒",
+      "answer": "Pac-Man",
+      "aliases": [
+        "pacman"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🍒 is the bonus fruit",
+      "explanation": "👾 (Ghost) + 🟡 (Yellow Chomp) + 🍒 (Bonus Cherry) = Pac-Man"
+    },
+    {
+      "id": "emj-112",
+      "emojis": "🐾🔍🐶",
+      "answer": "Scooby-Doo",
+      "aliases": [
+        "scooby doo"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🐶 is the Mystery Machine dog",
+      "explanation": "🐾 (Paw Print) + 🔍 (Mystery) + 🐶 (Great Dane) = Scooby-Doo"
+    },
+    {
+      "id": "emj-113",
+      "emojis": "🐈🐁🧀",
+      "answer": "Tom and Jerry",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🧀 is Jerry's favorite snack",
+      "explanation": "🐈 (Tom) + 🐁 (Jerry) + 🧀 (Cheese) = Tom and Jerry"
+    },
+    {
+      "id": "emj-114",
+      "emojis": "🍌👓💛",
+      "answer": "Minions",
+      "aliases": [
+        "minion",
+        "kevin"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🍌 is their favorite food",
+      "explanation": "🍌 (Banana!) + 👓 (Goggles) + 💛 (Yellow) = Minions"
+    },
+    {
+      "id": "emj-115",
+      "emojis": "🤠🐎🐍",
+      "answer": "Woody",
+      "aliases": [
+        "sheriff woody"
+      ],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "🐍 refers to 'There's a snake in my boot!'",
+      "explanation": "🤠 (Cowboy) + 🐎 (Bullseye) + 🐍 (Snake in Boot) = Woody"
+    },
+    {
+      "id": "emj-116",
+      "emojis": "👨‍🚀💚🟣",
+      "answer": "Buzz Lightyear",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "👨‍🚀 is Star Command's space ranger",
+      "explanation": "👨‍🚀 (Space Ranger) + 💚🟣 (Green & Purple Suit) = Buzz Lightyear"
+    },
+    {
+      "id": "emj-117",
+      "emojis": "🎩🐘🎪",
+      "answer": "Dumbo",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🐘 stands for the flying elephant",
+      "explanation": "🎩 (Ringmaster) + 🐘 (Big Ears) + 🎪 (Circus) = Dumbo"
+    },
+    {
+      "id": "emj-118",
+      "emojis": "🧞‍♂️🪔🐒",
+      "answer": "Aladdin",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "🪔 is the magic lamp",
+      "explanation": "🧞‍♂️ (Genie) + 🪔 (Magic Lamp) + 🐒 (Abu) = Aladdin"
+    },
+    {
+      "id": "emj-119",
+      "emojis": "🦸‍♂️🕷️📸",
+      "answer": "Peter Parker",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "📸 represents Daily Bugle photographer",
+      "explanation": "🦸‍♂️ (Hero) + 🕷️ (Spider Bite) + 📸 (Photographer) = Peter Parker"
+    },
+    {
+      "id": "emj-120",
+      "emojis": "💀⚔️🔴",
+      "answer": "Deadpool",
+      "aliases": [],
+      "category": "Characters",
+      "difficulty": 2,
+      "hintText": "🔴 is his red merc suit",
+      "explanation": "💀 (Dead) + ⚔️ (Katanas) + 🔴 (Red Suit) = Deadpool"
+    },
+    {
+      "id": "emj-121",
+      "emojis": "🐾🔵👽",
+      "answer": "Stitch",
+      "aliases": [
+        "experiment 626"
+      ],
+      "category": "Characters",
+      "difficulty": 1,
+      "hintText": "👽 is Experiment 626 from Hawaii",
+      "explanation": "🐾 (Claws) + 🔵 (Blue Koala-Alien) + 👽 (Experiment 626) = Stitch"
+    },
+    {
+      "id": "emj-122",
+      "emojis": "🎩👻💜",
+      "answer": "Doctor Facilier",
+      "aliases": [
+        "shadow man"
+      ],
+      "category": "Characters",
+      "difficulty": 3,
+      "hintText": "👻 represents friends on the other side",
+      "explanation": "🎩 (Top Hat) + 👻 (Shadows) + 💜 (Voodoo) = Doctor Facilier"
+    },
+    {
+      "id": "emj-123",
+      "emojis": "🍰🎂🎈",
+      "answer": "Piece of cake",
+      "aliases": [
+        "a piece of cake"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🍰 is a single slice of cake",
+      "explanation": "🍰 (Slice) + 🎂 (Cake) = Piece of cake (easy!)"
+    },
+    {
+      "id": "emj-124",
+      "emojis": "🐘🏠👀",
+      "answer": "Elephant in the room",
+      "aliases": [
+        "the elephant in the room"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🏠 stands for room",
+      "explanation": "🐘 (Elephant) + 🏠 (Room) = Elephant in the room"
+    },
+    {
+      "id": "emj-125",
+      "emojis": "🌧️🐱🐶",
+      "answer": "Raining cats and dogs",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🌧️ means heavy rain",
+      "explanation": "🌧️ (Raining) + 🐱 (Cats) + 🐶 (Dogs) = Raining cats and dogs"
+    },
+    {
+      "id": "emj-126",
+      "emojis": "⏰💸",
+      "answer": "Time is money",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "⏰ represents time",
+      "explanation": "⏰ (Time) + 💸 (Money) = Time is money"
+    },
+    {
+      "id": "emj-127",
+      "emojis": "🤫🤐🔑",
+      "answer": "Keep it under wraps",
+      "aliases": [
+        "mum's the word"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 3,
+      "hintText": "🤐 means staying quiet",
+      "explanation": "🤫 (Secret) + 🤐 (Sealed Lips) + 🔑 (Locked) = Keep it under wraps"
+    },
+    {
+      "id": "emj-128",
+      "emojis": "💔🔨",
+      "answer": "Break a leg",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🔨 suggests snapping something for good luck",
+      "explanation": "💔 (Break) + 🔨 (Smash/Good Luck) = Break a leg"
+    },
+    {
+      "id": "emj-129",
+      "emojis": "🐷✈️",
+      "answer": "When pigs fly",
+      "aliases": [
+        "pigs might fly"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "✈️ means flying",
+      "explanation": "🐷 (Pigs) + ✈️ (Fly) = When pigs fly"
+    },
+    {
+      "id": "emj-130",
+      "emojis": "🧊🔨",
+      "answer": "Break the ice",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🧊 literally stands for Ice",
+      "explanation": "🧊 (Ice) + 🔨 (Break) = Break the ice"
+    },
+    {
+      "id": "emj-131",
+      "emojis": "🐝🦵",
+      "answer": "The bee's knees",
+      "aliases": [
+        "bees knees"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🐝 stands for bee",
+      "explanation": "🐝 (Bee's) + 🦵 (Knees) = The bee's knees"
+    },
+    {
+      "id": "emj-132",
+      "emojis": "🎯🐂👁️",
+      "answer": "Bullseye",
+      "aliases": [
+        "bull's eye"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🐂👁️ means the eye of a bull",
+      "explanation": "🎯 (Target) + 🐂 (Bull) + 👁️ (Eye) = Bullseye"
+    },
+    {
+      "id": "emj-133",
+      "emojis": "🫘🗣️",
+      "answer": "Spill the beans",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🫘 stands for beans",
+      "explanation": "🫘 (Beans) + 🗣️ (Spill/Tell) = Spill the beans"
+    },
+    {
+      "id": "emj-134",
+      "emojis": "🐱👜",
+      "answer": "Let the cat out of the bag",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "👜 stands for bag",
+      "explanation": "🐱 (Cat) + 👜 (Bag) = Let the cat out of the bag"
+    },
+    {
+      "id": "emj-135",
+      "emojis": "🌙🔵",
+      "answer": "Once in a blue moon",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🔵🌙 literally shows a Blue Moon",
+      "explanation": "🌙 + 🔵 = Once in a blue moon"
+    },
+    {
+      "id": "emj-136",
+      "emojis": "🍎👀",
+      "answer": "Apple of my eye",
+      "aliases": [
+        "apple of your eye"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🍎 represents Apple",
+      "explanation": "🍎 (Apple) + 👀 (Eye) = Apple of my eye"
+    },
+    {
+      "id": "emj-137",
+      "emojis": "🔥💧",
+      "answer": "Hot water",
+      "aliases": [
+        "in hot water"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🔥 means hot",
+      "explanation": "🔥 (Hot) + 💧 (Water) = In hot water"
+    },
+    {
+      "id": "emj-138",
+      "emojis": "👟❄️",
+      "answer": "Cold feet",
+      "aliases": [
+        "get cold feet"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "❄️ means Cold",
+      "explanation": "👟 (Feet) + ❄️ (Cold) = Cold feet"
+    },
+    {
+      "id": "emj-139",
+      "emojis": "🪵🔥⛽",
+      "answer": "Add fuel to the fire",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "⛽ represents fuel",
+      "explanation": "🪵🔥 (Fire) + ⛽ (Fuel) = Add fuel to the fire"
+    },
+    {
+      "id": "emj-140",
+      "emojis": "🎧📖🐛",
+      "answer": "Bookworm",
+      "aliases": [
+        "book worm"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🐛 represents worm",
+      "explanation": "📖 (Book) + 🐛 (Worm) = Bookworm"
+    },
+    {
+      "id": "emj-141",
+      "emojis": "👀🌈💰",
+      "answer": "Pot of gold at the end of the rainbow",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🌈 represents rainbow",
+      "explanation": "🌈 (Rainbow) + 💰 (Pot of Gold) = Pot of gold at the end of the rainbow"
+    },
+    {
+      "id": "emj-142",
+      "emojis": "🧂🤕",
+      "answer": "Rub salt in the wound",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🧂 means Salt",
+      "explanation": "🧂 (Salt) + 🤕 (Wound) = Rub salt in the wound"
+    },
+    {
+      "id": "emj-143",
+      "emojis": "🍋🥤",
+      "answer": "When life gives you lemons",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🍋 is sour lemon",
+      "explanation": "🍋 (Lemons) + 🥤 (Make Lemonade) = When life gives you lemons"
+    },
+    {
+      "id": "emj-144",
+      "emojis": "🐔🧮",
+      "answer": "Don't count your chickens before they hatch",
+      "aliases": [
+        "count your chickens"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 3,
+      "hintText": "🧮 means counting",
+      "explanation": "🐔 (Chickens) + 🧮 (Count) = Don't count your chickens before they hatch"
+    },
+    {
+      "id": "emj-145",
+      "emojis": "🐦🌅🪱",
+      "answer": "The early bird gets the worm",
+      "aliases": [
+        "early bird catches the worm"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🌅 stands for early morning",
+      "explanation": "🐦 (Bird) + 🌅 (Early) + 🪱 (Worm) = The early bird gets the worm"
+    },
+    {
+      "id": "emj-146",
+      "emojis": "🤐🗝️🪙",
+      "answer": "Silence is golden",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🪙 stands for gold",
+      "explanation": "🤐 (Silence) + 🗝️ + 🪙 (Golden) = Silence is golden"
+    },
+    {
+      "id": "emj-147",
+      "emojis": "💪⛰️",
+      "answer": "Move mountains",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "⛰️ represents mountain",
+      "explanation": "💪 (Strength) + ⛰️ (Mountain) = Move mountains"
+    },
+    {
+      "id": "emj-148",
+      "emojis": "☁️9️⃣",
+      "answer": "On cloud nine",
+      "aliases": [
+        "cloud 9"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "9️⃣ is literally the number Nine",
+      "explanation": "☁️ (Cloud) + 9️⃣ (Nine) = On cloud nine"
+    },
+    {
+      "id": "emj-149",
+      "emojis": "🔪🧈🔥",
+      "answer": "Like a hot knife through butter",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🧈 means butter",
+      "explanation": "🔪 (Knife) + 🧈 (Butter) + 🔥 (Hot) = Like a hot knife through butter"
+    },
+    {
+      "id": "emj-150",
+      "emojis": "🌬️⛵",
+      "answer": "Smooth sailing",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "⛵ represents sailing",
+      "explanation": "🌬️ (Breeze) + ⛵ (Sailing) = Smooth sailing"
+    },
+    {
+      "id": "emj-151",
+      "emojis": "🪙🔄",
+      "answer": "Two sides of the same coin",
+      "aliases": [
+        "flip a coin"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🪙 means coin",
+      "explanation": "🪙 (Coin) + 🔄 (Two Sides) = Two sides of the same coin"
+    },
+    {
+      "id": "emj-152",
+      "emojis": "🐊💧",
+      "answer": "Crocodile tears",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🐊 represents crocodile",
+      "explanation": "🐊 (Crocodile) + 💧 (Tears) = Crocodile tears"
+    },
+    {
+      "id": "emj-153",
+      "emojis": "🪨❤️",
+      "answer": "Heart of stone",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🪨 stands for rock/stone",
+      "explanation": "🪨 (Stone) + ❤️ (Heart) = Heart of stone"
+    },
+    {
+      "id": "emj-154",
+      "emojis": "🌟🤩",
+      "answer": "Starstruck",
+      "aliases": [
+        "star struck"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🌟 represents star",
+      "explanation": "🌟 (Star) + 🤩 (Struck) = Starstruck"
+    },
+    {
+      "id": "emj-155",
+      "emojis": "🧠🌩️",
+      "answer": "Brainstorm",
+      "aliases": [
+        "brain storm"
+      ],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🌩️ means storm",
+      "explanation": "🧠 (Brain) + 🌩️ (Storm) = Brainstorm"
+    },
+    {
+      "id": "emj-156",
+      "emojis": "💃🐺",
+      "answer": "Cry wolf",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🐺 represents wolf",
+      "explanation": "🐺 (Wolf) + Alert = Cry wolf"
+    },
+    {
+      "id": "emj-157",
+      "emojis": "🕰️🪶",
+      "answer": "Time flies",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🪶 represents flying",
+      "explanation": "🕰️ (Time) + 🪶 (Flies) = Time flies"
+    },
+    {
+      "id": "emj-158",
+      "emojis": "🍞🧈",
+      "answer": "Bread and butter",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 1,
+      "hintText": "🍞 stands for bread",
+      "explanation": "🍞 (Bread) + 🧈 (Butter) = Bread and butter"
+    },
+    {
+      "id": "emj-159",
+      "emojis": "🕯️🔥🕰️",
+      "answer": "Burn the midnight oil",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "🕰️ indicates late night",
+      "explanation": "🕯️🔥 (Burn) + 🕰️ (Midnight) = Burn the midnight oil"
+    },
+    {
+      "id": "emj-160",
+      "emojis": "👀⛰️💨",
+      "answer": "Out of sight out of mind",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 3,
+      "hintText": "👀 stands for sight",
+      "explanation": "👀 (Sight) + 💨 (Gone) = Out of sight out of mind"
+    },
+    {
+      "id": "emj-161",
+      "emojis": "💎🔨",
+      "answer": "Diamond in the rough",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 2,
+      "hintText": "💎 represents diamond",
+      "explanation": "💎 (Diamond) + 🔨 (Unpolished) = Diamond in the rough"
+    },
+    {
+      "id": "emj-162",
+      "emojis": "🪙💰🏃",
+      "answer": "Penny wise pound foolish",
+      "aliases": [],
+      "category": "Phrases & Idioms",
+      "difficulty": 3,
+      "hintText": "🪙 stands for penny",
+      "explanation": "🪙 (Penny) + 💰 (Pound) = Penny wise pound foolish"
+    },
+    {
+      "id": "emj-163",
+      "emojis": "💃🪩🕺",
+      "answer": "Dancing Queen",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "💃 represents Dancing",
+      "explanation": "💃 (Dancing) + 🪩 (Disco) + 🕺 = Dancing Queen"
+    },
+    {
+      "id": "emj-164",
+      "emojis": "☂️🌧️🎤",
+      "answer": "Umbrella",
+      "aliases": [
+        "umbrella rihanna"
+      ],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "☂️ stands for Rihanna's hit song",
+      "explanation": "☂️ (Umbrella) + 🌧️ (Rain) + 🎤 (Pop Hit) = Umbrella"
+    },
+    {
+      "id": "emj-165",
+      "emojis": "⭐🕺🌙",
+      "answer": "Starboy",
+      "aliases": [
+        "star boy"
+      ],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "⭐ is literally Star",
+      "explanation": "⭐ (Star) + 🕺 (The Weeknd) = Starboy"
+    },
+    {
+      "id": "emj-166",
+      "emojis": "🔥💍💃",
+      "answer": "Single Ladies",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "💍 points to 'Put a ring on it'",
+      "explanation": "💍 (Put a Ring on It) + 💃 = Single Ladies"
+    },
+    {
+      "id": "emj-167",
+      "emojis": "💎🌌👁️",
+      "answer": "Diamonds",
+      "aliases": [
+        "shine bright like a diamond"
+      ],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "💎 means diamond",
+      "explanation": "💎 (Diamonds) + 🌌 (Sky) = Diamonds"
+    },
+    {
+      "id": "emj-168",
+      "emojis": "🚀👨‍🚀💫",
+      "answer": "Rocket Man",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🚀 is literally Rocket",
+      "explanation": "🚀 (Rocket) + 👨‍🚀 (Man) = Rocket Man"
+    },
+    {
+      "id": "emj-169",
+      "emojis": "👋💔📞",
+      "answer": "Hello",
+      "aliases": [
+        "hello adele"
+      ],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "📞 opens Adele's music video",
+      "explanation": "👋 (Hello) + 💔 (Heartbreak) + 📞 (Flip Phone) = Hello"
+    },
+    {
+      "id": "emj-170",
+      "emojis": "🌞💛🌻",
+      "answer": "Here Comes the Sun",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🌞 represents the Sun",
+      "explanation": "🌞 (Sun) + 💛🌻 (Warmth) = Here Comes the Sun"
+    },
+    {
+      "id": "emj-171",
+      "emojis": "💜☔🎸",
+      "answer": "Purple Rain",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "💜 stands for Purple",
+      "explanation": "💜 (Purple) + ☔ (Rain) + 🎸 (Prince) = Purple Rain"
+    },
+    {
+      "id": "emj-172",
+      "emojis": "🚕🚕💛",
+      "answer": "Yellow Submarine",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "💛 represents Yellow",
+      "explanation": "💛 (Yellow) + Ocean Vehicle = Yellow Submarine"
+    },
+    {
+      "id": "emj-173",
+      "emojis": "🌊👀👁️",
+      "answer": "Ocean Eyes",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🌊 stands for Ocean",
+      "explanation": "🌊 (Ocean) + 👀👁️ (Eyes) = Ocean Eyes"
+    },
+    {
+      "id": "emj-174",
+      "emojis": "🍉🍬☀️",
+      "answer": "Watermelon Sugar",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🍉 stands for Watermelon",
+      "explanation": "🍉 (Watermelon) + 🍬 (Sugar) + ☀️ (Summer High) = Watermelon Sugar"
+    },
+    {
+      "id": "emj-175",
+      "emojis": "👁️🐅🥊",
+      "answer": "Eye of the Tiger",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🐅 stands for Tiger",
+      "explanation": "👁️ (Eye) + 🐅 (Tiger) + 🥊 (Rocky Theme) = Eye of the Tiger"
+    },
+    {
+      "id": "emj-176",
+      "emojis": "❄️👸✨",
+      "answer": "Let It Go",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "❄️ is Elsa's ice anthem",
+      "explanation": "❄️ (Ice Power) + 👸 (Elsa) + ✨ (Magic) = Let It Go"
+    },
+    {
+      "id": "emj-177",
+      "emojis": "👶🦈🌊",
+      "answer": "Baby Shark",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🦈 means Shark",
+      "explanation": "👶 (Baby) + 🦈 (Shark) + 🌊 (Doo Doo Doo) = Baby Shark"
+    },
+    {
+      "id": "emj-178",
+      "emojis": "🌙🚶‍♂️🕺",
+      "answer": "Billie Jean",
+      "aliases": [
+        "moonwalk"
+      ],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🌙🚶‍♂️ is Michael Jackson's moonwalk",
+      "explanation": "🌙🚶‍♂️ (Moonwalk) + 🕺 (MJ) = Billie Jean"
+    },
+    {
+      "id": "emj-179",
+      "emojis": "🎂🌊🎉",
+      "answer": "Cake by the Ocean",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🎂 is Cake",
+      "explanation": "🎂 (Cake) + 🌊 (Ocean) = Cake by the Ocean"
+    },
+    {
+      "id": "emj-180",
+      "emojis": "📻🌟💀",
+      "answer": "Video Killed the Radio Star",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 3,
+      "hintText": "📻 stands for Radio",
+      "explanation": "📻 (Radio) + 🌟 (Star) + 💀 (Killed) = Video Killed the Radio Star"
+    },
+    {
+      "id": "emj-181",
+      "emojis": "🌹💐💃",
+      "answer": "La Vie en Rose",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 3,
+      "hintText": "🌹 means Rose",
+      "explanation": "🌹 (Rose) + 💃 (Classic Ballad) = La Vie en Rose"
+    },
+    {
+      "id": "emj-182",
+      "emojis": "🔥❄️💋",
+      "answer": "Hot N Cold",
+      "aliases": [
+        "hot and cold"
+      ],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🔥 is Hot and ❄️ is Cold",
+      "explanation": "🔥 (Hot) + ❄️ (Cold) = Hot N Cold"
+    },
+    {
+      "id": "emj-183",
+      "emojis": "🚗💨🌙",
+      "answer": "Blinding Lights",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🌙 indicates speeding through Vegas at night",
+      "explanation": "🚗💨 (Night Drive) + 🌙 (City Lights) = Blinding Lights"
+    },
+    {
+      "id": "emj-184",
+      "emojis": "🍋👑",
+      "answer": "Lemonade",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🍋 stands for Lemon",
+      "explanation": "🍋 (Lemons) + 👑 (Beyoncé) = Lemonade"
+    },
+    {
+      "id": "emj-185",
+      "emojis": "🕊️😢🌧️",
+      "answer": "When Doves Cry",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🕊️ stands for Dove",
+      "explanation": "🕊️ (Doves) + 😢 (Cry) = When Doves Cry"
+    },
+    {
+      "id": "emj-186",
+      "emojis": "🎸🏨🌴",
+      "answer": "Hotel California",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🏨 is Hotel",
+      "explanation": "🏨 (Hotel) + 🌴 (California Palm) + 🎸 = Hotel California"
+    },
+    {
+      "id": "emj-187",
+      "emojis": "📞👧💓",
+      "answer": "Call Me Maybe",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "📞 means Call Me",
+      "explanation": "📞 (Call) + 👧 (Me) + 💓 (Crush) = Call Me Maybe"
+    },
+    {
+      "id": "emj-188",
+      "emojis": "🔥🎆",
+      "answer": "Firework",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🔥 means Fire and 🎆 means Fireworks",
+      "explanation": "🔥 (Fire) + 🎆 (Work / Sparks) = Firework"
+    },
+    {
+      "id": "emj-189",
+      "emojis": "😈👦",
+      "answer": "Bad Guy",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "😈 means Bad and 👦 means Guy",
+      "explanation": "😈 (Bad) + 👦 (Guy) = Bad Guy"
+    },
+    {
+      "id": "emj-190",
+      "emojis": "🚂⛰️🏠",
+      "answer": "Take Me Home Country Roads",
+      "aliases": [
+        "country roads"
+      ],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🏠 means Home",
+      "explanation": "⛰️ (Mountain) + 🏠 (Home) + Roads = Take Me Home Country Roads"
+    },
+    {
+      "id": "emj-191",
+      "emojis": "👻🏠🕯️",
+      "answer": "Thriller",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "👻 represents MJ's zombie classic",
+      "explanation": "👻 (Monsters) + 🏠 (Haunted) + 🕯️ = Thriller"
+    },
+    {
+      "id": "emj-192",
+      "emojis": "🎈🔴9️⃣9️⃣",
+      "answer": "99 Red Balloons",
+      "aliases": [
+        "99 luftballons"
+      ],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "9️⃣9️⃣ is the exact number",
+      "explanation": "🎈 (Balloons) + 🔴 (Red) + 9️⃣9️⃣ = 99 Red Balloons"
+    },
+    {
+      "id": "emj-193",
+      "emojis": "⬆️🏙️🕺",
+      "answer": "Uptown Funk",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "⬆️ means Up and 🏙️ means Town",
+      "explanation": "⬆️ (Up) + 🏙️ (Town) + 🕺 (Funk) = Uptown Funk"
+    },
+    {
+      "id": "emj-194",
+      "emojis": "🗓️🍂☔",
+      "answer": "November Rain",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 3,
+      "hintText": "🗓️🍂 stands for autumn month November",
+      "explanation": "🗓️🍂 (November) + ☔ (Rain) = November Rain"
+    },
+    {
+      "id": "emj-195",
+      "emojis": "🎹👦👑",
+      "answer": "Bohemian Rhapsody",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "👑 stands for Queen",
+      "explanation": "🎹 (Piano) + 👦 (Freddie) + 👑 (Queen) = Bohemian Rhapsody"
+    },
+    {
+      "id": "emj-196",
+      "emojis": "🐴🛣️🤠",
+      "answer": "Old Town Road",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🐴 is taking the horse to the road",
+      "explanation": "🐴 (Horse) + 🛣️ (Road) + 🤠 (Cowboy) = Old Town Road"
+    },
+    {
+      "id": "emj-197",
+      "emojis": "🎲🔄🌊⬇️",
+      "answer": "Rolling in the Deep",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 3,
+      "hintText": "🔄 means Rolling and 🌊⬇️ means Deep",
+      "explanation": "🎲🔄 (Rolling) + 🌊⬇️ (In the Deep) = Rolling in the Deep"
+    },
+    {
+      "id": "emj-198",
+      "emojis": "🌌🛸👨‍🚀",
+      "answer": "Space Oddity",
+      "aliases": [
+        "major tom"
+      ],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🌌 means Space",
+      "explanation": "🌌 (Space) + 🛸 (Spaceship) + 👨‍🚀 (Major Tom) = Space Oddity"
+    },
+    {
+      "id": "emj-199",
+      "emojis": "🐢🎶",
+      "answer": "Despacito",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🐢 means Slowly (Despacito in Spanish)",
+      "explanation": "🐢 (Slowly / Despacito) + 🎶 (Song) = Despacito"
+    },
+    {
+      "id": "emj-200",
+      "emojis": "🚗🪪💔",
+      "answer": "Drivers License",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 1,
+      "hintText": "🚗🪪 literally means Driver's License",
+      "explanation": "🚗 (Driver's) + 🪪 (License) + 💔 = Drivers License"
+    },
+    {
+      "id": "emj-201",
+      "emojis": "🔺🔷👉👤",
+      "answer": "Shape of You",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 2,
+      "hintText": "🔺🔷 means Shape and 👉👤 means You",
+      "explanation": "🔺🔷 (Shape) + 👉👤 (of You) = Shape of You"
+    },
+    {
+      "id": "emj-202",
+      "emojis": "👀👉🔄",
+      "answer": "See You Again",
+      "aliases": [],
+      "category": "Songs",
+      "difficulty": 3,
+      "hintText": "👀 means See and 🔄 means Again",
+      "explanation": "👀 (See) + 👉👤 (You) + 🔄 (Again) = See You Again"
+    },
+    {
+      "id": "emj-203",
+      "emojis": "📱🍎",
+      "answer": "iPhone",
+      "aliases": [
+        "iphone",
+        "apple phone"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "📱 is smartphone",
+      "explanation": "📱 (Phone) + 🍎 (Apple) = iPhone"
+    },
+    {
+      "id": "emj-204",
+      "emojis": "☀️🕶️",
+      "answer": "Sunglasses",
+      "aliases": [
+        "shades"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "☀️ means Sun",
+      "explanation": "☀️ (Sun) + 🕶️ (Glasses) = Sunglasses"
+    },
+    {
+      "id": "emj-205",
+      "emojis": "🦷🪥",
+      "answer": "Toothbrush",
+      "aliases": [
+        "tooth brush"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🦷 stands for Tooth",
+      "explanation": "🦷 (Tooth) + 🪥 (Brush) = Toothbrush"
+    },
+    {
+      "id": "emj-206",
+      "emojis": "🔥🚒",
+      "answer": "Fire Truck",
+      "aliases": [
+        "firetruck",
+        "fire engine"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🔥 means Fire",
+      "explanation": "🔥 (Fire) + 🚒 (Truck) = Fire Truck"
+    },
+    {
+      "id": "emj-207",
+      "emojis": "🍦🚚",
+      "answer": "Ice Cream Truck",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🍦 is Ice Cream",
+      "explanation": "🍦 (Ice Cream) + 🚚 (Truck) = Ice Cream Truck"
+    },
+    {
+      "id": "emj-208",
+      "emojis": "☃️❄️",
+      "answer": "Snowman",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "❄️ indicates snow",
+      "explanation": "☃️ (Snowman) + ❄️ (Snow) = Snowman"
+    },
+    {
+      "id": "emj-209",
+      "emojis": "🎂🕯️",
+      "answer": "Birthday Cake",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🕯️ is birthday candles",
+      "explanation": "🎂 (Cake) + 🕯️ (Candles) = Birthday Cake"
+    },
+    {
+      "id": "emj-210",
+      "emojis": "🔑🚗",
+      "answer": "Car Key",
+      "aliases": [
+        "car keys"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🔑 is Key",
+      "explanation": "🔑 (Key) + 🚗 (Car) = Car Key"
+    },
+    {
+      "id": "emj-211",
+      "emojis": "🌧️🧥",
+      "answer": "Raincoat",
+      "aliases": [
+        "rain coat"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🌧️ stands for Rain",
+      "explanation": "🌧️ (Rain) + 🧥 (Coat) = Raincoat"
+    },
+    {
+      "id": "emj-212",
+      "emojis": "🎧🎮",
+      "answer": "Gaming Headset",
+      "aliases": [
+        "headset"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🎮 means Gaming",
+      "explanation": "🎧 (Headphones) + 🎮 (Gaming) = Gaming Headset"
+    },
+    {
+      "id": "emj-213",
+      "emojis": "⌚🏃‍♂️",
+      "answer": "Smartwatch",
+      "aliases": [
+        "smart watch",
+        "fitness tracker"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "⌚ stands for Watch",
+      "explanation": "⌚ (Watch) + 🏃‍♂️ (Fitness) = Smartwatch"
+    },
+    {
+      "id": "emj-214",
+      "emojis": "🔦🔋",
+      "answer": "Flashlight",
+      "aliases": [
+        "torch"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🔋 powers the light",
+      "explanation": "🔦 (Light) + 🔋 (Battery) = Flashlight"
+    },
+    {
+      "id": "emj-215",
+      "emojis": "📸🎞️",
+      "answer": "Camera",
+      "aliases": [
+        "film camera"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🎞️ represents film roll",
+      "explanation": "📸 (Camera) + 🎞️ (Film) = Camera"
+    },
+    {
+      "id": "emj-216",
+      "emojis": "🎒📚",
+      "answer": "School Bag",
+      "aliases": [
+        "backpack"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "📚 means school books",
+      "explanation": "🎒 (Backpack) + 📚 (Books) = School Bag"
+    },
+    {
+      "id": "emj-217",
+      "emojis": "🪴💧",
+      "answer": "Watering Can",
+      "aliases": [
+        "potted plant"
+      ],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "💧 means watering plants",
+      "explanation": "🪴 (Plant) + 💧 (Water) = Watering Can"
+    },
+    {
+      "id": "emj-218",
+      "emojis": "☕🤖",
+      "answer": "Coffee Maker",
+      "aliases": [
+        "coffee machine"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "☕ stands for Coffee",
+      "explanation": "☕ (Coffee) + 🤖 (Machine) = Coffee Maker"
+    },
+    {
+      "id": "emj-219",
+      "emojis": "🧼🛁",
+      "answer": "Bubble Bath",
+      "aliases": [
+        "bathtub"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🛁 means Tub",
+      "explanation": "🧼 (Soap Bubbles) + 🛁 (Bath) = Bubble Bath"
+    },
+    {
+      "id": "emj-220",
+      "emojis": "🛏️⏰",
+      "answer": "Alarm Clock",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "⏰ represents waking up",
+      "explanation": "🛏️ (Bed) + ⏰ (Clock) = Alarm Clock"
+    },
+    {
+      "id": "emj-221",
+      "emojis": "🎤🔊",
+      "answer": "Microphone",
+      "aliases": [
+        "karaoke mic"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🔊 amplifies sound",
+      "explanation": "🎤 (Mic) + 🔊 (Speaker) = Microphone"
+    },
+    {
+      "id": "emj-222",
+      "emojis": "🎸🔌",
+      "answer": "Electric Guitar",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🔌 means Electric",
+      "explanation": "🎸 (Guitar) + 🔌 (Electric Plug) = Electric Guitar"
+    },
+    {
+      "id": "emj-223",
+      "emojis": "🏀👟",
+      "answer": "Basketball Shoes",
+      "aliases": [
+        "sneakers"
+      ],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "🏀 stands for Basketball",
+      "explanation": "🏀 (Basketball) + 👟 (Shoes) = Basketball Shoes"
+    },
+    {
+      "id": "emj-224",
+      "emojis": "✉️💌",
+      "answer": "Love Letter",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "💌 has a heart seal",
+      "explanation": "✉️ (Letter) + 💌 (Love) = Love Letter"
+    },
+    {
+      "id": "emj-225",
+      "emojis": "✂️📄",
+      "answer": "Paper Scissors",
+      "aliases": [
+        "scissors"
+      ],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "✂️ literally shows Scissors",
+      "explanation": "✂️ (Scissors) + 📄 (Paper) = Paper Scissors"
+    },
+    {
+      "id": "emj-226",
+      "emojis": "🔭🌌",
+      "answer": "Telescope",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🌌 stands for stars and galaxies",
+      "explanation": "🔭 (Scope) + 🌌 (Space) = Telescope"
+    },
+    {
+      "id": "emj-227",
+      "emojis": "🔬🧫",
+      "answer": "Microscope",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🧫 is a petri dish",
+      "explanation": "🔬 (Scope) + 🧫 (Lab Dish) = Microscope"
+    },
+    {
+      "id": "emj-228",
+      "emojis": "🧲🧭",
+      "answer": "Compass",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🧲 points magnetic north",
+      "explanation": "🧲 (Magnetism) + 🧭 (Direction) = Compass"
+    },
+    {
+      "id": "emj-229",
+      "emojis": "🔒🗝️",
+      "answer": "Padlock",
+      "aliases": [
+        "lock and key"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🗝️ opens the lock",
+      "explanation": "🔒 (Lock) + 🗝️ (Key) = Padlock"
+    },
+    {
+      "id": "emj-230",
+      "emojis": "🕯️🎃",
+      "answer": "Jack-o'-Lantern",
+      "aliases": [
+        "jack o lantern",
+        "pumpkin lantern"
+      ],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "🎃 represents Halloween pumpkin",
+      "explanation": "🕯️ (Candle) + 🎃 (Pumpkin) = Jack-o'-Lantern"
+    },
+    {
+      "id": "emj-231",
+      "emojis": "🪁🌬️",
+      "answer": "Kite",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🌬️ keeps it flying",
+      "explanation": "🪁 (Kite) + 🌬️ (Wind) = Kite"
+    },
+    {
+      "id": "emj-232",
+      "emojis": "🪃🇦🇺",
+      "answer": "Boomerang",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "🇦🇺 points to Australia",
+      "explanation": "🪃 (Curved Stick) + 🇦🇺 (Australia) = Boomerang"
+    },
+    {
+      "id": "emj-233",
+      "emojis": "🎻🐴",
+      "answer": "Violin",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "🎻 is bowed with horsehair",
+      "explanation": "🎻 (Instrument) + 🐴 (Horsehair Bow) = Violin"
+    },
+    {
+      "id": "emj-234",
+      "emojis": "🖨️📄",
+      "answer": "Printer",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "📄 means printed paper",
+      "explanation": "🖨️ (Machine) + 📄 (Paper) = Printer"
+    },
+    {
+      "id": "emj-235",
+      "emojis": "🚗📺",
+      "answer": "Dashboard Screen",
+      "aliases": [
+        "gps",
+        "car navigation"
+      ],
+      "category": "Objects",
+      "difficulty": 3,
+      "hintText": "🚗 means Car",
+      "explanation": "🚗 (Car) + 📺 (Display) = Dashboard Screen"
+    },
+    {
+      "id": "emj-236",
+      "emojis": "🪑🎡",
+      "answer": "Ferris Wheel",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🎡 shows the carnival wheel",
+      "explanation": "🪑 (Seats) + 🎡 (Wheel) = Ferris Wheel"
+    },
+    {
+      "id": "emj-237",
+      "emojis": "🛁🦆",
+      "answer": "Rubber Duck",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🛁 stands for bathtub",
+      "explanation": "🛁 (Bathtub) + 🦆 (Duck) = Rubber Duck"
+    },
+    {
+      "id": "emj-238",
+      "emojis": "🧦🎄",
+      "answer": "Christmas Stocking",
+      "aliases": [
+        "stocking"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🎄 stands for Christmas",
+      "explanation": "🧦 (Sock) + 🎄 (Christmas) = Christmas Stocking"
+    },
+    {
+      "id": "emj-239",
+      "emojis": "💍📦",
+      "answer": "Ring Box",
+      "aliases": [
+        "engagement ring"
+      ],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "💍 stands for Diamond Ring",
+      "explanation": "💍 (Ring) + 📦 (Box) = Ring Box"
+    },
+    {
+      "id": "emj-240",
+      "emojis": "🧹🧙‍♀️",
+      "answer": "Broomstick",
+      "aliases": [
+        "broom"
+      ],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🧙‍♀️ rides it",
+      "explanation": "🧹 (Broom) + 🧙‍♀️ (Witch) = Broomstick"
+    },
+    {
+      "id": "emj-241",
+      "emojis": "🛸📷",
+      "answer": "Drone",
+      "aliases": [
+        "camera drone"
+      ],
+      "category": "Objects",
+      "difficulty": 2,
+      "hintText": "📷 represents aerial photography",
+      "explanation": "🛸 (Hovering Craft) + 📷 (Camera) = Drone"
+    },
+    {
+      "id": "emj-242",
+      "emojis": "🚪🔔",
+      "answer": "Doorbell",
+      "aliases": [],
+      "category": "Objects",
+      "difficulty": 1,
+      "hintText": "🚪 stands for Door",
+      "explanation": "🚪 (Door) + 🔔 (Bell) = Doorbell"
+    },
+    {
+      "id": "emj-243",
+      "emojis": "🗼🥐🇫🇷",
+      "answer": "Paris",
+      "aliases": [
+        "eiffel tower"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🥐 is a French croissant",
+      "explanation": "🗼 (Eiffel Tower) + 🥐 (Croissant) + 🇫🇷 (France) = Paris"
+    },
+    {
+      "id": "emj-244",
+      "emojis": "🗽🍎🚕",
+      "answer": "New York City",
+      "aliases": [
+        "new york",
+        "nyc"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🗽 is the Statue of Liberty",
+      "explanation": "🗽 (Liberty) + 🍎 (Big Apple) + 🚕 (Yellow Cab) = New York City"
+    },
+    {
+      "id": "emj-245",
+      "emojis": "🎡👑🇬🇧",
+      "answer": "London",
+      "aliases": [],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🎡 represents the London Eye",
+      "explanation": "🎡 (London Eye) + 👑 (Royalty) + 🇬🇧 (UK) = London"
+    },
+    {
+      "id": "emj-246",
+      "emojis": "🕌🤍🇮🇳",
+      "answer": "Taj Mahal",
+      "aliases": [
+        "agra"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🤍 stands for white marble",
+      "explanation": "🕌 (Mausoleum) + 🤍 (White Marble) + 🇮🇳 (India) = Taj Mahal"
+    },
+    {
+      "id": "emj-247",
+      "emojis": "🐪🏜️🔺",
+      "answer": "Egypt",
+      "aliases": [
+        "pyramids",
+        "giza"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🔺 represents the Pyramids",
+      "explanation": "🐪 (Camel) + 🏜️ (Desert) + 🔺 (Pyramids) = Egypt"
+    },
+    {
+      "id": "emj-248",
+      "emojis": "🍕🏛️🇮🇹",
+      "answer": "Rome",
+      "aliases": [
+        "italy",
+        "colosseum"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🏛️ stands for ancient ruins",
+      "explanation": "🍕 (Pizza) + 🏛️ (Colosseum) + 🇮🇹 (Italy) = Rome"
+    },
+    {
+      "id": "emj-249",
+      "emojis": "🍣🗼🇯🇵",
+      "answer": "Tokyo",
+      "aliases": [
+        "japan"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🍣 is Japanese sushi",
+      "explanation": "🍣 (Sushi) + 🗼 (Tokyo Tower) + 🇯🇵 (Japan) = Tokyo"
+    },
+    {
+      "id": "emj-250",
+      "emojis": "🎰🎲🏜️",
+      "answer": "Las Vegas",
+      "aliases": [
+        "vegas"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🎰 stands for casinos",
+      "explanation": "🎰 (Slots) + 🎲 (Dice) + 🏜️ (Nevada Desert) = Las Vegas"
+    },
+    {
+      "id": "emj-251",
+      "emojis": "🌉🌁🚋",
+      "answer": "San Francisco",
+      "aliases": [
+        "sf"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🌉 is the Golden Gate Bridge",
+      "explanation": "🌉 (Golden Gate) + 🌁 (Fog) + 🚋 (Cable Car) = San Francisco"
+    },
+    {
+      "id": "emj-252",
+      "emojis": "🦘🎭⛵",
+      "answer": "Sydney",
+      "aliases": [
+        "sydney opera house",
+        "australia"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🦘 represents Australia",
+      "explanation": "🦘 (Kangaroo) + 🎭 (Opera House) + ⛵ (Harbour) = Sydney"
+    },
+    {
+      "id": "emj-253",
+      "emojis": "🌴🎬🌟",
+      "answer": "Hollywood",
+      "aliases": [
+        "los angeles"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🎬 stands for cinema studios",
+      "explanation": "🌴 (Palm Trees) + 🎬 (Movies) + 🌟 (Walk of Fame) = Hollywood"
+    },
+    {
+      "id": "emj-254",
+      "emojis": "🏰🧱🐉",
+      "answer": "Great Wall of China",
+      "aliases": [
+        "china"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🧱 stands for the long stone wall",
+      "explanation": "🏰 (Watchtowers) + 🧱 (Bricks) + 🐉 (China) = Great Wall of China"
+    },
+    {
+      "id": "emj-255",
+      "emojis": "🏔️❄️🇳🇵",
+      "answer": "Mount Everest",
+      "aliases": [
+        "everest",
+        "nepal"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🇳🇵 is Nepal",
+      "explanation": "🏔️ (Highest Peak) + ❄️ (Snow) + 🇳🇵 (Nepal) = Mount Everest"
+    },
+    {
+      "id": "emj-256",
+      "emojis": "🏖️⚽🇧🇷",
+      "answer": "Rio de Janeiro",
+      "aliases": [
+        "rio",
+        "brazil"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🇧🇷 is Brazil",
+      "explanation": "🏖️ (Copacabana) + ⚽ (Football) + 🇧🇷 (Brazil) = Rio de Janeiro"
+    },
+    {
+      "id": "emj-257",
+      "emojis": "🍫⌚⛰️",
+      "answer": "Switzerland",
+      "aliases": [
+        "swiss alps"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "⌚ stands for Swiss watches",
+      "explanation": "🍫 (Swiss Chocolate) + ⌚ (Watchmaking) + ⛰️ (Alps) = Switzerland"
+    },
+    {
+      "id": "emj-258",
+      "emojis": "🌴⛵🐚",
+      "answer": "Maldives",
+      "aliases": [
+        "island resort"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🐚 stands for tropical beaches",
+      "explanation": "🌴 (Palms) + ⛵ (Atolls) + 🐚 (Ocean) = Maldives"
+    },
+    {
+      "id": "emj-259",
+      "emojis": "🕌🏙️🇦🇪",
+      "answer": "Dubai",
+      "aliases": [
+        "burj khalifa"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🏙️ represents soaring skyscrapers",
+      "explanation": "🏙️ (Burj Khalifa) + 🇦🇪 (UAE) = Dubai"
+    },
+    {
+      "id": "emj-260",
+      "emojis": "🌋🌸🇯🇵",
+      "answer": "Mount Fuji",
+      "aliases": [
+        "fuji"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🌸 is cherry blossom",
+      "explanation": "🌋 (Volcanic Cone) + 🌸 (Sakura) + 🇯🇵 (Japan) = Mount Fuji"
+    },
+    {
+      "id": "emj-261",
+      "emojis": "🧜‍♀️🚲🇩🇰",
+      "answer": "Copenhagen",
+      "aliases": [
+        "denmark"
+      ],
+      "category": "Places",
+      "difficulty": 3,
+      "hintText": "🧜‍♀️ refers to The Little Mermaid statue",
+      "explanation": "🧜‍♀️ (Statuette) + 🚲 (Cycling City) + 🇩🇰 (Denmark) = Copenhagen"
+    },
+    {
+      "id": "emj-262",
+      "emojis": "🥟🏛️🇮🇳",
+      "answer": "Delhi",
+      "aliases": [
+        "new delhi"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🏛️ stands for Parliament / India Gate",
+      "explanation": "🥟 (Chaat/Street Food) + 🏛️ (Capital) + 🇮🇳 (India) = Delhi"
+    },
+    {
+      "id": "emj-263",
+      "emojis": "🎬🚕🇮🇳",
+      "answer": "Mumbai",
+      "aliases": [
+        "bombay"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🚕 is Mumbai's kaali-peeli taxi",
+      "explanation": "🎬 (Bollywood) + 🚕 (Kaali-Peeli) + 🇮🇳 (India) = Mumbai"
+    },
+    {
+      "id": "emj-264",
+      "emojis": "💻☕🇮🇳",
+      "answer": "Bengaluru",
+      "aliases": [
+        "bangalore"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "💻 stands for India's Silicon Valley",
+      "explanation": "💻 (Tech Hub) + ☕ (Filter Coffee) + 🇮🇳 (India) = Bengaluru"
+    },
+    {
+      "id": "emj-265",
+      "emojis": "🌴🏖️🇮🇳",
+      "answer": "Goa",
+      "aliases": [],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🏖️ represents sunny beach shacks",
+      "explanation": "🌴 (Coconut Palms) + 🏖️ (Beaches) + 🇮🇳 (India) = Goa"
+    },
+    {
+      "id": "emj-266",
+      "emojis": "🐫🏰🩷",
+      "answer": "Jaipur",
+      "aliases": [
+        "pink city"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🩷 stands for the Pink City",
+      "explanation": "🐫 (Desert) + 🏰 (Amber Fort) + 🩷 (Pink City) = Jaipur"
+    },
+    {
+      "id": "emj-267",
+      "emojis": "🌉🎭🇮🇹",
+      "answer": "Venice",
+      "aliases": [],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🎭 refers to Venetian carnival masks",
+      "explanation": "🌉 (Canals/Bridges) + 🎭 (Carnival Mask) + 🇮🇹 (Italy) = Venice"
+    },
+    {
+      "id": "emj-268",
+      "emojis": "🍺🥨🇩🇪",
+      "answer": "Munich",
+      "aliases": [
+        "germany",
+        "oktoberfest"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🥨 represents Oktoberfest",
+      "explanation": "🍺 (Stein) + 🥨 (Pretzel) + 🇩🇪 (Germany) = Munich"
+    },
+    {
+      "id": "emj-269",
+      "emojis": "🧇🍺🇧🇪",
+      "answer": "Brussels",
+      "aliases": [
+        "belgium"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🧇 stands for Belgian waffles",
+      "explanation": "🧇 (Waffles) + 🍺 (Belgian Beer) + 🇧🇪 (Belgium) = Brussels"
+    },
+    {
+      "id": "emj-270",
+      "emojis": "🍁🏒🇨🇦",
+      "answer": "Canada",
+      "aliases": [
+        "toronto"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🍁 is the maple leaf",
+      "explanation": "🍁 (Maple Leaf) + 🏒 (Ice Hockey) + 🇨🇦 (Canada) = Canada"
+    },
+    {
+      "id": "emj-271",
+      "emojis": "🌋🧊🇮🇸",
+      "answer": "Iceland",
+      "aliases": [
+        "reykjavik"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🌋 stands for volcanoes + glaciers",
+      "explanation": "🌋 (Volcano) + 🧊 (Glacier) + 🇮🇸 (Iceland) = Iceland"
+    },
+    {
+      "id": "emj-272",
+      "emojis": "🍀🍺🇮🇪",
+      "answer": "Ireland",
+      "aliases": [
+        "dublin"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🍀 is the four-leaf clover",
+      "explanation": "🍀 (Shamrock) + 🍺 (Pubs) + 🇮🇪 (Ireland) = Ireland"
+    },
+    {
+      "id": "emj-273",
+      "emojis": "🎸🌮🌵",
+      "answer": "Mexico",
+      "aliases": [
+        "cancun",
+        "mexico city"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🌮 is Mexican taco",
+      "explanation": "🎸 (Mariachi) + 🌮 (Taco) + 🌵 (Cactus) = Mexico"
+    },
+    {
+      "id": "emj-274",
+      "emojis": "🏛️🫒🇬🇷",
+      "answer": "Athens",
+      "aliases": [
+        "greece",
+        "acropolis"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🏛️ is the Parthenon",
+      "explanation": "🏛️ (Parthenon) + 🫒 (Olives) + 🇬🇷 (Greece) = Athens"
+    },
+    {
+      "id": "emj-275",
+      "emojis": "🦁🦁🇸🇬",
+      "answer": "Singapore",
+      "aliases": [],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🦁 stands for Lion City / Merlion",
+      "explanation": "🦁 (Lion City) + 🇸🇬 (Singapore Flag) = Singapore"
+    },
+    {
+      "id": "emj-276",
+      "emojis": "❄️🐻‍❄️🎅",
+      "answer": "North Pole",
+      "aliases": [
+        "arctic"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🎅 lives here",
+      "explanation": "❄️ (Ice) + 🐻‍❄️ (Polar Bear) + 🎅 (Santa) = North Pole"
+    },
+    {
+      "id": "emj-277",
+      "emojis": "🌉🚢🌊",
+      "answer": "Golden Gate Bridge",
+      "aliases": [],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🌉 is literally a suspension bridge",
+      "explanation": "🌉 (Suspension Bridge) + 🚢 (Bay) = Golden Gate Bridge"
+    },
+    {
+      "id": "emj-278",
+      "emojis": "🎭🎶🇦🇹",
+      "answer": "Vienna",
+      "aliases": [
+        "austria"
+      ],
+      "category": "Places",
+      "difficulty": 3,
+      "hintText": "🎶 represents classical music & opera",
+      "explanation": "🎭 (Opera House) + 🎶 (Mozart) + 🇦🇹 (Austria) = Vienna"
+    },
+    {
+      "id": "emj-279",
+      "emojis": "🌴🚀🇺🇸",
+      "answer": "Cape Canaveral",
+      "aliases": [
+        "kennedy space center"
+      ],
+      "category": "Places",
+      "difficulty": 3,
+      "hintText": "🚀 stands for NASA launches",
+      "explanation": "🌴 (Florida Coast) + 🚀 (Rocket Launch) + 🇺🇸 = Cape Canaveral"
+    },
+    {
+      "id": "emj-280",
+      "emojis": "⛰️🦙🇵🇪",
+      "answer": "Machu Picchu",
+      "aliases": [
+        "peru"
+      ],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🦙 represents Peruvian llamas",
+      "explanation": "⛰️ (Andes) + 🦙 (Llama) + 🇵🇪 (Peru) = Machu Picchu"
+    },
+    {
+      "id": "emj-281",
+      "emojis": "🌊🐠🇦🇺",
+      "answer": "Great Barrier Reef",
+      "aliases": [],
+      "category": "Places",
+      "difficulty": 2,
+      "hintText": "🐠 stands for coral reefs",
+      "explanation": "🌊 (Coral Sea) + 🐠 (Reef Life) + 🇦🇺 (Australia) = Great Barrier Reef"
+    },
+    {
+      "id": "emj-282",
+      "emojis": "🏰🎡🇺🇸",
+      "answer": "Disneyland",
+      "aliases": [
+        "disney world"
+      ],
+      "category": "Places",
+      "difficulty": 1,
+      "hintText": "🏰 is Cinderella's castle",
+      "explanation": "🏰 (Magic Castle) + 🎡 (Theme Park) + 🇺🇸 = Disneyland"
+    },
+    {
+      "id": "emj-283",
+      "emojis": "🧀🍔",
+      "answer": "Cheeseburger",
+      "aliases": [
+        "cheese burger"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🧀 stands for Cheese",
+      "explanation": "🧀 (Cheese) + 🍔 (Burger) = Cheeseburger"
+    },
+    {
+      "id": "emj-284",
+      "emojis": "🔥🐶",
+      "answer": "Hot Dog",
+      "aliases": [
+        "hotdog"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🔥 means Hot",
+      "explanation": "🔥 (Hot) + 🐶 (Dog) = Hot Dog"
+    },
+    {
+      "id": "emj-285",
+      "emojis": "🍫🥛",
+      "answer": "Chocolate Milk",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍫 stands for Chocolate",
+      "explanation": "🍫 (Chocolate) + 🥛 (Milk) = Chocolate Milk"
+    },
+    {
+      "id": "emj-286",
+      "emojis": "🍎🥧",
+      "answer": "Apple Pie",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍎 is Apple",
+      "explanation": "🍎 (Apple) + 🥧 (Pie) = Apple Pie"
+    },
+    {
+      "id": "emj-287",
+      "emojis": "🍌🍞",
+      "answer": "Banana Bread",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍌 stands for Banana",
+      "explanation": "🍌 (Banana) + 🍞 (Bread) = Banana Bread"
+    },
+    {
+      "id": "emj-288",
+      "emojis": "🍓🥛🥤",
+      "answer": "Strawberry Milkshake",
+      "aliases": [
+        "strawberry shake"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍓 stands for Strawberry",
+      "explanation": "🍓 (Strawberry) + 🥛 (Milk) + 🥤 (Shake) = Strawberry Milkshake"
+    },
+    {
+      "id": "emj-289",
+      "emojis": "🧈🍿",
+      "answer": "Buttered Popcorn",
+      "aliases": [
+        "popcorn"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🧈 means Butter",
+      "explanation": "🧈 (Butter) + 🍿 (Popcorn) = Buttered Popcorn"
+    },
+    {
+      "id": "emj-290",
+      "emojis": "🧄🍞",
+      "answer": "Garlic Bread",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🧄 stands for Garlic",
+      "explanation": "🧄 (Garlic) + 🍞 (Bread) = Garlic Bread"
+    },
+    {
+      "id": "emj-291",
+      "emojis": "🥜🧈🥪",
+      "answer": "Peanut Butter Sandwich",
+      "aliases": [
+        "pb&j",
+        "peanut butter"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🥜 means Peanuts",
+      "explanation": "🥜 (Peanut) + 🧈 (Butter) + 🥪 (Sandwich) = Peanut Butter Sandwich"
+    },
+    {
+      "id": "emj-292",
+      "emojis": "🍳🥓🥞",
+      "answer": "Breakfast",
+      "aliases": [
+        "english breakfast",
+        "pancake breakfast"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍳 is fried eggs",
+      "explanation": "🍳 (Eggs) + 🥓 (Bacon) + 🥞 (Pancakes) = Breakfast"
+    },
+    {
+      "id": "emj-293",
+      "emojis": "🍅🧀🍕",
+      "answer": "Margherita Pizza",
+      "aliases": [
+        "pizza",
+        "cheese pizza"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🍕 shows classic pizza slice",
+      "explanation": "🍅 (Tomato) + 🧀 (Mozzarella) + 🍕 (Pizza) = Margherita Pizza"
+    },
+    {
+      "id": "emj-294",
+      "emojis": "🥔🍟",
+      "answer": "French Fries",
+      "aliases": [
+        "fries",
+        "chips"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🥔 stands for Potato",
+      "explanation": "🥔 (Potato) + 🍟 (Fries) = French Fries"
+    },
+    {
+      "id": "emj-295",
+      "emojis": "🥑🍞",
+      "answer": "Avocado Toast",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🥑 is Avocado",
+      "explanation": "🥑 (Avocado) + 🍞 (Toast) = Avocado Toast"
+    },
+    {
+      "id": "emj-296",
+      "emojis": "🍗🍛🇮🇳",
+      "answer": "Butter Chicken",
+      "aliases": [
+        "chicken curry",
+        "murgh makhani"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍛 stands for curry",
+      "explanation": "🍗 (Chicken) + 🍛 (Curry) + 🇮🇳 (India) = Butter Chicken"
+    },
+    {
+      "id": "emj-297",
+      "emojis": "🧀🍛🇮🇳",
+      "answer": "Paneer Tikka Masala",
+      "aliases": [
+        "paneer butter masala",
+        "palak paneer"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🧀 represents cottage cheese (paneer)",
+      "explanation": "🧀 (Paneer) + 🍛 (Masala) + 🇮🇳 (India) = Paneer Tikka Masala"
+    },
+    {
+      "id": "emj-298",
+      "emojis": "🍚🍗🌿",
+      "answer": "Chicken Biryani",
+      "aliases": [
+        "biryani"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍚 is spiced basmati rice",
+      "explanation": "🍚 (Basmati Rice) + 🍗 (Chicken) + 🌿 (Spices) = Chicken Biryani"
+    },
+    {
+      "id": "emj-299",
+      "emojis": "🫓🥔🌶️",
+      "answer": "Aloo Paratha",
+      "aliases": [
+        "paratha"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🥔 stands for potato (aloo)",
+      "explanation": "🫓 (Flatbread) + 🥔 (Potato) + 🌶️ (Spices) = Aloo Paratha"
+    },
+    {
+      "id": "emj-300",
+      "emojis": "🥞🥥🇮🇳",
+      "answer": "Masala Dosa",
+      "aliases": [
+        "dosa"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🥥 represents coconut chutney",
+      "explanation": "🥞 (Crisp Crepe) + 🥥 (Coconut Chutney) + 🇮🇳 (South India) = Masala Dosa"
+    },
+    {
+      "id": "emj-301",
+      "emojis": "🧊🍵🍋",
+      "answer": "Iced Tea",
+      "aliases": [
+        "lemon iced tea"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🧊 means cold with ice cubes",
+      "explanation": "🧊 (Ice) + 🍵 (Tea) + 🍋 (Lemon) = Iced Tea"
+    },
+    {
+      "id": "emj-302",
+      "emojis": "☕🌿🥛",
+      "answer": "Masala Chai",
+      "aliases": [
+        "chai",
+        "indian tea"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🌿 stands for cardamom & ginger spices",
+      "explanation": "☕ (Tea) + 🌿 (Masala Spices) + 🥛 (Milk) = Masala Chai"
+    },
+    {
+      "id": "emj-303",
+      "emojis": "🍫🍪",
+      "answer": "Chocolate Chip Cookie",
+      "aliases": [
+        "chocolate cookie"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍪 means Cookie",
+      "explanation": "🍫 (Chocolate) + 🍪 (Cookie) = Chocolate Chip Cookie"
+    },
+    {
+      "id": "emj-304",
+      "emojis": "🍦🍌🍫",
+      "answer": "Banana Split",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍌 stands for Banana",
+      "explanation": "🍦 (Ice Cream) + 🍌 (Banana) + 🍫 (Syrup) = Banana Split"
+    },
+    {
+      "id": "emj-305",
+      "emojis": "🧇🍁🥓",
+      "answer": "Waffles and Syrup",
+      "aliases": [
+        "belgian waffles",
+        "waffles"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🍁 is maple syrup",
+      "explanation": "🧇 (Waffle) + 🍁 (Maple Syrup) + 🥓 = Waffles and Syrup"
+    },
+    {
+      "id": "emj-306",
+      "emojis": "🍝🧀🍅",
+      "answer": "Spaghetti",
+      "aliases": [
+        "pasta",
+        "spaghetti bolognese"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍝 literally shows Spaghetti",
+      "explanation": "🍝 (Noodles) + 🧀 (Parmesan) + 🍅 (Tomato Sauce) = Spaghetti"
+    },
+    {
+      "id": "emj-307",
+      "emojis": "🐟🍟🇬🇧",
+      "answer": "Fish and Chips",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🇬🇧 is British classic",
+      "explanation": "🐟 (Fried Fish) + 🍟 (Chips) + 🇬🇧 (UK) = Fish and Chips"
+    },
+    {
+      "id": "emj-308",
+      "emojis": "🌮🧀🌶️",
+      "answer": "Tacos",
+      "aliases": [
+        "taco",
+        "spicy taco"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🌶️ means spicy salsa",
+      "explanation": "🌮 (Taco Shell) + 🧀 (Cheese) + 🌶️ (Jalapeño) = Tacos"
+    },
+    {
+      "id": "emj-309",
+      "emojis": "🍥🍜🥚",
+      "answer": "Ramen",
+      "aliases": [
+        "japanese ramen"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍥 is narutomaki fishcake",
+      "explanation": "🍥 (Fishcake) + 🍜 (Noodles) + 🥚 (Soft Egg) = Ramen"
+    },
+    {
+      "id": "emj-310",
+      "emojis": "🍣🥑🍚",
+      "answer": "California Roll",
+      "aliases": [
+        "sushi",
+        "sushi roll"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🥑 represents avocado inside the roll",
+      "explanation": "🍣 (Sushi) + 🥑 (Avocado) + 🍚 (Rice) = California Roll"
+    },
+    {
+      "id": "emj-311",
+      "emojis": "🍯🥞🧈",
+      "answer": "Pancakes",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🥞 shows stacked pancakes",
+      "explanation": "🍯 (Syrup) + 🥞 (Pancakes) + 🧈 (Butter) = Pancakes"
+    },
+    {
+      "id": "emj-312",
+      "emojis": "🥐☕🇫🇷",
+      "answer": "French Breakfast",
+      "aliases": [
+        "croissant and coffee"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🥐 stands for Croissant",
+      "explanation": "🥐 (Croissant) + ☕ (Coffee) + 🇫🇷 = French Breakfast"
+    },
+    {
+      "id": "emj-313",
+      "emojis": "🍰🧀",
+      "answer": "Cheesecake",
+      "aliases": [
+        "cheese cake"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🧀 is Cheese",
+      "explanation": "🍰 (Cake) + 🧀 (Cheese) = Cheesecake"
+    },
+    {
+      "id": "emj-314",
+      "emojis": "🍊🧃",
+      "answer": "Orange Juice",
+      "aliases": [
+        "oj"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍊 stands for Orange",
+      "explanation": "🍊 (Orange) + 🧃 (Juice Box) = Orange Juice"
+    },
+    {
+      "id": "emj-315",
+      "emojis": "🍉🍧",
+      "answer": "Watermelon Sorbet",
+      "aliases": [
+        "watermelon slush"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🍧 means shaved ice / sorbet",
+      "explanation": "🍉 (Watermelon) + 🍧 (Sorbet) = Watermelon Sorbet"
+    },
+    {
+      "id": "emj-316",
+      "emojis": "🧅💍",
+      "answer": "Onion Rings",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "💍 stands for Rings",
+      "explanation": "🧅 (Onion) + 💍 (Rings) = Onion Rings"
+    },
+    {
+      "id": "emj-317",
+      "emojis": "🌶️🍫",
+      "answer": "Mexican Hot Chocolate",
+      "aliases": [
+        "chilli chocolate"
+      ],
+      "category": "Food",
+      "difficulty": 3,
+      "hintText": "🌶️ adds spicy heat to cocoa",
+      "explanation": "🌶️ (Chili Spice) + 🍫 (Chocolate) = Mexican Hot Chocolate"
+    },
+    {
+      "id": "emj-318",
+      "emojis": "🍵🍦",
+      "answer": "Matcha Ice Cream",
+      "aliases": [
+        "green tea ice cream"
+      ],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🍵 represents green tea",
+      "explanation": "🍵 (Matcha) + 🍦 (Ice Cream) = Matcha Ice Cream"
+    },
+    {
+      "id": "emj-319",
+      "emojis": "🍩☕",
+      "answer": "Donut and Coffee",
+      "aliases": [
+        "coffee and donuts"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🍩 is Donut",
+      "explanation": "🍩 (Donut) + ☕ (Coffee) = Donut and Coffee"
+    },
+    {
+      "id": "emj-320",
+      "emojis": "🥭🥛🇮🇳",
+      "answer": "Mango Lassi",
+      "aliases": [
+        "mango milkshake"
+      ],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🥭 stands for Mango",
+      "explanation": "🥭 (Mango) + 🥛 (Yogurt/Lassi) + 🇮🇳 = Mango Lassi"
+    },
+    {
+      "id": "emj-321",
+      "emojis": "🥟🌶️🇮🇳",
+      "answer": "Samosa",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 1,
+      "hintText": "🥟 represents stuffed pastry",
+      "explanation": "🥟 (Fried Pastry) + 🌶️ (Masala Filling) + 🇮🇳 = Samosa"
+    },
+    {
+      "id": "emj-322",
+      "emojis": "🍡🍯🇮🇳",
+      "answer": "Gulab Jamun",
+      "aliases": [],
+      "category": "Food",
+      "difficulty": 2,
+      "hintText": "🍯 represents sweet rose syrup",
+      "explanation": "🍡 (Sweet Balls) + 🍯 (Sugar Syrup) + 🇮🇳 = Gulab Jamun"
+    }
+  ]
+}

@@ -1,0 +1,1596 @@
+{
+  "category": "Geography",
+  "region": "world",
+  "questions": [
+    {
+      "id": "geography-1",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which European city is known as the \"City of Light\"?",
+      "options": [
+        "Rome",
+        "Paris",
+        "London",
+        "Madrid"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Paris.",
+      "region": "world"
+    },
+    {
+      "id": "geography-2",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which US state is also known as the \"Lone Star State\"?",
+      "options": [
+        "Alabama",
+        "Tennessee",
+        "Texas",
+        "Kentucky"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Texas.",
+      "region": "world"
+    },
+    {
+      "id": "geography-3",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the capital of Bangladesh?",
+      "options": [
+        "Khulna",
+        "London",
+        "Lahore",
+        "Dhaka"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Dhaka.",
+      "region": "world"
+    },
+    {
+      "id": "geography-4",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which ocean borders the west coast of the United States?",
+      "options": [
+        "Pacific",
+        "Atlantic",
+        "Indian",
+        "Arctic"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Pacific.",
+      "region": "world"
+    },
+    {
+      "id": "geography-5",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "How many countries does the United States share a land border with?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 2.",
+      "region": "world"
+    },
+    {
+      "id": "geography-6",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What country is the second largest in the world by area?",
+      "options": [
+        "Russia",
+        "China",
+        "Canada",
+        "United States of America"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Canada.",
+      "region": "world"
+    },
+    {
+      "id": "geography-7",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which of the following European languages is classified as a \"language isolate?\"",
+      "options": [
+        "Basque",
+        "Galician",
+        "Maltese",
+        "Hungarian"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Basque.",
+      "region": "world"
+    },
+    {
+      "id": "geography-8",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which city is the biggest in Canada?",
+      "options": [
+        "Montreal",
+        "Vancouver",
+        "Ottawa",
+        "Toronto"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Toronto.",
+      "region": "world"
+    },
+    {
+      "id": "geography-9",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the name of New Zealand's indigenous people?",
+      "options": [
+        "Vikings",
+        "Polynesians",
+        "Maori",
+        "Samoans"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Maori.",
+      "region": "world"
+    },
+    {
+      "id": "geography-10",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "The Space Needle is located in which city?",
+      "options": [
+        "Los Angles",
+        "Seattle",
+        "Toronto",
+        "Vancouver"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Seattle.",
+      "region": "world"
+    },
+    {
+      "id": "geography-11",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which of the following former Yugoslavian states is landlocked?",
+      "options": [
+        "Serbia",
+        "Bosnia and Herzegovina",
+        "Montenegro",
+        "Croatia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Serbia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-12",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the only state in the United States that does not have a flag in a shape with 4 edges?",
+      "options": [
+        "Florida",
+        "Ohio",
+        "Idaho",
+        "New Mexico"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Ohio.",
+      "region": "world"
+    },
+    {
+      "id": "geography-13",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which country features a maple leaf on its flag?",
+      "options": [
+        "Canada",
+        "Mexico",
+        "Brazil",
+        "India"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Canada.",
+      "region": "world"
+    },
+    {
+      "id": "geography-14",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "In which country is the city of Rio de Janeiro?",
+      "options": [
+        "Peru",
+        "Brazil",
+        "Chile",
+        "Venezuela"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Brazil.",
+      "region": "world"
+    },
+    {
+      "id": "geography-15",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the capital of Indonesia?",
+      "options": [
+        "Bandung",
+        "Jakarta",
+        "Medan",
+        "Palembang"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Jakarta.",
+      "region": "world"
+    },
+    {
+      "id": "geography-16",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which of the following Arab countries does NOT have a flag containing only Pan-Arab colours?",
+      "options": [
+        "Kuwait",
+        "Qatar",
+        "United Arab Emirates",
+        "Jordan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Qatar.",
+      "region": "world"
+    },
+    {
+      "id": "geography-17",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "How many countries does Mexico border?",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 3.",
+      "region": "world"
+    },
+    {
+      "id": "geography-18",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is Russia's second-largest city?",
+      "options": [
+        "Minsk",
+        "Nizhny Novgorod",
+        "Vladivostok",
+        "Saint Petersburg"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Saint Petersburg.",
+      "region": "world"
+    },
+    {
+      "id": "geography-19",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which US state has the highest population?",
+      "options": [
+        "New York",
+        "Texas",
+        "Florida",
+        "California"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: California.",
+      "region": "world"
+    },
+    {
+      "id": "geography-20",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which Russian oblast forms a border with Poland?",
+      "options": [
+        "Kaliningrad",
+        "Samara",
+        "Nizhny Novgorod",
+        "Omsk"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Kaliningrad.",
+      "region": "world"
+    },
+    {
+      "id": "geography-21",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the capital of Jamaica?",
+      "options": [
+        "San Juan",
+        "Kingston",
+        "Port-au-Prince",
+        "Bridgetown"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Kingston.",
+      "region": "world"
+    },
+    {
+      "id": "geography-22",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the capital of Finland?",
+      "options": [
+        "Jabraltar",
+        "Macedonia",
+        "Oslo",
+        "Helsinki"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Helsinki.",
+      "region": "world"
+    },
+    {
+      "id": "geography-23",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "Vatican City",
+        "Maldives",
+        "Monaco",
+        "Malta"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Vatican City.",
+      "region": "world"
+    },
+    {
+      "id": "geography-24",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Vatican City, the smallest country in the world, is fully enclosed by which country?",
+      "options": [
+        "France",
+        "Spain",
+        "Italy",
+        "Germany"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Italy.",
+      "region": "world"
+    },
+    {
+      "id": "geography-25",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Greenland is a part of which kingdom?",
+      "options": [
+        "Sweden",
+        "Denmark",
+        "Norway",
+        "United Kingdom"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Denmark.",
+      "region": "world"
+    },
+    {
+      "id": "geography-26",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which of the following languages does NOT use the Latin alphabet?",
+      "options": [
+        "Turkish",
+        "Georgian",
+        "Swahili",
+        "Vietnamese"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Georgian.",
+      "region": "world"
+    },
+    {
+      "id": "geography-27",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Guyana is in which continent?",
+      "options": [
+        "Africa",
+        "North America",
+        "Asia",
+        "South America"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: South America.",
+      "region": "world"
+    },
+    {
+      "id": "geography-28",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which Borough is the farthest in the north of New York City?",
+      "options": [
+        "Queens",
+        "Bronx",
+        "Brooklyn",
+        "Manhattan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Bronx.",
+      "region": "world"
+    },
+    {
+      "id": "geography-29",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Where would you find the \"Spanish Steps\"?",
+      "options": [
+        "Barcelona, Spain",
+        "Berlin, Germany",
+        "London, England",
+        "Rome, Italy"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Rome, Italy.",
+      "region": "world"
+    },
+    {
+      "id": "geography-30",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which US state is furthest north east?",
+      "options": [
+        "Maine",
+        "New York",
+        "Georgia",
+        "Florida"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Maine.",
+      "region": "world"
+    },
+    {
+      "id": "geography-31",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "All of the following are classified as Finno-Ugric languages EXCEPT:",
+      "options": [
+        "Samoyedic",
+        "Hungarian",
+        "Finnish",
+        "Estonian"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Samoyedic.",
+      "region": "world"
+    },
+    {
+      "id": "geography-32",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the 15th letter of the Greek alphabet?",
+      "options": [
+        "Sigma (&Sigma;)",
+        "Omicron (&Omicron;)",
+        "Pi (&Pi;)",
+        "Nu (&Nu;)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Omicron (&Omicron;).",
+      "region": "world"
+    },
+    {
+      "id": "geography-33",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the capital of South Korea?",
+      "options": [
+        "Pyongyang",
+        "Seoul",
+        "Taegu",
+        "Kitakyushu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Seoul.",
+      "region": "world"
+    },
+    {
+      "id": "geography-34",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What colour is the circle on the Japanese flag?",
+      "options": [
+        "White",
+        "Yellow",
+        "Black",
+        "Red"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Red.",
+      "region": "world"
+    },
+    {
+      "id": "geography-35",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "How many time zones does China have?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: 1.",
+      "region": "world"
+    },
+    {
+      "id": "geography-36",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which area of Eastern Europe is famous for its association with vampires?",
+      "options": [
+        "Silesia",
+        "Macedonia",
+        "Transylvania",
+        "Slovakia"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Transylvania.",
+      "region": "world"
+    },
+    {
+      "id": "geography-37",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "About how many countries are there in the world?",
+      "options": [
+        "100",
+        "300",
+        "200",
+        "500"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: 200.",
+      "region": "world"
+    },
+    {
+      "id": "geography-38",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which US state is nicknamed \"The Golden State\"?",
+      "options": [
+        "Florida",
+        "California",
+        "New Mexico",
+        "Alaska"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: California.",
+      "region": "world"
+    },
+    {
+      "id": "geography-39",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "What is the capital of Denmark?",
+      "options": [
+        "Copenhagen",
+        "Aarhus",
+        "Odense",
+        "Aalborg"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Copenhagen.",
+      "region": "world"
+    },
+    {
+      "id": "geography-40",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "In which Indian city can the Taj Mahal be found?",
+      "options": [
+        "Mumbai",
+        "Agra",
+        "Faridabad",
+        "Thane"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Agra.",
+      "region": "world"
+    },
+    {
+      "id": "geography-41",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "The body of the Egyptian Sphinx was based on which animal?",
+      "options": [
+        "Bull",
+        "Horse",
+        "Dog",
+        "Lion"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Lion.",
+      "region": "world"
+    },
+    {
+      "id": "geography-42",
+      "category": "Geography",
+      "difficulty": 1,
+      "question": "Which of the following countries has a flag featuring a yellow lion wielding a sword on a dark red background?",
+      "options": [
+        "Kiribati",
+        "Sri Lanka",
+        "Scotland",
+        "Bhutan"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Sri Lanka.",
+      "region": "world"
+    },
+    {
+      "id": "geography-43",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What was the African nation of Zimbabwe formerly known as?",
+      "options": [
+        "Zambia",
+        "Mozambique",
+        "Rhodesia",
+        "Bulawayo"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Rhodesia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-44",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Colchester Overpass, otherwise known as \"Bunny Man Bridge\", is located where?",
+      "options": [
+        "Fairfax County, Virginia",
+        "Medford, Oregon",
+        "Braxton County, Virgina",
+        "Lemon Grove, California"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Fairfax County, Virginia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-45",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which of the following countries does NOT recognize Armenia as an independent country?",
+      "options": [
+        "Iran",
+        "Turkey",
+        "Pakistan",
+        "Azerbaijan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Pakistan.",
+      "region": "world"
+    },
+    {
+      "id": "geography-46",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What European country is not a part of the EU?",
+      "options": [
+        "Norway",
+        "Lithuania",
+        "Ireland",
+        "Czechia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Norway.",
+      "region": "world"
+    },
+    {
+      "id": "geography-47",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which state of the United States is the smallest?",
+      "options": [
+        "Maine",
+        "Vermont",
+        "Rhode Island",
+        "Massachusetts"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Rhode Island.",
+      "region": "world"
+    },
+    {
+      "id": "geography-48",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Where is the Volga River?",
+      "options": [
+        "Bulgaria",
+        "Russia",
+        "India",
+        "Sweden"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Russia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-49",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "In which English county is Stonehenge?",
+      "options": [
+        "Wiltshire",
+        "Somerset",
+        "Cumbria",
+        "Herefordshire"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Wiltshire.",
+      "region": "world"
+    },
+    {
+      "id": "geography-50",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "How many independent countries are there within the continent of South America?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: 12.",
+      "region": "world"
+    },
+    {
+      "id": "geography-51",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which of the following language families is the most controversial amongst modern linguists?",
+      "options": [
+        "Sino-Tibetan",
+        "Altaic",
+        "Dravidian",
+        "Indo-European"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Altaic.",
+      "region": "world"
+    },
+    {
+      "id": "geography-52",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "On a London Underground map, what colour is the Circle Line?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Yellow.",
+      "region": "world"
+    },
+    {
+      "id": "geography-53",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which is the largest of these 4 islands?",
+      "options": [
+        "Great Britain",
+        "Cuba",
+        "Borneo",
+        "Madagascar"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Borneo.",
+      "region": "world"
+    },
+    {
+      "id": "geography-54",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "The Principality of Sealand is an unrecognized micronation off the coast of what country?",
+      "options": [
+        "Japan",
+        "Austrailia",
+        "The United Kingdom",
+        "Argentina"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: The United Kingdom.",
+      "region": "world"
+    },
+    {
+      "id": "geography-55",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the name of the former country that was succeeded by countries such as Serbia, Croatia and Slovenia?",
+      "options": [
+        "Yugoslavia",
+        "Czechoslovakia",
+        "Abkhazia",
+        "South Ossetia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Yugoslavia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-56",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "In which country is located the municipality of Arteijo?",
+      "options": [
+        "Morocco",
+        "France",
+        "Spain",
+        "Belgium"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Spain.",
+      "region": "world"
+    },
+    {
+      "id": "geography-57",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which European city has the highest mileage of canals in the world?",
+      "options": [
+        "Birmingham",
+        "Venice",
+        "Amsterdam",
+        "Berlin"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Birmingham.",
+      "region": "world"
+    },
+    {
+      "id": "geography-58",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the largest non-continental island in the world?",
+      "options": [
+        "Greenland",
+        "New Guinea",
+        "Borneo",
+        "Madagascar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Greenland.",
+      "region": "world"
+    },
+    {
+      "id": "geography-59",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which of these country's capitals starts with the letter B?",
+      "options": [
+        "Jordan",
+        "Kuwait",
+        "Lebanon",
+        "Qatar"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Lebanon.",
+      "region": "world"
+    },
+    {
+      "id": "geography-60",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital city of the U.S. state of Texas?",
+      "options": [
+        "Dallas",
+        "Houston",
+        "Austin",
+        "San Antonio"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Austin.",
+      "region": "world"
+    },
+    {
+      "id": "geography-61",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the state capital of South Dakota?",
+      "options": [
+        "Pierre",
+        "Sioux Falls",
+        "Rapid City",
+        "Watertown"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Pierre.",
+      "region": "world"
+    },
+    {
+      "id": "geography-62",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Gibraltar, located just south of the Iberian peninsula, is a territory of which West Europe country?",
+      "options": [
+        "United Kingdom",
+        "Spain",
+        "Portugal",
+        "France"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: United Kingdom.",
+      "region": "world"
+    },
+    {
+      "id": "geography-63",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What African country has Portuguese as its official language?",
+      "options": [
+        "Mozambique",
+        "Botswana",
+        "Gabon",
+        "Togo"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Mozambique.",
+      "region": "world"
+    },
+    {
+      "id": "geography-64",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which two modern-day countries used to be known as the region of Rhodesia between the 1890s and 1980?",
+      "options": [
+        "Togo & Benin",
+        "Zambia & Zimbabwe",
+        "Lesotho & Swaziland",
+        "Rwanda & Burundi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Zambia & Zimbabwe.",
+      "region": "world"
+    },
+    {
+      "id": "geography-65",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital of Australia?",
+      "options": [
+        "Sydney",
+        "Melbourne",
+        "Canberra",
+        "Brisbane"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Canberra.",
+      "region": "world"
+    },
+    {
+      "id": "geography-66",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital city of Slovenia?",
+      "options": [
+        "Ljubljana",
+        "Maribor",
+        "Velenje",
+        "Trbovlje"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ljubljana.",
+      "region": "world"
+    },
+    {
+      "id": "geography-67",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the name of the only remaining Grand Duchy in the world ?",
+      "options": [
+        "Luxembourg",
+        "Montenegro",
+        "Liechtenstein",
+        "Andorra"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Luxembourg.",
+      "region": "world"
+    },
+    {
+      "id": "geography-68",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital of Lithuania?",
+      "options": [
+        "Tallinn",
+        "Helsinki",
+        "Riga",
+        "Vilnius"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Vilnius.",
+      "region": "world"
+    },
+    {
+      "id": "geography-69",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the only nation that borders both Uruguay and Venezuela?",
+      "options": [
+        "Mexico",
+        "Chile",
+        "Brazil",
+        "Panama"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Brazil.",
+      "region": "world"
+    },
+    {
+      "id": "geography-70",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital of Brazil?",
+      "options": [
+        "Rio de Janeiro",
+        "Sao Paolo",
+        "Brasilia",
+        "Curitiba"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Brasilia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-71",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which English county will you find the University of East Anglia?",
+      "options": [
+        "Suffolk",
+        "Essex",
+        "Norfolk",
+        "Cambridgeshire"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Norfolk.",
+      "region": "world"
+    },
+    {
+      "id": "geography-72",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital of Peru?",
+      "options": [
+        "Santiago",
+        "Montevideo",
+        "Lima",
+        "Buenos Aires"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Lima.",
+      "region": "world"
+    },
+    {
+      "id": "geography-73",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the official language of Bhutan?",
+      "options": [
+        "Ladakhi",
+        "Dzongkha",
+        "Karen",
+        "Groma"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Dzongkha.",
+      "region": "world"
+    },
+    {
+      "id": "geography-74",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which is the world's longest river?",
+      "options": [
+        "Missouri",
+        "Nile",
+        "Amazon",
+        "Yangtze"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Nile.",
+      "region": "world"
+    },
+    {
+      "id": "geography-75",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "The land mass of modern day Turkey is called what?",
+      "options": [
+        "Anatolia",
+        "Ismuth of Ottoma",
+        "Ottoma",
+        "Ismuth of Anatolia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Anatolia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-76",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the right way to spell the capital of Hungary?",
+      "options": [
+        "Boodapest",
+        "Bhudapest",
+        "Budapast",
+        "Budapest"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Budapest.",
+      "region": "world"
+    },
+    {
+      "id": "geography-77",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which Canadian province has Charlottetown as its capital?",
+      "options": [
+        "Saskachewan",
+        "Northwest Terrirories",
+        "Ontario",
+        "Prince Edward Island"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Prince Edward Island.",
+      "region": "world"
+    },
+    {
+      "id": "geography-78",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which islands below have been claimed by both Japan and Russia?",
+      "options": [
+        "Paracel Islands",
+        "Chagos Islands",
+        "Kuril Islands",
+        "Spratly Islands"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Kuril Islands.",
+      "region": "world"
+    },
+    {
+      "id": "geography-79",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What city is the Terracotta Army located in?",
+      "options": [
+        "Xi'an",
+        "Beijing",
+        "Shanghai",
+        "Hong Kong"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Xi'an.",
+      "region": "world"
+    },
+    {
+      "id": "geography-80",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which of these countries is NOT located in Africa?",
+      "options": [
+        "Burkina Faso",
+        "Suriname",
+        "Mozambique",
+        "Algeria"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Suriname.",
+      "region": "world"
+    },
+    {
+      "id": "geography-81",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Montreal is in which Canadian province?",
+      "options": [
+        "Ontario",
+        "Nova Scotia",
+        "Quebec",
+        "Alberta"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Quebec.",
+      "region": "world"
+    },
+    {
+      "id": "geography-82",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "Which German city is located on the River Isar?",
+      "options": [
+        "Berlin",
+        "Hamburg",
+        "Munich",
+        "Dortmund"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Munich.",
+      "region": "world"
+    },
+    {
+      "id": "geography-83",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "What is the capital of Cyprus?",
+      "options": [
+        "Paphos",
+        "Limassol",
+        "Nicosia",
+        "Larnaca"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Nicosia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-84",
+      "category": "Geography",
+      "difficulty": 2,
+      "question": "The historical city Timbuktu is located in which West African country?",
+      "options": [
+        "Senegal",
+        "Mali",
+        "Niger",
+        "Burkina Faso"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Mali.",
+      "region": "world"
+    },
+    {
+      "id": "geography-85",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Which country was NOT formerly part of Yugoslavia?",
+      "options": [
+        "Albania",
+        "Croatia",
+        "Serbia",
+        "Macedonia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Albania.",
+      "region": "world"
+    },
+    {
+      "id": "geography-86",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "In which city is the Big Nickel located in Canada?",
+      "options": [
+        "Sudbury, Ontario",
+        "Calgary, Alberta",
+        "Halifax, Nova Scotia",
+        "Victoria, British Columbia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Sudbury, Ontario.",
+      "region": "world"
+    },
+    {
+      "id": "geography-87",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "The Hunua Ranges is located in...",
+      "options": [
+        "New Zealand",
+        "Nepal",
+        "China",
+        "Mexico"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: New Zealand.",
+      "region": "world"
+    },
+    {
+      "id": "geography-88",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "The mountainous Khyber Pass connects which of the two following countries?",
+      "options": [
+        "India and Nepal",
+        "Pakistan and India",
+        "Afghanistan and Pakistan",
+        "Tajikistan and Kyrgyzstan"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Afghanistan and Pakistan.",
+      "region": "world"
+    },
+    {
+      "id": "geography-89",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "When does Finland celebrate their independence day?",
+      "options": [
+        "January 2nd",
+        "November 12th",
+        "December 6th",
+        "February 8th"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: December 6th.",
+      "region": "world"
+    },
+    {
+      "id": "geography-90",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "What is the capital of Wisconsin, USA?",
+      "options": [
+        "Madison",
+        "Milwaukee",
+        "Wisconsin Dells",
+        "Green Bay"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Madison.",
+      "region": "world"
+    },
+    {
+      "id": "geography-91",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "What is the capital of Burkina Faso?",
+      "options": [
+        "Ouagadougou",
+        "Yaoundé",
+        "Yamoussoukro",
+        "Abidjan"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Ouagadougou.",
+      "region": "world"
+    },
+    {
+      "id": "geography-92",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Which of these is NOT a city in India?",
+      "options": [
+        "Islamabad",
+        "Hyderabad",
+        "Ahmedabad",
+        "Ghaziabad"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Islamabad.",
+      "region": "world"
+    },
+    {
+      "id": "geography-93",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Which of these countries is NOT the only country to start with that letter of the alphabet?",
+      "options": [
+        "Zambia",
+        "Qatar",
+        "Yemen",
+        "Oman"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Zambia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-94",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "What is the second-largest city in Lithuania?",
+      "options": [
+        "Panevėžys",
+        "Vilnius",
+        "Kaunas",
+        "Klaipėda"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Kaunas.",
+      "region": "world"
+    },
+    {
+      "id": "geography-95",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "The Maluku islands (informally known as the Spice Islands) belong to which country?",
+      "options": [
+        "Chile",
+        "New Zealand",
+        "Fiji",
+        "Indonesia"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Indonesia.",
+      "region": "world"
+    },
+    {
+      "id": "geography-96",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Which is not a country in Africa?",
+      "options": [
+        "Guyana",
+        "Senegal",
+        "Liberia",
+        "Somalia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Guyana.",
+      "region": "world"
+    },
+    {
+      "id": "geography-97",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Which of these African countries displays a gun on their flag?",
+      "options": [
+        "Uganda",
+        "Ethiopia",
+        "Mozambique",
+        "Nigeria"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Mozambique.",
+      "region": "world"
+    },
+    {
+      "id": "geography-98",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "The Andaman and Nicobar Islands in South East Asia are controlled by which country?",
+      "options": [
+        "Vietnam",
+        "Thailand",
+        "Indonesia",
+        "India"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: India.",
+      "region": "world"
+    },
+    {
+      "id": "geography-99",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "What is the capital city of Bermuda?",
+      "options": [
+        "Hamilton",
+        "Santo Dominigo",
+        "San Juan",
+        "Havana"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Hamilton.",
+      "region": "world"
+    },
+    {
+      "id": "geography-100",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "What is the tallest mountain in Canada?",
+      "options": [
+        "Mont Tremblant",
+        "Mount Logan",
+        "Whistler Mountain",
+        "Blue Mountain"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Mount Logan.",
+      "region": "world"
+    },
+    {
+      "id": "geography-101",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "What is the world's smallest country by population?",
+      "options": [
+        "Vatican City",
+        "Nauru",
+        "Marshall Islands",
+        "Lichtenstein"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Vatican City.",
+      "region": "world"
+    },
+    {
+      "id": "geography-102",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "In what part of Wales will you find the village Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch?",
+      "options": [
+        "Pembrokeshire",
+        "Wrexham",
+        "Anglesey",
+        "Bridgend"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Anglesey.",
+      "region": "world"
+    },
+    {
+      "id": "geography-103",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Which of these cities has a 4° East longitude.",
+      "options": [
+        "Rio de Janero",
+        "Amsterdam",
+        "Toronto",
+        "Hong Kong"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verified answer: Amsterdam.",
+      "region": "world"
+    },
+    {
+      "id": "geography-104",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "The prefix Sino- (As in Sino-American) is used to refer to what nationality?",
+      "options": [
+        "Japanese",
+        "Russian",
+        "Indian",
+        "Chinese"
+      ],
+      "answerIndex": 3,
+      "explanation": "Verified answer: Chinese.",
+      "region": "world"
+    },
+    {
+      "id": "geography-105",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Bir Tawil, an uninhabited track of land claimed by no country, is located along the border of which two countries?",
+      "options": [
+        "Israel and Jordan",
+        "Chad and Libya",
+        "Egypt and Sudan",
+        "Iraq and Saudi Arabia"
+      ],
+      "answerIndex": 2,
+      "explanation": "Verified answer: Egypt and Sudan.",
+      "region": "world"
+    },
+    {
+      "id": "geography-106",
+      "category": "Geography",
+      "difficulty": 3,
+      "question": "Where is Timbuktu located?",
+      "options": [
+        "Mali, Africa",
+        "Azerbaijan, Asia",
+        "Bangladesh, Asia",
+        "Mauritania, Africa"
+      ],
+      "answerIndex": 0,
+      "explanation": "Verified answer: Mali, Africa.",
+      "region": "world"
+    }
+  ]
+}

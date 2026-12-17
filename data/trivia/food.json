@@ -1,0 +1,1506 @@
+{
+  "category": "Food",
+  "region": "india",
+  "questions": [
+    {
+      "id": "food-1",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which crisp South Indian fermented crepe is made from rice and black gram (urad dal) batter?",
+      "options": [
+        "Idli",
+        "Dosa",
+        "Appam",
+        "Pesarattu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Masala Dosa pairs golden fermented rice-lentil crepes with spiced potato filling.",
+      "region": "india"
+    },
+    {
+      "id": "food-2",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which bright yellow spice gives Indian curries both their signature color and warm earthy aroma?",
+      "options": [
+        "Cumin",
+        "Turmeric (Haldi)",
+        "Coriander",
+        "Fenugreek"
+      ],
+      "answerIndex": 1,
+      "explanation": "Curcumin in turmeric gives curries their vibrant golden hue.",
+      "region": "india"
+    },
+    {
+      "id": "food-3",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which soft white cheese made by curdling milk with acid is the base of Palak Paneer and Shahi Paneer?",
+      "options": [
+        "Khoa",
+        "Paneer",
+        "Ricotta",
+        "Chenna"
+      ],
+      "answerIndex": 1,
+      "explanation": "Unaged, non-melting Indian cottage cheese is called paneer.",
+      "region": "india"
+    },
+    {
+      "id": "food-4",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "What is the hollow crisp puri snack filled with spiced potato and tangy mint-tamarind water famously called across North India?",
+      "options": [
+        "Sev Puri",
+        "Pani Puri (Golgappa)",
+        "Bhel Puri",
+        "Dahi Puri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Known as Pani Puri in Mumbai, Golgappa in Delhi, and Puchka in Kolkata.",
+      "region": "india"
+    },
+    {
+      "id": "food-5",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which fluffy leavened flatbread is baked by slapping dough onto the scorching inner wall of a clay tandoor?",
+      "options": [
+        "Chapati",
+        "Naan",
+        "Bhakri",
+        "Paratha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Butter Naan and Garlic Naan are classic tandoori breads.",
+      "region": "india"
+    },
+    {
+      "id": "food-6",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which fragrant layered rice dish cooks basmati rice with marinated meat or vegetables, saffron, and whole spices?",
+      "options": [
+        "Pulao",
+        "Biryani",
+        "Khichdi",
+        "Tehri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hyderabadi, Lucknowi, and Kolkata styles make Biryani one of India's best-loved dishes.",
+      "region": "india"
+    },
+    {
+      "id": "food-7",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which sweet deep-fried milk-solid balls are soaked in rose-and-cardamom sugar syrup?",
+      "options": [
+        "Rasgulla",
+        "Gulab Jamun",
+        "Rasmalai",
+        "Jalebi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Khoya/mawa dumplings soaked in rose-scented syrup (Gulab) make Gulab Jamun.",
+      "region": "india"
+    },
+    {
+      "id": "food-8",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which bright orange pretzel-shaped sweet is fermented batter deep-fried into spirals and dipped in sugar syrup?",
+      "options": [
+        "Imarti",
+        "Jalebi",
+        "Balushahi",
+        "Ghevar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Crisp hot jalebis are often paired with rabri or poha-jalebi breakfast in Indore.",
+      "region": "india"
+    },
+    {
+      "id": "food-9",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which iconic triangular fried pastry is stuffed primarily with spiced potatoes and green peas?",
+      "options": [
+        "Kachori",
+        "Samosa",
+        "Pakora",
+        "Vada"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hot samosas with tamarind and mint chutneys are India's favorite tea-time snack.",
+      "region": "india"
+    },
+    {
+      "id": "food-10",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which refreshing summer yogurt drink from Punjab comes in sweet, salted, or mango varieties?",
+      "options": [
+        "Chaas",
+        "Lassi",
+        "Thandai",
+        "Sattu Sharbat"
+      ],
+      "answerIndex": 1,
+      "explanation": "Creamy churned yogurt lassi is often topped with malai.",
+      "region": "india"
+    },
+    {
+      "id": "food-11",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which steamed, pillowy round cakes eaten for breakfast in South India come from fermented rice-and-lentil batter?",
+      "options": [
+        "Vada",
+        "Idli",
+        "Upma",
+        "Pongal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Steamed idlis are traditionally served with sambar and coconut chutney.",
+      "region": "india"
+    },
+    {
+      "id": "food-12",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which famous Mumbai street food nests a spiced potato fritter (batata vada) inside a soft bread roll with garlic chutney?",
+      "options": [
+        "Pav Bhaji",
+        "Vada Pav",
+        "Misal Pav",
+        "Dabeli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Often called Mumbai's everyday burger, Vada Pav was invented by Ashok Vaidya in the 1960s.",
+      "region": "india"
+    },
+    {
+      "id": "food-13",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which rich Mumbai dish pairs a thick butter-fried vegetable mash with toasted buttered pav buns?",
+      "options": [
+        "Chole Bhature",
+        "Pav Bhaji",
+        "Aloo Chaat",
+        "Keema Pav"
+      ],
+      "answerIndex": 1,
+      "explanation": "Originally created as a quick midnight meal for Mumbai textile mill workers.",
+      "region": "india"
+    },
+    {
+      "id": "food-14",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which iconic Punjabi combo pairs spicy chickpea curry with puffy deep-fried leavened bread?",
+      "options": [
+        "Rajma Chawal",
+        "Chole Bhature",
+        "Kadhi Pakora",
+        "Dal Makhani"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hot puffed bhature with tangy chole and pickled onions is a North Indian classic.",
+      "region": "india"
+    },
+    {
+      "id": "food-15",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which classic black-lentil and kidney-bean dish is slow-simmered overnight with butter and cream?",
+      "options": [
+        "Tadka Dal",
+        "Dal Makhani",
+        "Chana Dal",
+        "Panchmel Dal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Urad black lentils slow-cooked on gentle embers give Dal Makhani its velvety texture.",
+      "region": "india"
+    },
+    {
+      "id": "food-16",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which aromatic long-grain rice variety grown in the Himalayan foothills is prized globally for biryanis?",
+      "options": [
+        "Sona Masoori",
+        "Basmati",
+        "Ponni",
+        "Matta Rice"
+      ],
+      "answerIndex": 1,
+      "explanation": "Basmati means 'fragrant one' in Sanskrit.",
+      "region": "india"
+    },
+    {
+      "id": "food-17",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which sweet white spongy cheese balls cooked in light sugar syrup are famously associated with Odisha and Kolkata?",
+      "options": [
+        "Kalakand",
+        "Rasgulla",
+        "Sandesh",
+        "Peda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fresh chhena balls simmered in syrup become melt-in-the-mouth Rasgulla.",
+      "region": "india"
+    },
+    {
+      "id": "food-18",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which sour dried fruit powder gives north Indian chaat and samosa fillings their tangy punch?",
+      "options": [
+        "Garam Masala",
+        "Amchoor (Dry Mango Powder)",
+        "Hing",
+        "Kala Namak"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sun-dried unripe green mangoes ground finely produce Amchoor.",
+      "region": "india"
+    },
+    {
+      "id": "food-19",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which aromatic resin spice ('asafoetida') adds unmistakable depth to tempering (tadka) in small pinches?",
+      "options": [
+        "Cardamom",
+        "Hing (Asafoetida)",
+        "Clove",
+        "Nutmeg"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bloomed briefly in hot ghee or oil, a tiny pinch of hing transforms lentil dals.",
+      "region": "india"
+    },
+    {
+      "id": "food-20",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which crisp savory doughnut made of spiced urad dal batter is eaten alongside idli and sambar?",
+      "options": [
+        "Rava Vada",
+        "Medu Vada",
+        "Bonda",
+        "Pakoda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Medu means 'soft' in Kannada/Tamil, referring to its fluffy interior inside a crisp shell.",
+      "region": "india"
+    },
+    {
+      "id": "food-21",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "What is India's favorite spiced milk tea brewed with ginger, cardamom, cloves, and black tea called?",
+      "options": [
+        "Kahwa",
+        "Masala Chai",
+        "Filter Kaapi",
+        "Suleimani Chai"
+      ],
+      "answerIndex": 1,
+      "explanation": "CTC Assam black tea simmered with milk and crushed warm spices makes Masala Chai.",
+      "region": "india"
+    },
+    {
+      "id": "food-22",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which frothy South Indian coffee brewed in a two-chamber metal filter is traditionally served in a stainless steel dabarah and tumbler?",
+      "options": [
+        "Espresso",
+        "South Indian Filter Coffee (Kaapi)",
+        "Cappuccino",
+        "Black Robusta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chicory-blended dark roast poured back and forth creates its signature frothy crown.",
+      "region": "india"
+    },
+    {
+      "id": "food-23",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which comforting one-pot dish blends rice and lentils with turmeric and ghee and is fed to both babies and invalids?",
+      "options": [
+        "Pulao",
+        "Khichdi",
+        "Pongal",
+        "Bisibelebath"
+      ],
+      "answerIndex": 1,
+      "explanation": "Simple, soothing, and nourishing, variations of khichdi span every region of India.",
+      "region": "india"
+    },
+    {
+      "id": "food-24",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which Gujarat steamed snack made from fermented gram flour or rice batter is golden, spongy, and tempered with mustard seeds?",
+      "options": [
+        "Fafda",
+        "Dhokla (Khaman)",
+        "Thepla",
+        "Handvo"
+      ],
+      "answerIndex": 1,
+      "explanation": "Khaman Dhokla is topped with mustard seeds, curry leaves, green chilies, and fresh coconut.",
+      "region": "india"
+    },
+    {
+      "id": "food-25",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which smoky eggplant mash roasted directly over flame and sautéed with onions and tomatoes comes from Punjab?",
+      "options": [
+        "Aloo Gobi",
+        "Baingan Bharta",
+        "Bhindi Masala",
+        "Dum Aloo"
+      ],
+      "answerIndex": 1,
+      "explanation": "Charred eggplant skin gives Baingan Bharta its signature smokiness.",
+      "region": "india"
+    },
+    {
+      "id": "food-26",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which traditional frozen Indian milk dessert is denser and slower-melting than Western ice cream, often flavored with pistachio or saffron?",
+      "options": [
+        "Gelato",
+        "Kulfi",
+        "Falooda",
+        "Phirni"
+      ],
+      "answerIndex": 1,
+      "explanation": "Milk reduced by slow simmering in conical molds gives Kulfi its rich caramelized body.",
+      "region": "india"
+    },
+    {
+      "id": "food-27",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which Bihar specialty pairs roasted sattu-stuffed wheat dough balls baked over cow-dung embers with smoky spiced mashed eggplant?",
+      "options": [
+        "Dal Baati Churma",
+        "Litti Chokha",
+        "Bhakri Pitla",
+        "Sattu Paratha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Litti is dipped generously in ghee and served with brinjal-potato-tomato Chokha.",
+      "region": "india"
+    },
+    {
+      "id": "food-28",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which classic Rajasthani trio pairs crisp baked wheat-flour balls dipped in ghee with spiced five-lentil dal and sweet crumbled bread?",
+      "options": [
+        "Ker Sangri",
+        "Dal Baati Churma",
+        "Gatte ki Sabzi",
+        "Laal Maas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rajput warriors baked baatis buried in warm desert sands; churma adds sweet nutty balance.",
+      "region": "india"
+    },
+    {
+      "id": "food-29",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which leafy green puree dish cooked with mustard greens and eaten with cornmeal flatbread is Punjab's winter staple?",
+      "options": [
+        "Palak Paneer & Roti",
+        "Sarson ka Saag & Makki di Roti",
+        "Methi Thepla",
+        "Aloo Methi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mustard greens ('sarson') paired with golden maize flatbread and white butter ('makhan').",
+      "region": "india"
+    },
+    {
+      "id": "food-30",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which popular Indo-Chinese street appetizer tosses crispy fried cauliflower florets in a tangy garlic-soy-chili glaze?",
+      "options": [
+        "Hakka Noodles",
+        "Gobi Manchurian",
+        "Chilli Paneer",
+        "Spring Rolls"
+      ],
+      "answerIndex": 1,
+      "explanation": "Created in Mumbai by Nelson Wang's culinary tradition blending Indian flavors and Chinese sauces.",
+      "region": "india"
+    },
+    {
+      "id": "food-31",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which creamy saffron-and-pistachio carrot pudding is India's iconic winter dessert?",
+      "options": [
+        "Sooji Halwa",
+        "Gajar ka Halwa",
+        "Moong Dal Halwa",
+        "Kheer"
+      ],
+      "answerIndex": 1,
+      "explanation": "Red winter carrots grated and slow-cooked with milk, ghee, and khoya make Gajar Halwa.",
+      "region": "india"
+    },
+    {
+      "id": "food-32",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which popular Indian dessert consists of flattened chhena patties soaked in chilled thickened saffron-cardamom milk?",
+      "options": [
+        "Rasgulla",
+        "Rasmalai",
+        "Gulab Jamun",
+        "Kaju Katli"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rasmalai comes from 'ras' (juice/milk) and 'malai' (clotted cream).",
+      "region": "india"
+    },
+    {
+      "id": "food-33",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which popular diamond-shaped silver-leafed sweet eaten during Diwali is made primarily from cashew nuts and sugar syrup?",
+      "options": [
+        "Besan Ladoo",
+        "Kaju Katli",
+        "Mysore Pak",
+        "Soan Papdi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Finely ground cashews kneaded with sugar syrup and topped with edible silver varq.",
+      "region": "india"
+    },
+    {
+      "id": "food-34",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which creamy tomato-and-butter chicken dish originated in 1950s Delhi at Moti Mahal restaurant?",
+      "options": [
+        "Chicken Tikka",
+        "Butter Chicken (Murgh Makhani)",
+        "Chicken Korma",
+        "Chicken Chettinad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Leftover tandoori chicken simmered in spiced tomato gravy with butter and cream birthed Butter Chicken.",
+      "region": "india"
+    },
+    {
+      "id": "food-35",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which crispy thin lentil-and-rice wafer is roasted over flame or fried and served alongside almost every Indian meal?",
+      "options": [
+        "Khakhra",
+        "Papad (Pappadam)",
+        "Mathri",
+        "Sev"
+      ],
+      "answerIndex": 1,
+      "explanation": "Black pepper and cumin papads add instant crunch.",
+      "region": "india"
+    },
+    {
+      "id": "food-36",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which festival-favorite thin crispy flattened puffed-rice mixture has sev, peanuts, chopped onions, and tangy chutneys?",
+      "options": [
+        "Sev Khamani",
+        "Bhel Puri",
+        "Dabeli",
+        "Chivda"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mumbai's Chowpatty beach made Bhel Puri legendary.",
+      "region": "india"
+    },
+    {
+      "id": "food-37",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which red-chili-and-mustard pickled condiment preserved in oil is served in small spoonfuls across India?",
+      "options": [
+        "Chutney",
+        "Achar (Pickle)",
+        "Raita",
+        "Kachumber"
+      ],
+      "answerIndex": 1,
+      "explanation": "Raw mango, lime, chili, and mixed vegetable achar mature under hot Indian summer sun.",
+      "region": "india"
+    },
+    {
+      "id": "food-38",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which comforting Karnataka rice-and-lentil-and-vegetable hot mash gets its name meaning 'Hot Lentil Rice'?",
+      "options": [
+        "Pongal",
+        "Bisi Bele Bath",
+        "Puliyogare",
+        "Vangi Bath"
+      ],
+      "answerIndex": 1,
+      "explanation": "Simmered with tamarind, special bisi bele bath masala, and cashews.",
+      "region": "india"
+    },
+    {
+      "id": "food-39",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which crisp flaky sweet from Karnataka melts in the mouth and was invented in the Mysore Palace royal kitchens?",
+      "options": [
+        "Dharwad Peda",
+        "Mysore Pak",
+        "Obbattu",
+        "Chiroti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gram flour, generous ghee, and sugar syrup cooked by chef Kakasura Madappa created Mysore Pak.",
+      "region": "india"
+    },
+    {
+      "id": "food-40",
+      "category": "Food",
+      "difficulty": 1,
+      "question": "Which cooling spiced yogurt-and-cucumber/boondi side dish accompanies spicy biryanis and parathas?",
+      "options": [
+        "Achar",
+        "Raita",
+        "Rasam",
+        "Kadhi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Roasted cumin powder ('bhuna jeera') and fresh mint turn cool curd into Raita.",
+      "region": "india"
+    },
+    {
+      "id": "food-41",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which lacy-edged bowl-shaped fermented rice-and-coconut pancake from Kerala is paired with fragrant vegetable or chicken stew?",
+      "options": [
+        "Neer Dosa",
+        "Appam",
+        "Uttapam",
+        "Pathiri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Traditionally fermented with coconut toddy or yeast and swirled in an appachatti pan.",
+      "region": "india"
+    },
+    {
+      "id": "food-42",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which fiery coconut-vinegar-and-garlic pork (or meat) curry in Goa takes its name from the Portuguese 'carne de vinha d'alhos'?",
+      "options": [
+        "Xacuti",
+        "Vindaloo",
+        "Sorpotel",
+        "Cafreal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Goan chefs swapped wine vinegar for palm vinegar and added fiery Kashmiri chilies.",
+      "region": "india"
+    },
+    {
+      "id": "food-43",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which royal stuffed flatbread filled with sweet yellow gram and jaggery is baked during Holi in Maharashtra and Ugadi in Karnataka?",
+      "options": [
+        "Kachori",
+        "Puran Poli (Obbattu / Holige)",
+        "Malpua",
+        "Gujiya"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sweet chana dal and nutmeg-cardamom stuffing ('puran') wrapped in delicate wheat dough ('poli').",
+      "region": "india"
+    },
+    {
+      "id": "food-44",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which aromatic green tea brewed with saffron, almonds, cinnamon, and cardamom comes from Kashmir?",
+      "options": [
+        "Sulaimani",
+        "Kahwa",
+        "Noon Chai",
+        "Kangra Tea"
+      ],
+      "answerIndex": 1,
+      "explanation": "Simmered in copper samovars, Kashmiri Kahwa is a warm winter hospitality staple.",
+      "region": "india"
+    },
+    {
+      "id": "food-45",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which pink salted tea brewed in Kashmir gets its rose blush from baking soda and beating aerated tea?",
+      "options": [
+        "Kahwa",
+        "Noon Chai (Sheer Chai)",
+        "Butter Tea",
+        "Nilgiri Black"
+      ],
+      "answerIndex": 1,
+      "explanation": "Pistachios float on creamy pink salted Noon Chai.",
+      "region": "india"
+    },
+    {
+      "id": "food-46",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which classic Hyderabadi dessert layers deep-fried bread slices in saffron-and-cardamom condensed milk rabri?",
+      "options": [
+        "Shahi Tukda",
+        "Double Ka Meetha",
+        "Phirni",
+        "Qubani Ka Meetha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Named after 'double roti' (colonial bread loaves), rich with nuts and khoya.",
+      "region": "india"
+    },
+    {
+      "id": "food-47",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which Hyderabadi dessert transforms stewed dried apricots topped with fresh malai cream or custard?",
+      "options": [
+        "Double Ka Meetha",
+        "Qubani Ka Meetha",
+        "Sheer Khurma",
+        "Badam Ki Jali"
+      ],
+      "answerIndex": 1,
+      "explanation": "Plump dried Hunza apricots simmered slow into compote make Qubani Ka Meetha.",
+      "region": "india"
+    },
+    {
+      "id": "food-48",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which deep-red fiery Rajasthani mutton curry derives its signature scarlet color from Mathania chilies?",
+      "options": [
+        "Jungli Maas",
+        "Laal Maas",
+        "Safed Maas",
+        "Khad Khargosh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mathania chilies near Jodhpur bring vivid red color and earthy heat.",
+      "region": "india"
+    },
+    {
+      "id": "food-49",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which classic North Indian stuffed crisp sweet pastry filled with khoya and dry fruits is shaped like a half-moon during Holi?",
+      "options": [
+        "Samosa",
+        "Gujiya",
+        "Modak",
+        "Pithe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Gujiyas are crimped along the edge and fried crisp for Holi.",
+      "region": "india"
+    },
+    {
+      "id": "food-50",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which steamed rice-flour dumpling filled with grated coconut and jaggery is Lord Ganesha's favorite festival sweet?",
+      "options": [
+        "Peda",
+        "Modak (Ukadiche Modak)",
+        "Kozhukattai",
+        "Sandesh"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ukadiche Modak has 21 hand-pinched pleats and is eaten warm with pure ghee.",
+      "region": "india"
+    },
+    {
+      "id": "food-51",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which tangy peppery South Indian tamarind-and-tomato soup is poured over hot steamed rice or sipped warm?",
+      "options": [
+        "Sambar",
+        "Rasam",
+        "Kootu",
+        "Avial"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tempered with crushed black pepper, cumin, garlic, curry leaves, and asafoetida.",
+      "region": "india"
+    },
+    {
+      "id": "food-52",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which traditional feast of Kerala is served on a fresh green banana leaf with 20+ vegetarian dishes culminating in Payasam?",
+      "options": [
+        "Kuzhambu",
+        "Onam Sadya",
+        "Chettinad Virundhu",
+        "Bhojanam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Even the tip of the banana leaf always points left toward the diner during Sadya.",
+      "region": "india"
+    },
+    {
+      "id": "food-53",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which spicy Maharashtrian sprouted-moth-bean curry topped generously with crunchy farsan is eaten with pav?",
+      "options": [
+        "Vada Pav",
+        "Misal Pav",
+        "Usal",
+        "Kothimbir Vadi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kolhapuri and Puneri Misal styles inspire lively spicy rivalries across Maharashtra.",
+      "region": "india"
+    },
+    {
+      "id": "food-54",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which coastal Maharashtrian crimson-pink digestive drink blends tart kokum fruit with coconut milk?",
+      "options": [
+        "Aam Panna",
+        "Solkadhi",
+        "Kokum Sharbat",
+        "Neera"
+      ],
+      "answerIndex": 1,
+      "explanation": "Solkadhi cools spicy Malvani seafood meals cleanly.",
+      "region": "india"
+    },
+    {
+      "id": "food-55",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which spicy Parsi comfort dish simmers lentils, mutton/vegetables, and pumpkin/eggplant into sweet-sour richness over caramelized brown rice?",
+      "options": [
+        "Patra ni Machhi",
+        "Dhansak",
+        "Sali Boti",
+        "Akuri"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dhansak is traditionally cooked on Sundays in Parsi households.",
+      "region": "india"
+    },
+    {
+      "id": "food-56",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which traditional Parsi dish coats pomfret fillets in green coconut-coriander chutney, wraps them in banana leaves, and steams them?",
+      "options": [
+        "Kolmi no Patio",
+        "Patra ni Machhi",
+        "Pomfret Recheado",
+        "Fish Moilee"
+      ],
+      "answerIndex": 1,
+      "explanation": "Steaming inside banana leaves keeps the fish ultra-tender and infused with mint and raw mango.",
+      "region": "india"
+    },
+    {
+      "id": "food-57",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which Bengali mustard-paste steamed fish classic cooks Hilsa fillets coated in pungent yellow-and-black mustard paste inside a tiffin box?",
+      "options": [
+        "Doi Maach",
+        "Bhapa Ilish",
+        "Chingri Malai Curry",
+        "Shorshe Bata Rui"
+      ],
+      "answerIndex": 1,
+      "explanation": "Green chilies, mustard oil, and freshly ground mustard paste define Bhapa Ilish.",
+      "region": "india"
+    },
+    {
+      "id": "food-58",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which creamy Bengali delicacy simmers giant tiger prawns in spiced coconut milk?",
+      "options": [
+        "Ilish Bhapa",
+        "Chingri Malai Curry",
+        "Bhetki Paturi",
+        "Kosha Mangsho"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cloves, cinnamon, cardamom, and rich coconut milk create Chingri Malai Curry.",
+      "region": "india"
+    },
+    {
+      "id": "food-59",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which bitter-sweet Bengali mixed-vegetable starter featuring bitter gourd, drumsticks, and milk opens traditional Bengali banquets?",
+      "options": [
+        "Chorchori",
+        "Shukto",
+        "Ghonto",
+        "Aloo Posto"
+      ],
+      "answerIndex": 1,
+      "explanation": "Finished with radhuni (wild celery seed) and a spoon of ghee, Shukto wakes up the palate.",
+      "region": "india"
+    },
+    {
+      "id": "food-60",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which beloved Bengali side dish pairs cubed potatoes tossed lightly in nutty white poppy-seed paste?",
+      "options": [
+        "Begun Bhaja",
+        "Aloo Posto",
+        "Cholar Dal",
+        "Dhokar Dalna"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cooling white poppy seeds ('posto') mixed with green chili and mustard oil.",
+      "region": "india"
+    },
+    {
+      "id": "food-61",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "What is India's classic street snack in Kutch consisting of a spiced potato-tamarind mix stuffed inside a pav with roasted peanuts and pomegranate seeds?",
+      "options": [
+        "Vada Pav",
+        "Kutchi Dabeli",
+        "Bun Maskah",
+        "Bhel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Invented by Keshavji Gabha Chudasama in Mandvi, Kutch in the 1960s.",
+      "region": "india"
+    },
+    {
+      "id": "food-62",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which crispy honeycomb-patterned disc-shaped sweet from Rajasthan is soaked in saffron syrup and topped with rabri during Teej?",
+      "options": [
+        "Balushahi",
+        "Ghevar",
+        "Malpua",
+        "Imarti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Batter drizzled into hot bubbling ghee creates Ghevar's lacy lattice.",
+      "region": "india"
+    },
+    {
+      "id": "food-63",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which soft white Bengali sweet is kneaded exclusively from fresh chhena and lightly cooked with palm jaggery ('Nolen Gur') in winter?",
+      "options": [
+        "Rasgulla",
+        "Sandesh",
+        "Cham Cham",
+        "Pantua"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nolen Gur Sandesh made with date-palm jaggery is winter's signature Kolkata delicacy.",
+      "region": "india"
+    },
+    {
+      "id": "food-64",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which mild, comforting coconut-milk fish stew from Kerala pairs whole black peppercorns, ginger, and curry leaves?",
+      "options": [
+        "Malabar Fish Curry",
+        "Kerala Fish Moilee",
+        "Meen Pollichathu",
+        "Karimeen Fry"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yellow with turmeric and gentler than fiery red chili curries, Fish Moilee pairs with Appam.",
+      "region": "india"
+    },
+    {
+      "id": "food-65",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which spice gives Hyderabadi Mirchi Ka Salan and many South Indian curries a silky nutty gravy base alongside sesame seeds?",
+      "options": [
+        "Almonds",
+        "Peanuts",
+        "Cashews",
+        "Pine nuts"
+      ],
+      "answerIndex": 1,
+      "explanation": "Roasted peanuts, white sesame seeds, and dry coconut form Mirchi Ka Salan's thick gravy.",
+      "region": "india"
+    },
+    {
+      "id": "food-66",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which crispy paper-thin savory Gujarati snack is made by roasting seasoned rolled wheat-and-moth-flour chapatis until crisp?",
+      "options": [
+        "Thepla",
+        "Khakhra",
+        "Fafda",
+        "Chorafali"
+      ],
+      "answerIndex": 1,
+      "explanation": "Travel-friendly khakhras come in jeera, methi, and masala varieties.",
+      "region": "india"
+    },
+    {
+      "id": "food-67",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which cooling smoky raw-mango summer drink is spiced with roasted cumin and black salt?",
+      "options": [
+        "Jaljeera",
+        "Aam Panna",
+        "Nimbu Pani",
+        "Bel Sharbat"
+      ],
+      "answerIndex": 1,
+      "explanation": "Roasted or boiled green mangoes blended with mint and kala namak replenish electrolytes.",
+      "region": "india"
+    },
+    {
+      "id": "food-68",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "What are the thin spiced flatbreads made of fenugreek leaves and yogurt that Gujarati families pack for long train journeys?",
+      "options": [
+        "Paratha",
+        "Methi Thepla",
+        "Bhakri",
+        "Missi Roti"
+      ],
+      "answerIndex": 1,
+      "explanation": "Yogurt instead of water helps Methi Theplas stay soft for days.",
+      "region": "india"
+    },
+    {
+      "id": "food-69",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which traditional Nagaland pork curry derives deep tangy-umami flavor from fermented bamboo shoots?",
+      "options": [
+        "Anishi",
+        "Axone / Bamboo Shoot Pork",
+        "Galho",
+        "Smoked Pork with Anishi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Axone (fermented soybeans) and fermented bamboo shoots define Naga comfort cooking.",
+      "region": "india"
+    },
+    {
+      "id": "food-70",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which beloved street food in Lucknow consists of ultra-soft minced mutton patties said to have been invented for a toothless Nawab?",
+      "options": [
+        "Seekh Kebab",
+        "Tunday (Galouti) Kabab",
+        "Shami Kabab",
+        "Boti Kabab"
+      ],
+      "answerIndex": 1,
+      "explanation": "Raw papaya paste and over 100 spices make Galouti Kababs melt instantly on the tongue.",
+      "region": "india"
+    },
+    {
+      "id": "food-71",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "What is the slow-cooked Assamese sour fish curry accented with elephant apple ('Ou Tenga') or dried kokum ('Thekera')?",
+      "options": [
+        "Khar",
+        "Masor Tenga",
+        "Aloo Pitika",
+        "Duck Curry"
+      ],
+      "answerIndex": 1,
+      "explanation": "Masor Tenga is light, tart, and bright, ideal for humid Assam summers.",
+      "region": "india"
+    },
+    {
+      "id": "food-72",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which thick creamy Rajasthani-style dessert drinks cold rabri over vermicelli noodles with soaked basil (sabza) seeds?",
+      "options": [
+        "Lassi",
+        "Falooda",
+        "Thandai",
+        "Badam Milk"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rose syrup, chewy sev vermicelli, tukmaria seeds, and kulfi layer cleanly in Kulfi Falooda.",
+      "region": "india"
+    },
+    {
+      "id": "food-73",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "What is the sacred sweet-and-savory prasadam temple pudding made from brown rice, jaggery, and ghee?",
+      "options": [
+        "Halwa",
+        "Sakkarai Pongal",
+        "Kheer",
+        "Payasam"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sakkarai Pongal ('Sweet Pongal') glows rich amber with edible camphor, nutmeg, and cashews.",
+      "region": "india"
+    },
+    {
+      "id": "food-74",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which thin, flaky multi-layered flatbread popular across Kerala and Tamil Nadu is hammered and stretched by spinning dough through air?",
+      "options": [
+        "Rumali Roti",
+        "Malabar Parotta",
+        "Lachha Paratha",
+        "Chapati"
+      ],
+      "answerIndex": 1,
+      "explanation": "Known as Porotta / Parotta, it is traditionally torn into shreds for Kothu Parotta.",
+      "region": "india"
+    },
+    {
+      "id": "food-75",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which vibrant orange sweet of Uttar Pradesh and Bihar resembles Jalebi but is made strictly from soaked urad dal batter instead of maida?",
+      "options": [
+        "Jalebi",
+        "Imarti (Jhangri)",
+        "Ghevar",
+        "Malpua"
+      ],
+      "answerIndex": 1,
+      "explanation": "Imarti has scalloped outer rings radiating around a central urad dal loop.",
+      "region": "india"
+    },
+    {
+      "id": "food-76",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which slow-roasted gram-flour-based Rajasthani spice condiment blends wild desert berries and dried wild beans?",
+      "options": [
+        "Gatte ki Sabzi",
+        "Ker Sangri",
+        "Haldi ki Sabzi",
+        "Panchkuta"
+      ],
+      "answerIndex": 1,
+      "explanation": "Foraged desert berries ('ker') and pods ('sangri') stay flavorful without fresh water.",
+      "region": "india"
+    },
+    {
+      "id": "food-77",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which spicy puffed flatbread in Rajasthan and Madhya Pradesh is served crisp alongside tangy potato curry (Aloo Jhol) and jalebi at breakfast?",
+      "options": [
+        "Chole Bhature",
+        "Bedmi Puri",
+        "Luchi",
+        "Pesarattu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Coarse wheat and spiced urad-dal paste dough gives Bedmi Puri its hearty crunch.",
+      "region": "india"
+    },
+    {
+      "id": "food-78",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which Assamese alkaline dish uses filtered ash water made from dried banana peels or stalks to tenderize papaya and lentils?",
+      "options": [
+        "Tenga",
+        "Khar",
+        "Pitika",
+        "Pitha"
+      ],
+      "answerIndex": 1,
+      "explanation": "Traditionally eaten at the start of an Assamese meal, Khar cleanses the palate.",
+      "region": "india"
+    },
+    {
+      "id": "food-79",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which dark-brown caramelized milk fudge coated in tiny white sugar balls is the signature sweet of Almora, Uttarakhand?",
+      "options": [
+        "Sohan Halwa",
+        "Bal Mithai",
+        "Agra Petha",
+        "Dodha Barfi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Roasted khoya fudge rolled in crisp white poppy-sized sugar balls ('baal') defines Uttarakhand's Bal Mithai.",
+      "region": "india"
+    },
+    {
+      "id": "food-80",
+      "category": "Food",
+      "difficulty": 2,
+      "question": "Which translucent chewy sweet traditionally made from ash gourd (winter melon) comes from Agra?",
+      "options": [
+        "Gajak",
+        "Agra Petha",
+        "Rewari",
+        "Son Papdi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ash gourd cubes cooked in clear sugar syrup and limewater make Agra's famous Petha.",
+      "region": "india"
+    },
+    {
+      "id": "food-81",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "From which royal Andhra culinary tradition does 'Kodi Vepudu' and fiery peppery 'Gongura Mamsam' (sorrel leaves mutton) originate?",
+      "options": [
+        "Chettinad",
+        "Rayalaseema / Coastal Andhra",
+        "Coorg",
+        "Malnad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tangy sorrel leaves ('Gongura' / Punthi Kura) are a hallmark of Telugu kitchens.",
+      "region": "india"
+    },
+    {
+      "id": "food-82",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "What unique smoky Coorg (Kodagu) pork dish derives its deep pitch-black glaze from slow-aged dark vinegar called 'Kachampuli'?",
+      "options": [
+        "Kori Rotti",
+        "Pandi Curry",
+        "Meen Moilee",
+        "Erachi Roast"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kachampuli is a thick concentrated vinegar reduced from the Garcinia gummi-gutta fruit.",
+      "region": "india"
+    },
+    {
+      "id": "food-83",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "What is the signature 11-course multi-hour royal Muslim feast served on large round copper 'trami' platters in Kashmir?",
+      "options": [
+        "Dastarkhwan",
+        "Wazwan",
+        "Nihari Spread",
+        "Haleem Feast"
+      ],
+      "answerIndex": 1,
+      "explanation": "Chefs ('wazas') prepare delicacies like Rogan Josh, Tabak Maaz, Gushtaba, and Rista for Wazwan.",
+      "region": "india"
+    },
+    {
+      "id": "food-84",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "In Kashmiri Wazwan, which velvety minced-mutton meatballs cooked in a yogurt-based gravy traditionally mark the final savory dish?",
+      "options": [
+        "Rista",
+        "Gushtaba",
+        "Yakhni",
+        "Aab Gosht"
+      ],
+      "answerIndex": 1,
+      "explanation": "Spicy red Rista opens the meatball duo, while gentle white yogurt Gushtaba closes the savory Wazwan.",
+      "region": "india"
+    },
+    {
+      "id": "food-85",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which tangy Chettinad spice flower resembling tiny dried black mushrooms ('stone flower') gives South Indian biryanis and Chettinad masalas their mossy woodsy aroma?",
+      "options": [
+        "Mace",
+        "Kalpasi (Dagad Phool)",
+        "Star Anise",
+        "Marathi Moggu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kalpasi (Parmotrema perlatum) blooms rich earthiness when heated in oil.",
+      "region": "india"
+    },
+    {
+      "id": "food-86",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "What is the traditional dried caper bud-like spice used in Chettinad and Bisi Bele Bath masalas known locally as 'Marathi Moggu'?",
+      "options": [
+        "Clove bud",
+        "Kapok flower bud",
+        "Black cardamom",
+        "Pippali"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dried buds of the silk-cotton tree (Bombax ceiba / kapok) lend peppery-mustard floral notes.",
+      "region": "india"
+    },
+    {
+      "id": "food-87",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which ancient Manipuri spicy oil-free fermented-fish-and-chili side dish pairs boiled greens with 'Ngari'?",
+      "options": [
+        "Khar",
+        "Eromba",
+        "Axone",
+        "Chamthong"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mashed boiled vegetables, fiery king chili (U-morok), and fermented fish (Ngari) form Eromba.",
+      "region": "india"
+    },
+    {
+      "id": "food-88",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which traditional Odia fermented overnight rice dish is eaten soaked in chilled water with curd, ginger, and mustard seeds in summer?",
+      "options": [
+        "Chuda",
+        "Pakhala Bhata",
+        "Kanika",
+        "Khechudi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Celebrated as Pakhala Dibasa each March, lightly fermented water-rice keeps Odisha cool in heatwaves.",
+      "region": "india"
+    },
+    {
+      "id": "food-89",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which signature temple sweet in Tirupati (Andhra Pradesh) carries a protected Geographical Indication (GI) tag?",
+      "options": [
+        "Panchamritam",
+        "Tirupati Laddu",
+        "Pootharekulu",
+        "Ariselu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Prepared in the temple kitchen ('Potu') with gram flour boondi, sugar, cardamom, cashews, and ghee.",
+      "region": "india"
+    },
+    {
+      "id": "food-90",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which wafer-thin rolled rice-starch sheet sweet stuffed with powdered jaggery and ghee looks like folded parchment paper in Andhra Pradesh?",
+      "options": [
+        "Ariselu",
+        "Pootharekulu",
+        "Kaja",
+        "Bobbatlu"
+      ],
+      "answerIndex": 1,
+      "explanation": "Atreyapuram village artisans lift gossamer rice-starch sheets off heated earthen pots to craft Pootharekulu.",
+      "region": "india"
+    },
+    {
+      "id": "food-91",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which traditional Goan layered pudding cake uses egg yolks, coconut milk, sugar, and ghee baked painstakingly layer by layer?",
+      "options": [
+        "Dodol",
+        "Bebinca",
+        "Serradura",
+        "Pinaca"
+      ],
+      "answerIndex": 1,
+      "explanation": "Authentic Goan Bebinca traditionally builds 7 to 16 caramelized thin layers.",
+      "region": "india"
+    },
+    {
+      "id": "food-92",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "What is the tiny pungent black spice seed of Bengal (often confused with celery seed or carom, part of Panch Phoron variants) called 'Radhuni'?",
+      "options": [
+        "Nigella (Kalonji)",
+        "Wild Celery Seed (Trachyspermum roxburghianum)",
+        "Black Mustard",
+        "Fenugreek"
+      ],
+      "answerIndex": 1,
+      "explanation": "Radhuni looks similar to ajwain/celery seeds and anchors Bengali Shukto.",
+      "region": "india"
+    },
+    {
+      "id": "food-93",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which five whole spices make up the classic eastern Indian tempering blend 'Panch Phoron'?",
+      "options": [
+        "Jeera, Dhania, Haldi, Mirch, Methi",
+        "Cumin, Brown Mustard, Fenugreek, Fennel, Nigella (Kalonji)",
+        "Clove, Cinnamon, Cardamom, Pepper, Bay leaf",
+        "Sesame, Ajwain, Hing, Mustard, Poppy"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kept whole (never ground), Panch Phoron pops in hot mustard oil to fragrance Bengali and Odia dishes.",
+      "region": "india"
+    },
+    {
+      "id": "food-94",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which royal Awadhi delicacy cooks whole stuffed spice-marinated meat or rice sealed tightly inside dough under slow glowing embers ('dum')?",
+      "options": [
+        "Tandoori",
+        "Dum Pukht",
+        "Tawa Fry",
+        "Nihari"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Dum' (breathe in) and 'Pukht' (cook) slow-steams sealed pots so flavors never escape.",
+      "region": "india"
+    },
+    {
+      "id": "food-95",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which dense, caramelized dark-brown milk-cake sweet of Bihar/Uttar Pradesh is baked from fresh curdled milk and grain-sized sugar?",
+      "options": [
+        "Mawa Bati",
+        "Lal Mohan / Balushahi",
+        "Silao Khaja",
+        "Milk Cake (Kalakand)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Milk Cake has a light outer ring and deep caramelized brown heart caused by residual heat.",
+      "region": "india"
+    },
+    {
+      "id": "food-96",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which crispy 52-layered flaky puffed sweet from Nalanda's Silao village in Bihar also enjoys a GI tag?",
+      "options": [
+        "Thekua",
+        "Silao Khaja",
+        "Tilkut",
+        "Anarsa"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hollow, flaky wheat dough sheets fried crisp and lightly dipped in sugar syrup.",
+      "region": "india"
+    },
+    {
+      "id": "food-97",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which traditional wheat-and-jaggery cookie molded on wooden carvings is the mandatory prasad offered during Chhath Puja?",
+      "options": [
+        "Khaja",
+        "Thekua",
+        "Gujiya",
+        "Pua"
+      ],
+      "answerIndex": 1,
+      "explanation": "Whole wheat flour, melted jaggery, fennel seeds, and ghee pressed on carved wooden molds.",
+      "region": "india"
+    },
+    {
+      "id": "food-98",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which 16th-century Portuguese-influenced soft cheese produced exclusively near Bandel in West Bengal is smoked or salted in tiny baskets?",
+      "options": [
+        "Paneer",
+        "Bandel Cheese",
+        "Kalimpong Cheese",
+        "Chhurpi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bandel Cheese disks bear impressions of woven bamboo baskets and come in white salted or brown smoked forms.",
+      "region": "india"
+    },
+    {
+      "id": "food-99",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "Which traditional Diwali sweet of Tamil Nadu ages fermented rice flour and melted jaggery dough before flattening and deep-frying?",
+      "options": [
+        "Murukku",
+        "Adhirasam",
+        "Mysore Pak",
+        "Kozhukattai"
+      ],
+      "answerIndex": 1,
+      "explanation": "Adhirasam dates back centuries in Tamil temple and festival traditions.",
+      "region": "india"
+    },
+    {
+      "id": "food-100",
+      "category": "Food",
+      "difficulty": 3,
+      "question": "What hard chewy dried yak-milk or cow-milk cheese snack is popular across Sikkim, Ladakh, and Darjeeling?",
+      "options": [
+        "Bandel",
+        "Chhurpi",
+        "Kalari",
+        "Paneer"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hardened Chhurpi cubes can be chewed for hours in high Himalayan valleys.",
+      "region": "india"
+    }
+  ]
+}
