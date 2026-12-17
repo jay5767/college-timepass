@@ -1,4 +1,7 @@
 {
+  "installCommand": "cd .. && npm install",
+  "buildCommand": "cd .. && npm run build -w @ctp/shared && npm run build -w @ctp/client",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/(.*)",
