@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   ALLOWED_REACTIONS,
+  AVATAR_CATALOG,
   SITE_CONFIG,
   extractRoomCode,
   generateRoomCode,
   getInitials,
+  isCustomAvatarDataUrl,
   isValidRoomCode,
   makeUniqueNickname,
   reactionSchema,
+  sanitizeAvatarId,
   sanitizeNickname,
 } from "../index.js";
 
@@ -68,5 +71,17 @@ describe("shared utils", () => {
       expect(reactionSchema.safeParse({ emoji: label }).success).toBe(true);
     }
     expect(reactionSchema.safeParse({ emoji: "NotAllowedReaction" }).success).toBe(false);
+  });
+
+  it("validates anime avatar catalog and custom self-photo data URLs safely", () => {
+    expect(AVATAR_CATALOG.length).toBeGreaterThanOrEqual(20);
+    expect(sanitizeAvatarId("STRAWHAT")).toBe("strawhat");
+
+    const validPhoto = "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=";
+    expect(isCustomAvatarDataUrl(validPhoto)).toBe(true);
+    expect(sanitizeAvatarId(validPhoto)).toBe(validPhoto);
+
+    // Reject dangerous SVG or oversize payloads
+    expect(sanitizeAvatarId("data:image/svg+xml;base64,PHN2Zy8+")).toBe("initials");
   });
 });

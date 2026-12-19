@@ -170,29 +170,30 @@ describe("RoomManager & MemoryRoomStore", () => {
     expect(rl.allowCooldown("chat:1", 1000, 2100)).toBe(true);
   });
 
-  it("assigns chosen avatars on create/join and supports updating avatar in room", () => {
+  it("assigns chosen anime/custom avatars on create/join and supports updating avatar in room", () => {
     const store = new MemoryRoomStore();
     const registry = new GameRegistry(["mock-game", "imposter"]);
     const manager = new RoomManager(store, registry);
 
-    const p1 = manager.createRoom("s1", "Alice", "imposter", 1000, "panda");
+    const p1 = manager.createRoom("s1", "Alice", "imposter", 1000, "shinobi");
     expect(p1.ok).toBe(true);
     if (!p1.ok) return;
-    expect(p1.player.avatarId).toBe("panda");
+    expect(p1.player.avatarId).toBe("shinobi");
 
-    const p2 = manager.joinRoom("s2", p1.room.code, "Bob", 1100, "ninja");
+    const customPhoto = "data:image/jpeg;base64," + "A".repeat(40);
+    const p2 = manager.joinRoom("s2", p1.room.code, "Bob", 1100, customPhoto);
     expect(p2.ok).toBe(true);
     if (!p2.ok) return;
-    expect(p2.player.avatarId).toBe("ninja");
+    expect(p2.player.avatarId).toBe(customPhoto);
 
-    // Unknown avatar safely falls back to initials
-    const p3 = manager.joinRoom("s3", p1.room.code, "Carol", 1200, "unknown_xyz");
+    // Unknown or unsafe (SVG) avatar safely falls back to initials
+    const p3 = manager.joinRoom("s3", p1.room.code, "Carol", 1200, "data:image/svg+xml;base64,PHN2Zz4=");
     expect(p3.ok).toBe(true);
     if (p3.ok) expect(p3.player.avatarId).toBe("initials");
 
     // Player can switch avatar live in room
-    const updated = manager.updateAvatar("s2", "dragon", 1300);
+    const updated = manager.updateAvatar("s2", "sixeyes", 1300);
     expect(updated.ok).toBe(true);
-    expect(p2.player.avatarId).toBe("dragon");
+    expect(p2.player.avatarId).toBe("sixeyes");
   });
 });

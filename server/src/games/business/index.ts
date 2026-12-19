@@ -396,7 +396,7 @@ export const businessServerModule: ServerGameModule<
         playerId: "bot_cpu_1",
         nickname: "MetroBot",
         isBot: true,
-        avatarId: "cat",
+        avatarId: "pandaboss",
       });
     }
 

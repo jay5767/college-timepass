@@ -46,7 +46,7 @@ test("Imposter E2E: 2 full rounds across 3 browsers, Light/Dark & 1440/390 scree
 
   // Create Room with chosen avatar
   await p1.getByRole("button", { name: /Imposter/i }).click();
-  await p1.getByRole("radio", { name: "Avatar: Panda" }).click();
+  await p1.getByRole("radio", { name: "Avatar: Sensei Panda" }).click();
   await snap(p1, "04-create-1440-light");
   await p1.getByLabel("Nickname").fill("Alice");
   await p1.getByRole("button", { name: "Create Room" }).click();
@@ -59,17 +59,17 @@ test("Imposter E2E: 2 full rounds across 3 browsers, Light/Dark & 1440/390 scree
 
   // Bob opens /r/CODE directly (Link flow) and picks Ninja avatar
   await p2.goto(`/r/${code}`);
-  await p2.getByRole("radio", { name: "Avatar: Ninja" }).click();
+  await p2.getByRole("radio", { name: "Avatar: Leaf Ninja" }).click();
   await snap(p2, "05-join-link-1440-light");
   await p2.getByLabel("Nickname").fill("Bob");
   await p2.getByRole("button", { name: "Join Room" }).click();
   await expect(p1.getByTestId("lobby-player-list")).toContainText("Bob");
 
-  // Carol joins by typing lowercase code on Home and picks Alien avatar
+  // Carol joins by typing lowercase code on Home and picks Six Eyes avatar
   await p3.goto("/");
   await p3.getByLabel("Join with code").fill(code.toLowerCase());
   await p3.getByLabel("Join with code").press("Enter");
-  await p3.getByRole("radio", { name: "Avatar: Alien" }).click();
+  await p3.getByRole("radio", { name: "Avatar: Six Eyes" }).click();
   await p3.getByLabel("Nickname").fill("Carol");
   await p3.getByRole("button", { name: "Join Room" }).click();
   await expect(p1.getByTestId("lobby-player-list")).toContainText("Carol");

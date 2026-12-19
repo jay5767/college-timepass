@@ -179,7 +179,7 @@ export function JoinRoomPage() {
 
   return (
     <div className="ctp-container py-12">
-      <div className="max-w-md mx-auto space-y-6">
+      <div className="max-w-lg mx-auto space-y-6">
         <button
           type="button"
           onClick={() => navigate("/")}

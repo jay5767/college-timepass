@@ -1,20 +1,21 @@
 import { z } from "zod";
+import { MAX_CUSTOM_AVATAR_LENGTH } from "./avatars.js";
 import { ALLOWED_REACTIONS, SITE_CONFIG } from "./config.js";
 
 export const createRoomSchema = z.object({
   nickname: z.string().min(1).max(32),
   gameId: z.string().min(1).max(64),
-  avatarId: z.string().max(32).optional(),
+  avatarId: z.string().max(MAX_CUSTOM_AVATAR_LENGTH).optional(),
 });
 
 export const joinRoomSchema = z.object({
   code: z.string().min(1).max(12),
   nickname: z.string().min(1).max(32),
-  avatarId: z.string().max(32).optional(),
+  avatarId: z.string().max(MAX_CUSTOM_AVATAR_LENGTH).optional(),
 });
 
 export const updateAvatarSchema = z.object({
-  avatarId: z.string().min(1).max(32),
+  avatarId: z.string().min(1).max(MAX_CUSTOM_AVATAR_LENGTH),
 });
 
 export const reconnectRoomSchema = z.object({
