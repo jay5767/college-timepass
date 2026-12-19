@@ -1,0 +1,77 @@
+import fs from "node:fs";
+import path from "node:path";
+import { expect, test } from "@playwright/test";
+
+const SCREENSHOT_DIR =
+  "C:\\Users\\Ashutoshpandey\\.gemini\\antigravity\\brain\\1abad01b-95f2-4f45-85ee-b8e83bd6673d\\screenshots";
+
+test("Business Cities E2E: 2 players, 28-tile board, roll, buy/skip, tile inspector, reload reconnect & mobile portrait", async ({
+  browser,
+}) => {
+  test.setTimeout(60_000);
+  const ctx1 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+
+  const p1 = await ctx1.newPage();
+  const p2 = await ctx2.newPage();
+  const consoleErrors: string[] = [];
+  p1.on("console", (m) => {
+    if (m.type() === "error") consoleErrors.push(m.text());
+  });
+  p2.on("console", (m) => {
+    if (m.type() === "error") consoleErrors.push(m.text());
+  });
+
+  await p1.goto("/");
+  await expect(p1.getByRole("button", { name: /Business Cities/i })).toBeVisible();
+  await p1.getByRole("button", { name: /Business Cities/i }).click();
+  await expect(p1).toHaveURL(/\/create\?game=business-cities/);
+
+  await p1.getByLabel("Nickname").fill("TycoonA");
+  await p1.getByRole("button", { name: "Create Room" }).click();
+  await expect(p1).toHaveURL(/\/r\/[2-9A-HJ-NP-Z]{5}$/);
+  const code = (await p1.getByTestId("room-code-display").textContent())!.trim();
+
+  await p2.goto(`/r/${code}`);
+  await p2.getByLabel("Nickname").fill("TycoonB");
+  await p2.getByRole("button", { name: "Join Room" }).click();
+  await expect(p1.getByTestId("lobby-player-list")).toContainText("TycoonB");
+
+  await p1.getByRole("button", { name: "Start Business Cities" }).click();
+
+  await expect(p1.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
+  await expect(p2.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
+  await expect(p1.getByTestId("business-goal-header")).toContainText("$3,000");
+
+  // Active turn player (random seat order) rolls
+  const p1RollVisible = await p1.getByTestId("business-roll-btn").isVisible();
+  const activePage = p1RollVisible ? p1 : p2;
+  await activePage.getByTestId("business-roll-btn").click();
+  await activePage.waitForTimeout(700);
+
+  // Handle Buy prompt or Lucky Card if landed on one
+  if (await activePage.getByTestId("business-buy-btn").isVisible()) {
+    await activePage.getByTestId("business-buy-btn").click();
+  } else if (await activePage.getByTestId("business-ack-card-btn").isVisible()) {
+    await activePage.getByTestId("business-ack-card-btn").click();
+  }
+
+  // Inspect Rio (tile 1) in center property card
+  await p2.getByTestId("business-tile-1").click();
+  await expect(p2.getByTestId("business-property-card")).toBeVisible();
+  await p2.getByRole("button", { name: "Close card" }).click();
+
+  // Mid-game refresh reconnect preserves state
+  await p1.reload();
+  await expect(p1.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
+
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  await p1.waitForTimeout(250);
+  await p1.screenshot({ path: path.join(SCREENSHOT_DIR, "47-business-mobile-390.png") });
+  await p2.waitForTimeout(250);
+  await p2.screenshot({ path: path.join(SCREENSHOT_DIR, "48-business-desktop-1440.png") });
+
+  expect(consoleErrors).toEqual([]);
+  await ctx1.close();
+  await ctx2.close();
+});

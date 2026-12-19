@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpDown,
+  Building2,
   EyeOff,
   Flag,
   Gamepad2,
@@ -23,6 +24,7 @@ import {
   type GameMeta,
 } from "@ctp/shared";
 import {
+  BusinessCitiesCardArt,
   EmojiDecoderCardArt,
   FlagFrenzyCardArt,
   GuessLogoCardArt,
@@ -75,6 +77,10 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string }> = {
   "higher-or-lower": {
     borderHover: "hover:border-orange-500",
     badge: "border-orange-500/30 bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  },
+  "business-cities": {
+    borderHover: "hover:border-blue-500",
+    badge: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
 };
 
@@ -211,6 +217,8 @@ export function HomePage() {
                     <SpotDifferenceCardArt />
                   ) : game.id === "higher-or-lower" ? (
                     <HigherLowerCardArt />
+                  ) : game.id === "business-cities" ? (
+                    <BusinessCitiesCardArt />
                   ) : (
                     <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
                       <Gamepad2 className="w-8 h-8 text-[var(--muted)]" />
@@ -238,6 +246,8 @@ export function HomePage() {
                           <Search className="w-4 h-4 text-rose-500" />
                         ) : game.id === "higher-or-lower" ? (
                           <ArrowUpDown className="w-4 h-4 text-orange-500" />
+                        ) : game.id === "business-cities" ? (
+                          <Building2 className="w-4 h-4 text-blue-500" />
                         ) : (
                           <Gamepad2 className="w-4 h-4" />
                         )}

@@ -73,7 +73,7 @@ export function AboutPage() {
                 src={about.photo}
                 alt={about.name}
                 onError={() => setImgFailed(true)}
-                className="w-28 h-28 rounded-xl object-cover border border-[var(--border)] shrink-0"
+                className="w-32 h-40 rounded-2xl object-cover object-top border border-[var(--border)] shrink-0"
               />
             ) : (
               <div

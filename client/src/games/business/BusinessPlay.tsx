@@ -1,0 +1,946 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  Anchor,
+  ArrowLeft,
+  Building2,
+  Clock,
+  Dice1,
+  Dice2,
+  Dice3,
+  Dice4,
+  Dice5,
+  Dice6,
+  Gavel,
+  HelpCircle,
+  Home,
+  KeyRound,
+  LogOut,
+  MoreVertical,
+  Plane,
+  ScrollText,
+  Sparkles,
+  TrainFront,
+  Volume2,
+  VolumeX,
+  Zap,
+} from "lucide-react";
+import { PLANNED_GAME_CATALOG } from "@ctp/shared";
+import type { GamePlayProps } from "../../registry/GameRegistry";
+import { useSocket } from "../../context/SocketContext";
+import { useSound } from "../../context/SoundContext";
+import { PlayerAvatar } from "../../components/PlayerAvatar";
+import { HowToPlayModal } from "../../components/HowToPlayModal";
+import { CenterCityHallSvg } from "./CenterArt";
+import { TileCardPanel, type BusinessTilePublic } from "./TileCardPanel";
+
+const BLOCK_HEX_UI: Record<string, string> = {
+  green: "#8bc34a",
+  light_blue: "#63b3ed",
+  magenta: "#d9468f",
+  orange: "#f59e0b",
+  teal: "#10b981",
+  brown: "#92572b",
+  purple: "#8b5cf6",
+  coral_red: "#f45b4f",
+};
+
+interface BusinessPlayerPublic {
+  playerId: string;
+  nickname: string;
+  isBot: boolean;
+  avatarId?: string;
+  tokenColor: string;
+  position: number;
+  cash: number;
+  netWorth: number;
+  jailTurnsLeft: number;
+  jailCardsCount: number;
+  bankrupt: boolean;
+  connected: boolean;
+  isTurn: boolean;
+}
+
+interface BusinessView {
+  phase:
+    | "JAIL_DECISION"
+    | "ROLL"
+    | "BUY_PROMPT"
+    | "CARD_POPUP"
+    | "AUCTION_SELECT"
+    | "AUCTION_BID"
+    | "POST_ACTION"
+    | "NEGATIVE_CASH"
+    | "GAME_OVER";
+  hostId: string;
+  netWorthGoal: number;
+  maxRounds: number;
+  roundNumber: number;
+  roundsLeft: number | null;
+  activePlayerId: string;
+  bonusRollPending: boolean;
+  phaseDeadlineAt: number;
+  turnTimerSec: number;
+  lastRoll: {
+    value: number;
+    rolledById: string;
+    fromPos: number;
+    toPos: number;
+    at: number;
+  } | null;
+  pendingBuyTile: number | null;
+  pendingCard: {
+    cardId: string;
+    drawerId: string;
+    deck: "Chance" | "Community Chest";
+    text: string;
+  } | null;
+  auction: {
+    initiatorId: string;
+    offeredTileIndex: number | null;
+    proposals: Array<{ bidderId: string; tileIndex: number }>;
+    offerDeadlineAt: number | null;
+  } | null;
+  selfTradableTiles: number[];
+  tiles: BusinessTilePublic[];
+  players: BusinessPlayerPublic[];
+  feed: Array<{ id: string; text: string; at: number }>;
+  winnerId: string | null;
+  endReason: string | null;
+}
+
+/** Maps tile index 0..27 clockwise around the 8x8 CSS grid from bottom-left Start (0). */
+function gridPositionForTile(idx: number): { gridColumn: number; gridRow: number } {
+  if (idx === 0) return { gridColumn: 1, gridRow: 8 };
+  if (idx >= 1 && idx <= 6) return { gridColumn: 1, gridRow: 8 - idx };
+  if (idx === 7) return { gridColumn: 1, gridRow: 1 };
+  if (idx >= 8 && idx <= 13) return { gridColumn: idx - 6, gridRow: 1 };
+  if (idx === 14) return { gridColumn: 8, gridRow: 1 };
+  if (idx >= 15 && idx <= 20) return { gridColumn: 8, gridRow: idx - 13 };
+  if (idx === 21) return { gridColumn: 8, gridRow: 8 };
+  return { gridColumn: 29 - idx, gridRow: 8 };
+}
+
+function DiceFaceIcon({ value }: { value: number }) {
+  const cls = "w-5 h-5";
+  switch (value) {
+    case 1:
+      return <Dice1 className={cls} />;
+    case 2:
+      return <Dice2 className={cls} />;
+    case 3:
+      return <Dice3 className={cls} />;
+    case 4:
+      return <Dice4 className={cls} />;
+    case 5:
+      return <Dice5 className={cls} />;
+    default:
+      return <Dice6 className={cls} />;
+  }
+}
+
+function PublicTileIcon({ tile }: { tile: BusinessTilePublic }) {
+  const cls = "w-4 h-4 sm:w-5 sm:h-5";
+  if (tile.index === 4) return <Anchor className={`${cls} text-sky-600`} />;
+  if (tile.index === 11) return <TrainFront className={`${cls} text-rose-600`} />;
+  if (tile.index === 18) return <Zap className={`${cls} text-amber-500`} />;
+  return <Plane className={`${cls} text-orange-500`} />;
+}
+
+export function BusinessPlay({ room, sendAction }: GamePlayProps) {
+  const { leaveRoom, getServerNow } = useSocket();
+  const { soundOn, toggleSound, playSound } = useSound();
+  const game = (room.gameView as BusinessView | null | undefined) ?? null;
+
+  const [selectedTileIdx, setSelectedTileIdx] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [feedOpen, setFeedOpen] = useState(false);
+  const [howToOpen, setHowToOpen] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [timeProgress, setTimeProgress] = useState(1);
+  const [secondsLeft, setSecondsLeft] = useState(30);
+  const [animatedPos, setAnimatedPos] = useState<Record<string, number>>({});
+  const [selectedBidTile, setSelectedBidTile] = useState<number | null>(null);
+
+  const prevRollAtRef = useRef<number>(0);
+
+  const self = room.players.find((p) => p.id === room.selfId);
+  const isSpectator = Boolean(self?.spectator);
+
+  const meta =
+    room.availableGames.find((g) => g.id === "business-cities") ??
+    PLANNED_GAME_CATALOG.find((g) => g.id === "business-cities")!;
+
+  // Smooth tile-by-tile token animation on ROLL
+  useEffect(() => {
+    if (!game) return;
+    if (!game.lastRoll || game.lastRoll.at === prevRollAtRef.current) {
+      setAnimatedPos((prev) => {
+        const next: Record<string, number> = { ...prev };
+        for (const p of game.players) {
+          if (next[p.playerId] === undefined) next[p.playerId] = p.position;
+        }
+        return next;
+      });
+      return;
+    }
+
+    prevRollAtRef.current = game.lastRoll.at;
+    const { rolledById, fromPos, toPos, value } = game.lastRoll;
+    playSound("tap");
+
+    const steps: number[] = [];
+    for (let s = 1; s <= value; s++) {
+      steps.push((fromPos + s) % 28);
+    }
+    if (steps.length === 0 || steps[steps.length - 1] !== toPos) {
+      steps.push(toPos);
+    }
+
+    let stepIdx = 0;
+    const timer = window.setInterval(() => {
+      const pos = steps[stepIdx];
+      if (pos !== undefined) {
+        setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
+      }
+      stepIdx += 1;
+      if (stepIdx >= steps.length) {
+        window.clearInterval(timer);
+      }
+    }, 95);
+
+    return () => window.clearInterval(timer);
+  }, [game, playSound]);
+
+  // Countdown progress bar timer
+  useEffect(() => {
+    if (!game) return;
+    const totalMs =
+      game.phase === "AUCTION_BID"
+        ? 15_000
+        : Math.max(5_000, (game.turnTimerSec || 30) * 1000);
+    const update = () => {
+      const remMs = Math.max(0, game.phaseDeadlineAt - getServerNow());
+      setSecondsLeft(Math.ceil(remMs / 1000));
+      setTimeProgress(Math.max(0, Math.min(1, remMs / totalMs)));
+    };
+    update();
+    const id = setInterval(update, 150);
+    return () => clearInterval(id);
+  }, [game?.phaseDeadlineAt, game?.phase, game?.turnTimerSec, getServerNow]);
+
+  // Auto-open card inspector during BUY_PROMPT
+  useEffect(() => {
+    if (!game) return;
+    if (game.phase === "BUY_PROMPT" && game.pendingBuyTile !== null) {
+      setSelectedTileIdx(game.pendingBuyTile);
+    } else if (game.phase === "CARD_POPUP" || game.phase === "AUCTION_SELECT" || game.phase === "AUCTION_BID") {
+      setSelectedTileIdx(null);
+    }
+  }, [game?.phase, game?.pendingBuyTile]);
+
+  if (!game) return null;
+
+  const myPlayer = game.players.find((p) => p.playerId === room.selfId) ?? null;
+  const activePlayer = game.players.find((p) => p.playerId === game.activePlayerId) ?? game.players[0]!;
+  const isMyTurn = Boolean(myPlayer && !isSpectator && game.activePlayerId === room.selfId);
+
+  const inspectedTile =
+    selectedTileIdx !== null ? game.tiles[selectedTileIdx] ?? null : null;
+
+  async function dispatch(type: string, payload?: unknown) {
+    setErrorMsg(null);
+    const res = await sendAction(type, payload);
+    if (!res.ok && res.error) {
+      setErrorMsg(res.error);
+      playSound("error");
+    } else {
+      playSound("tap");
+    }
+  }
+
+  function renderPlayerSlot(p: BusinessPlayerPublic, alignRight = false) {
+    const showTimerBar = p.isTurn && game?.phase !== "GAME_OVER";
+    return (
+      <div
+        key={p.playerId}
+        data-testid={`business-player-${p.playerId}`}
+        className={`flex flex-col ${alignRight ? "items-end text-right" : "items-start text-left"} ${
+          p.bankrupt ? "opacity-45 grayscale" : ""
+        }`}
+      >
+        {/* Yellow countdown timer bar matching screenshot */}
+        <div className="h-4 flex items-center gap-1 mb-1">
+          {showTimerBar && (
+            <>
+              <Clock className="w-3.5 h-3.5 text-slate-200" />
+              <div className="w-16 h-2 rounded-full bg-black/45 overflow-hidden border border-white/15">
+                <div
+                  style={{ width: `${Math.round(timeProgress * 100)}%` }}
+                  className="h-full bg-amber-400 transition-[width] duration-150"
+                />
+              </div>
+              <span className="text-[10px] font-mono-tabular text-amber-300">
+                {secondsLeft}s
+              </span>
+            </>
+          )}
+        </div>
+
+        <div
+          className={`flex items-center gap-2 ${
+            alignRight ? "flex-row-reverse" : "flex-row"
+          }`}
+        >
+          {/* Colored token disc */}
+          <span
+            style={{ backgroundColor: p.tokenColor }}
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[3px] border-white shadow shrink-0 flex items-center justify-center"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-white/80" />
+          </span>
+
+          {/* Circular avatar */}
+          <div
+            className={`rounded-full p-0.5 ${
+              p.isTurn ? "ring-2 ring-sky-400" : "ring-1 ring-white/25"
+            }`}
+          >
+            <PlayerAvatar
+              initials={p.nickname.slice(0, 2).toUpperCase()}
+              avatarId={p.avatarId}
+              size="md"
+            />
+          </div>
+        </div>
+
+        {/* Name + Your Turn pill */}
+        <div className="mt-1 flex items-center gap-1.5">
+          {p.isTurn && (
+            <span className="px-2 py-0.5 rounded-full bg-[#1d9bf0] text-white text-[10px] font-bold shadow-sm">
+              {p.playerId === room.selfId ? "Your Turn" : "Turn"}
+            </span>
+          )}
+          <span className="text-xs font-semibold text-white truncate max-w-[110px]">
+            {p.nickname}
+            {p.jailTurnsLeft > 0 ? " (Jail)" : ""}
+          </span>
+        </div>
+
+        {/* Cash in white + Net worth in green brackets */}
+        <div className="text-xs sm:text-sm font-bold font-mono-tabular leading-tight">
+          {p.bankrupt ? (
+            <span className="text-rose-400">Bankrupt</span>
+          ) : (
+            <>
+              <span className="text-white">${p.cash.toLocaleString()}</span>{" "}
+              <span className="text-[#6ee755]">(${p.netWorth.toLocaleString()})</span>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const leftPlayers = game.players.filter((_, idx) => idx % 2 === 0);
+  const rightPlayers = game.players.filter((_, idx) => idx % 2 === 1);
+
+  return (
+    <div className="min-h-[calc(100vh-56px)] bg-[#2c2f36] text-white py-3 px-2 sm:px-4">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,580px)_320px] justify-center gap-5 items-start">
+        {/* Main Screenshot-Styled Game Column */}
+        <div className="w-full max-w-[580px] mx-auto space-y-3">
+          {/* Top Bar */}
+          <div className="relative flex items-center justify-between gap-2 px-1">
+            <button
+              type="button"
+              onClick={() => leaveRoom()}
+              aria-label="Leave match"
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 transition"
+            >
+              <ArrowLeft className="w-4 h-4 text-white" />
+            </button>
+
+            <div
+              data-testid="business-goal-header"
+              className="text-center text-xs sm:text-sm font-medium leading-snug"
+            >
+              <span className="text-[#6ee755] font-bold font-mono-tabular">
+                ${game.netWorthGoal.toLocaleString()}
+              </span>{" "}
+              <span className="text-slate-100">
+                net worth to win.{" "}
+                {game.roundsLeft !== null
+                  ? `Rounds left: ${game.roundsLeft}`
+                  : `Round ${game.roundNumber}`}
+              </span>
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Game menu"
+                onClick={() => setMenuOpen((o) => !o)}
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 transition"
+              >
+                <MoreVertical className="w-4 h-4 text-white" />
+              </button>
+
+              {menuOpen && (
+                <div className="absolute right-0 mt-2 w-48 rounded-xl bg-[#1f2228] border border-white/15 shadow-xl py-1 z-30 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHowToOpen(true);
+                      setMenuOpen(false);
+                    }}
+                    className="w-full px-3 py-2 text-left hover:bg-white/10 flex items-center gap-2"
+                  >
+                    <HelpCircle className="w-4 h-4" /> Rules & Guide
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFeedOpen((f) => !f);
+                      setMenuOpen(false);
+                    }}
+                    className="w-full px-3 py-2 text-left hover:bg-white/10 flex items-center gap-2 lg:hidden"
+                  >
+                    <ScrollText className="w-4 h-4" /> Activity Log
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toggleSound();
+                      setMenuOpen(false);
+                    }}
+                    className="w-full px-3 py-2 text-left hover:bg-white/10 flex items-center gap-2"
+                  >
+                    {!soundOn ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    {!soundOn ? "Unmute Sound" : "Mute Sound"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => leaveRoom()}
+                    className="w-full px-3 py-2 text-left text-rose-400 hover:bg-white/10 flex items-center gap-2"
+                  >
+                    <LogOut className="w-4 h-4" /> Leave Room
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 8x8 Square Game Board (28 perimeter tiles + 6x6 center panel) */}
+          <div
+            data-testid="business-board"
+            className="w-full aspect-square rounded-xl overflow-hidden border-2 border-slate-700/80 bg-[#3a3e47] grid grid-cols-8 grid-rows-8 gap-[2px] p-[2px] shadow-2xl"
+          >
+            {game.tiles.map((tile) => {
+              const pos = gridPositionForTile(tile.index);
+              const tokensHere = game.players.filter(
+                (p) => !p.bankrupt && (animatedPos[p.playerId] ?? p.position) === tile.index
+              );
+              const isSelected = selectedTileIdx === tile.index;
+
+              return (
+                <button
+                  key={tile.index}
+                  type="button"
+                  data-testid={`business-tile-${tile.index}`}
+                  onClick={() =>
+                    setSelectedTileIdx((prev) => (prev === tile.index ? null : tile.index))
+                  }
+                  style={{ gridColumn: pos.gridColumn, gridRow: pos.gridRow }}
+                  className={`relative bg-[#f8fafc] text-slate-900 rounded-[4px] flex flex-col justify-between overflow-hidden text-center transition ${
+                    isSelected ? "ring-2 ring-sky-400 z-10" : "hover:brightness-95"
+                  }`}
+                >
+                  {/* City colored header band with price OR corner/public styling */}
+                  {tile.kind === "city" && tile.color ? (
+                    <>
+                      <div
+                        style={{ backgroundColor: BLOCK_HEX_UI[tile.color] }}
+                        className="w-full py-[2px] text-[8px] sm:text-[10px] font-bold font-mono-tabular text-white leading-none shrink-0"
+                      >
+                        ${tile.price}
+                      </div>
+                      <div className="flex-1 flex flex-col items-center justify-center px-0.5 leading-tight">
+                        <span className="text-[7px] sm:text-[9px] font-extrabold uppercase tracking-tight text-slate-800 line-clamp-2">
+                          {tile.name}
+                        </span>
+                      </div>
+                    </>
+                  ) : tile.kind === "public" ? (
+                    <div className="flex-1 flex flex-col items-center justify-center gap-0.5 p-0.5">
+                      <span className="text-[6.5px] sm:text-[8px] font-bold uppercase text-slate-700 leading-none truncate max-w-full">
+                        {tile.name}
+                      </span>
+                      <PublicTileIcon tile={tile} />
+                      <span className="text-[6.5px] sm:text-[8px] font-mono-tabular text-slate-500 leading-none">
+                        ${tile.price}
+                      </span>
+                    </div>
+                  ) : tile.kind === "start" ? (
+                    <div className="flex-1 flex flex-col items-center justify-center p-0.5 bg-slate-100">
+                      <span className="text-[7px] sm:text-[9px] font-black text-emerald-700">
+                        +$200
+                      </span>
+                      <span className="text-[7.5px] sm:text-[10px] font-extrabold uppercase text-slate-800">
+                        START
+                      </span>
+                    </div>
+                  ) : tile.kind === "chance" ? (
+                    <div className="flex-1 flex flex-col items-center justify-center p-0.5 bg-slate-200">
+                      <span className="text-base sm:text-xl font-black text-slate-600 leading-none">
+                        ?
+                      </span>
+                      <span className="text-[6.5px] sm:text-[8px] font-bold uppercase text-slate-600">
+                        LUCKY
+                      </span>
+                    </div>
+                  ) : tile.kind === "jail" ? (
+                    <div className="flex-1 flex flex-col items-center justify-center p-0.5 bg-slate-200">
+                      <KeyRound className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-700" />
+                      <span className="text-[7px] sm:text-[9px] font-extrabold uppercase text-slate-700">
+                        JAIL
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="flex-1 flex flex-col items-center justify-center p-0.5 bg-amber-50">
+                      <Gavel className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-700" />
+                      <span className="text-[6.5px] sm:text-[8.5px] font-extrabold uppercase text-amber-800">
+                        AUCTION
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Owner color bar + buildings (1-4 houses or hotel) + green build dot */}
+                  {tile.ownerId && (
+                    <div
+                      style={{ backgroundColor: tile.ownerColor ?? "#64748b" }}
+                      className="w-full h-2 sm:h-2.5 flex items-center justify-center gap-[1px] px-0.5 shrink-0"
+                    >
+                      {tile.level === 5 ? (
+                        <Building2 className="w-2 h-2 text-white" />
+                      ) : (
+                        Array.from({ length: tile.level }).map((_, idx) => (
+                          <Home key={idx} className="w-1.5 h-1.5 text-white fill-white" />
+                        ))
+                      )}
+                    </div>
+                  )}
+
+                  {tile.canBuild && (
+                    <span
+                      title="Can build!"
+                      className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-1 ring-white"
+                    />
+                  )}
+
+                  {/* Player tokens standing on this tile */}
+                  {tokensHere.length > 0 && (
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center flex-wrap gap-0.5 p-0.5">
+                      {tokensHere.map((tp) => (
+                        <span
+                          key={tp.playerId}
+                          style={{ backgroundColor: tp.tokenColor }}
+                          className="w-3 h-3 sm:w-4 sm:h-4 rounded-full border-2 border-white shadow-md"
+                        />
+                      ))}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+
+            {/* Center 6x6 Illustration / Property Card / Card Popup / Auction Overlay */}
+            <div className="col-start-2 col-span-6 row-start-2 row-span-6 rounded-lg bg-[#cbd7df] text-slate-900 relative overflow-hidden flex items-center justify-center p-2 sm:p-3">
+              {game.phase === "CARD_POPUP" && game.pendingCard ? (
+                <div
+                  data-testid="business-card-popup"
+                  className="w-full max-w-[270px] rounded-xl bg-white border border-slate-300 shadow-lg overflow-hidden text-center"
+                >
+                  <div
+                    className={`px-3 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white ${
+                      game.pendingCard.deck === "Chance" ? "bg-amber-600" : "bg-sky-600"
+                    }`}
+                  >
+                    {game.pendingCard.deck}
+                  </div>
+                  <div className="p-3 sm:p-4 space-y-3">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-800">
+                      {game.pendingCard.text}
+                    </p>
+                    {isMyTurn ? (
+                      <button
+                        type="button"
+                        data-testid="business-ack-card-btn"
+                        onClick={() => dispatch("ACK_CARD")}
+                        className="w-full min-h-[38px] rounded-lg bg-[#1d9bf0] hover:bg-sky-600 text-white text-xs font-bold"
+                      >
+                        OK
+                      </button>
+                    ) : (
+                      <p className="text-[11px] text-slate-500">
+                        Waiting for {activePlayer.nickname}…
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : game.phase === "AUCTION_SELECT" && game.auction ? (
+                <div
+                  data-testid="business-auction-panel"
+                  className="w-full h-full rounded-xl bg-white border border-slate-300 shadow-lg flex flex-col overflow-hidden"
+                >
+                  <div className="px-3 py-2 bg-amber-600 text-white text-xs font-bold uppercase flex items-center justify-between">
+                    <span>Auction Trade</span>
+                    <Gavel className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
+                    {isMyTurn ? (
+                      <>
+                        <p className="font-semibold text-slate-700">
+                          Choose one property to offer (+$100 trade bonus each):
+                        </p>
+                        <div className="grid grid-cols-1 gap-1.5">
+                          {game.selfTradableTiles.map((idx) => {
+                            const t = game.tiles[idx]!;
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => dispatch("AUCTION_OFFER", { tileIndex: idx })}
+                                className="px-2.5 py-2 rounded-lg border border-slate-300 hover:bg-amber-50 text-left font-semibold flex items-center justify-between"
+                              >
+                                <span>{t.name}</span>
+                                <span className="font-mono-tabular text-slate-500">${t.price}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => dispatch("AUCTION_CANCEL")}
+                          className="w-full min-h-[34px] rounded-lg border border-slate-300 bg-slate-100 font-semibold"
+                        >
+                          Cancel Auction
+                        </button>
+                      </>
+                    ) : (
+                      <p className="text-slate-600 text-center py-6">
+                        {activePlayer.nickname} is selecting a property to auction…
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : game.phase === "AUCTION_BID" && game.auction ? (
+                <div
+                  data-testid="business-auction-bid-panel"
+                  className="w-full h-full rounded-xl bg-white border border-slate-300 shadow-lg flex flex-col overflow-hidden"
+                >
+                  <div className="px-3 py-2 bg-amber-600 text-white text-xs font-bold uppercase flex items-center justify-between">
+                    <span>
+                      Offered: {game.tiles[game.auction.offeredTileIndex ?? 0]?.name} ($
+                      {game.tiles[game.auction.offeredTileIndex ?? 0]?.price})
+                    </span>
+                    <span className="font-mono-tabular">{secondsLeft}s</span>
+                  </div>
+                  <div className="flex-1 overflow-y-auto p-2.5 space-y-2 text-xs">
+                    {isMyTurn ? (
+                      <>
+                        <p className="font-semibold text-slate-700">Incoming Trade Offers:</p>
+                        {game.auction.proposals.length === 0 ? (
+                          <p className="text-slate-500 py-2">Waiting for players to propose…</p>
+                        ) : (
+                          game.auction.proposals.map((prop) => {
+                            const bidder = game.players.find((p) => p.playerId === prop.bidderId);
+                            const t = game.tiles[prop.tileIndex]!;
+                            return (
+                              <button
+                                key={prop.bidderId}
+                                type="button"
+                                onClick={() =>
+                                  dispatch("AUCTION_ACCEPT", { bidderId: prop.bidderId })
+                                }
+                                className="w-full px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-between"
+                              >
+                                <span>
+                                  {bidder?.nickname}: {t.name} (${t.price})
+                                </span>
+                                <span>Accept</span>
+                              </button>
+                            );
+                          })
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => dispatch("AUCTION_CANCEL")}
+                          className="w-full min-h-[34px] rounded-lg border border-slate-300 bg-slate-100 font-semibold text-slate-800"
+                        >
+                          Cancel Trade
+                        </button>
+                      </>
+                    ) : !isSpectator && game.selfTradableTiles.length > 0 ? (
+                      <div className="space-y-2">
+                        <p className="font-semibold text-slate-700">
+                          Propose one of your properties to swap (+$100 bonus):
+                        </p>
+                        <div className="grid grid-cols-1 gap-1">
+                          {game.selfTradableTiles.map((idx) => {
+                            const t = game.tiles[idx]!;
+                            const chosen = selectedBidTile === idx;
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedBidTile(idx);
+                                  void dispatch("AUCTION_BID", { tileIndex: idx });
+                                }}
+                                className={`px-2.5 py-1.5 rounded-lg border text-left font-semibold flex items-center justify-between ${
+                                  chosen
+                                    ? "border-amber-600 bg-amber-50"
+                                    : "border-slate-300 hover:bg-slate-50"
+                                }`}
+                              >
+                                <span>{t.name}</span>
+                                <span className="font-mono-tabular">${t.price}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-slate-500 text-center py-6">
+                        You have no tradable unbuilt properties for this auction.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : inspectedTile && (inspectedTile.kind === "city" || inspectedTile.kind === "public") ? (
+                <TileCardPanel
+                  tile={inspectedTile}
+                  selfId={room.selfId}
+                  isMyTurn={isMyTurn}
+                  isBuyPromptForThisTile={
+                    game.phase === "BUY_PROMPT" && game.pendingBuyTile === inspectedTile.index
+                  }
+                  canAffordBuy={Boolean(myPlayer && myPlayer.cash >= inspectedTile.price)}
+                  onBuy={() => dispatch("BUY")}
+                  onSkipBuy={() => dispatch("SKIP_BUY")}
+                  onBuild={() => dispatch("BUILD", { tileIndex: inspectedTile.index })}
+                  onSellBuilding={() =>
+                    dispatch("SELL_BUILDING", { tileIndex: inspectedTile.index })
+                  }
+                  onSellProperty={() =>
+                    dispatch("SELL_PROPERTY", { tileIndex: inspectedTile.index })
+                  }
+                  onClose={() => setSelectedTileIdx(null)}
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center text-center gap-2">
+                  <CenterCityHallSvg />
+                  {game.lastRoll && (
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 text-slate-900 text-xs font-bold font-mono-tabular shadow-sm">
+                      <DiceFaceIcon value={game.lastRoll.value} />
+                      <span>Rolled {game.lastRoll.value}</span>
+                    </div>
+                  )}
+                  <p className="text-[11px] font-medium text-slate-600 px-2">
+                    Tap any city or hub tile to inspect rent, build, or sell
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {errorMsg && (
+            <div className="rounded-lg bg-rose-500/20 border border-rose-400/50 px-3 py-1.5 text-xs text-rose-200 text-center">
+              {errorMsg}
+            </div>
+          )}
+
+          {/* Bottom Area: Screenshot-matched Player Panels + Big Blue Action Button */}
+          <div className="pt-1 flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex flex-col gap-3 min-w-0">
+              {leftPlayers.map((p) => renderPlayerSlot(p, false))}
+            </div>
+
+            {/* Center Primary Blue Action Cluster */}
+            <div className="flex flex-col items-center gap-1.5 shrink-0">
+              {isMyTurn && game.phase === "ROLL" && (
+                <button
+                  type="button"
+                  data-testid="business-roll-btn"
+                  onClick={() => dispatch("ROLL")}
+                  className="min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 active:scale-95 text-white font-extrabold text-base tracking-wide shadow-lg transition"
+                >
+                  ROLL
+                </button>
+              )}
+
+              {isMyTurn && game.phase === "POST_ACTION" && (
+                <button
+                  type="button"
+                  data-testid={
+                    game.bonusRollPending ? "business-roll-btn" : "business-end-turn-btn"
+                  }
+                  onClick={() =>
+                    dispatch(game.bonusRollPending ? "ROLL" : "END_TURN")
+                  }
+                  className="min-w-[128px] sm:min-w-[152px] min-h-[52px] px-4 py-3 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 active:scale-95 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg transition"
+                >
+                  {game.bonusRollPending ? "ROLL 6 AGAIN" : "END TURN"}
+                </button>
+              )}
+
+              {isMyTurn && game.phase === "JAIL_DECISION" && (
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={(myPlayer?.cash ?? 0) < 150}
+                      onClick={() => dispatch("PAY_JAIL")}
+                      className="min-h-[42px] px-3 py-2 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 disabled:opacity-45 text-white text-xs font-bold"
+                    >
+                      Pay $150
+                    </button>
+                    {(myPlayer?.jailCardsCount ?? 0) > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => dispatch("USE_JAIL_CARD")}
+                        className="min-h-[42px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                      >
+                        Use Card
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => dispatch("WAIT_JAIL")}
+                    className="min-h-[34px] px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold"
+                  >
+                    Skip Turn in Jail
+                  </button>
+                </div>
+              )}
+
+              {isMyTurn && game.phase === "NEGATIVE_CASH" && (
+                <div className="px-3 py-2 rounded-xl bg-rose-600/90 text-white text-xs font-bold text-center max-w-[155px]">
+                  Negative cash! Tap owned tiles to sell buildings or properties.
+                </div>
+              )}
+
+              {(!isMyTurn ||
+                (game.phase !== "ROLL" &&
+                  game.phase !== "POST_ACTION" &&
+                  game.phase !== "JAIL_DECISION" &&
+                  game.phase !== "NEGATIVE_CASH")) && (
+                <div className="min-w-[122px] min-h-[48px] px-4 py-2 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-bold text-slate-200 text-center">
+                  {isSpectator
+                    ? "Spectating"
+                    : game.phase === "BUY_PROMPT"
+                    ? "Buy / Skip"
+                    : game.phase === "CARD_POPUP"
+                    ? "Lucky Card"
+                    : game.phase.startsWith("AUCTION")
+                    ? "Auction"
+                    : `${activePlayer.nickname}'s Turn`}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-3 min-w-0">
+              {rightPlayers.map((p) => renderPlayerSlot(p, true))}
+            </div>
+          </div>
+
+          {/* Mobile expandable transaction feed */}
+          {feedOpen && (
+            <div className="lg:hidden rounded-xl bg-[#1f2228] border border-white/10 p-3 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                Transaction Feed
+              </div>
+              <div className="max-h-40 overflow-y-auto space-y-1 text-xs text-slate-300">
+                {game.feed.map((f) => (
+                  <div key={f.id} className="border-b border-white/5 pb-1">
+                    {f.text}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Desktop Side Feed & Quick Properties Panel */}
+        <aside className="hidden lg:flex flex-col gap-4 sticky top-4">
+          <div className="rounded-2xl bg-[#20232a] border border-white/10 p-4 space-y-3">
+            <div className="flex items-center justify-between text-xs font-mono-tabular uppercase tracking-wider text-slate-300 font-semibold">
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#6ee755]" /> Your Portfolio
+              </span>
+              <span>
+                {myPlayer ? `$${myPlayer.cash.toLocaleString()}` : "Spectator"}
+              </span>
+            </div>
+            <div className="space-y-1.5 max-h-52 overflow-y-auto">
+              {game.tiles.filter((t) => t.ownerId === room.selfId).length === 0 ? (
+                <p className="text-xs text-slate-400">
+                  No properties owned yet. Land on cities or public hubs to buy!
+                </p>
+              ) : (
+                game.tiles
+                  .filter((t) => t.ownerId === room.selfId)
+                  .map((t) => (
+                    <button
+                      key={t.index}
+                      type="button"
+                      onClick={() => setSelectedTileIdx(t.index)}
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-between text-xs text-left"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span
+                          className="w-2.5 h-2.5 rounded-sm"
+                          style={{
+                            backgroundColor: t.color ? BLOCK_HEX_UI[t.color] : "#64748b",
+                          }}
+                        />
+                        <span className="font-semibold">{t.name}</span>
+                      </span>
+                      <span className="font-mono-tabular text-slate-300">
+                        {t.level === 5
+                          ? "Hotel"
+                          : t.level > 0
+                          ? `${t.level}H`
+                          : `Rent $${t.currentRent}`}
+                      </span>
+                    </button>
+                  ))
+              )}
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-[#20232a] border border-white/10 p-4 space-y-3">
+            <div className="text-xs font-mono-tabular uppercase tracking-wider text-slate-300 font-semibold">
+              Transaction Feed
+            </div>
+            <div className="max-h-72 overflow-y-auto space-y-2 text-xs text-slate-300">
+              {game.feed.map((f) => (
+                <div key={f.id} className="border-b border-white/5 pb-1.5 leading-relaxed">
+                  {f.text}
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <HowToPlayModal
+        open={howToOpen}
+        onClose={() => setHowToOpen(false)}
+        gameName={meta.name}
+        info={meta.howToPlay}
+      />
+    </div>
+  );
+}

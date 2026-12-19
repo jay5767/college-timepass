@@ -424,3 +424,40 @@ export function HigherLowerCardArt() {
     </div>
   );
 }
+
+export function BusinessCitiesCardArt() {
+  const miniTiles = [
+    { label: "$450", color: "#ef4444" },
+    { label: "$350", color: "#8b5cf6" },
+    { label: "$250", color: "#14b8a6" },
+    { label: "$100", color: "#22c55e" },
+  ];
+  return (
+    <div className="relative w-full h-32 rounded-xl overflow-hidden border border-sky-500/25 bg-gradient-to-br from-slate-900/90 via-slate-800/90 to-sky-900/70 flex items-center justify-center px-4">
+      <div className="grid grid-cols-4 gap-1.5 w-full max-w-[230px]">
+        {miniTiles.map((t, i) => (
+          <motion.div
+            key={t.label}
+            animate={{ y: [0, i % 2 === 0 ? -3 : 3, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
+            className="rounded-lg border border-white/15 bg-white text-slate-900 overflow-hidden shadow-sm"
+          >
+            <div
+              style={{ backgroundColor: t.color }}
+              className="text-[9px] font-mono-tabular font-bold text-white text-center py-0.5"
+            >
+              {t.label}
+            </div>
+            <div className="p-1.5 flex items-center justify-center gap-0.5">
+              <span className="w-1.5 h-1.5 rounded-sm bg-emerald-500" />
+              <span className="w-1.5 h-1.5 rounded-sm bg-emerald-500" />
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      <div className="ml-3 px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-[11px] font-bold font-mono-tabular shadow">
+        ROLL
+      </div>
+    </div>
+  );
+}

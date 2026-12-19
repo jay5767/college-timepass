@@ -339,6 +339,26 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
     defaultSettings: {},
     implemented: true,
   },
+  {
+    id: "business-cities",
+    name: "Business Cities",
+    description: "Fast real-estate board game with cities, buildings, auctions, and Lucky cards.",
+    minPlayers: 1,
+    maxPlayers: 4,
+    soloAllowed: true,
+    howToPlay: {
+      summary:
+        "Roll, buy cities & public hubs, build evenly up to hotels, trade via Auction, and reach the net worth goal first.",
+      steps: [
+        "Roll 1 die (rolling a 6 gives another roll!). Pass or land on Start for +$200 salary.",
+        "Own all cities in a color block to double rent and unlock even building (1–4 houses, then a Hotel for x18 rent!).",
+        "Draw combined Chance + Community Chest cards on ?, trade properties at Auction (+$100 bonus to both), and avoid bankruptcy below -$500 cash or $0 net worth.",
+      ],
+    },
+    settingsSchema: [],
+    defaultSettings: {},
+    implemented: true,
+  },
 ];
 
 export const GameSettingsSchemaValidator = z.record(z.unknown());
