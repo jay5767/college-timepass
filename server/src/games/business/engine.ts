@@ -495,6 +495,11 @@ function forfeitOrBankruptPlayer(
       state.auction.proposals = state.auction.proposals.filter(
         (pr) => pr.bidderId !== playerId
       );
+      if (state.auction.passedBidderIds) {
+        state.auction.passedBidderIds = state.auction.passedBidderIds.filter(
+          (id) => id !== playerId
+        );
+      }
       if (state.auction.selectedBidderId === playerId) {
         state.auction.selectedBidderId = null;
       }
@@ -1394,6 +1399,47 @@ export function applyAction(
         { playerId: action.playerId, tileIndex: action.tileIndex }
       );
     }
+    state.auction.passedBidderIds = (state.auction.passedBidderIds ?? []).filter(
+      (id) => id !== action.playerId
+    );
+    return { state, events };
+  }
+
+  if (action.type === "AUCTION_PASS_BID") {
+    if (state.phase !== "AUCTION_BID" || !state.auction) {
+      return { state, events, error: "No open trading window to pass." };
+    }
+    if (action.playerId === state.auction.initiatorId) {
+      return { state, events, error: "Initiator cannot pass own trade box." };
+    }
+    state.auction.proposals = state.auction.proposals.filter((p) => p.bidderId !== action.playerId);
+    const passed = new Set(state.auction.passedBidderIds ?? []);
+    passed.add(action.playerId);
+    state.auction.passedBidderIds = [...passed];
+
+    const opponents = getActivePlayers(state).filter(
+      (p) => p.playerId !== state.auction!.initiatorId
+    );
+    addFeed(
+      state,
+      events,
+      "AUCTION_PASS_BID",
+      `${actor.nickname} passed on this trade.`,
+      now,
+      { playerId: action.playerId }
+    );
+
+    if (opponents.every((op) => passed.has(op.playerId))) {
+      state.phase = "AUCTION_REVIEW";
+      state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+      addFeed(
+        state,
+        events,
+        "AUCTION_WINDOW_CLOSED",
+        "All opponents passed — initiator may retrieve their ticket.",
+        now
+      );
+    }
     return { state, events };
   }
 
@@ -1947,6 +1993,7 @@ export function applyAction(
       state.auction.tradeBoxOpen = true;
       state.auction.offeredTileIndex = action.tileIndex;
       state.auction.proposals = [];
+      state.auction.passedBidderIds = [];
       state.auction.selectedBidderId = null;
       state.auction.offerDeadlineAt = now + ECONOMY_CONFIG.auctionOfferWindowMs;
       state.phase = "AUCTION_BID";
@@ -1975,6 +2022,7 @@ export function applyAction(
       const oldIdx = state.auction.offeredTileIndex;
       state.auction.offeredTileIndex = null;
       state.auction.proposals = [];
+      state.auction.passedBidderIds = [];
       state.auction.selectedBidderId = null;
       state.auction.offerDeadlineAt = null;
       state.phase = "AUCTION_SELECT";

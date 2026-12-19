@@ -1016,6 +1016,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       onRemoveOffer={() => dispatch("AUCTION_REMOVE_OFFER")}
                       onSubmitBid={(tileIndex) => dispatch("AUCTION_BID", { tileIndex })}
                       onWithdrawBid={() => dispatch("AUCTION_WITHDRAW_BID")}
+                      onPassBid={() => dispatch("AUCTION_PASS_BID")}
                       onSelectTarget={(bidderId) =>
                         dispatch("AUCTION_SELECT_TARGET", { bidderId })
                       }

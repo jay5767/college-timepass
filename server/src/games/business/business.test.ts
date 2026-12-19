@@ -779,4 +779,22 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(s.phase).toBe("ROLL");
     expect(s.auction).toBeNull();
   });
+
+  it("tracks opponent PASS decisions and closes trading window early if every opponent passes", () => {
+    let s = makeMonopolyState(3);
+    s.properties[1]!.ownerId = "p1";
+    s.properties[6]!.ownerId = "p2";
+    s.properties[11]!.ownerId = "p3";
+
+    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000).state;
+    s = applyAction(s, { type: "AUCTION_OFFER", playerId: "p1", tileIndex: 1 }, 11_000).state;
+    s = applyAction(s, { type: "AUCTION_PASS_BID", playerId: "p2" }, 12_000).state;
+    expect(s.phase).toBe("AUCTION_BID");
+    expect(s.auction?.passedBidderIds).toContain("p2");
+
+    // Second (last) opponent passes -> window closes directly to AUCTION_REVIEW
+    s = applyAction(s, { type: "AUCTION_PASS_BID", playerId: "p3" }, 12_500).state;
+    expect(s.phase).toBe("AUCTION_REVIEW");
+    expect(s.auction?.passedBidderIds).toEqual(["p2", "p3"]);
+  });
 });

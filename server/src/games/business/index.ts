@@ -426,6 +426,7 @@ export const businessServerModule: ServerGameModule<
       case "OPEN_TRADE_BOX":
       case "AUCTION_REMOVE_OFFER":
       case "AUCTION_WITHDRAW_BID":
+      case "AUCTION_PASS_BID":
       case "AUCTION_CANCEL":
       case "ACK_CARD":
       case "END_TURN":

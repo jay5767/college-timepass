@@ -119,6 +119,7 @@ export interface AuctionState {
   tradeBoxOpen?: boolean;
   offeredTileIndex: number | null;
   proposals: AuctionBidProposal[];
+  passedBidderIds?: string[];
   offerDeadlineAt: number | null;
   selectedBidderId?: string | null;
   origin?: "tile" | "turn";
@@ -210,6 +211,7 @@ export type BusinessAction =
   | { type: "AUCTION_REMOVE_OFFER"; playerId: string }
   | { type: "AUCTION_BID"; playerId: string; tileIndex: number }
   | { type: "AUCTION_WITHDRAW_BID"; playerId: string }
+  | { type: "AUCTION_PASS_BID"; playerId: string }
   | { type: "AUCTION_SELECT_TARGET"; playerId: string; bidderId: string | null }
   | { type: "AUCTION_ACCEPT"; playerId: string; bidderId: string }
   | { type: "AUCTION_CANCEL"; playerId: string }
