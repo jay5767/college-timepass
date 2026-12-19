@@ -36,6 +36,41 @@ export class RoomManager {
     return this.store.get(normalizeRoomCode(code));
   }
 
+  listPublicRooms(): Array<{
+    code: string;
+    gameId: string;
+    gameName: string;
+    playerCount: number;
+    maxPlayers: number;
+  }> {
+    const catalog = this.registry.listCatalog();
+    const results: Array<{
+      code: string;
+      gameId: string;
+      gameName: string;
+      playerCount: number;
+      maxPlayers: number;
+    }> = [];
+    for (const room of this.store.all()) {
+      if (room.status !== "LOBBY") continue;
+      if (room.settings.roomVisibility !== "public") continue;
+      const meta = catalog.find((g) => g.id === room.selectedGameId);
+      const configuredMax = Number(room.settings.maxPlayers);
+      const maxPlayers =
+        Number.isInteger(configuredMax) && configuredMax >= 2
+          ? configuredMax
+          : meta?.maxPlayers ?? SITE_CONFIG.maxPlayersPerRoom;
+      results.push({
+        code: room.code,
+        gameId: room.selectedGameId,
+        gameName: meta?.name ?? room.selectedGameId,
+        playerCount: room.players.length,
+        maxPlayers,
+      });
+    }
+    return results;
+  }
+
   private getDefaultSettings(gameId: string): Record<string, unknown> {
     const mod = this.registry.get(gameId);
     if (!mod) return {};
@@ -167,6 +202,20 @@ export class RoomManager {
 
     if (room.players.length >= SITE_CONFIG.maxPlayersPerRoom) {
       return { ok: false, error: `Room is full (max ${SITE_CONFIG.maxPlayersPerRoom} players).` };
+    }
+
+    const spectatorsAllowed = room.settings.allowSpectators !== false;
+    if (room.status === "PLAYING" && !spectatorsAllowed) {
+      return { ok: false, error: "Game already in progress and spectators are disabled." };
+    }
+    const configuredMax = Number(room.settings.maxPlayers);
+    if (
+      !spectatorsAllowed &&
+      Number.isInteger(configuredMax) &&
+      configuredMax >= 2 &&
+      room.players.length >= configuredMax
+    ) {
+      return { ok: false, error: `Room is full (max ${configuredMax} players).` };
     }
 
     this.detachSocket(socketId, now);
@@ -459,21 +508,36 @@ export class RoomManager {
     ) {
       return { ok: false, error: "Select at least 1 word category." };
     }
+    const configuredMax = Number(room.settings.maxPlayers);
+    const effectiveMax =
+      Number.isInteger(configuredMax) &&
+      configuredMax >= mod.meta.minPlayers &&
+      configuredMax <= mod.meta.maxPlayers
+        ? configuredMax
+        : mod.meta.maxPlayers;
+    const spectatorsAllowed = room.settings.allowSpectators !== false;
+
     if (activePlayers.length < mod.meta.minPlayers) {
       return {
         ok: false,
         error: `Need at least ${mod.meta.minPlayers} connected player(s) to start.`,
       };
     }
-    if (activePlayers.length > mod.meta.maxPlayers) {
+    if (!spectatorsAllowed && activePlayers.length > effectiveMax) {
       return {
         ok: false,
-        error: `Maximum ${mod.meta.maxPlayers} players allowed for ${mod.meta.name}.`,
+        error: `Maximum ${effectiveMax} players allowed for ${mod.meta.name}.`,
       };
     }
 
+    let activeSeatsUsed = 0;
     for (const p of room.players) {
-      p.spectator = !p.connected;
+      if (p.connected && activeSeatsUsed < effectiveMax) {
+        p.spectator = false;
+        activeSeatsUsed += 1;
+      } else {
+        p.spectator = true;
+      }
       p.ready = false;
     }
 

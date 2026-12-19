@@ -7,6 +7,7 @@ import {
   EyeOff,
   Flag,
   Gamepad2,
+  Grid3x3,
   Link2,
   ScanSearch,
   Search,
@@ -25,6 +26,7 @@ import {
 } from "@ctp/shared";
 import {
   BusinessCitiesCardArt,
+  DotsBoxesCardArt,
   EmojiDecoderCardArt,
   FlagFrenzyCardArt,
   GuessLogoCardArt,
@@ -82,12 +84,25 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string }> = {
     borderHover: "hover:border-blue-500",
     badge: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
+  "dots-and-boxes": {
+    borderHover: "hover:border-cyan-500",
+    badge: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+  },
 };
+
+interface PublicRoomSummary {
+  code: string;
+  gameId: string;
+  gameName: string;
+  playerCount: number;
+  maxPlayers: number;
+}
 
 export function HomePage() {
   const navigate = useNavigate();
 
   const [games, setGames] = useState<GameMeta[]>(DEFAULT_ENABLED_GAMES);
+  const [publicRooms, setPublicRooms] = useState<PublicRoomSummary[]>([]);
   const [joinInput, setJoinInput] = useState("");
   const [joinError, setJoinError] = useState<string | null>(null);
 
@@ -98,6 +113,14 @@ export function HomePage() {
       .then((data: GameMeta[] | null) => {
         if (active && Array.isArray(data) && data.length > 0) {
           setGames(data);
+        }
+      })
+      .catch(() => {});
+    fetch(apiUrl("/api/rooms/public"))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: PublicRoomSummary[] | null) => {
+        if (active && Array.isArray(data)) {
+          setPublicRooms(data);
         }
       })
       .catch(() => {});
@@ -174,6 +197,30 @@ export function HomePage() {
             </p>
           )}
         </form>
+
+        {publicRooms.length > 0 && (
+          <div className="space-y-2 pt-1">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+              Open Public Rooms
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {publicRooms.map((r) => (
+                <button
+                  key={r.code}
+                  type="button"
+                  onClick={() => navigate(`/r/${r.code}`)}
+                  className="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--text)] text-xs font-medium flex items-center gap-2 transition"
+                >
+                  <span className="font-mono-tabular font-bold">{r.code}</span>
+                  <span>{r.gameName}</span>
+                  <span className="text-[var(--muted)] font-mono-tabular">
+                    ({r.playerCount}/{r.maxPlayers})
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Game Grid */}
@@ -219,6 +266,8 @@ export function HomePage() {
                     <HigherLowerCardArt />
                   ) : game.id === "business-cities" ? (
                     <BusinessCitiesCardArt />
+                  ) : game.id === "dots-and-boxes" ? (
+                    <DotsBoxesCardArt />
                   ) : (
                     <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
                       <Gamepad2 className="w-8 h-8 text-[var(--muted)]" />
@@ -248,6 +297,8 @@ export function HomePage() {
                           <ArrowUpDown className="w-4 h-4 text-orange-500" />
                         ) : game.id === "business-cities" ? (
                           <Building2 className="w-4 h-4 text-blue-500" />
+                        ) : game.id === "dots-and-boxes" ? (
+                          <Grid3x3 className="w-4 h-4 text-cyan-500" />
                         ) : (
                           <Gamepad2 className="w-4 h-4" />
                         )}

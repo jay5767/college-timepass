@@ -80,6 +80,10 @@ export function createAppServer() {
     res.json(healthPayload());
   });
 
+  app.get("/api/rooms/public", (_req, res) => {
+    res.json(roomManager.listPublicRooms());
+  });
+
   app.get("/api/rooms/:code", (req, res) => {
     const room = roomManager.getRoom(req.params.code);
     if (!room) {

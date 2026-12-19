@@ -359,6 +359,26 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
     defaultSettings: {},
     implemented: true,
   },
+  {
+    id: "dots-and-boxes",
+    name: "Dots & Boxes",
+    description: "Connect dots, chain box captures for extra turns, and battle 2–8 friends.",
+    minPlayers: 2,
+    maxPlayers: 8,
+    soloAllowed: false,
+    howToPlay: {
+      summary:
+        "Take turns drawing horizontal or vertical lines between adjacent dots. Complete the 4th side of any box to capture it and earn another turn!",
+      steps: [
+        "Host picks 2–8 players, board size (4×4 up to 9×9), starting player order, and optional turn timer.",
+        "On your turn, tap any dashed gap between two dots to claim that line in your unique colour.",
+        "Closing 1 or 2 boxes on a move captures them for your score and grants an immediate extra turn! Highest box count wins (ties shared cleanly).",
+      ],
+    },
+    settingsSchema: [],
+    defaultSettings: {},
+    implemented: true,
+  },
 ];
 
 export const GameSettingsSchemaValidator = z.record(z.unknown());

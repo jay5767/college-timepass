@@ -400,9 +400,20 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
         <div className="lg:col-span-5 min-w-0 space-y-6">
           <div className="ctp-card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold">
-                Players ({room.players.length}/{currentGame.maxPlayers})
-              </h2>
+              {(() => {
+                const configuredMax = Number(room.settings.maxPlayers);
+                const maxSlots =
+                  Number.isInteger(configuredMax) &&
+                  configuredMax >= currentGame.minPlayers &&
+                  configuredMax <= currentGame.maxPlayers
+                    ? configuredMax
+                    : currentGame.maxPlayers;
+                return (
+                  <h2 className="text-base font-semibold">
+                    Players ({room.players.length}/{maxSlots})
+                  </h2>
+                );
+              })()}
               <div className="flex items-center gap-2">
                 {self && (
                   <button
@@ -451,6 +462,26 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
                   }}
                 />
               ))}
+              {(() => {
+                const configuredMax = Number(room.settings.maxPlayers);
+                const maxSlots =
+                  Number.isInteger(configuredMax) &&
+                  configuredMax >= currentGame.minPlayers &&
+                  configuredMax <= currentGame.maxPlayers
+                    ? configuredMax
+                    : 0;
+                const openCount = Math.max(0, maxSlots - room.players.length);
+                return Array.from({ length: openCount }).map((_, idx) => (
+                  <div
+                    key={`open-slot-${idx}`}
+                    data-testid="lobby-open-slot"
+                    className="px-3.5 py-2.5 rounded-xl border border-dashed border-[var(--border)] bg-[var(--bg)]/60 text-xs text-[var(--muted)] flex items-center justify-between"
+                  >
+                    <span>Open Player Slot #{room.players.length + idx + 1}</span>
+                    <span className="font-mono-tabular">Waiting…</span>
+                  </div>
+                ));
+              })()}
             </div>
           </div>
 

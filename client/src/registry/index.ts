@@ -8,6 +8,7 @@ import { flagClientModule } from "../games/flags";
 import { spotClientModule } from "../games/spot";
 import { higherLowerClientModule } from "../games/higherlower";
 import { businessClientModule } from "../games/business";
+import { dotsBoxesClientModule } from "../games/dotsboxes";
 import { registerClientGame } from "./GameRegistry";
 
 /** Registers all enabled lazy-loaded client game modules. */
@@ -22,6 +23,7 @@ export function registerAllClientGames(): void {
   registerClientGame(spotClientModule);
   registerClientGame(higherLowerClientModule);
   registerClientGame(businessClientModule);
+  registerClientGame(dotsBoxesClientModule);
 }
 
 export * from "./GameRegistry";

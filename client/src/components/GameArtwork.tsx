@@ -461,3 +461,51 @@ export function BusinessCitiesCardArt() {
     </div>
   );
 }
+
+export function DotsBoxesCardArt() {
+  return (
+    <div className="relative w-full h-32 rounded-xl overflow-hidden border border-cyan-500/25 bg-gradient-to-br from-slate-900/90 via-cyan-950/70 to-blue-950/80 flex items-center justify-center px-4">
+      <svg viewBox="0 0 130 96" className="w-32 h-24 select-none" aria-hidden="true">
+        {/* Captured glowing boxes */}
+        <rect x="20" y="14" width="38" height="32" rx="3" fill="#2563EB" fillOpacity="0.28" />
+        <text x="39" y="34" textAnchor="middle" fill="#60A5FA" fontSize="11" fontWeight="bold">
+          P1
+        </text>
+        <rect x="58" y="46" width="38" height="32" rx="3" fill="#EF4444" fillOpacity="0.28" />
+        <text x="77" y="66" textAnchor="middle" fill="#F87171" fontSize="11" fontWeight="bold">
+          P2
+        </text>
+
+        {/* Colored lines */}
+        <line x1="20" y1="14" x2="58" y2="14" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" />
+        <line x1="20" y1="14" x2="20" y2="46" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" />
+        <line x1="58" y1="14" x2="58" y2="46" stroke="#10B981" strokeWidth="4" strokeLinecap="round" />
+        <line x1="20" y1="46" x2="58" y2="46" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" />
+
+        <line x1="58" y1="46" x2="96" y2="46" stroke="#EAB308" strokeWidth="4" strokeLinecap="round" />
+        <line x1="96" y1="46" x2="96" y2="78" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
+        <line x1="58" y1="46" x2="58" y2="78" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
+        <line x1="58" y1="78" x2="96" y2="78" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
+
+        {/* Unclaimed dashed line */}
+        <line x1="58" y1="14" x2="96" y2="14" stroke="#94A3B8" strokeOpacity="0.45" strokeWidth="2.5" strokeDasharray="4 4" />
+        <line x1="96" y1="14" x2="96" y2="46" stroke="#06B6D4" strokeWidth="4" strokeLinecap="round" />
+
+        {/* Corner dots */}
+        {[20, 58, 96].map((cx) =>
+          [14, 46, 78].map((cy) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" fill="#F8FAFC" />
+          ))
+        )}
+      </svg>
+      <div className="ml-2 flex flex-col gap-1">
+        <span className="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-bold">
+          2–8P
+        </span>
+        <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">
+          Chain +1
+        </span>
+      </div>
+    </div>
+  );
+}
