@@ -74,8 +74,9 @@ describe("shared utils", () => {
   });
 
   it("validates anime avatar catalog and custom self-photo data URLs safely", () => {
-    expect(AVATAR_CATALOG.length).toBeGreaterThanOrEqual(20);
-    expect(sanitizeAvatarId("STRAWHAT")).toBe("strawhat");
+    expect(AVATAR_CATALOG.length).toBeGreaterThanOrEqual(70);
+    expect(sanitizeAvatarId("LUFFY")).toBe("luffy");
+    expect(sanitizeAvatarId("NARUTO")).toBe("naruto");
 
     const validPhoto = "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=";
     expect(isCustomAvatarDataUrl(validPhoto)).toBe(true);

@@ -175,10 +175,10 @@ describe("RoomManager & MemoryRoomStore", () => {
     const registry = new GameRegistry(["mock-game", "imposter"]);
     const manager = new RoomManager(store, registry);
 
-    const p1 = manager.createRoom("s1", "Alice", "imposter", 1000, "shinobi");
+    const p1 = manager.createRoom("s1", "Alice", "imposter", 1000, "naruto");
     expect(p1.ok).toBe(true);
     if (!p1.ok) return;
-    expect(p1.player.avatarId).toBe("shinobi");
+    expect(p1.player.avatarId).toBe("naruto");
 
     const customPhoto = "data:image/jpeg;base64," + "A".repeat(40);
     const p2 = manager.joinRoom("s2", p1.room.code, "Bob", 1100, customPhoto);
@@ -192,8 +192,8 @@ describe("RoomManager & MemoryRoomStore", () => {
     if (p3.ok) expect(p3.player.avatarId).toBe("initials");
 
     // Player can switch avatar live in room
-    const updated = manager.updateAvatar("s2", "sixeyes", 1300);
+    const updated = manager.updateAvatar("s2", "gojo", 1300);
     expect(updated.ok).toBe(true);
-    expect(p2.player.avatarId).toBe("sixeyes");
+    expect(p2.player.avatarId).toBe("gojo");
   });
 });

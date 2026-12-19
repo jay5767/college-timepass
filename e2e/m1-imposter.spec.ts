@@ -57,19 +57,19 @@ test("Imposter E2E: 2 full rounds across 3 browsers, Light/Dark & 1440/390 scree
   await expect(p1.getByRole("button", { name: "Start Imposter" })).toBeDisabled();
   await expect(p1.getByTestId("start-disabled-reason")).toContainText("Need at least 3");
 
-  // Bob opens /r/CODE directly (Link flow) and picks Ninja avatar
+  // Bob opens /r/CODE directly (Link flow) and picks Naruto avatar
   await p2.goto(`/r/${code}`);
-  await p2.getByRole("radio", { name: "Avatar: Leaf Ninja" }).click();
+  await p2.getByRole("radio", { name: "Avatar: Naruto" }).click();
   await snap(p2, "05-join-link-1440-light");
   await p2.getByLabel("Nickname").fill("Bob");
   await p2.getByRole("button", { name: "Join Room" }).click();
   await expect(p1.getByTestId("lobby-player-list")).toContainText("Bob");
 
-  // Carol joins by typing lowercase code on Home and picks Six Eyes avatar
+  // Carol joins by typing lowercase code on Home and picks Gojo avatar
   await p3.goto("/");
   await p3.getByLabel("Join with code").fill(code.toLowerCase());
   await p3.getByLabel("Join with code").press("Enter");
-  await p3.getByRole("radio", { name: "Avatar: Six Eyes" }).click();
+  await p3.getByRole("radio", { name: "Avatar: Gojo" }).click();
   await p3.getByLabel("Nickname").fill("Carol");
   await p3.getByRole("button", { name: "Join Room" }).click();
   await expect(p1.getByTestId("lobby-player-list")).toContainText("Carol");

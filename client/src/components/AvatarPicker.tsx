@@ -213,8 +213,10 @@ export function AvatarPicker({
       <div
         role="radiogroup"
         aria-label="Choose anime avatar"
-        className={`grid gap-1.5 ${
-          compact ? "grid-cols-5 sm:grid-cols-7 max-h-56 overflow-y-auto pr-0.5" : "grid-cols-4 sm:grid-cols-7"
+        className={`grid gap-1.5 overflow-y-auto pr-0.5 ${
+          compact
+            ? "grid-cols-5 sm:grid-cols-7 max-h-56"
+            : "grid-cols-4 sm:grid-cols-6 max-h-64"
         }`}
       >
         {filteredPresets.map((preset) => {
@@ -244,7 +246,7 @@ export function AvatarPicker({
               <PlayerAvatar
                 avatarId={preset.id}
                 initials={initialsPreview}
-                size={compact ? "sm" : "sm"}
+                size={compact ? "sm" : "md"}
               />
               {!compact && (
                 <span className="text-[10px] font-medium truncate max-w-full">

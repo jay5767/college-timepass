@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { getAvatarPreset, isCustomAvatarDataUrl } from "@ctp/shared";
-import { AnimeAvatarArt } from "./AnimeAvatarArt";
+import { AnimeAvatarFxOverlay, getAvatarMotionSpec } from "./AnimeAvatarArt";
 
 interface PlayerAvatarProps {
   avatarId?: string | null;
@@ -25,10 +25,11 @@ export function PlayerAvatar({
   const isCustomPhoto = isCustomAvatarDataUrl(avatarId);
   const preset = getAvatarPreset(avatarId);
   const isInitials = !isCustomPhoto && preset.id === "initials";
+  const motionSpec = getAvatarMotionSpec(preset.motion);
 
   return (
     <motion.div
-      whileHover={{ scale: 1.09 }}
+      whileHover={{ scale: 1.1 }}
       transition={{ duration: 0.16 }}
       style={
         isInitials
@@ -39,9 +40,9 @@ export function PlayerAvatar({
                 boxShadow: "0 0 10px rgba(56, 189, 248, 0.45)",
               }
             : {
-                background: `radial-gradient(circle at 30% 25%, ${preset.glow}55, ${preset.bg} 78%)`,
+                backgroundColor: preset.bg,
                 borderColor: `${preset.glow}cc`,
-                boxShadow: `0 0 10px ${preset.glow}40`,
+                boxShadow: `0 0 10px ${preset.glow}45`,
               }
       }
       className={`relative ${SIZE_CLASSES[size]} rounded-full border-2 flex items-center justify-center shrink-0 font-mono-tabular font-bold select-none overflow-hidden ${
@@ -53,21 +54,32 @@ export function PlayerAvatar({
     >
       {isCustomPhoto ? (
         <>
-          <img
+          <motion.img
             src={avatarId}
             alt={initials}
+            animate={{ scale: [1, 1.04, 1] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             className="w-full h-full object-cover"
           />
           <motion.span
             className="pointer-events-none absolute inset-0 rounded-full border border-white/50"
-            animate={{ opacity: [0.2, 0.7, 0.2] }}
+            animate={{ opacity: [0.2, 0.75, 0.2] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
           />
         </>
       ) : isInitials ? (
         initials
       ) : (
-        <AnimeAvatarArt id={preset.id} />
+        <>
+          <motion.img
+            src={`/avatars/${preset.id}.jpg`}
+            alt={preset.label}
+            animate={motionSpec.animate}
+            transition={motionSpec.transition}
+            className="w-full h-full object-cover"
+          />
+          <AnimeAvatarFxOverlay fx={preset.fx} glow={preset.glow} />
+        </>
       )}
     </motion.div>
   );

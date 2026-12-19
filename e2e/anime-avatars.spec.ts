@@ -32,9 +32,9 @@ test("Anime Avatar Collection categories, unique animations, and live Self-Photo
   await expect(p1.getByText("Anime Avatar Collection")).toBeVisible();
 
   await p1.getByRole("button", { name: "Cool", exact: true }).click();
-  await expect(p1.getByRole("radio", { name: "Avatar: Six Eyes" })).toBeVisible();
+  await expect(p1.getByRole("radio", { name: "Avatar: Gojo" })).toBeVisible();
   await p1.getByRole("button", { name: "Chibi", exact: true }).click();
-  await expect(p1.getByRole("radio", { name: "Avatar: Bamboo Girl" })).toBeVisible();
+  await expect(p1.getByRole("radio", { name: "Avatar: Chibi Nezuko" })).toBeVisible();
 
   // Upload real photo as self-avatar
   await p1.getByTestId("self-avatar-file-input").setInputFiles(SAMPLE_SELFIE_PATH);
@@ -49,10 +49,10 @@ test("Anime Avatar Collection categories, unique animations, and live Self-Photo
   await expect(p1).toHaveURL(/\/r\/[2-9A-HJ-NP-Z]{5}$/);
   const code = (await p1.getByTestId("room-code-display").textContent())!.trim();
 
-  // Guest opens invite link, picks anime avatar Six Eyes, joins room
+  // Guest opens invite link, picks anime avatar Gojo, joins room
   await p2.goto(`/r/${code}`);
   await expect(p2.getByText("Anime Avatar Collection")).toBeVisible();
-  await p2.getByRole("radio", { name: "Avatar: Six Eyes" }).click();
+  await p2.getByRole("radio", { name: "Avatar: Gojo" }).click();
   await p2.getByLabel("Nickname").fill("GojoGuest");
   await p2.screenshot({ path: path.join(SCREENSHOT_DIR, "56-anime-picker-desktop-1440.png") });
   await p2.getByRole("button", { name: "Join Room" }).click();
@@ -62,9 +62,9 @@ test("Anime Avatar Collection categories, unique animations, and live Self-Photo
   await expect(p2LobbyPlayers).toContainText("AshHost");
   await expect(p2LobbyPlayers.locator('img[src^="data:image/"]')).toHaveCount(1);
 
-  // Guest opens inline lobby Avatar switcher and switches live to Straw Cap
+  // Guest opens inline lobby Avatar switcher and switches live to Luffy
   await p2.getByRole("button", { name: "Avatar", exact: true }).click();
-  await p2.getByRole("radio", { name: "Avatar: Straw Cap" }).click();
+  await p2.getByRole("radio", { name: "Avatar: Luffy" }).click();
 
   await p2.screenshot({ path: path.join(SCREENSHOT_DIR, "57-lobby-anime-selfphoto-1440.png") });
 
