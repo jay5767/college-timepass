@@ -26,7 +26,6 @@ export const FEATURE_FLAGS = {
     "flag-frenzy",
     "spot-the-difference",
     "higher-or-lower",
-    "agar-arena",
   ] as readonly string[],
 } as const;
 

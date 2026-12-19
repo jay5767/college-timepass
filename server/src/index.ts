@@ -435,17 +435,13 @@ export function createAppServer() {
     });
 
     socket.on(SOCKET_EVENTS.GAME_ACTION, (raw, cb) => {
+      if (!checkGeneralRate(socket)) {
+        if (typeof cb === "function") cb({ ok: false, error: "Too fast!" });
+        return;
+      }
       const parsed = gameActionSchema.safeParse(raw);
       if (!parsed.success) {
         if (typeof cb === "function") cb({ ok: false, error: "Invalid action." });
-        return;
-      }
-      if (parsed.data.type === "set_target") {
-        const binding = roomManager.getBinding(socket.id);
-        const key = binding ? `steer:${binding.playerId}` : `steer:${socket.id}`;
-        if (!rateLimiter.allowWindow(key, 30, 1000)) return;
-      } else if (!checkGeneralRate(socket)) {
-        if (typeof cb === "function") cb({ ok: false, error: "Too fast!" });
         return;
       }
       const res = roomManager.handleGameAction(
@@ -472,18 +468,11 @@ export function createAppServer() {
   });
 
   const tickTimer = setInterval(() => {
-    const { updatedRooms } = roomManager.tick(Date.now(), "standard");
+    const { updatedRooms } = roomManager.tick(Date.now());
     for (const room of updatedRooms) {
       broadcastRoom(room);
     }
   }, 250);
-
-  const fastTickTimer = setInterval(() => {
-    const { updatedRooms } = roomManager.tick(Date.now(), "fast");
-    for (const room of updatedRooms) {
-      broadcastRoom(room);
-    }
-  }, 50);
 
   return {
     app,
@@ -494,7 +483,6 @@ export function createAppServer() {
     roomManager,
     close: () => {
       clearInterval(tickTimer);
-      clearInterval(fastTickTimer);
       io.close();
       httpServer.close();
     },
