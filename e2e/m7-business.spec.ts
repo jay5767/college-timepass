@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 const SCREENSHOT_DIR =
   "C:\\Users\\Ashutoshpandey\\.gemini\\antigravity\\brain\\1abad01b-95f2-4f45-85ee-b8e83bd6673d\\screenshots";
 
-test("Business Cities E2E: 2 players, 28-tile board, roll, buy/skip, tile inspector, reload reconnect & mobile portrait", async ({
+test("Business E2E: 2 players, 28-tile board, smooth dice & tokens, buy/skip, tile inspector, reload & mobile", async ({
   browser,
 }) => {
   test.setTimeout(60_000);
@@ -23,8 +23,9 @@ test("Business Cities E2E: 2 players, 28-tile board, roll, buy/skip, tile inspec
   });
 
   await p1.goto("/");
-  await expect(p1.getByRole("button", { name: /Business Cities/i })).toBeVisible();
-  await p1.getByRole("button", { name: /Business Cities/i }).click();
+  const cardBtn = p1.getByRole("button", { name: /\bBusiness\b.*real-estate/i });
+  await expect(cardBtn).toBeVisible();
+  await cardBtn.click();
   await expect(p1).toHaveURL(/\/create\?game=business-cities/);
 
   await p1.getByLabel("Nickname").fill("TycoonA");
@@ -37,17 +38,17 @@ test("Business Cities E2E: 2 players, 28-tile board, roll, buy/skip, tile inspec
   await p2.getByRole("button", { name: "Join Room" }).click();
   await expect(p1.getByTestId("lobby-player-list")).toContainText("TycoonB");
 
-  await p1.getByRole("button", { name: "Start Business Cities" }).click();
+  await p1.getByRole("button", { name: "Start Business" }).click();
 
   await expect(p1.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
   await expect(p2.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
   await expect(p1.getByTestId("business-goal-header")).toContainText("$3,000");
 
-  // Active turn player (random seat order) rolls
+  // Active turn player (random seat order) rolls -> animated die + tile hop finishes cleanly
   const p1RollVisible = await p1.getByTestId("business-roll-btn").isVisible();
   const activePage = p1RollVisible ? p1 : p2;
   await activePage.getByTestId("business-roll-btn").click();
-  await activePage.waitForTimeout(700);
+  await activePage.waitForTimeout(1400);
 
   // Handle Buy prompt or Lucky Card if landed on one
   if (await activePage.getByTestId("business-buy-btn").isVisible()) {

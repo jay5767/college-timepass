@@ -341,7 +341,7 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
   },
   {
     id: "business-cities",
-    name: "Business Cities",
+    name: "Business",
     description: "Fast real-estate board game with cities, buildings, auctions, and Lucky cards.",
     minPlayers: 1,
     maxPlayers: 4,

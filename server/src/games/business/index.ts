@@ -50,7 +50,7 @@ const DEFAULT_BUSINESS_SETTINGS: BusinessSettings = {
 
 export const BUSINESS_META: GameMeta = {
   id: "business-cities",
-  name: "Business Cities",
+  name: "Business",
   description:
     "Quick 28-tile real-estate trading game with Monopoly-style buildings & Lucky cards.",
   minPlayers: 1,

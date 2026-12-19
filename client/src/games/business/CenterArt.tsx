@@ -3,7 +3,7 @@ export function CenterCityHallSvg() {
   return (
     <svg
       viewBox="0 0 240 240"
-      className="w-40 h-40 sm:w-52 sm:h-52 drop-shadow-sm select-none pointer-events-none"
+      className="w-28 h-28 sm:w-44 sm:h-44 drop-shadow-sm select-none pointer-events-none"
       aria-hidden="true"
     >
       {/* Isometric courtyard plinth */}
