@@ -50,23 +50,26 @@ test("Business E2E: 2 players, 28-tile board, smooth dice & tokens, buy/skip, ti
   await activePage.getByTestId("business-roll-btn").click();
   await activePage.waitForTimeout(1400);
 
-  // Handle Buy prompt or Lucky Card if landed on one
+  // Handle Buy prompt or Lucky Card if landed on one -> auto-advances without END TURN
   if (await activePage.getByTestId("business-buy-btn").isVisible()) {
     await activePage.getByTestId("business-buy-btn").click();
+    await expect(activePage.getByTestId("business-end-turn-btn")).toHaveCount(0);
   } else if (await activePage.getByTestId("business-ack-card-btn").isVisible()) {
     await activePage.getByTestId("business-ack-card-btn").click();
   }
 
-  // Inspect Rio (tile 1) in center property card
-  await p2.getByTestId("business-tile-1").click();
-  await expect(p2.getByTestId("business-property-card")).toBeVisible();
-  await p2.getByRole("button", { name: "Close card" }).click();
+  // Inspect Jakarta (tile 8) in compact center card on mobile
+  await p1.getByTestId("business-tile-8").click();
+  await expect(p1.getByTestId("business-property-card")).toBeVisible();
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  await p1.waitForTimeout(150);
+  await p1.screenshot({ path: path.join(SCREENSHOT_DIR, "49-business-ticket-card.png") });
+  await p1.getByRole("button", { name: "Close card" }).click();
 
   // Mid-game refresh reconnect preserves state
   await p1.reload();
   await expect(p1.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
 
-  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   await p1.waitForTimeout(250);
   await p1.screenshot({ path: path.join(SCREENSHOT_DIR, "47-business-mobile-390.png") });
   await p2.waitForTimeout(250);

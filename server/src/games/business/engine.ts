@@ -415,8 +415,13 @@ function enterPostActionOrEnd(
     return;
   }
 
-  state.phase = "POST_ACTION";
-  state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+  if (state.bonusRollPending) {
+    state.phase = "ROLL";
+    state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+    return;
+  }
+
+  advanceToNextPlayer(state, events, now);
 }
 
 function resolveLandedTile(
@@ -1047,7 +1052,12 @@ export function applyAction(
         { playerId: actor.playerId, tileIndex: tile.index }
       );
       if (state.phase === "NEGATIVE_CASH" && actor.cash >= 0) {
-        state.phase = "POST_ACTION";
+        if (state.bonusRollPending) {
+          state.phase = "ROLL";
+          state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+        } else {
+          advanceToNextPlayer(state, events, now);
+        }
       }
       checkBankruptcyAndWin(state, events, now);
       return { state, events };
@@ -1071,7 +1081,12 @@ export function applyAction(
         { playerId: actor.playerId, tileIndex: tile.index }
       );
       if (state.phase === "NEGATIVE_CASH" && actor.cash >= 0) {
-        state.phase = "POST_ACTION";
+        if (state.bonusRollPending) {
+          state.phase = "ROLL";
+          state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+        } else {
+          advanceToNextPlayer(state, events, now);
+        }
       }
       checkBankruptcyAndWin(state, events, now);
       return { state, events };

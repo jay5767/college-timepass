@@ -77,18 +77,20 @@ describe("Business Cities config & pure engine", () => {
     expect(state.players.p3!.cash).toBe(1100);
     expect(state.players.p4!.cash).toBe(1150);
 
-    // P1 rolls 6 -> Rio -> Delhi? Wait index 6 is Madrid ($150)
+    // P1 rolls 6 -> Madrid ($150); skipping buy auto-returns to ROLL for bonus 6 roll!
     state = rollDie(state, "p1", 6).state;
     expect(state.players.p1!.position).toBe(6);
     expect(state.bonusRollPending).toBe(true);
     state = applyAction(state, { type: "SKIP_BUY", playerId: "p1" }).state;
-    expect(state.phase).toBe("POST_ACTION");
+    expect(state.phase).toBe("ROLL");
+    expect(getActivePlayerId(state)).toBe("p1");
 
     // Can roll again because 6 was rolled!
     state = rollDie(state, "p1", 6).state;
     expect(state.players.p1!.position).toBe(12);
     expect(state.bonusRollPending).toBe(true);
     state = applyAction(state, { type: "SKIP_BUY", playerId: "p1" }).state;
+    expect(state.phase).toBe("ROLL");
 
     // Pass Start from position 25 rolling 4 -> lands on Rio (1) and collects +$200
     state.players.p1!.position = 25;
@@ -188,11 +190,10 @@ describe("Business Cities config & pure engine", () => {
     expect(state.players.p1!.jailTurnsLeft).toBe(3);
     expect(getActivePlayerId(state)).toBe("p2"); // Turn ended immediately
 
-    // P2 lands on P1's Rio while P1 is jailed -> P1 still collects rent!
+    // P2 lands on P1's Rio while P1 is jailed -> P1 still collects rent and turn advances to P1!
     const p1CashBefore = state.players.p1!.cash;
     state = rollDie(state, "p2", 1).state;
     expect(state.players.p1!.cash).toBe(p1CashBefore + 10);
-    state = applyAction(state, { type: "END_TURN", playerId: "p2" }).state;
 
     // P1 now at JAIL_DECISION; give P1 a Get Out of Jail Free card removed from deck
     state.deck = state.deck.filter((id) => id !== "ch-16");
@@ -294,7 +295,22 @@ describe("Business Cities config & pure engine", () => {
             rng
           ).state;
         } else if (state.phase === "ROLL") {
-          state = applyAction(state, { type: "ROLL", playerId: activeId }, now, rng).state;
+          let built = false;
+          for (const t of BOARD_TILES) {
+            if (canBuildOnTile(state, activeId, t.index).ok && active.cash >= t.housePrice + 100) {
+              state = applyAction(
+                state,
+                { type: "BUILD", playerId: activeId, tileIndex: t.index },
+                now,
+                rng
+              ).state;
+              built = true;
+              break;
+            }
+          }
+          if (!built && state.phase !== "GAME_OVER") {
+            state = applyAction(state, { type: "ROLL", playerId: activeId }, now, rng).state;
+          }
         } else if (state.phase === "BUY_PROMPT") {
           state = applyAction(
             state,

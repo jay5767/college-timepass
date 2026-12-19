@@ -217,8 +217,17 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
         if (bot.cash >= 300) return { type: "PAY_JAIL", playerId: activeId };
         return { type: "WAIT_JAIL", playerId: activeId };
 
-      case "ROLL":
+      case "ROLL": {
+        for (const t of BOARD_TILES) {
+          if (
+            canBuildOnTile(next, activeId, t.index).ok &&
+            bot.cash - t.housePrice >= 120
+          ) {
+            return { type: "BUILD", playerId: activeId, tileIndex: t.index };
+          }
+        }
         return { type: "ROLL", playerId: activeId };
+      }
 
       case "BUY_PROMPT": {
         if (next.pendingBuyTile === null) return { type: "SKIP_BUY", playerId: activeId };

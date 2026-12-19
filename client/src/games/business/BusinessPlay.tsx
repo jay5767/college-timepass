@@ -7,7 +7,6 @@ import {
   Clock,
   Gavel,
   HelpCircle,
-  Home,
   KeyRound,
   LogOut,
   MoreVertical,
@@ -30,14 +29,14 @@ import { CenterCityHallSvg } from "./CenterArt";
 import { TileCardPanel, type BusinessTilePublic } from "./TileCardPanel";
 
 const BLOCK_HEX_UI: Record<string, string> = {
-  green: "#8bc34a",
-  light_blue: "#63b3ed",
-  magenta: "#d9468f",
-  orange: "#f59e0b",
-  teal: "#10b981",
-  brown: "#92572b",
-  purple: "#8b5cf6",
-  coral_red: "#f45b4f",
+  green: "#7cb342",
+  light_blue: "#4ea3e3",
+  magenta: "#b83b72",
+  orange: "#d19c2a",
+  teal: "#0e806f",
+  brown: "#854d27",
+  purple: "#7c4dff",
+  coral_red: "#df4e40",
 };
 
 interface BusinessPlayerPublic {
@@ -601,28 +600,64 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     }`}
                   >
                     {tile.kind === "city" && tile.color ? (
-                      <>
-                        <div
-                          style={{ backgroundColor: BLOCK_HEX_UI[tile.color] }}
-                          className="w-full py-[2px] text-[8px] sm:text-[10px] font-bold font-mono-tabular text-white leading-none shrink-0"
-                        >
-                          ${tile.price}
+                      <div
+                        style={{ backgroundColor: BLOCK_HEX_UI[tile.color] }}
+                        className="relative w-full h-full flex flex-col items-center justify-between px-0.5 py-1 text-white"
+                      >
+                        <div className="w-full flex items-center justify-center">
+                          {tile.ownerId ? (
+                            <span
+                              style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
+                              className="px-1 py-[1px] rounded text-[7.5px] sm:text-[9px] font-extrabold font-mono-tabular text-white shadow-sm leading-none"
+                            >
+                              ${tile.currentRent}
+                            </span>
+                          ) : (
+                            <span className="text-[8px] sm:text-[10px] font-bold font-mono-tabular text-white/95 leading-none">
+                              ${tile.price}
+                            </span>
+                          )}
                         </div>
-                        <div className="flex-1 flex flex-col items-center justify-center px-0.5 leading-tight">
-                          <span className="text-[6.8px] sm:text-[9px] font-extrabold uppercase tracking-tight text-slate-800 line-clamp-2">
-                            {tile.name}
-                          </span>
-                        </div>
-                      </>
+                        <span className="text-[6.8px] sm:text-[8.8px] font-extrabold uppercase tracking-tight leading-tight line-clamp-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
+                          {tile.name}
+                        </span>
+                        {tile.level > 0 ? (
+                          <div className="flex items-center justify-center gap-[1.5px]">
+                            {tile.level === 5 ? (
+                              <span className="px-1 rounded-[2px] bg-red-600 text-white text-[6px] sm:text-[7.5px] font-black leading-none flex items-center">
+                                <Building2 className="w-2 h-2" />
+                              </span>
+                            ) : (
+                              Array.from({ length: tile.level }).map((_, idx) => (
+                                <span
+                                  key={idx}
+                                  className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-[2px] bg-emerald-400 border border-white flex items-center justify-center"
+                                />
+                              ))
+                            )}
+                          </div>
+                        ) : (
+                          <span className="h-[3px]" />
+                        )}
+                      </div>
                     ) : tile.kind === "public" ? (
-                      <div className="flex-1 flex flex-col items-center justify-center gap-0.5 px-[1px] py-0.5">
+                      <div className="relative w-full h-full flex flex-col items-center justify-between px-[2px] py-1">
                         <span className="text-[5.5px] sm:text-[7.5px] font-extrabold uppercase tracking-tighter text-slate-700 leading-none whitespace-nowrap">
                           {tile.name}
                         </span>
                         <PublicTileIcon tile={tile} />
-                        <span className="text-[6.5px] sm:text-[8px] font-mono-tabular text-slate-500 leading-none">
-                          ${tile.price}
-                        </span>
+                        {tile.ownerId ? (
+                          <span
+                            style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
+                            className="px-1 py-[1px] rounded text-[7px] sm:text-[8.5px] font-extrabold font-mono-tabular text-white leading-none"
+                          >
+                            ${tile.currentRent}
+                          </span>
+                        ) : (
+                          <span className="text-[6.5px] sm:text-[8px] font-mono-tabular text-slate-500 leading-none">
+                            ${tile.price}
+                          </span>
+                        )}
                       </div>
                     ) : tile.kind === "start" ? (
                       <div className="flex-1 flex flex-col items-center justify-center p-0.5 bg-slate-100">
@@ -658,36 +693,13 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       </div>
                     )}
 
-                    {/* Owner color bar + Monopoly houses (green) / Hotel (crimson) */}
-                    {tile.ownerId && (
-                      <div
-                        style={{ backgroundColor: tile.ownerColor ?? "#64748b" }}
-                        className="w-full h-2.5 sm:h-3 flex items-center justify-center gap-[1.5px] px-0.5 shrink-0"
-                      >
-                        {tile.level === 5 ? (
-                          <span className="px-1 rounded-[2px] bg-red-600 text-white text-[6.5px] sm:text-[8px] font-black leading-none flex items-center gap-0.5">
-                            <Building2 className="w-2 h-2" />
-                          </span>
-                        ) : (
-                          Array.from({ length: tile.level }).map((_, idx) => (
-                            <span
-                              key={idx}
-                              className="w-2 h-2 rounded-[2px] bg-emerald-500 border border-white/80 flex items-center justify-center"
-                            >
-                              <Home className="w-1.5 h-1.5 text-white" />
-                            </span>
-                          ))
-                        )}
-                      </div>
-                    )}
-
                     {/* Animated green buildable dot */}
                     {tile.canBuild && (
                       <motion.span
                         animate={{ scale: [1, 1.35, 1] }}
                         transition={{ duration: 1.4, repeat: Infinity }}
                         title="Ready to build!"
-                        className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-1 ring-white shadow"
+                        className="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-1 ring-white shadow"
                       />
                     )}
                   </button>
@@ -1008,28 +1020,13 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   type="button"
                   data-testid="business-roll-btn"
                   onClick={() => dispatch("ROLL")}
-                  className="min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 active:scale-95 text-white font-extrabold text-base tracking-wide shadow-lg transition"
-                >
-                  ROLL
-                </button>
-              )}
-
-              {isMyTurn && game.phase === "POST_ACTION" && !isAnimatingMove && (
-                <button
-                  type="button"
-                  data-testid={
-                    game.bonusRollPending ? "business-roll-btn" : "business-end-turn-btn"
-                  }
-                  onClick={() =>
-                    dispatch(game.bonusRollPending ? "ROLL" : "END_TURN")
-                  }
-                  className={`min-w-[128px] sm:min-w-[152px] min-h-[52px] px-4 py-3 rounded-xl active:scale-95 font-extrabold text-sm sm:text-base tracking-wide shadow-lg transition ${
+                  className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 font-extrabold tracking-wide shadow-lg transition ${
                     game.bonusRollPending
-                      ? "bg-amber-400 hover:bg-amber-300 text-slate-950"
-                      : "bg-[#1d9bf0] hover:bg-sky-500 text-white"
+                      ? "bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm sm:text-base"
+                      : "bg-[#1d9bf0] hover:bg-sky-500 text-white text-base"
                   }`}
                 >
-                  {game.bonusRollPending ? "ROLL 6 AGAIN" : "END TURN"}
+                  {game.bonusRollPending ? "ROLL 6 AGAIN" : "ROLL"}
                 </button>
               )}
 
