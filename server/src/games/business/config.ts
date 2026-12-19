@@ -103,8 +103,8 @@ export const BOARD_TILES: readonly TileDef[] = [
   { index: 21, name: "Auction", kind: "auction", price: 0, baseRent: 0, housePrice: 0 },
   city(22, "Paris", "purple", 350),
   city(23, "Hong Kong", "purple", 350),
-  pub(24, "Airport", "transport"),
-  city(25, "London", "coral_red", 420),
+  city(24, "London", "coral_red", 420),
+  pub(25, "Airport", "transport"),
   city(26, "Tokyo", "coral_red", 420),
   city(27, "New York", "coral_red", 450),
 ] as const;
@@ -117,10 +117,10 @@ export const COLOR_BLOCKS: Partial<Record<BlockColor, readonly number[]>> = {
   teal: [15, 16],
   brown: [17, 19, 20],
   purple: [22, 23],
-  coral_red: [25, 26, 27],
+  coral_red: [24, 26, 27],
 };
 
-export const TRANSPORT_INDICES = [4, 11, 24] as const;
+export const TRANSPORT_INDICES = [4, 11, 25] as const;
 export const UTILITY_INDEX = 18;
 
 /** Combined 32-card Lucky deck: 16 US classic Chance + 16 Community Chest. */
@@ -160,13 +160,13 @@ export const LUCKY_CARDS: readonly LuckyCardDef[] = [
     id: "ch-6",
     deck: "Chance",
     text: "Advance to the nearest transport property ahead of you: Railway, Harbor or Airport.",
-    effect: { kind: "move_nearest", targets: [4, 11, 24], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
+    effect: { kind: "move_nearest", targets: [4, 11, 25], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
   },
   {
     id: "ch-7",
     deck: "Chance",
     text: "Advance to the nearest transport property ahead of you: Railway, Harbor or Airport.",
-    effect: { kind: "move_nearest", targets: [4, 11, 24], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
+    effect: { kind: "move_nearest", targets: [4, 11, 25], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
   },
   {
     id: "ch-8",
