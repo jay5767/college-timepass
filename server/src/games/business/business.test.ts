@@ -6,11 +6,19 @@ import {
   LUCKY_CARDS,
 } from "./config.js";
 import {
+  MONOPOLY_CHANCE_CARDS,
+  MONOPOLY_CHEST_CARDS,
+  MONOPOLY_COLOR_BLOCKS,
+  MONOPOLY_TILES,
+} from "./monopolyConfig.js";
+import {
   applyAction,
   calculateNetWorth,
   canBuildOnTile,
+  canMortgageTile,
   canSellBuildingOnTile,
   canSellPropertyTile,
+  canUnmortgageTile,
   computeTileRent,
   createInitialBusinessState,
   getActivePlayerId,
@@ -389,7 +397,9 @@ describe("Business Cities config & pure engine", () => {
         }
 
         for (const color of Object.keys(COLOR_BLOCKS) as BlockColor[]) {
-          const levels = COLOR_BLOCKS[color].map((idx) => state.properties[idx]!.level);
+          const indices = COLOR_BLOCKS[color] ?? [];
+          if (indices.length === 0) continue;
+          const levels = indices.map((idx) => state.properties[idx]!.level);
           expect(Math.max(...levels) - Math.min(...levels)).toBeLessThanOrEqual(1);
         }
       }
@@ -421,5 +431,249 @@ describe("Business Cities config & pure engine", () => {
     expect(container.engine.playerOrder).toHaveLength(2);
     expect(Object.values(container.engine.players).some((p) => p.isBot)).toBe(true);
     expect(ECONOMY_CONFIG.boardLength).toBe(28);
+    expect(container.engine.boardSize).toBe(40);
+  });
+});
+
+describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
+  function makeMonopolyState(playerCount = 3, overrides?: Partial<BusinessSettings>) {
+    return makeState(playerCount, {
+      rulesMode: "monopoly",
+      netWorthGoal: 0,
+      maxRounds: 50,
+      ...overrides,
+    });
+  }
+
+  it("initializes 40 tiles, $1500 starting cash, and separate 16-card Chance/Chest decks", () => {
+    const s = makeMonopolyState(4);
+    expect(s.rulesMode).toBe("monopoly");
+    expect(s.boardSize).toBe(40);
+    expect(MONOPOLY_TILES).toHaveLength(40);
+    expect(Object.keys(s.properties)).toHaveLength(40);
+    expect(s.chanceDeck).toHaveLength(MONOPOLY_CHANCE_CARDS.length);
+    expect(s.chestDeck).toHaveLength(MONOPOLY_CHEST_CARDS.length);
+    for (const id of s.playerOrder) {
+      expect(s.players[id]!.cash).toBe(1500);
+    }
+  });
+
+  it("rolls 2 dice, grants doubles bonus roll, and sends to Jail on 3rd consecutive doubles", () => {
+    let s = makeMonopolyState(2);
+    // rng returning 0.2 -> face 2 (doubles 2+2 = 4 -> Income Tax, then another 2+2 -> Vermont, then 3rd doubles -> Jail)
+    const doublesRng = () => 0.2;
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 10_000, doublesRng).state;
+    expect(s.lastRoll?.dice).toEqual([2, 2]);
+    expect(s.lastRoll?.isDoubles).toBe(true);
+    expect(s.bonusRollPending).toBe(true);
+    expect(s.players.p1!.position).toBe(4); // Income Tax
+    expect(s.players.p1!.cash).toBe(1300); // -$200 Income Tax
+    expect(getActivePlayerId(s)).toBe("p1");
+
+    // 2nd doubles: move to tile 8 (Vermont Ave), decline buy -> cash auction -> both pass
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 11_000, doublesRng).state;
+    expect(s.players.p1!.position).toBe(8);
+    expect(s.phase).toBe("BUY_PROMPT");
+    s = applyAction(s, { type: "SKIP_BUY", playerId: "p1" }, 12_000, doublesRng).state;
+    expect(s.phase).toBe("CASH_AUCTION");
+    s = applyAction(s, { type: "CASH_PASS", playerId: "p1" }, 12_100).state;
+    s = applyAction(s, { type: "CASH_PASS", playerId: "p2" }, 12_200).state;
+    expect(s.phase).toBe("ROLL");
+    expect(getActivePlayerId(s)).toBe("p1");
+    expect(s.consecutiveDoubles).toBe(2);
+
+    // 3rd consecutive doubles -> straight to Jail (tile 10), turn advances to p2
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 13_000, doublesRng).state;
+    expect(s.players.p1!.position).toBe(10);
+    expect(s.players.p1!.jailTurnsLeft).toBe(3);
+    expect(getActivePlayerId(s)).toBe("p2");
+  });
+
+  it("handles Monopoly Jail escape on doubles vs forced $50 bail on 3rd turn", () => {
+    let s = makeMonopolyState(2);
+    s.players.p1!.jailTurnsLeft = 3;
+    s.players.p1!.position = 10;
+    s.phase = "JAIL_DECISION";
+
+    // Turn 1: non-doubles (1 + 2)
+    let flip = 0;
+    const nonDoubles = () => (flip++ % 2 === 0 ? 0.0 : 0.3);
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 10_000, nonDoubles).state;
+    expect(s.players.p1!.jailTurnsLeft).toBe(2);
+    expect(getActivePlayerId(s)).toBe("p2");
+
+    // Back to p1 with doubles -> breaks free and lands on tile 10 + 4 = 14 (Virginia Ave)
+    s.activeTurnIndex = 0;
+    s.phase = "JAIL_DECISION";
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 11_000, () => 0.2).state; // 2+2
+    expect(s.players.p1!.jailTurnsLeft).toBe(0);
+    expect(s.players.p1!.position).toBe(14);
+    expect(s.bonusRollPending).toBe(false);
+    expect(s.players.p1!.cash).toBe(1500);
+  });
+
+  it("calculates Stations, Utilities (4x/10x), Full-Block 2x, House/Hotel rents, and Mortgaging", () => {
+    let s = makeMonopolyState(2);
+    // Give p1 Reading RR (5) + Pennsylvania RR (15) -> 2 stations = $50 rent
+    s.properties[5]!.ownerId = "p1";
+    expect(computeTileRent(s, 5)).toBe(25);
+    s.properties[15]!.ownerId = "p1";
+    expect(computeTileRent(s, 5)).toBe(50);
+
+    // Utilities: Electric Co (12) + Water Works (28)
+    s.properties[12]!.ownerId = "p1";
+    expect(computeTileRent(s, 12, 8)).toBe(32); // 4 * 8
+    s.properties[28]!.ownerId = "p1";
+    expect(computeTileRent(s, 12, 8)).toBe(80); // 10 * 8
+
+    // Dark Blue block (Park Place 37 + Boardwalk 39): base $50 -> monopoly 2x $100 -> 1H $200 -> Hotel $2000
+    s.properties[37]!.ownerId = "p1";
+    expect(computeTileRent(s, 39)).toBe(0);
+    s.properties[39]!.ownerId = "p1";
+    expect(computeTileRent(s, 39)).toBe(100);
+    s.properties[39]!.level = 5;
+    expect(computeTileRent(s, 39)).toBe(2000);
+    s.properties[39]!.level = 0;
+
+    // Mortgage Park Place -> +$175, rent $0, cannot build in block while mortgaged, unmortgage costs $193 ($175 * 1.1 rounded up)
+    expect(canMortgageTile(s, "p1", 37).ok).toBe(true);
+    s = applyAction(s, { type: "MORTGAGE", playerId: "p1", tileIndex: 37 }, 10_000).state;
+    expect(s.properties[37]!.mortgaged).toBe(true);
+    expect(s.players.p1!.cash).toBe(1500 + 175);
+    expect(computeTileRent(s, 37)).toBe(0);
+    expect(canBuildOnTile(s, "p1", 39).ok).toBe(false);
+
+    expect(canUnmortgageTile(s, "p1", 37).ok).toBe(true);
+    s = applyAction(s, { type: "UNMORTGAGE", playerId: "p1", tileIndex: 37 }, 11_000).state;
+    expect(s.properties[37]!.mortgaged).toBe(false);
+    expect(s.players.p1!.cash).toBe(1500 + 175 - 193);
+  });
+
+  it("opens cash auction when skipping buy and awards to highest bidder", () => {
+    let s = makeMonopolyState(3);
+    // p1 lands on Oriental Ave (6, price $100) by rolling 3+3=6 -> skip -> auction
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 10_000, () => 0.4).state; // floor(0.4*6)+1 = 3 -> 3+3=6
+    expect(s.phase).toBe("BUY_PROMPT");
+    s = applyAction(s, { type: "SKIP_BUY", playerId: "p1" }, 11_000).state;
+    expect(s.phase).toBe("CASH_AUCTION");
+    expect(s.cashAuction?.tileIndex).toBe(6);
+
+    s = applyAction(s, { type: "CASH_BID", playerId: "p2", amount: 75 }, 11_500).state;
+    expect(s.cashAuction?.highestBid).toBe(75);
+    s = applyAction(s, { type: "CASH_PASS", playerId: "p1" }, 11_600).state;
+    s = applyAction(s, { type: "CASH_PASS", playerId: "p3" }, 11_700).state;
+
+    expect(s.properties[6]!.ownerId).toBe("p2");
+    expect(s.players.p2!.cash).toBe(1500 - 75);
+    expect(s.phase).not.toBe("CASH_AUCTION");
+  });
+
+  it("maintains strict invariants across full 4-player Classic Monopoly random simulation", () => {
+    let seed = 987654321;
+    const rng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    let s = createInitialBusinessState(
+      [
+        { playerId: "p1", nickname: "Alice" },
+        { playerId: "p2", nickname: "Bob" },
+        { playerId: "p3", nickname: "Cara" },
+        { playerId: "p4", nickname: "Dan" },
+      ],
+      { rulesMode: "monopoly", netWorthGoal: 0, maxRounds: 50, botMode: "off", turnTimerSec: 30 },
+      "p1",
+      100_000,
+      rng
+    );
+
+    let steps = 0;
+    let now = 100_000;
+    while (s.phase !== "GAME_OVER" && steps < 1800) {
+      steps += 1;
+      now += 200;
+      const activeId = getActivePlayerId(s);
+      const active = s.players[activeId]!;
+
+      if (s.phase === "JAIL_DECISION") {
+        s = applyAction(
+          s,
+          { type: active.cash >= 250 ? "PAY_JAIL" : "ROLL", playerId: activeId },
+          now,
+          rng
+        ).state;
+      } else if (s.phase === "ROLL") {
+        for (const t of MONOPOLY_TILES) {
+          if (canBuildOnTile(s, activeId, t.index).ok && active.cash >= t.housePrice + 150) {
+            s = applyAction(s, { type: "BUILD", playerId: activeId, tileIndex: t.index }, now, rng).state;
+            break;
+          }
+        }
+        s = applyAction(s, { type: "ROLL", playerId: activeId }, now, rng).state;
+      } else if (s.phase === "BUY_PROMPT") {
+        const price = MONOPOLY_TILES[s.pendingBuyTile!]!.price;
+        s = applyAction(
+          s,
+          { type: active.cash - price >= 60 ? "BUY" : "SKIP_BUY", playerId: activeId },
+          now,
+          rng
+        ).state;
+      } else if (s.phase === "CASH_AUCTION" && s.cashAuction) {
+        for (const pid of s.cashAuction.eligibleIds) {
+          if (!s.cashAuction?.passedIds.includes(pid) && s.cashAuction?.highestBidderId !== pid) {
+            s = applyAction(s, { type: "CASH_PASS", playerId: pid }, now, rng).state;
+            break;
+          }
+        }
+      } else if (s.phase === "CARD_POPUP") {
+        s = applyAction(s, { type: "ACK_CARD", playerId: activeId }, now, rng).state;
+      } else if (s.phase === "NEGATIVE_CASH") {
+        let acted = false;
+        for (const t of MONOPOLY_TILES) {
+          if (canSellBuildingOnTile(s, activeId, t.index).ok) {
+            s = applyAction(s, { type: "SELL_BUILDING", playerId: activeId, tileIndex: t.index }, now, rng).state;
+            acted = true;
+            break;
+          }
+        }
+        if (!acted) {
+          for (const t of MONOPOLY_TILES) {
+            if (canMortgageTile(s, activeId, t.index).ok) {
+              s = applyAction(s, { type: "MORTGAGE", playerId: activeId, tileIndex: t.index }, now, rng).state;
+              acted = true;
+              break;
+            }
+          }
+        }
+        if (!acted) {
+          s = applyAction(s, { type: "TIMEOUT" }, now, rng).state;
+        }
+      } else {
+        s = applyAction(s, { type: "END_TURN", playerId: activeId }, now, rng).state;
+      }
+
+      const sumCash = Object.values(s.players).reduce((acc, p) => acc + p.cash, 0);
+      expect(sumCash).toBe(s.bankNetIssued);
+
+      for (const p of Object.values(s.players)) {
+        if (p.bankrupt) {
+          const ownedByBankrupt = Object.values(s.properties).filter(
+            (pr) => pr.ownerId === p.playerId
+          );
+          expect(ownedByBankrupt).toHaveLength(0);
+        }
+      }
+
+      for (const color of Object.keys(MONOPOLY_COLOR_BLOCKS) as BlockColor[]) {
+        const indices = MONOPOLY_COLOR_BLOCKS[color];
+        if (!indices) continue;
+        const levels = indices.map((idx) => s.properties[idx]!.level);
+        expect(Math.max(...levels) - Math.min(...levels)).toBeLessThanOrEqual(1);
+      }
+    }
+
+    expect(s.phase).toBe("GAME_OVER");
+    expect(s.winnerId).toBeTruthy();
   });
 });

@@ -7,16 +7,21 @@ import type {
   RoomPlayer,
 } from "@ctp/shared";
 import type { ServerGameModule } from "../../core/GameRegistry.js";
-import { BOARD_TILES } from "./config.js";
+import { MONOPOLY_ECONOMY } from "./monopolyConfig.js";
 import {
   applyAction,
   calculateNetWorth,
   canBuildOnTile,
+  canMortgageTile,
   canSellBuildingOnTile,
   canSellPropertyTile,
+  canUnmortgageTile,
   computeTileRent,
   createInitialBusinessState,
   getActivePlayerId,
+  getBoardTiles,
+  getMortgageValue,
+  getUnmortgageCost,
   listTradableProperties,
   playerOwnsFullBlock,
 } from "./engine.js";
@@ -27,11 +32,12 @@ import type {
 } from "./types.js";
 
 export const businessSettingsSchema = z.object({
+  rulesMode: z.enum(["monopoly", "bankroll"]).default("monopoly"),
   netWorthGoal: z.coerce
     .number()
-    .refine((n) => n === 3000 || n === 5000 || n === 7000, {
-      message: "Goal must be $3,000, $5,000, or $7,000",
-    }) as z.ZodType<3000 | 5000 | 7000>,
+    .refine((n) => n === 0 || n === 3000 || n === 5000 || n === 7000, {
+      message: "Goal must be Last Standing (0), $3,000, $5,000, or $7,000",
+    }) as z.ZodType<0 | 3000 | 5000 | 7000>,
   maxRounds: z.coerce
     .number()
     .refine((n) => n === 30 || n === 50 || n === 0, {
@@ -42,8 +48,9 @@ export const businessSettingsSchema = z.object({
 });
 
 const DEFAULT_BUSINESS_SETTINGS: BusinessSettings = {
-  netWorthGoal: 3000,
-  maxRounds: 30,
+  rulesMode: "monopoly",
+  netWorthGoal: 0,
+  maxRounds: 50,
   botMode: "auto",
   turnTimerSec: 30,
 };
@@ -52,30 +59,40 @@ export const BUSINESS_META: GameMeta = {
   id: "business-cities",
   name: "Business",
   description:
-    "Quick 28-tile real-estate trading game with Monopoly-style buildings & Lucky cards.",
+    "Classic 40-tile Monopoly & quick 28-tile Bankroll real-estate trading with buildings, Chance & Community Chest.",
   minPlayers: 1,
   maxPlayers: 4,
   soloAllowed: true,
   implemented: true,
   howToPlay: {
     summary:
-      "Be the first player to reach the Net Worth goal (or hold the highest net worth when max rounds end).",
+      "Bankrupt all opponents (or hit the configured Net Worth Goal) by collecting rent, building houses & hotels, and winning auctions.",
     steps: [
-      "Roll 1 die (rolling a 6 grants an extra roll!). Passing or landing on Start pays +$200 salary.",
-      "Buy cities & public hubs when you land on them, or Auction-trade unbuilt properties for a +$100 bonus each.",
-      "Own a full color block to build houses evenly (1–4) then a Hotel (x18 rent!). Draw combined Chance & Community Chest cards on ?.",
+      "Classic Monopoly: roll 2 dice (doubles roll again; 3 consecutive doubles send you to Jail!). Pass GO for +$200 salary.",
+      "Declining a property starts a live Cash Auction among all players. Own a full color group to build houses evenly up to a Hotel.",
+      "Need cash? Tap your owned properties to Mortgage (+50% value) or switch Rules Mode in Lobby to Quick Bankroll (28 tiles · 1 die).",
     ],
   },
   defaultSettings: { ...DEFAULT_BUSINESS_SETTINGS },
   settingsSchema: [
     {
-      key: "netWorthGoal",
-      label: "Net Worth Goal",
+      key: "rulesMode",
+      label: "Rules Mode",
       type: "select",
       options: [
-        { value: "3000", label: "$3,000 (Quick)" },
-        { value: "5000", label: "$5,000 (Standard)" },
-        { value: "7000", label: "$7,000 (Long)" },
+        { value: "monopoly", label: "Classic Monopoly (40 Tiles · 2 Dice)" },
+        { value: "bankroll", label: "Quick Bankroll (28 Tiles · 1 Die)" },
+      ],
+    },
+    {
+      key: "netWorthGoal",
+      label: "Win Condition / Goal",
+      type: "select",
+      options: [
+        { value: "0", label: "Last Standing (Monopoly Classic)" },
+        { value: "3000", label: "$3,000 Net Worth (Quick)" },
+        { value: "5000", label: "$5,000 Net Worth (Standard)" },
+        { value: "7000", label: "$7,000 Net Worth (Long)" },
       ],
     },
     {
@@ -116,6 +133,7 @@ interface BusinessServerContainer {
 }
 
 function buildResults(state: BusinessState): GameResultSummary {
+  const boardTiles = getBoardTiles(state);
   const humansAndBots = state.playerOrder.map((id) => state.players[id]!);
   const sorted = [...humansAndBots].sort((a, b) => {
     if (a.playerId === state.winnerId) return -1;
@@ -129,7 +147,7 @@ function buildResults(state: BusinessState): GameResultSummary {
 
   const rankings: GameRankingEntry[] = sorted.map((p, idx) => {
     const nw = calculateNetWorth(state, p.playerId);
-    const ownedCount = BOARD_TILES.filter(
+    const ownedCount = boardTiles.filter(
       (t) => state.properties[t.index]?.ownerId === p.playerId
     ).length;
     return {
@@ -185,8 +203,29 @@ function buildResults(state: BusinessState): GameResultSummary {
 
 function stepComputerBots(state: BusinessState, now: number): BusinessState | null {
   let next = state;
+  const boardTiles = getBoardTiles(next);
 
-  // Allow bots to bid if an auction is open and they haven't bid yet
+  // Cash auction bidding for bots
+  if (next.phase === "CASH_AUCTION" && next.cashAuction) {
+    const auc = next.cashAuction;
+    const tile = boardTiles[auc.tileIndex]!;
+    for (const id of next.playerOrder) {
+      const p = next.players[id]!;
+      if (!p.isBot || p.bankrupt) continue;
+      if (!auc.eligibleIds.includes(id) || auc.passedIds.includes(id)) continue;
+      if (auc.highestBidderId === id) continue;
+      const minBid = Math.max(10, auc.highestBid + 10);
+      const maxWilling = Math.round(tile.price * 0.8);
+      if (minBid <= maxWilling && p.cash - minBid >= 120) {
+        next = applyAction(next, { type: "CASH_BID", playerId: id, amount: minBid }, now).state;
+        return next;
+      }
+      next = applyAction(next, { type: "CASH_PASS", playerId: id }, now).state;
+      return next;
+    }
+  }
+
+  // Allow bots to bid if a trade auction is open and they haven't bid yet
   if (next.phase === "AUCTION_BID" && next.auction) {
     for (const id of next.playerOrder) {
       const p = next.players[id]!;
@@ -196,10 +235,10 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
       if (tradable.length === 0) continue;
       const offeredPrice =
         next.auction.offeredTileIndex !== null
-          ? BOARD_TILES[next.auction.offeredTileIndex]!.price
+          ? boardTiles[next.auction.offeredTileIndex]!.price
           : 0;
       const pick =
-        tradable.find((idx) => BOARD_TILES[idx]!.price <= offeredPrice * 1.15) ??
+        tradable.find((idx) => boardTiles[idx]!.price <= offeredPrice * 1.15) ??
         tradable[0]!;
       next = applyAction(next, { type: "AUCTION_BID", playerId: id, tileIndex: pick }, now).state;
       return next;
@@ -214,11 +253,15 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
     switch (next.phase) {
       case "JAIL_DECISION":
         if (bot.jailCardIds.length > 0) return { type: "USE_JAIL_CARD", playerId: activeId };
+        if (next.rulesMode === "monopoly") {
+          if (bot.cash >= 250) return { type: "PAY_JAIL", playerId: activeId };
+          return { type: "ROLL", playerId: activeId };
+        }
         if (bot.cash >= 300) return { type: "PAY_JAIL", playerId: activeId };
         return { type: "WAIT_JAIL", playerId: activeId };
 
       case "ROLL": {
-        for (const t of BOARD_TILES) {
+        for (const t of boardTiles) {
           if (
             canBuildOnTile(next, activeId, t.index).ok &&
             bot.cash - t.housePrice >= 120
@@ -231,7 +274,7 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
 
       case "BUY_PROMPT": {
         if (next.pendingBuyTile === null) return { type: "SKIP_BUY", playerId: activeId };
-        const price = BOARD_TILES[next.pendingBuyTile]!.price;
+        const price = boardTiles[next.pendingBuyTile]!.price;
         return bot.cash - price >= 50
           ? { type: "BUY", playerId: activeId }
           : { type: "SKIP_BUY", playerId: activeId };
@@ -242,7 +285,7 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
 
       case "AUCTION_SELECT": {
         const tradable = listTradableProperties(next, activeId).sort(
-          (a, b) => BOARD_TILES[a]!.price - BOARD_TILES[b]!.price
+          (a, b) => boardTiles[a]!.price - boardTiles[b]!.price
         );
         if (tradable.length === 0) return { type: "AUCTION_CANCEL", playerId: activeId };
         return { type: "AUCTION_OFFER", playerId: activeId, tileIndex: tradable[0]! };
@@ -252,11 +295,11 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
         if (!next.auction) return { type: "AUCTION_CANCEL", playerId: activeId };
         const offeredPrice =
           next.auction.offeredTileIndex !== null
-            ? BOARD_TILES[next.auction.offeredTileIndex]!.price
+            ? boardTiles[next.auction.offeredTileIndex]!.price
             : 0;
         const fair = [...next.auction.proposals]
-          .filter((pr) => BOARD_TILES[pr.tileIndex]!.price >= offeredPrice * 0.75)
-          .sort((a, b) => BOARD_TILES[b.tileIndex]!.price - BOARD_TILES[a.tileIndex]!.price)[0];
+          .filter((pr) => boardTiles[pr.tileIndex]!.price >= offeredPrice * 0.75)
+          .sort((a, b) => boardTiles[b.tileIndex]!.price - boardTiles[a.tileIndex]!.price)[0];
         if (fair) {
           return { type: "AUCTION_ACCEPT", playerId: activeId, bidderId: fair.bidderId };
         }
@@ -277,12 +320,17 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
       }
 
       case "NEGATIVE_CASH": {
-        for (const t of BOARD_TILES) {
+        for (const t of boardTiles) {
           if (canSellBuildingOnTile(next, activeId, t.index).ok) {
             return { type: "SELL_BUILDING", playerId: activeId, tileIndex: t.index };
           }
         }
-        for (const t of BOARD_TILES) {
+        for (const t of boardTiles) {
+          if (canMortgageTile(next, activeId, t.index).ok) {
+            return { type: "MORTGAGE", playerId: activeId, tileIndex: t.index };
+          }
+        }
+        for (const t of boardTiles) {
           if (canSellPropertyTile(next, activeId, t.index).ok) {
             return { type: "SELL_PROPERTY", playerId: activeId, tileIndex: t.index };
           }
@@ -291,8 +339,7 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
       }
 
       case "POST_ACTION": {
-        // Build if holding >= $150 reserve after building
-        for (const t of BOARD_TILES) {
+        for (const t of boardTiles) {
           if (
             canBuildOnTile(next, activeId, t.index).ok &&
             bot.cash - t.housePrice >= 120
@@ -315,8 +362,9 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
   return res.error ? null : res.state;
 }
 
-const TileActionSchema = z.object({ tileIndex: z.number().int().min(0).max(27) });
+const TileActionSchema = z.object({ tileIndex: z.number().int().min(0).max(39) });
 const AcceptSchema = z.object({ bidderId: z.string().min(1) });
+const CashBidSchema = z.object({ amount: z.number().int().min(10).max(100000) });
 
 export const businessServerModule: ServerGameModule<
   BusinessServerContainer,
@@ -381,14 +429,25 @@ export const businessServerModule: ServerGameModule<
       case "PAY_JAIL":
       case "USE_JAIL_CARD":
       case "WAIT_JAIL":
+      case "CASH_PASS":
       case "AUCTION_CANCEL":
       case "ACK_CARD":
       case "END_TURN":
         action = { type: eventType, playerId };
         break;
+      case "CASH_BID": {
+        const parsed = CashBidSchema.safeParse(payload);
+        if (!parsed.success) {
+          return { state: container, changed: false, error: "Invalid cash bid amount." };
+        }
+        action = { type: "CASH_BID", playerId, amount: parsed.data.amount };
+        break;
+      }
       case "BUILD":
       case "SELL_BUILDING":
       case "SELL_PROPERTY":
+      case "MORTGAGE":
+      case "UNMORTGAGE":
       case "AUCTION_OFFER":
       case "AUCTION_BID": {
         const parsed = TileActionSchema.safeParse(payload);
@@ -490,17 +549,20 @@ export const businessServerModule: ServerGameModule<
 
   viewFor(container: BusinessServerContainer, playerId: string) {
     const eng = container.engine;
+    const boardTiles = getBoardTiles(eng);
     const activeId = getActivePlayerId(eng);
     const roundsLeft =
       eng.settings.maxRounds > 0
         ? Math.max(0, eng.settings.maxRounds - eng.roundNumber + 1)
         : null;
 
-    const tiles = BOARD_TILES.map((def) => {
+    const tiles = boardTiles.map((def) => {
       const prop = eng.properties[def.index]!;
       const buildCheck = canBuildOnTile(eng, playerId, def.index);
       const sellBCheck = canSellBuildingOnTile(eng, playerId, def.index);
       const sellPCheck = canSellPropertyTile(eng, playerId, def.index);
+      const mortCheck = canMortgageTile(eng, playerId, def.index);
+      const unmortCheck = canUnmortgageTile(eng, playerId, def.index);
 
       return {
         ...def,
@@ -508,6 +570,9 @@ export const businessServerModule: ServerGameModule<
         ownerColor: prop.ownerId ? eng.players[prop.ownerId]?.tokenColor ?? null : null,
         ownerNickname: prop.ownerId ? eng.players[prop.ownerId]?.nickname ?? null : null,
         level: prop.level,
+        mortgaged: Boolean(prop.mortgaged),
+        mortgageValue: getMortgageValue(def.price),
+        unmortgageCost: getUnmortgageCost(def.price),
         currentRent: computeTileRent(eng, def.index),
         ownsFullBlock:
           prop.ownerId && def.color
@@ -519,6 +584,10 @@ export const businessServerModule: ServerGameModule<
         sellBuildingBlockedReason: sellBCheck.ok ? null : sellBCheck.reason,
         canSellProperty: sellPCheck.ok,
         sellPropertyBlockedReason: sellPCheck.ok ? null : sellPCheck.reason,
+        canMortgage: mortCheck.ok,
+        mortgageBlockedReason: mortCheck.ok ? null : mortCheck.reason,
+        canUnmortgage: unmortCheck.ok,
+        unmortgageBlockedReason: unmortCheck.ok ? null : unmortCheck.reason,
         tradable: Boolean(prop.ownerId) && listTradableProperties(eng, prop.ownerId!).includes(def.index),
       };
     });
@@ -543,6 +612,10 @@ export const businessServerModule: ServerGameModule<
     });
 
     return {
+      rulesMode: eng.rulesMode,
+      boardSize: eng.boardSize,
+      jailBailCost:
+        eng.rulesMode === "monopoly" ? MONOPOLY_ECONOMY.jailBailCost : 150,
       phase: eng.phase,
       hostId: eng.hostId,
       netWorthGoal: eng.settings.netWorthGoal,
@@ -557,6 +630,7 @@ export const businessServerModule: ServerGameModule<
       pendingBuyTile: eng.pendingBuyTile,
       pendingCard: eng.pendingCard,
       auction: eng.auction,
+      cashAuction: eng.cashAuction,
       selfTradableTiles: listTradableProperties(eng, playerId),
       tiles,
       players,

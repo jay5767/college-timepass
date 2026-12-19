@@ -1,4 +1,4 @@
-/** Original isometric City Capitol / Bank vector illustration for board center. */
+/** Original isometric City Capitol / Bank vector illustration for Bankroll board center. */
 export function CenterCityHallSvg() {
   return (
     <svg
@@ -49,5 +49,39 @@ export function CenterCityHallSvg() {
       <path d="M120,64 C136,64 148,76 148,94 L120,94 Z" fill="#a29b83" />
       <ellipse cx="120" cy="94" rx="28" ry="9" fill="#6b6656" />
     </svg>
+  );
+}
+
+/** Original Monopoly-inspired diagonal center board art ("BUSINESS") with Community Chest & Chance decks. */
+export function CenterMonopolyArt() {
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none select-none overflow-hidden"
+      aria-hidden="true"
+    >
+      {/* Top-Left Diagonal Community Chest Deck */}
+      <div className="absolute top-[9%] left-[7%] -rotate-45 w-[24%] aspect-[1.45/1] rounded border-2 border-dashed border-sky-800/60 bg-sky-200/85 shadow-sm flex flex-col items-center justify-center p-1">
+        <span className="text-[6px] sm:text-[9px] font-black uppercase tracking-tight text-sky-950 text-center leading-tight">
+          Community Chest
+        </span>
+      </div>
+
+      {/* Diagonal Center Crimson BUSINESS Crest */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="-rotate-[38deg] px-4 py-1.5 sm:px-7 sm:py-2.5 bg-[#d72621] border-2 border-[#1b2e21] shadow-[0_6px_14px_rgba(0,0,0,0.22)]">
+          <span className="block text-sm sm:text-2xl font-black tracking-[0.2em] text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.35)]">
+            BUSINESS
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom-Right Diagonal Chance Deck */}
+      <div className="absolute bottom-[9%] right-[7%] -rotate-45 w-[24%] aspect-[1.45/1] rounded border-2 border-dashed border-amber-900/60 bg-amber-300/90 shadow-sm flex flex-col items-center justify-center p-1">
+        <span className="text-xs sm:text-lg font-black text-amber-950 leading-none">?</span>
+        <span className="text-[6px] sm:text-[9px] font-black uppercase tracking-wider text-amber-950 leading-none">
+          Chance
+        </span>
+      </div>
+    </div>
   );
 }

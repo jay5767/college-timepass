@@ -3,16 +3,32 @@ import { Building2, Home, Lock, Store, X } from "lucide-react";
 export interface BusinessTilePublic {
   index: number;
   name: string;
-  kind: "start" | "city" | "public" | "chance" | "jail" | "auction";
+  kind:
+    | "start"
+    | "city"
+    | "public"
+    | "chance"
+    | "jail"
+    | "auction"
+    | "tax"
+    | "free_parking"
+    | "go_to_jail";
   publicKind?: "transport" | "utility";
   color?: string;
   price: number;
   baseRent: number;
   housePrice: number;
+  rents?: [number, number, number, number, number, number];
+  taxAmount?: number;
+  deckKind?: "Chance" | "Community Chest";
+  subtitle?: string;
   ownerId: string | null;
   ownerColor: string | null;
   ownerNickname: string | null;
   level: number;
+  mortgaged?: boolean;
+  mortgageValue?: number;
+  unmortgageCost?: number;
   currentRent: number;
   ownsFullBlock: boolean;
   canBuild: boolean;
@@ -21,21 +37,30 @@ export interface BusinessTilePublic {
   sellBuildingBlockedReason: string | null;
   canSellProperty: boolean;
   sellPropertyBlockedReason: string | null;
+  canMortgage?: boolean;
+  mortgageBlockedReason?: string | null;
+  canUnmortgage?: boolean;
+  unmortgageBlockedReason?: string | null;
 }
 
-const BLOCK_HEX_UI: Record<string, string> = {
-  green: "#7cb342",
-  light_blue: "#4ea3e3",
+export const BLOCK_HEX_UI: Record<string, string> = {
+  green: "#16a34a",
+  light_blue: "#38bdf8",
   magenta: "#b83b72",
-  orange: "#d19c2a",
+  orange: "#f97316",
   teal: "#0e806f",
   brown: "#854d27",
   purple: "#7c4dff",
   coral_red: "#df4e40",
+  pink: "#d9468f",
+  red: "#dc2626",
+  yellow: "#eab308",
+  dark_blue: "#1d4ed8",
 };
 
 interface TileCardPanelProps {
   tile: BusinessTilePublic;
+  rulesMode: "monopoly" | "bankroll";
   selfId: string;
   isMyTurn: boolean;
   isBuyPromptForThisTile: boolean;
@@ -45,11 +70,14 @@ interface TileCardPanelProps {
   onBuild: () => void;
   onSellBuilding: () => void;
   onSellProperty: () => void;
+  onMortgage: () => void;
+  onUnmortgage: () => void;
   onClose: () => void;
 }
 
 export function TileCardPanel({
   tile,
+  rulesMode,
   selfId,
   isMyTurn,
   isBuyPromptForThisTile,
@@ -59,27 +87,46 @@ export function TileCardPanel({
   onBuild,
   onSellBuilding,
   onSellProperty,
+  onMortgage,
+  onUnmortgage,
   onClose,
 }: TileCardPanelProps) {
   const isOwner = tile.ownerId === selfId;
   const headerHex = tile.color ? BLOCK_HEX_UI[tile.color] ?? "#475569" : "#334155";
-  const sellPrice = Math.round(tile.price * 0.8);
-  const sellBuildingRefund = Math.round(tile.housePrice * 0.8);
-  const displayRent = tile.ownerId ? tile.currentRent : tile.baseRent;
+  const isLightHeader = tile.color === "yellow" || tile.color === "light_blue";
+  const sellPrice =
+    rulesMode === "monopoly"
+      ? tile.mortgageValue ?? Math.round(tile.price * 0.5)
+      : Math.round(tile.price * 0.8);
+  const sellBuildingRefund = Math.round(
+    tile.housePrice * (rulesMode === "monopoly" ? 0.5 : 0.8)
+  );
+  const displayRent = tile.ownerId
+    ? tile.currentRent
+    : tile.rents
+    ? tile.rents[0]
+    : tile.baseRent;
 
   return (
     <div
       data-testid="business-property-card"
-      className="w-[88%] max-w-[238px] max-h-[94%] bg-white text-slate-900 rounded-xl shadow-[0_14px_34px_rgba(0,0,0,0.38)] border border-black/15 flex flex-col overflow-hidden"
+      className="w-[90%] max-w-[258px] max-h-[95%] bg-white text-slate-900 rounded-xl shadow-[0_14px_34px_rgba(0,0,0,0.38)] border border-black/20 flex flex-col overflow-hidden z-20"
     >
       {/* Solid Colored Header Band */}
       <div
         style={{ backgroundColor: headerHex }}
-        className="relative px-3 py-2 text-white text-center shrink-0"
+        className={`relative px-3 py-2 text-center shrink-0 ${
+          isLightHeader ? "text-slate-950" : "text-white"
+        }`}
       >
         <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider truncate px-4">
           {tile.name}
         </div>
+        {tile.mortgaged && (
+          <div className="text-[9px] font-black uppercase tracking-widest opacity-90">
+            MORTGAGED ($0 RENT)
+          </div>
+        )}
         {!isBuyPromptForThisTile && (
           <button
             type="button"
@@ -92,32 +139,63 @@ export function TileCardPanel({
         )}
       </div>
 
-      {/* Compact Body matching screenshot layout */}
-      <div className="p-2.5 sm:p-3 space-y-2.5 text-center overflow-y-auto">
-        {/* 3-Column Price / Rent / Sell Price */}
+      {/* Body */}
+      <div className="p-2.5 sm:p-3 space-y-2 text-center overflow-y-auto">
         <div className="grid grid-cols-3 gap-1 pt-0.5">
           <div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Price</div>
+            <div className="text-[10px] text-slate-500 font-medium">Price</div>
             <div className="text-xs sm:text-sm font-extrabold font-mono-tabular text-slate-900">
               ${tile.price}
             </div>
           </div>
           <div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Rent</div>
+            <div className="text-[10px] text-slate-500 font-medium">Rent</div>
             <div className="text-xs sm:text-sm font-extrabold font-mono-tabular text-slate-900">
-              ${displayRent}
+              {tile.kind === "public" && tile.publicKind === "utility" && !tile.ownerId
+                ? "4× / 10×"
+                : `$${displayRent}`}
             </div>
           </div>
           <div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Sell Price</div>
+            <div className="text-[10px] text-slate-500 font-medium">
+              {rulesMode === "monopoly" ? "Mortgage" : "Sell Price"}
+            </div>
             <div className="text-xs sm:text-sm font-extrabold font-mono-tabular text-slate-900">
               ${sellPrice}
             </div>
           </div>
         </div>
 
-        {/* Building tier bonus icons row OR Public hubs tier row */}
-        {tile.kind === "city" ? (
+        {/* Classic Monopoly Full Title Deed Rent Table OR Bankroll Summary */}
+        {tile.kind === "city" && tile.rents ? (
+          <div className="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-[10px] sm:text-[11px] space-y-0.5 font-mono-tabular">
+            <div className="flex justify-between text-slate-600">
+              <span>Rent (Base / Color Set)</span>
+              <span className="font-bold text-slate-900">
+                ${tile.rents[0]} / ${tile.rents[0] * 2}
+              </span>
+            </div>
+            {["1 House", "2 Houses", "3 Houses", "4 Houses", "HOTEL"].map((label, idx) => {
+              const lvl = idx + 1;
+              const active = tile.level === lvl;
+              return (
+                <div
+                  key={label}
+                  className={`flex justify-between ${
+                    active ? "font-black text-emerald-700" : "text-slate-600"
+                  }`}
+                >
+                  <span>{label}</span>
+                  <span>${tile.rents![lvl]}</span>
+                </div>
+              );
+            })}
+            <div className="border-t border-slate-200 pt-1 mt-1 flex justify-between text-slate-700 font-sans font-semibold">
+              <span>House Cost</span>
+              <span className="font-mono-tabular">${tile.housePrice} each</span>
+            </div>
+          </div>
+        ) : tile.kind === "city" ? (
           <>
             <div className="grid grid-cols-3 gap-1 py-1 rounded-lg bg-slate-50 border border-slate-100">
               <div className="flex flex-col items-center gap-0.5">
@@ -162,6 +240,27 @@ export function TileCardPanel({
               </span>
             </div>
           </>
+        ) : rulesMode === "monopoly" && tile.publicKind === "utility" ? (
+          <div className="rounded-lg bg-slate-50 border border-slate-200 p-2 text-[10px] text-slate-700 space-y-1">
+            <div>If 1 Utility is owned: rent is <strong>4× dice roll</strong>.</div>
+            <div>If both Utilities are owned: rent is <strong>10× dice roll</strong>.</div>
+          </div>
+        ) : rulesMode === "monopoly" ? (
+          <div className="grid grid-cols-4 gap-1 py-1.5 rounded-lg bg-slate-50 border border-slate-100 text-[10px]">
+            {[25, 50, 100, 200].map((rentVal, idx) => (
+              <div
+                key={rentVal}
+                className={
+                  tile.ownerId && tile.currentRent === rentVal
+                    ? "font-extrabold text-emerald-700"
+                    : "text-slate-600"
+                }
+              >
+                <div>{idx + 1} RR</div>
+                <div className="font-mono-tabular">${rentVal}</div>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="grid grid-cols-4 gap-1 py-1.5 rounded-lg bg-slate-50 border border-slate-100 text-[10px]">
             {[1, 2, 3, 4].map((n) => (
@@ -180,7 +279,7 @@ export function TileCardPanel({
           </div>
         )}
 
-        {/* Owner indicator when inspected by non-owner or outside Buy prompt */}
+        {/* Owner indicator */}
         {tile.ownerId && !isBuyPromptForThisTile && (
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-700">
             <span
@@ -192,7 +291,7 @@ export function TileCardPanel({
               {tile.level === 5
                 ? " · Hotel"
                 : tile.level > 0
-                ? ` · ${tile.level} House${tile.level > 1 ? "s" : ""}`
+                ? ` · ${tile.level}H`
                 : ""}
             </span>
           </div>
@@ -205,9 +304,9 @@ export function TileCardPanel({
               type="button"
               data-testid="business-skip-buy-btn"
               onClick={onSkipBuy}
-              className="min-h-[36px] rounded-md bg-slate-300 hover:bg-slate-400 text-white text-xs font-extrabold uppercase tracking-wide transition"
+              className="min-h-[36px] rounded-md bg-slate-400 hover:bg-slate-500 text-white text-xs font-extrabold uppercase tracking-wide transition"
             >
-              PASS
+              {rulesMode === "monopoly" ? "AUCTION" : "PASS"}
             </button>
             <button
               type="button"
@@ -221,26 +320,51 @@ export function TileCardPanel({
           </div>
         )}
 
-        {/* Owner Sell / Build Actions (press owned ticket to sell or build) */}
+        {/* Owner Management Actions */}
         {isOwner && !isBuyPromptForThisTile && (
           <div className="space-y-1.5 pt-0.5">
             <div className="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                data-testid="business-sell-prop-btn"
-                disabled={!tile.canSellProperty}
-                onClick={onSellProperty}
-                className="min-h-[34px] px-2 rounded-md bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-extrabold uppercase tracking-wide transition"
-              >
-                SELL +${sellPrice}
-              </button>
+              {rulesMode === "monopoly" ? (
+                tile.mortgaged ? (
+                  <button
+                    type="button"
+                    data-testid="business-unmortgage-btn"
+                    disabled={!tile.canUnmortgage}
+                    onClick={onUnmortgage}
+                    className="min-h-[34px] px-2 rounded-md bg-amber-600 hover:bg-amber-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-extrabold uppercase tracking-wide transition"
+                  >
+                    REDEEM -${tile.unmortgageCost ?? Math.ceil(sellPrice * 1.1)}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="business-mortgage-btn"
+                    disabled={!tile.canMortgage}
+                    onClick={onMortgage}
+                    className="min-h-[34px] px-2 rounded-md bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-extrabold uppercase tracking-wide transition"
+                  >
+                    MORTGAGE +${sellPrice}
+                  </button>
+                )
+              ) : (
+                <button
+                  type="button"
+                  data-testid="business-sell-prop-btn"
+                  disabled={!tile.canSellProperty}
+                  onClick={onSellProperty}
+                  className="min-h-[34px] px-2 rounded-md bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-extrabold uppercase tracking-wide transition"
+                >
+                  SELL +${sellPrice}
+                </button>
+              )}
+
               {tile.kind === "city" ? (
                 <button
                   type="button"
                   data-testid="business-build-btn"
                   disabled={!tile.canBuild}
                   onClick={onBuild}
-                  className="min-h-[34px] px-2 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-extrabold uppercase tracking-wide transition"
+                  className="min-h-[34px] px-2 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide transition"
                 >
                   {tile.level >= 5
                     ? "MAXED"
@@ -249,33 +373,29 @@ export function TileCardPanel({
                     : `BUILD $${tile.housePrice}`}
                 </button>
               ) : (
-                <div className="flex items-center justify-center text-[10px] text-slate-400">
-                  No buildings
+                <div className="min-h-[34px] rounded-md bg-slate-100 text-slate-400 text-[10px] font-semibold flex items-center justify-center">
+                  No Buildings
                 </div>
               )}
             </div>
 
-            {tile.kind === "city" && tile.level > 0 && (
+            {tile.level > 0 && (
               <button
                 type="button"
                 data-testid="business-sell-building-btn"
                 disabled={!tile.canSellBuilding}
                 onClick={onSellBuilding}
-                className="w-full min-h-[30px] rounded-md border border-slate-300 bg-slate-100 hover:bg-slate-200 disabled:opacity-45 text-[11px] font-bold text-slate-800"
+                className="w-full min-h-[28px] rounded-md bg-amber-100 hover:bg-amber-200 disabled:opacity-50 text-amber-900 text-[11px] font-bold transition"
               >
-                Sell Building (+${sellBuildingRefund})
+                Sell {tile.level === 5 ? "Hotel" : "1 House"} (+${sellBuildingRefund})
               </button>
             )}
 
-            {(!tile.canBuild || !tile.canSellProperty) && (
-              <p className="text-[10px] text-slate-500 flex items-center justify-center gap-1 leading-tight">
+            {isMyTurn && tile.kind === "city" && !tile.canBuild && tile.buildBlockedReason && (
+              <div className="flex items-center justify-center gap-1 text-[10px] text-slate-500 leading-tight">
                 <Lock className="w-3 h-3 shrink-0" />
-                <span>
-                  {!tile.canSellProperty
-                    ? tile.sellPropertyBlockedReason
-                    : tile.buildBlockedReason}
-                </span>
-              </p>
+                <span>{tile.buildBlockedReason}</span>
+              </div>
             )}
           </div>
         )}

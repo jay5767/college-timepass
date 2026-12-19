@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 const SCREENSHOT_DIR =
   "C:\\Users\\Ashutoshpandey\\.gemini\\antigravity\\brain\\1abad01b-95f2-4f45-85ee-b8e83bd6673d\\screenshots";
 
-test("Business E2E: 2 players, 28-tile board, smooth dice & tokens, buy/skip, tile inspector, reload & mobile", async ({
+test("Business E2E: 2 players, 40-tile Classic Monopoly board, 2 dice & tokens, buy/auction, tile inspector, reload & mobile", async ({
   browser,
 }) => {
   test.setTimeout(60_000);
@@ -42,15 +42,16 @@ test("Business E2E: 2 players, 28-tile board, smooth dice & tokens, buy/skip, ti
 
   await expect(p1.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
   await expect(p2.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
-  await expect(p1.getByTestId("business-goal-header")).toContainText("$3,000");
+  await expect(p1.getByTestId("business-goal-header")).toContainText("Classic Monopoly");
+  await expect(p1.getByTestId("business-tile-39")).toBeVisible();
 
-  // Active turn player (random seat order) rolls -> animated die + tile hop finishes cleanly
+  // Active turn player (random seat order) rolls -> animated 2 dice + tile hop finishes cleanly
   const p1RollVisible = await p1.getByTestId("business-roll-btn").isVisible();
   const activePage = p1RollVisible ? p1 : p2;
   await activePage.getByTestId("business-roll-btn").click();
-  await activePage.waitForTimeout(1400);
+  await activePage.waitForTimeout(2000);
 
-  // Handle Buy prompt or Lucky Card if landed on one -> auto-advances without END TURN
+  // Handle Buy prompt / Lucky Card if landed on one (handles doubles if rolled too)
   if (await activePage.getByTestId("business-buy-btn").isVisible()) {
     await activePage.getByTestId("business-buy-btn").click();
     await expect(activePage.getByTestId("business-end-turn-btn")).toHaveCount(0);
@@ -58,9 +59,10 @@ test("Business E2E: 2 players, 28-tile board, smooth dice & tokens, buy/skip, ti
     await activePage.getByTestId("business-ack-card-btn").click();
   }
 
-  // Inspect Jakarta (tile 8) in compact center card on mobile
-  await p1.getByTestId("business-tile-8").click();
+  // Inspect Boardwalk (tile 39) in compact center card on mobile
+  await p1.getByTestId("business-tile-39").click();
   await expect(p1.getByTestId("business-property-card")).toBeVisible();
+  await expect(p1.getByTestId("business-property-card")).toContainText("Boardwalk");
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   await p1.waitForTimeout(150);
   await p1.screenshot({ path: path.join(SCREENSHOT_DIR, "49-business-ticket-card.png") });

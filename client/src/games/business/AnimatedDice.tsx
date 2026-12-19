@@ -3,8 +3,12 @@ import { motion } from "framer-motion";
 
 interface AnimatedDiceProps {
   value: number;
+  dice?: [number, number];
+  isDoubles?: boolean;
+  twoDice?: boolean;
   rolling: boolean;
   rollerName?: string;
+  compact?: boolean;
 }
 
 const PIP_LAYOUTS: Record<number, number[]> = {
@@ -16,84 +20,130 @@ const PIP_LAYOUTS: Record<number, number[]> = {
   6: [0, 2, 3, 5, 6, 8],
 };
 
-/** 3D tactile tumbling die that cycles pips while rolling before landing cleanly on value. */
-export function AnimatedDice({ value, rolling, rollerName }: AnimatedDiceProps) {
-  const [displayFace, setDisplayFace] = useState(value);
+function SingleDieCube({
+  face,
+  rolling,
+  highlight,
+  compact,
+}: {
+  face: number;
+  rolling: boolean;
+  highlight: boolean;
+  compact?: boolean;
+}) {
+  const pips = PIP_LAYOUTS[face] ?? PIP_LAYOUTS[1]!;
+
+  return (
+    <motion.div
+      key={rolling ? `rolling-${face}` : `settled-${face}`}
+      animate={
+        rolling
+          ? {
+              rotate: [0, -18, 22, -14, 10, 0],
+              scale: [0.95, 1.18, 1.06, 1.15, 1.03],
+              y: [0, -8, 2, -5, 0],
+            }
+          : {
+              rotate: [10, -4, 0],
+              scale: [1.12, 0.96, 1],
+              y: [-3, 0],
+            }
+      }
+      transition={{
+        duration: rolling ? 0.42 : 0.28,
+        repeat: rolling ? Infinity : 0,
+        ease: "easeOut",
+      }}
+      className={`${
+        compact
+          ? "w-10 h-10 sm:w-12 sm:h-12 p-1.5 rounded-xl"
+          : "w-14 h-14 sm:w-16 sm:h-16 p-2.5 rounded-2xl"
+      } bg-gradient-to-br from-white via-slate-50 to-slate-200 shadow-[0_8px_18px_rgba(0,0,0,0.28)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
+        highlight
+          ? "border-amber-400 ring-4 ring-amber-400/35"
+          : "border-slate-300"
+      }`}
+    >
+      {Array.from({ length: 9 }).map((_, idx) => {
+        const active = pips.includes(idx);
+        return (
+          <span
+            key={idx}
+            className={`${
+              compact ? "w-1.5 h-1.5 sm:w-2 sm:h-2" : "w-2.5 h-2.5 sm:w-3 sm:h-3"
+            } rounded-full transition-opacity duration-75 ${
+              active
+                ? highlight
+                  ? "bg-amber-600 shadow-inner opacity-100"
+                  : face === 1
+                  ? "bg-rose-600 shadow-inner opacity-100"
+                  : "bg-slate-800 shadow-inner opacity-100"
+                : "opacity-0"
+            }`}
+          />
+        );
+      })}
+    </motion.div>
+  );
+}
+
+/** 3D tactile tumbling 1-die or 2-dice renderer that cycles pips smoothly before landing. */
+export function AnimatedDice({
+  value,
+  dice,
+  isDoubles,
+  twoDice,
+  rolling,
+  rollerName,
+  compact,
+}: AnimatedDiceProps) {
+  const targetA = dice ? dice[0] : value;
+  const targetB = dice ? dice[1] : 1;
+
+  const [faceA, setFaceA] = useState(targetA);
+  const [faceB, setFaceB] = useState(targetB);
 
   useEffect(() => {
     if (!rolling) {
-      setDisplayFace(value);
+      setFaceA(targetA);
+      setFaceB(targetB);
       return;
     }
     const id = window.setInterval(() => {
-      setDisplayFace((prev) => ((prev % 6) + 1));
+      setFaceA((prev) => (prev % 6) + 1);
+      setFaceB((prev) => ((prev + 2) % 6) + 1);
     }, 68);
     return () => window.clearInterval(id);
-  }, [rolling, value]);
+  }, [rolling, targetA, targetB]);
 
-  const pips = PIP_LAYOUTS[displayFace] ?? PIP_LAYOUTS[1]!;
-  const isBonusSix = !rolling && value === 6;
+  const highlight = !rolling && (twoDice ? Boolean(isDoubles) : value === 6);
 
   return (
     <div
       data-testid="business-animated-dice"
       className="flex flex-col items-center justify-center gap-1.5 select-none pointer-events-none"
     >
-      <motion.div
-        key={rolling ? "rolling" : `settled-${value}`}
-        animate={
-          rolling
-            ? {
-                rotate: [0, -18, 22, -14, 10, 0],
-                scale: [0.95, 1.2, 1.08, 1.18, 1.05],
-                y: [0, -10, 2, -6, 0],
-              }
-            : {
-                rotate: [10, -4, 0],
-                scale: [1.14, 0.96, 1],
-                y: [-4, 0],
-              }
-        }
-        transition={{
-          duration: rolling ? 0.42 : 0.28,
-          repeat: rolling ? Infinity : 0,
-          ease: "easeOut",
-        }}
-        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-white via-slate-50 to-slate-200 p-2.5 shadow-[0_8px_18px_rgba(0,0,0,0.28)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
-          isBonusSix
-            ? "border-amber-400 ring-4 ring-amber-400/35"
-            : "border-slate-300"
-        }`}
-      >
-        {Array.from({ length: 9 }).map((_, idx) => {
-          const active = pips.includes(idx);
-          return (
-            <span
-              key={idx}
-              className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-opacity duration-75 ${
-                active
-                  ? isBonusSix
-                    ? "bg-amber-600 shadow-inner opacity-100"
-                    : displayFace === 1
-                    ? "bg-rose-600 shadow-inner opacity-100"
-                    : "bg-slate-800 shadow-inner opacity-100"
-                  : "opacity-0"
-              }`}
-            />
-          );
-        })}
-      </motion.div>
+      <div className="flex items-center gap-2">
+        <SingleDieCube face={faceA} rolling={rolling} highlight={highlight} compact={compact} />
+        {(twoDice || dice) && (
+          <SingleDieCube face={faceB} rolling={rolling} highlight={highlight} compact={compact} />
+        )}
+      </div>
 
       <div
-        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono-tabular shadow-sm ${
-          isBonusSix
+        className={`px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-tabular shadow-sm ${
+          highlight
             ? "bg-amber-400 text-slate-950"
             : "bg-white/90 text-slate-900"
         }`}
       >
         {rolling
           ? `${rollerName ?? "Rolling"}…`
-          : isBonusSix
+          : twoDice && dice
+          ? isDoubles
+            ? `${rollerName ?? "Player"}: ${dice[0]}+${dice[1]}=${value} (Doubles!)`
+            : `${rollerName ?? "Player"}: ${dice[0]}+${dice[1]}=${value}`
+          : highlight
           ? `Rolled 6 · Bonus Roll!`
           : `${rollerName ?? "Player"} rolled ${value}`}
       </div>

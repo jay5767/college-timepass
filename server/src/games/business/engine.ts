@@ -6,6 +6,13 @@ import {
   LUCKY_CARDS,
   TOKEN_COLORS,
 } from "./config.js";
+import {
+  MONOPOLY_CHANCE_CARDS,
+  MONOPOLY_CHEST_CARDS,
+  MONOPOLY_COLOR_BLOCKS,
+  MONOPOLY_ECONOMY,
+  MONOPOLY_TILES,
+} from "./monopolyConfig.js";
 import type {
   BlockColor,
   BusinessAction,
@@ -13,7 +20,54 @@ import type {
   BusinessPlayerState,
   BusinessSettings,
   BusinessState,
+  CardDeckKind,
+  LuckyCardDef,
+  RulesMode,
+  TileDef,
 } from "./types.js";
+
+const MONOPOLY_CARD_BY_ID: Record<string, LuckyCardDef> = Object.fromEntries(
+  [...MONOPOLY_CHANCE_CARDS, ...MONOPOLY_CHEST_CARDS].map((c) => [c.id, c])
+);
+
+export function getRulesMode(settings: BusinessSettings): RulesMode {
+  return settings.rulesMode === "monopoly" ? "monopoly" : "bankroll";
+}
+
+export function getBoardTiles(state: Pick<BusinessState, "rulesMode">): readonly TileDef[] {
+  return state.rulesMode === "monopoly" ? MONOPOLY_TILES : BOARD_TILES;
+}
+
+export function getColorBlocks(
+  state: Pick<BusinessState, "rulesMode">
+): Partial<Record<BlockColor, readonly number[]>> {
+  return state.rulesMode === "monopoly" ? MONOPOLY_COLOR_BLOCKS : COLOR_BLOCKS;
+}
+
+function getCardDef(state: Pick<BusinessState, "rulesMode">, cardId: string): LuckyCardDef {
+  if (state.rulesMode === "monopoly") {
+    return MONOPOLY_CARD_BY_ID[cardId] ?? CARD_BY_ID[cardId]!;
+  }
+  return CARD_BY_ID[cardId] ?? MONOPOLY_CARD_BY_ID[cardId]!;
+}
+
+function getBailCost(state: Pick<BusinessState, "rulesMode">): number {
+  return state.rulesMode === "monopoly"
+    ? MONOPOLY_ECONOMY.jailBailCost
+    : ECONOMY_CONFIG.jailBailCost;
+}
+
+function getJailTileIndex(state: Pick<BusinessState, "rulesMode">): number {
+  return state.rulesMode === "monopoly"
+    ? MONOPOLY_ECONOMY.jailTileIndex
+    : ECONOMY_CONFIG.jailTileIndex;
+}
+
+function getBuildingSellRefundRatio(state: Pick<BusinessState, "rulesMode">): number {
+  return state.rulesMode === "monopoly"
+    ? MONOPOLY_ECONOMY.sellBuildingRefundRate
+    : ECONOMY_CONFIG.buildingSellRefundRatio;
+}
 
 export type RngFn = () => number;
 
@@ -59,31 +113,77 @@ export function playerOwnsFullBlock(
   playerId: string,
   color: BlockColor
 ): boolean {
-  const indices = COLOR_BLOCKS[color];
-  return indices.every((idx) => state.properties[idx]?.ownerId === playerId);
+  const indices = getColorBlocks(state)[color] ?? [];
+  return indices.length > 0 && indices.every((idx) => state.properties[idx]?.ownerId === playerId);
 }
 
 export function blockHasAnyBuildings(
   state: BusinessState,
   color: BlockColor
 ): boolean {
-  return COLOR_BLOCKS[color].some((idx) => (state.properties[idx]?.level ?? 0) > 0);
+  const indices = getColorBlocks(state)[color] ?? [];
+  return indices.some((idx) => (state.properties[idx]?.level ?? 0) > 0);
 }
 
-export function countOwnedPublics(state: BusinessState, playerId: string): number {
+export function blockHasMortgaged(
+  state: BusinessState,
+  color: BlockColor
+): boolean {
+  const indices = getColorBlocks(state)[color] ?? [];
+  return indices.some((idx) => Boolean(state.properties[idx]?.mortgaged));
+}
+
+export function countOwnedPublics(
+  state: BusinessState,
+  playerId: string,
+  publicKind?: "transport" | "utility"
+): number {
   let count = 0;
-  for (const t of BOARD_TILES) {
-    if (t.kind === "public" && state.properties[t.index]?.ownerId === playerId) {
+  for (const t of getBoardTiles(state)) {
+    if (
+      t.kind === "public" &&
+      (!publicKind || t.publicKind === publicKind) &&
+      state.properties[t.index]?.ownerId === playerId
+    ) {
       count += 1;
     }
   }
   return count;
 }
 
-export function computeTileRent(state: BusinessState, tileIndex: number): number {
-  const def = BOARD_TILES[tileIndex];
+export function computeTileRent(
+  state: BusinessState,
+  tileIndex: number,
+  diceRollTotal?: number
+): number {
+  const def = getBoardTiles(state)[tileIndex];
   const prop = state.properties[tileIndex];
-  if (!def || !prop?.ownerId) return 0;
+  if (!def || !prop?.ownerId || prop.mortgaged) return 0;
+
+  if (state.rulesMode === "monopoly") {
+    if (def.kind === "public") {
+      if (def.publicKind === "utility") {
+        const owned = countOwnedPublics(state, prop.ownerId, "utility");
+        const dice = diceRollTotal ?? state.lastRoll?.value ?? 7;
+        const mult = owned >= 2 ? MONOPOLY_ECONOMY.utilityMultipliers[1] : MONOPOLY_ECONOMY.utilityMultipliers[0];
+        return dice * mult;
+      }
+      const ownedStations = countOwnedPublics(state, prop.ownerId, "transport");
+      return MONOPOLY_ECONOMY.stationBaseRent * Math.pow(2, Math.max(0, ownedStations - 1));
+    }
+
+    if (def.kind === "city" && def.color) {
+      const ownsBlock = playerOwnsFullBlock(state, prop.ownerId, def.color);
+      const rents = def.rents;
+      if (rents) {
+        if (prop.level === 0) {
+          return ownsBlock && !blockHasMortgaged(state, def.color) ? rents[0] * 2 : rents[0];
+        }
+        return rents[prop.level] ?? rents[5];
+      }
+    }
+    return 0;
+  }
 
   if (def.kind === "public") {
     const owned = countOwnedPublics(state, prop.ownerId);
@@ -106,13 +206,35 @@ export function calculateNetWorth(state: BusinessState, playerId: string): numbe
   const p = state.players[playerId];
   if (!p || p.bankrupt) return 0;
   let total = p.cash;
-  for (const t of BOARD_TILES) {
+  for (const t of getBoardTiles(state)) {
     const prop = state.properties[t.index];
     if (prop?.ownerId === playerId) {
-      total += t.price + prop.level * t.housePrice;
+      const propVal = prop.mortgaged ? Math.round(t.price * 0.5) : t.price;
+      total += propVal + prop.level * t.housePrice;
     }
   }
   return total;
+}
+
+export function calculateLiquidationPotential(state: BusinessState, playerId: string): number {
+  const p = state.players[playerId];
+  if (!p || p.bankrupt) return 0;
+  let recoverable = 0;
+  const bldgRatio = getBuildingSellRefundRatio(state);
+  for (const t of getBoardTiles(state)) {
+    const prop = state.properties[t.index];
+    if (prop?.ownerId !== playerId) continue;
+    if (prop.level > 0) {
+      recoverable += prop.level * Math.round(t.housePrice * bldgRatio);
+    }
+    if (!prop.mortgaged) {
+      recoverable +=
+        state.rulesMode === "monopoly"
+          ? Math.round(t.price * MONOPOLY_ECONOMY.mortgageValueRate)
+          : Math.round(t.price * ECONOMY_CONFIG.sellRefundRatio);
+    }
+  }
+  return p.cash + recoverable;
 }
 
 export function canBuildOnTile(
@@ -121,7 +243,7 @@ export function canBuildOnTile(
   tileIndex: number
 ): { ok: true } | { ok: false; reason: string } {
   const p = state.players[playerId];
-  const def = BOARD_TILES[tileIndex];
+  const def = getBoardTiles(state)[tileIndex];
   const prop = state.properties[tileIndex];
   if (!p || p.bankrupt) return { ok: false, reason: "Player is out." };
   if (getActivePlayerId(state) !== playerId) return { ok: false, reason: "Not your turn." };
@@ -135,9 +257,13 @@ export function canBuildOnTile(
   if (!playerOwnsFullBlock(state, playerId, def.color)) {
     return { ok: false, reason: "Own the full color block first." };
   }
+  if (state.rulesMode === "monopoly" && blockHasMortgaged(state, def.color)) {
+    return { ok: false, reason: "Unmortgage all properties in this color group first." };
+  }
   if (prop.level >= 5) return { ok: false, reason: "Already upgraded to a hotel." };
 
-  const blockLevels = COLOR_BLOCKS[def.color].map((idx) => state.properties[idx]!.level);
+  const blockIndices = getColorBlocks(state)[def.color] ?? [];
+  const blockLevels = blockIndices.map((idx) => state.properties[idx]!.level);
   const minLevel = Math.min(...blockLevels);
   if (prop.level > minLevel) {
     return { ok: false, reason: "Must build evenly across the color block." };
@@ -154,7 +280,7 @@ export function canSellBuildingOnTile(
   tileIndex: number
 ): { ok: true } | { ok: false; reason: string } {
   const p = state.players[playerId];
-  const def = BOARD_TILES[tileIndex];
+  const def = getBoardTiles(state)[tileIndex];
   const prop = state.properties[tileIndex];
   if (!p || p.bankrupt) return { ok: false, reason: "Player is out." };
   if (getActivePlayerId(state) !== playerId) return { ok: false, reason: "Not your turn." };
@@ -171,7 +297,8 @@ export function canSellBuildingOnTile(
   if (prop.ownerId !== playerId) return { ok: false, reason: "You do not own this city." };
   if (prop.level <= 0) return { ok: false, reason: "No buildings on this city." };
 
-  const blockLevels = COLOR_BLOCKS[def.color].map((idx) => state.properties[idx]!.level);
+  const blockIndices = getColorBlocks(state)[def.color] ?? [];
+  const blockLevels = blockIndices.map((idx) => state.properties[idx]!.level);
   const maxLevel = Math.max(...blockLevels);
   if (prop.level < maxLevel) {
     return { ok: false, reason: "Must sell buildings evenly (highest level first)." };
@@ -185,10 +312,13 @@ export function canSellPropertyTile(
   tileIndex: number
 ): { ok: true } | { ok: false; reason: string } {
   const p = state.players[playerId];
-  const def = BOARD_TILES[tileIndex];
+  const def = getBoardTiles(state)[tileIndex];
   const prop = state.properties[tileIndex];
   if (!p || p.bankrupt) return { ok: false, reason: "Player is out." };
   if (getActivePlayerId(state) !== playerId) return { ok: false, reason: "Not your turn." };
+  if (state.rulesMode === "monopoly") {
+    return { ok: false, reason: "Use Mortgage instead in Classic Monopoly mode." };
+  }
   if (
     state.phase !== "ROLL" &&
     state.phase !== "POST_ACTION" &&
@@ -205,12 +335,78 @@ export function canSellPropertyTile(
   return { ok: true };
 }
 
+export function getMortgageValue(tilePrice: number): number {
+  return Math.round(tilePrice * MONOPOLY_ECONOMY.mortgageValueRate);
+}
+
+export function getUnmortgageCost(tilePrice: number): number {
+  const m = getMortgageValue(tilePrice);
+  return Math.ceil(m * (1 + MONOPOLY_ECONOMY.unmortgageInterestRate));
+}
+
+export function canMortgageTile(
+  state: BusinessState,
+  playerId: string,
+  tileIndex: number
+): { ok: true } | { ok: false; reason: string } {
+  if (state.rulesMode !== "monopoly") {
+    return { ok: false, reason: "Mortgaging is only available in Monopoly mode." };
+  }
+  const p = state.players[playerId];
+  const def = getBoardTiles(state)[tileIndex];
+  const prop = state.properties[tileIndex];
+  if (!p || p.bankrupt) return { ok: false, reason: "Player is out." };
+  if (getActivePlayerId(state) !== playerId) return { ok: false, reason: "Not your turn." };
+  if (
+    state.phase !== "ROLL" &&
+    state.phase !== "POST_ACTION" &&
+    state.phase !== "NEGATIVE_CASH"
+  ) {
+    return { ok: false, reason: "Cannot mortgage during tile resolution." };
+  }
+  if (!def || !prop || prop.ownerId !== playerId) {
+    return { ok: false, reason: "You do not own this property." };
+  }
+  if (prop.mortgaged) return { ok: false, reason: "Property is already mortgaged." };
+  if (def.kind === "city" && def.color && blockHasAnyBuildings(state, def.color)) {
+    return { ok: false, reason: "Sell all buildings in this color group before mortgaging." };
+  }
+  return { ok: true };
+}
+
+export function canUnmortgageTile(
+  state: BusinessState,
+  playerId: string,
+  tileIndex: number
+): { ok: true } | { ok: false; reason: string } {
+  if (state.rulesMode !== "monopoly") {
+    return { ok: false, reason: "Unmortgaging is only available in Monopoly mode." };
+  }
+  const p = state.players[playerId];
+  const def = getBoardTiles(state)[tileIndex];
+  const prop = state.properties[tileIndex];
+  if (!p || p.bankrupt) return { ok: false, reason: "Player is out." };
+  if (getActivePlayerId(state) !== playerId) return { ok: false, reason: "Not your turn." };
+  if (state.phase !== "ROLL" && state.phase !== "POST_ACTION") {
+    return { ok: false, reason: "Finish resolving the current tile first." };
+  }
+  if (!def || !prop || prop.ownerId !== playerId) {
+    return { ok: false, reason: "You do not own this property." };
+  }
+  if (!prop.mortgaged) return { ok: false, reason: "Property is not mortgaged." };
+  const cost = getUnmortgageCost(def.price);
+  if (p.cash < cost) {
+    return { ok: false, reason: `Need $${cost} to lift mortgage.` };
+  }
+  return { ok: true };
+}
+
 export function isTradableProperty(
   state: BusinessState,
   playerId: string,
   tileIndex: number
 ): boolean {
-  const def = BOARD_TILES[tileIndex];
+  const def = getBoardTiles(state)[tileIndex];
   const prop = state.properties[tileIndex];
   if (!def || !prop || prop.ownerId !== playerId) return false;
   if (def.kind === "city" && def.color && blockHasAnyBuildings(state, def.color)) {
@@ -220,17 +416,51 @@ export function isTradableProperty(
 }
 
 export function listTradableProperties(state: BusinessState, playerId: string): number[] {
-  return BOARD_TILES.map((t) => t.index).filter((idx) =>
-    isTradableProperty(state, playerId, idx)
-  );
+  return getBoardTiles(state)
+    .map((t) => t.index)
+    .filter((idx) => isTradableProperty(state, playerId, idx));
 }
 
-function drawTopCardId(state: BusinessState, rng: RngFn): string {
+function drawTopCardId(
+  state: BusinessState,
+  rng: RngFn,
+  deckKind?: CardDeckKind
+): string {
+  if (state.rulesMode === "monopoly") {
+    if (deckKind === "Community Chest") {
+      if (!state.chestDeck || state.chestDeck.length === 0) {
+        state.chestDeck = shuffleWithRng(state.chestDiscard ?? [], rng);
+        state.chestDiscard = [];
+      }
+      return state.chestDeck.shift()!;
+    }
+    if (!state.chanceDeck || state.chanceDeck.length === 0) {
+      state.chanceDeck = shuffleWithRng(state.chanceDiscard ?? [], rng);
+      state.chanceDiscard = [];
+    }
+    return state.chanceDeck.shift()!;
+  }
+
   if (state.deck.length === 0) {
     state.deck = shuffleWithRng(state.discardPile, rng);
     state.discardPile = [];
   }
   return state.deck.shift()!;
+}
+
+function returnCardToDiscard(state: BusinessState, cardId: string): void {
+  if (state.rulesMode === "monopoly") {
+    const def = getCardDef(state, cardId);
+    if (def.deck === "Community Chest") {
+      state.chestDiscard = state.chestDiscard ?? [];
+      state.chestDiscard.push(cardId);
+    } else {
+      state.chanceDiscard = state.chanceDiscard ?? [];
+      state.chanceDiscard.push(cardId);
+    }
+    return;
+  }
+  state.discardPile.push(cardId);
 }
 
 function forfeitOrBankruptPlayer(
@@ -248,12 +478,13 @@ function forfeitOrBankruptPlayer(
     if (prop.ownerId === playerId) {
       prop.ownerId = null;
       prop.level = 0;
+      prop.mortgaged = false;
     }
   }
   // Return any held Get Out of Jail Free cards to discard pile
   for (const cid of p.jailCardIds) {
     delete state.heldJailCards[cid];
-    state.discardPile.push(cid);
+    returnCardToDiscard(state, cid);
   }
   p.jailCardIds = [];
 
@@ -270,9 +501,16 @@ function checkBankruptcyAndWin(
   for (const id of state.playerOrder) {
     const p = state.players[id]!;
     if (p.bankrupt) continue;
-    const nw = calculateNetWorth(state, id);
-    if (nw <= 0 || p.cash < ECONOMY_CONFIG.minCashBeforeBankruptcy) {
-      forfeitOrBankruptPlayer(state, id, events, now, "went bankrupt!");
+    if (state.rulesMode === "monopoly") {
+      const potential = calculateLiquidationPotential(state, id);
+      if (potential < 0 || p.cash < MONOPOLY_ECONOMY.maxNegativeCashFloor) {
+        forfeitOrBankruptPlayer(state, id, events, now, "went bankrupt!");
+      }
+    } else {
+      const nw = calculateNetWorth(state, id);
+      if (nw <= 0 || p.cash < ECONOMY_CONFIG.minCashBeforeBankruptcy) {
+        forfeitOrBankruptPlayer(state, id, events, now, "went bankrupt!");
+      }
     }
   }
 
@@ -284,23 +522,25 @@ function checkBankruptcyAndWin(
     return true;
   }
 
-  // First player to hit netWorthGoal wins immediately
-  for (const id of state.playerOrder) {
-    const p = state.players[id]!;
-    if (p.bankrupt) continue;
-    if (calculateNetWorth(state, id) >= state.settings.netWorthGoal) {
-      state.phase = "GAME_OVER";
-      state.winnerId = id;
-      state.endReason = `Reached $${state.settings.netWorthGoal.toLocaleString()} net worth goal`;
-      addFeed(
-        state,
-        events,
-        "GAME_OVER",
-        `${p.nickname} reached the $${state.settings.netWorthGoal.toLocaleString()} goal and won!`,
-        now,
-        { playerId: id }
-      );
-      return true;
+  // First player to hit netWorthGoal wins immediately (when goal > 0)
+  if (state.settings.netWorthGoal > 0) {
+    for (const id of state.playerOrder) {
+      const p = state.players[id]!;
+      if (p.bankrupt) continue;
+      if (calculateNetWorth(state, id) >= state.settings.netWorthGoal) {
+        state.phase = "GAME_OVER";
+        state.winnerId = id;
+        state.endReason = `Reached $${state.settings.netWorthGoal.toLocaleString()} net worth goal`;
+        addFeed(
+          state,
+          events,
+          "GAME_OVER",
+          `${p.nickname} reached the $${state.settings.netWorthGoal.toLocaleString()} goal and won!`,
+          now,
+          { playerId: id }
+        );
+        return true;
+      }
     }
   }
   return false;
@@ -322,16 +562,18 @@ function sendPlayerToJail(
   events: BusinessEngineEvent[],
   now: number
 ): void {
-  player.position = ECONOMY_CONFIG.jailTileIndex;
+  const jailIdx = getJailTileIndex(state);
+  player.position = jailIdx;
   player.jailTurnsLeft = ECONOMY_CONFIG.jailMaxTurns;
   state.bonusRollPending = false;
+  state.consecutiveDoubles = 0;
   addFeed(
     state,
     events,
     "JAILED",
-    `${player.nickname} was jailed for 3 turns (no salary).`,
+    `${player.nickname} was sent to Jail (no GO salary).`,
     now,
-    { playerId: player.playerId, tileIndex: ECONOMY_CONFIG.jailTileIndex }
+    { playerId: player.playerId, tileIndex: jailIdx }
   );
   advanceToNextPlayer(state, events, now);
 }
@@ -379,9 +621,11 @@ function advanceToNextPlayer(
 
   state.activeTurnIndex = nextIdx;
   state.bonusRollPending = false;
+  state.consecutiveDoubles = 0;
   state.pendingBuyTile = null;
   state.pendingCard = null;
   state.auction = null;
+  state.cashAuction = null;
 
   const nextPlayer = state.players[getActivePlayerId(state)]!;
   state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
@@ -424,29 +668,150 @@ function enterPostActionOrEnd(
   advanceToNextPlayer(state, events, now);
 }
 
+function startCashAuctionOrEnd(
+  state: BusinessState,
+  player: BusinessPlayerState,
+  tile: TileDef,
+  events: BusinessEngineEvent[],
+  now: number
+): void {
+  const alive = getActivePlayers(state);
+  if (state.rulesMode === "monopoly" && alive.length >= 2) {
+    const deadlineAt = now + MONOPOLY_ECONOMY.cashAuctionWindowMs;
+    state.cashAuction = {
+      tileIndex: tile.index,
+      highestBid: 0,
+      highestBidderId: null,
+      passedIds: [],
+      eligibleIds: alive.map((p) => p.playerId),
+      deadlineAt,
+    };
+    state.phase = "CASH_AUCTION";
+    state.phaseDeadlineAt = deadlineAt;
+    addFeed(
+      state,
+      events,
+      "CASH_AUCTION_START",
+      `Bank auction opened for ${tile.name} (list price $${tile.price})!`,
+      now,
+      { playerId: player.playerId, tileIndex: tile.index }
+    );
+    return;
+  }
+  enterPostActionOrEnd(state, player, events, now);
+}
+
+function settleCashAuction(
+  state: BusinessState,
+  events: BusinessEngineEvent[],
+  now: number
+): void {
+  const auc = state.cashAuction;
+  if (!auc) return;
+  const tile = getBoardTiles(state)[auc.tileIndex]!;
+  const prop = state.properties[auc.tileIndex]!;
+  const activePlayer = state.players[getActivePlayerId(state)]!;
+
+  if (auc.highestBidderId && auc.highestBid > 0) {
+    const winner = state.players[auc.highestBidderId]!;
+    if (!winner.bankrupt && winner.cash >= auc.highestBid) {
+      applyBankDelta(state, winner.playerId, -auc.highestBid);
+      prop.ownerId = winner.playerId;
+      prop.level = 0;
+      prop.mortgaged = false;
+      addFeed(
+        state,
+        events,
+        "BOUGHT",
+        `${winner.nickname} won ${tile.name} at auction for $${auc.highestBid}!`,
+        now,
+        { playerId: winner.playerId, tileIndex: tile.index }
+      );
+    }
+  } else {
+    addFeed(
+      state,
+      events,
+      "CASH_AUCTION_NONE",
+      `No bids for ${tile.name} — returned to the Bank.`,
+      now,
+      { tileIndex: tile.index }
+    );
+  }
+
+  state.cashAuction = null;
+  enterPostActionOrEnd(state, activePlayer, events, now);
+}
+
 function resolveLandedTile(
   state: BusinessState,
   player: BusinessPlayerState,
   events: BusinessEngineEvent[],
   now: number,
   rng: RngFn,
-  rentMultiplier = 1
+  rentMultiplier = 1,
+  fixedUtilityRent?: number
 ): void {
-  const tile = BOARD_TILES[player.position]!;
+  const tile = getBoardTiles(state)[player.position]!;
 
   if (tile.kind === "start") {
     enterPostActionOrEnd(state, player, events, now);
     return;
   }
 
-  if (tile.kind === "jail") {
+  if (tile.kind === "free_parking") {
+    addFeed(
+      state,
+      events,
+      "FREE_PARKING",
+      `${player.nickname} rested at Free Parking.`,
+      now,
+      { playerId: player.playerId, tileIndex: tile.index }
+    );
+    enterPostActionOrEnd(state, player, events, now);
+    return;
+  }
+
+  if (tile.kind === "go_to_jail") {
     sendPlayerToJail(state, player, events, now);
     return;
   }
 
+  if (tile.kind === "jail") {
+    if (state.rulesMode === "monopoly") {
+      addFeed(
+        state,
+        events,
+        "JUST_VISITING",
+        `${player.nickname} is Just Visiting Jail.`,
+        now,
+        { playerId: player.playerId, tileIndex: tile.index }
+      );
+      enterPostActionOrEnd(state, player, events, now);
+    } else {
+      sendPlayerToJail(state, player, events, now);
+    }
+    return;
+  }
+
+  if (tile.kind === "tax") {
+    const tax = tile.taxAmount ?? 100;
+    applyBankDelta(state, player.playerId, -tax);
+    addFeed(
+      state,
+      events,
+      "TAX_PAID",
+      `${player.nickname} paid $${tax} for ${tile.name}.`,
+      now,
+      { playerId: player.playerId, tileIndex: tile.index }
+    );
+    enterPostActionOrEnd(state, player, events, now);
+    return;
+  }
+
   if (tile.kind === "chance") {
-    const cardId = drawTopCardId(state, rng);
-    const card = CARD_BY_ID[cardId]!;
+    const cardId = drawTopCardId(state, rng, tile.deckKind);
+    const card = getCardDef(state, cardId);
     state.pendingCard = {
       cardId,
       drawerId: player.playerId,
@@ -511,7 +876,7 @@ function resolveLandedTile(
         now,
         { playerId: player.playerId, tileIndex: tile.index }
       );
-      enterPostActionOrEnd(state, player, events, now);
+      startCashAuctionOrEnd(state, player, tile, events, now);
     }
     return;
   }
@@ -521,9 +886,25 @@ function resolveLandedTile(
     return;
   }
 
+  if (prop.mortgaged) {
+    addFeed(
+      state,
+      events,
+      "MORTGAGED_RENT_FREE",
+      `${tile.name} is mortgaged — ${player.nickname} pays $0 rent.`,
+      now,
+      { playerId: player.playerId, tileIndex: tile.index }
+    );
+    enterPostActionOrEnd(state, player, events, now);
+    return;
+  }
+
   // Pay rent to owner (even if owner is in jail!)
   const owner = state.players[prop.ownerId]!;
-  const rent = computeTileRent(state, tile.index) * rentMultiplier;
+  const rent =
+    fixedUtilityRent !== undefined
+      ? fixedUtilityRent
+      : computeTileRent(state, tile.index) * rentMultiplier;
   player.cash -= rent;
   owner.cash += rent;
 
@@ -547,8 +928,9 @@ function resolveCardEffect(
   now: number,
   rng: RngFn
 ): void {
-  const card = CARD_BY_ID[cardId]!;
+  const card = getCardDef(state, cardId);
   const eff = card.effect;
+  const boardLen = state.boardSize;
 
   if (eff.kind === "get_out_of_jail") {
     player.jailCardIds.push(cardId);
@@ -557,7 +939,7 @@ function resolveCardEffect(
     return;
   }
 
-  state.discardPile.push(cardId);
+  returnCardToDiscard(state, cardId);
 
   switch (eff.kind) {
     case "cash": {
@@ -619,7 +1001,7 @@ function resolveCardEffect(
       player.position = target;
       if (passedOrLandedStart && !(target === 0 && oldPos === 0 && !eff.forceSalary)) {
         applyBankDelta(state, player.playerId, ECONOMY_CONFIG.startSalary);
-        addFeed(state, events, "SALARY", `${player.nickname} collected +$200 Start salary.`, now, {
+        addFeed(state, events, "SALARY", `${player.nickname} collected +$200 GO salary.`, now, {
           playerId: player.playerId,
         });
       }
@@ -633,8 +1015,8 @@ function resolveCardEffect(
       let bestTarget = eff.targets[0]!;
       let bestDist = Infinity;
       for (const t of eff.targets) {
-        const d = (t - oldPos + ECONOMY_CONFIG.boardLength) % ECONOMY_CONFIG.boardLength;
-        const stepDist = d === 0 ? ECONOMY_CONFIG.boardLength : d;
+        const d = (t - oldPos + boardLen) % boardLen;
+        const stepDist = d === 0 ? boardLen : d;
         if (stepDist < bestDist) {
           bestDist = stepDist;
           bestTarget = t;
@@ -643,19 +1025,27 @@ function resolveCardEffect(
       player.position = bestTarget;
       if (bestTarget < oldPos) {
         applyBankDelta(state, player.playerId, ECONOMY_CONFIG.startSalary);
-        addFeed(state, events, "SALARY", `${player.nickname} collected +$200 Start salary.`, now, {
+        addFeed(state, events, "SALARY", `${player.nickname} collected +$200 GO salary.`, now, {
           playerId: player.playerId,
         });
       }
-      checkBankruptcyAndWin(state, events, now);
-      if (state.phase === "GAME_OVER") return;
-      resolveLandedTile(state, player, events, now, rng, eff.multiplier);
+      if (checkBankruptcyAndWin(state, events, now)) return;
+
+      let fixedUtilRent: number | undefined;
+      if (eff.utilityDiceMultiplier && state.rulesMode === "monopoly") {
+        const prop = state.properties[bestTarget];
+        if (prop?.ownerId && prop.ownerId !== player.playerId && !prop.mortgaged) {
+          const d1 = Math.floor(rng() * 6) + 1;
+          const d2 = Math.floor(rng() * 6) + 1;
+          fixedUtilRent = (d1 + d2) * eff.utilityDiceMultiplier;
+        }
+      }
+
+      resolveLandedTile(state, player, events, now, rng, eff.multiplier, fixedUtilRent);
       return;
     }
     case "move_back": {
-      const newPos =
-        (player.position - eff.steps + ECONOMY_CONFIG.boardLength) %
-        ECONOMY_CONFIG.boardLength;
+      const newPos = (player.position - eff.steps + boardLen) % boardLen;
       player.position = newPos;
       // Moving backward NEVER pays salary
       resolveLandedTile(state, player, events, now, rng);
@@ -671,6 +1061,10 @@ export function createInitialBusinessState(
   now = Date.now(),
   rng: RngFn = Math.random
 ): BusinessState {
+  const rulesMode = getRulesMode(settings);
+  const boardTiles = rulesMode === "monopoly" ? MONOPOLY_TILES : BOARD_TILES;
+  const boardSize: 28 | 40 = rulesMode === "monopoly" ? 40 : 28;
+
   const ordered = shuffleWithRng(participants, rng);
   const players: Record<string, BusinessPlayerState> = {};
   const playerOrder: string[] = [];
@@ -678,8 +1072,10 @@ export function createInitialBusinessState(
 
   ordered.forEach((p, idx) => {
     playerOrder.push(p.playerId);
-    const comp = ECONOMY_CONFIG.seatCompensation[idx] ?? 150;
-    const cash = ECONOMY_CONFIG.startingCashBase + comp;
+    const cash =
+      rulesMode === "monopoly"
+        ? MONOPOLY_ECONOMY.startingCash
+        : ECONOMY_CONFIG.startingCashBase + (ECONOMY_CONFIG.seatCompensation[idx] ?? 150);
     initialCashSum += cash;
     players[p.playerId] = {
       playerId: p.playerId,
@@ -699,12 +1095,14 @@ export function createInitialBusinessState(
   });
 
   const properties: Record<number, BusinessState["properties"][number]> = {};
-  for (const t of BOARD_TILES) {
-    properties[t.index] = { tileIndex: t.index, ownerId: null, level: 0 };
+  for (const t of boardTiles) {
+    properties[t.index] = { tileIndex: t.index, ownerId: null, level: 0, mortgaged: false };
   }
 
   return {
-    settings,
+    rulesMode,
+    boardSize,
+    settings: { ...settings, rulesMode },
     hostId,
     phase: "ROLL",
     playerOrder,
@@ -713,21 +1111,51 @@ export function createInitialBusinessState(
     startedAt: now,
     phaseDeadlineAt: now + settings.turnTimerSec * 1000,
     bonusRollPending: false,
+    consecutiveDoubles: 0,
     players,
     properties,
-    deck: shuffleWithRng(
-      LUCKY_CARDS.map((c) => c.id),
-      rng
-    ),
+    deck:
+      rulesMode === "monopoly"
+        ? []
+        : shuffleWithRng(
+            LUCKY_CARDS.map((c) => c.id),
+            rng
+          ),
     discardPile: [],
+    chanceDeck:
+      rulesMode === "monopoly"
+        ? shuffleWithRng(
+            MONOPOLY_CHANCE_CARDS.map((c) => c.id),
+            rng
+          )
+        : undefined,
+    chanceDiscard: rulesMode === "monopoly" ? [] : undefined,
+    chestDeck:
+      rulesMode === "monopoly"
+        ? shuffleWithRng(
+            MONOPOLY_CHEST_CARDS.map((c) => c.id),
+            rng
+          )
+        : undefined,
+    chestDiscard: rulesMode === "monopoly" ? [] : undefined,
     heldJailCards: {},
     pendingBuyTile: null,
     pendingCard: null,
     auction: null,
+    cashAuction: null,
     lastRoll: null,
     winnerId: null,
     endReason: null,
-    feed: [{ id: "bc-0", text: "Match started! Roll the die to move.", at: now }],
+    feed: [
+      {
+        id: "bc-0",
+        text:
+          rulesMode === "monopoly"
+            ? "Classic Monopoly started! Roll the dice to move."
+            : "Match started! Roll the die to move.",
+        at: now,
+      },
+    ],
     bankNetIssued: initialCashSum,
     nextEventSeq: 1,
   };
@@ -750,6 +1178,11 @@ export function applyAction(
   const activeId = getActivePlayerId(state);
 
   if (action.type === "TIMEOUT") {
+    if (state.phase === "CASH_AUCTION" && state.cashAuction) {
+      settleCashAuction(state, events, now);
+      return { state, events };
+    }
+
     if (state.phase === "AUCTION_BID" && state.auction) {
       // Auction offer window expired -> cancel without penalty to active player
       addFeed(state, events, "AUCTION_EXPIRED", "Auction offer window ended with no trade.", now);
@@ -804,6 +1237,60 @@ export function applyAction(
     return { state, events, error: "Inactive or bankrupt player." };
   }
 
+  // Cash auction bidding belongs to any eligible non-bankrupt player
+  if (action.type === "CASH_BID") {
+    if (state.phase !== "CASH_AUCTION" || !state.cashAuction) {
+      return { state, events, error: "No active cash auction." };
+    }
+    const auc = state.cashAuction;
+    if (!auc.eligibleIds.includes(actor.playerId) || auc.passedIds.includes(actor.playerId)) {
+      return { state, events, error: "You have already passed this auction." };
+    }
+    const minBid = Math.max(10, auc.highestBid + 10);
+    if (!Number.isFinite(action.amount) || action.amount < minBid) {
+      return { state, events, error: `Bid must be at least $${minBid}.` };
+    }
+    if (actor.cash < action.amount) {
+      return { state, events, error: `You only have $${actor.cash}.` };
+    }
+    auc.highestBid = Math.floor(action.amount);
+    auc.highestBidderId = actor.playerId;
+    auc.deadlineAt = now + MONOPOLY_ECONOMY.cashAuctionWindowMs;
+    state.phaseDeadlineAt = auc.deadlineAt;
+    const tileName = getBoardTiles(state)[auc.tileIndex]!.name;
+    addFeed(
+      state,
+      events,
+      "CASH_BID",
+      `${actor.nickname} bid $${auc.highestBid} for ${tileName}.`,
+      now,
+      { playerId: actor.playerId, tileIndex: auc.tileIndex }
+    );
+    const remaining = auc.eligibleIds.filter((id) => !auc.passedIds.includes(id));
+    if (remaining.length === 1 && remaining[0] === auc.highestBidderId) {
+      settleCashAuction(state, events, now);
+    }
+    return { state, events };
+  }
+
+  if (action.type === "CASH_PASS") {
+    if (state.phase !== "CASH_AUCTION" || !state.cashAuction) {
+      return { state, events, error: "No active cash auction." };
+    }
+    const auc = state.cashAuction;
+    if (!auc.passedIds.includes(actor.playerId)) {
+      auc.passedIds.push(actor.playerId);
+    }
+    const remaining = auc.eligibleIds.filter((id) => !auc.passedIds.includes(id));
+    if (
+      remaining.length === 0 ||
+      (remaining.length === 1 && auc.highestBidderId !== null && remaining[0] === auc.highestBidderId)
+    ) {
+      settleCashAuction(state, events, now);
+    }
+    return { state, events };
+  }
+
   // Only non-active players may send AUCTION_BID during AUCTION_BID phase
   if (action.type === "AUCTION_BID") {
     if (state.phase !== "AUCTION_BID" || !state.auction) {
@@ -827,7 +1314,7 @@ export function applyAction(
         tileIndex: action.tileIndex,
       });
     }
-    const tileName = BOARD_TILES[action.tileIndex]!.name;
+    const tileName = getBoardTiles(state)[action.tileIndex]!.name;
     addFeed(
       state,
       events,
@@ -847,29 +1334,42 @@ export function applyAction(
   // Any manual action resets consecutive timeout streak
   actor.consecutiveTimeouts = 0;
 
-  if (actor.cash < 0 && action.type !== "SELL_BUILDING" && action.type !== "SELL_PROPERTY") {
+  if (
+    actor.cash < 0 &&
+    action.type !== "SELL_BUILDING" &&
+    action.type !== "SELL_PROPERTY" &&
+    action.type !== "MORTGAGE"
+  ) {
     return {
       state,
       events,
-      error: "Cash is negative — sell buildings or properties to get back to $0+.",
+      error: "Cash is negative — sell buildings, mortgage, or sell properties to get back to $0+.",
     };
   }
+
+  const boardTiles = getBoardTiles(state);
 
   switch (action.type) {
     case "PAY_JAIL": {
       if (state.phase !== "JAIL_DECISION") {
         return { state, events, error: "Not in jail decision." };
       }
-      if (actor.cash < ECONOMY_CONFIG.jailBailCost) {
-        return { state, events, error: `Need $${ECONOMY_CONFIG.jailBailCost} to pay bail.` };
+      const bailCost = getBailCost(state);
+      if (actor.cash < bailCost) {
+        return { state, events, error: `Need $${bailCost} to pay bail.` };
       }
-      applyBankDelta(state, actor.playerId, -ECONOMY_CONFIG.jailBailCost);
+      applyBankDelta(state, actor.playerId, -bailCost);
       actor.jailTurnsLeft = 0;
       state.phase = "ROLL";
       state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
-      addFeed(state, events, "JAIL_BAIL", `${actor.nickname} paid $150 bail and is free!`, now, {
-        playerId: actor.playerId,
-      });
+      addFeed(
+        state,
+        events,
+        "JAIL_BAIL",
+        `${actor.nickname} paid $${bailCost} bail and is free!`,
+        now,
+        { playerId: actor.playerId }
+      );
       checkBankruptcyAndWin(state, events, now);
       return { state, events };
     }
@@ -883,7 +1383,7 @@ export function applyAction(
         return { state, events, error: "No Get Out of Jail Free card held." };
       }
       delete state.heldJailCards[cid];
-      state.discardPile.push(cid);
+      returnCardToDiscard(state, cid);
       actor.jailTurnsLeft = 0;
       state.phase = "ROLL";
       state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
@@ -916,32 +1416,196 @@ export function applyAction(
     }
 
     case "ROLL": {
+      // In Monopoly mode, rolling during JAIL_DECISION attempts doubles!
+      if (state.phase === "JAIL_DECISION" && state.rulesMode === "monopoly") {
+        const d1 = Math.floor(rng() * 6) + 1;
+        const d2 = Math.floor(rng() * 6) + 1;
+        const total = d1 + d2;
+        const isDoubles = d1 === d2;
+        actor.jailTurnsLeft = Math.max(0, actor.jailTurnsLeft - 1);
+
+        if (isDoubles) {
+          actor.jailTurnsLeft = 0;
+          state.bonusRollPending = false;
+          state.consecutiveDoubles = 0;
+          const oldPos = actor.position;
+          const newPos = (oldPos + total) % state.boardSize;
+          actor.position = newPos;
+          state.lastRoll = {
+            value: total,
+            dice: [d1, d2],
+            isDoubles: true,
+            rolledById: actor.playerId,
+            fromPos: oldPos,
+            toPos: newPos,
+            at: now,
+          };
+          addFeed(
+            state,
+            events,
+            "JAIL_DOUBLES_ESCAPE",
+            `${actor.nickname} rolled doubles (${d1}+${d2}) to break out of Jail → ${boardTiles[newPos]!.name}!`,
+            now,
+            { playerId: actor.playerId, tileIndex: newPos }
+          );
+          resolveLandedTile(state, actor, events, now, rng);
+          return { state, events };
+        }
+
+        if (actor.jailTurnsLeft === 0) {
+          const bailCost = getBailCost(state);
+          applyBankDelta(state, actor.playerId, -bailCost);
+          addFeed(
+            state,
+            events,
+            "JAIL_FORCED_BAIL",
+            `${actor.nickname} missed 3rd doubles (${d1}+${d2}) and paid $${bailCost} bail → moving ${total}.`,
+            now,
+            { playerId: actor.playerId }
+          );
+          if (checkBankruptcyAndWin(state, events, now)) return { state, events };
+          if (actor.bankrupt) {
+            advanceToNextPlayer(state, events, now);
+            return { state, events };
+          }
+          const oldPos = actor.position;
+          const newPos = (oldPos + total) % state.boardSize;
+          actor.position = newPos;
+          state.bonusRollPending = false;
+          state.consecutiveDoubles = 0;
+          state.lastRoll = {
+            value: total,
+            dice: [d1, d2],
+            isDoubles: false,
+            rolledById: actor.playerId,
+            fromPos: oldPos,
+            toPos: newPos,
+            at: now,
+          };
+          resolveLandedTile(state, actor, events, now, rng);
+          return { state, events };
+        }
+
+        state.lastRoll = {
+          value: total,
+          dice: [d1, d2],
+          isDoubles: false,
+          rolledById: actor.playerId,
+          fromPos: actor.position,
+          toPos: actor.position,
+          at: now,
+        };
+        addFeed(
+          state,
+          events,
+          "JAIL_STAY",
+          `${actor.nickname} rolled ${d1}+${d2} (no doubles) and remains in Jail (${actor.jailTurnsLeft} tries left).`,
+          now,
+          { playerId: actor.playerId }
+        );
+        advanceToNextPlayer(state, events, now);
+        return { state, events };
+      }
+
       if (
         state.phase !== "ROLL" &&
         !(state.phase === "POST_ACTION" && state.bonusRollPending)
       ) {
         return { state, events, error: "Cannot roll right now." };
       }
+
+      if (state.rulesMode === "monopoly") {
+        const d1 = Math.floor(rng() * 6) + 1;
+        const d2 = Math.floor(rng() * 6) + 1;
+        const roll = d1 + d2;
+        const isDoubles = d1 === d2;
+
+        if (isDoubles && state.consecutiveDoubles + 1 >= 3) {
+          state.lastRoll = {
+            value: roll,
+            dice: [d1, d2],
+            isDoubles: true,
+            rolledById: actor.playerId,
+            fromPos: actor.position,
+            toPos: MONOPOLY_ECONOMY.jailTileIndex,
+            at: now,
+          };
+          addFeed(
+            state,
+            events,
+            "THREE_DOUBLES_JAIL",
+            `${actor.nickname} rolled 3 consecutive doubles (${d1}+${d2})! Sent straight to Jail!`,
+            now,
+            { playerId: actor.playerId, tileIndex: MONOPOLY_ECONOMY.jailTileIndex }
+          );
+          sendPlayerToJail(state, actor, events, now);
+          return { state, events };
+        }
+
+        const oldPos = actor.position;
+        const newPos = (oldPos + roll) % state.boardSize;
+        const passedGo = oldPos + roll >= state.boardSize;
+
+        actor.position = newPos;
+        state.consecutiveDoubles = isDoubles ? state.consecutiveDoubles + 1 : 0;
+        state.bonusRollPending = isDoubles;
+        state.lastRoll = {
+          value: roll,
+          dice: [d1, d2],
+          isDoubles,
+          rolledById: actor.playerId,
+          fromPos: oldPos,
+          toPos: newPos,
+          at: now,
+        };
+
+        addFeed(
+          state,
+          events,
+          "ROLLED",
+          `${actor.nickname} rolled ${d1}+${d2} (${roll}) → ${boardTiles[newPos]!.name}${
+            isDoubles ? " (Doubles! Roll Again)" : ""
+          }`,
+          now,
+          { playerId: actor.playerId, tileIndex: newPos }
+        );
+
+        if (passedGo) {
+          applyBankDelta(state, actor.playerId, MONOPOLY_ECONOMY.passStartSalary);
+          addFeed(state, events, "SALARY", `${actor.nickname} passed GO (+$200 salary).`, now, {
+            playerId: actor.playerId,
+          });
+          if (checkBankruptcyAndWin(state, events, now)) return { state, events };
+        }
+
+        resolveLandedTile(state, actor, events, now, rng);
+        return { state, events };
+      }
+
+      // Bankroll 1-die roll
       const roll = Math.floor(rng() * 6) + 1;
       const oldPos = actor.position;
-      const newPos = (oldPos + roll) % ECONOMY_CONFIG.boardLength;
-      const passedStart = oldPos + roll >= ECONOMY_CONFIG.boardLength;
+      const newPos = (oldPos + roll) % state.boardSize;
+      const passedStart = oldPos + roll >= state.boardSize;
 
       actor.position = newPos;
       state.bonusRollPending = roll === 6;
       state.lastRoll = {
         value: roll,
+        dice: [roll, roll],
         rolledById: actor.playerId,
         fromPos: oldPos,
         toPos: newPos,
         at: now,
       };
+      // Keep Bankroll dice undefined for 1-die UI rendering
+      delete state.lastRoll.dice;
 
       addFeed(
         state,
         events,
         "ROLLED",
-        `${actor.nickname} rolled a ${roll} → ${BOARD_TILES[newPos]!.name}${
+        `${actor.nickname} rolled a ${roll} → ${boardTiles[newPos]!.name}${
           roll === 6 ? " (Bonus Roll!)" : ""
         }`,
         now,
@@ -964,7 +1628,7 @@ export function applyAction(
       if (state.phase !== "BUY_PROMPT" || state.pendingBuyTile === null) {
         return { state, events, error: "Nothing to buy." };
       }
-      const tile = BOARD_TILES[state.pendingBuyTile]!;
+      const tile = boardTiles[state.pendingBuyTile]!;
       const prop = state.properties[tile.index]!;
       if (prop.ownerId) {
         state.pendingBuyTile = null;
@@ -977,6 +1641,7 @@ export function applyAction(
       applyBankDelta(state, actor.playerId, -tile.price);
       prop.ownerId = actor.playerId;
       prop.level = 0;
+      prop.mortgaged = false;
       state.pendingBuyTile = null;
       addFeed(
         state,
@@ -994,13 +1659,13 @@ export function applyAction(
       if (state.phase !== "BUY_PROMPT" || state.pendingBuyTile === null) {
         return { state, events, error: "Nothing to skip." };
       }
-      const tile = BOARD_TILES[state.pendingBuyTile]!;
+      const tile = boardTiles[state.pendingBuyTile]!;
       state.pendingBuyTile = null;
       addFeed(state, events, "SKIPPED_BUY", `${actor.nickname} passed on ${tile.name}.`, now, {
         playerId: actor.playerId,
         tileIndex: tile.index,
       });
-      enterPostActionOrEnd(state, actor, events, now);
+      startCashAuctionOrEnd(state, actor, tile, events, now);
       return { state, events };
     }
 
@@ -1017,7 +1682,7 @@ export function applyAction(
     case "BUILD": {
       const check = canBuildOnTile(state, actor.playerId, action.tileIndex);
       if (!check.ok) return { state, events, error: check.reason };
-      const tile = BOARD_TILES[action.tileIndex]!;
+      const tile = boardTiles[action.tileIndex]!;
       const prop = state.properties[action.tileIndex]!;
       applyBankDelta(state, actor.playerId, -tile.housePrice);
       prop.level += 1;
@@ -1037,9 +1702,9 @@ export function applyAction(
     case "SELL_BUILDING": {
       const check = canSellBuildingOnTile(state, actor.playerId, action.tileIndex);
       if (!check.ok) return { state, events, error: check.reason };
-      const tile = BOARD_TILES[action.tileIndex]!;
+      const tile = boardTiles[action.tileIndex]!;
       const prop = state.properties[action.tileIndex]!;
-      const refund = Math.round(tile.housePrice * ECONOMY_CONFIG.buildingSellRefundRatio);
+      const refund = Math.round(tile.housePrice * getBuildingSellRefundRatio(state));
       const wasHotel = prop.level === 5;
       prop.level -= 1;
       applyBankDelta(state, actor.playerId, refund);
@@ -1066,7 +1731,7 @@ export function applyAction(
     case "SELL_PROPERTY": {
       const check = canSellPropertyTile(state, actor.playerId, action.tileIndex);
       if (!check.ok) return { state, events, error: check.reason };
-      const tile = BOARD_TILES[action.tileIndex]!;
+      const tile = boardTiles[action.tileIndex]!;
       const prop = state.properties[action.tileIndex]!;
       const refund = Math.round(tile.price * ECONOMY_CONFIG.sellRefundRatio);
       prop.ownerId = null;
@@ -1092,6 +1757,54 @@ export function applyAction(
       return { state, events };
     }
 
+    case "MORTGAGE": {
+      const check = canMortgageTile(state, actor.playerId, action.tileIndex);
+      if (!check.ok) return { state, events, error: check.reason };
+      const tile = boardTiles[action.tileIndex]!;
+      const prop = state.properties[action.tileIndex]!;
+      const cashGain = getMortgageValue(tile.price);
+      prop.mortgaged = true;
+      applyBankDelta(state, actor.playerId, cashGain);
+      addFeed(
+        state,
+        events,
+        "MORTGAGED",
+        `${actor.nickname} mortgaged ${tile.name} (+$${cashGain}).`,
+        now,
+        { playerId: actor.playerId, tileIndex: tile.index }
+      );
+      if (state.phase === "NEGATIVE_CASH" && actor.cash >= 0) {
+        if (state.bonusRollPending) {
+          state.phase = "ROLL";
+          state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+        } else {
+          advanceToNextPlayer(state, events, now);
+        }
+      }
+      checkBankruptcyAndWin(state, events, now);
+      return { state, events };
+    }
+
+    case "UNMORTGAGE": {
+      const check = canUnmortgageTile(state, actor.playerId, action.tileIndex);
+      if (!check.ok) return { state, events, error: check.reason };
+      const tile = boardTiles[action.tileIndex]!;
+      const prop = state.properties[action.tileIndex]!;
+      const cost = getUnmortgageCost(tile.price);
+      prop.mortgaged = false;
+      applyBankDelta(state, actor.playerId, -cost);
+      addFeed(
+        state,
+        events,
+        "UNMORTGAGED",
+        `${actor.nickname} unmortgaged ${tile.name} (-$${cost}).`,
+        now,
+        { playerId: actor.playerId, tileIndex: tile.index }
+      );
+      checkBankruptcyAndWin(state, events, now);
+      return { state, events };
+    }
+
     case "AUCTION_OFFER": {
       if (state.phase !== "AUCTION_SELECT" || !state.auction) {
         return { state, events, error: "Not selecting auction offer." };
@@ -1107,7 +1820,7 @@ export function applyAction(
         state,
         events,
         "AUCTION_OFFERED",
-        `${actor.nickname} offered ${BOARD_TILES[action.tileIndex]!.name} for trade (15s window)!`,
+        `${actor.nickname} offered ${boardTiles[action.tileIndex]!.name} for trade (15s window)!`,
         now,
         { playerId: actor.playerId, tileIndex: action.tileIndex }
       );
@@ -1146,8 +1859,8 @@ export function applyAction(
         state,
         events,
         "AUCTION_TRADED",
-        `${actor.nickname} traded ${BOARD_TILES[offeredIdx]!.name} ↔ ${
-          BOARD_TILES[bidIdx]!.name
+        `${actor.nickname} traded ${boardTiles[offeredIdx]!.name} ↔ ${
+          boardTiles[bidIdx]!.name
         } with ${partner.nickname} (+$100 bonus each)!`,
         now,
         { playerId: actor.playerId }
@@ -1175,8 +1888,6 @@ export function applyAction(
         return { state, events, error: "Resolve current step before ending turn." };
       }
       if (state.bonusRollPending) {
-        // If player rolled a 6, clicking END_TURN only works if they choose to roll or let's allow END_TURN to roll OR stay consistent?
-        // Actually prompt says: "A roll of 6 repeats the roll." So from POST_ACTION with bonusRollPending, client calls ROLL directly; if END_TURN is called while bonusRollPending, stay safe and transition to ROLL!
         state.phase = "ROLL";
         state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
         return { state, events };

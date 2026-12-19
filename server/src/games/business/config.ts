@@ -39,6 +39,10 @@ export const BLOCK_HEX: Record<BlockColor, string> = {
   brown: "#92572b",
   purple: "#8b5cf6",
   coral_red: "#f45b4f",
+  pink: "#d9468f",
+  red: "#dc2626",
+  yellow: "#eab308",
+  dark_blue: "#1d4ed8",
 };
 
 export function roundToNearest5(value: number): number {
@@ -105,7 +109,7 @@ export const BOARD_TILES: readonly TileDef[] = [
   city(27, "New York", "coral_red", 450),
 ] as const;
 
-export const COLOR_BLOCKS: Record<BlockColor, readonly number[]> = {
+export const COLOR_BLOCKS: Partial<Record<BlockColor, readonly number[]>> = {
   green: [1, 2],
   light_blue: [3, 5, 6],
   magenta: [8, 9],
