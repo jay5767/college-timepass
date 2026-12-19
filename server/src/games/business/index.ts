@@ -498,8 +498,9 @@ export const businessServerModule: ServerGameModule<
     let eng = container.engine;
     let changed = false;
 
-    // 1. Auto-step computer bot with natural ~750ms pacing
-    if (now - container.lastBotActedAt >= 750) {
+    // 1. Auto-step computer bot with natural pacing (and wait after recent dice rolls so animations finish cleanly)
+    const waitingForRollSettle = Boolean(eng.lastRoll && now - eng.lastRoll.at < 2600);
+    if (!waitingForRollSettle && now - container.lastBotActedAt >= 1600) {
       const botStepped = stepComputerBots(eng, now);
       if (botStepped) {
         eng = botStepped;

@@ -45,11 +45,11 @@ test("Business E2E: 2 players, 40-tile Classic Monopoly board, 2 dice & tokens, 
   await expect(p1.getByTestId("business-goal-header")).toContainText("Classic Monopoly");
   await expect(p1.getByTestId("business-tile-39")).toBeVisible();
 
-  // Active turn player (random seat order) rolls -> animated 2 dice + tile hop finishes cleanly
+  // Active turn player (random seat order) rolls -> smooth 3D dice tumble + tile hop finishes cleanly
   const p1RollVisible = await p1.getByTestId("business-roll-btn").isVisible();
   const activePage = p1RollVisible ? p1 : p2;
   await activePage.getByTestId("business-roll-btn").click();
-  await activePage.waitForTimeout(2000);
+  await activePage.waitForTimeout(3600);
 
   // Handle Buy prompt / Lucky Card if landed on one (handles doubles if rolled too)
   if (await activePage.getByTestId("business-buy-btn").isVisible()) {
@@ -122,7 +122,7 @@ test("Business Interactive Ticket Trading Box: 2 players offer, glowing highligh
     const active = (await p1.getByTestId("business-roll-btn").isVisible()) ? p1 : p2;
     if (await active.getByTestId("business-roll-btn").isVisible()) {
       await active.getByTestId("business-roll-btn").click();
-      await active.waitForTimeout(1600);
+      await active.waitForTimeout(3600);
     }
     if (await active.getByTestId("business-buy-btn").isVisible()) {
       await active.getByTestId("business-buy-btn").click();

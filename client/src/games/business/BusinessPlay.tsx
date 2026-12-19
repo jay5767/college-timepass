@@ -308,34 +308,39 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     }
 
     let stepTimer: number | undefined;
+    let startHopTimer: number | undefined;
     let finishTimer: number | undefined;
     const settleRollTimer = window.setTimeout(() => {
       setIsRollingDice(false);
-      let stepIdx = 0;
-      const runHop = () => {
-        const pos = steps[stepIdx];
-        if (pos !== undefined) {
-          setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
-          playSound("tick");
-        }
-        stepIdx += 1;
-        if (stepIdx < steps.length) {
-          stepTimer = window.setTimeout(runHop, steps.length > 6 ? 75 : 105);
-        } else {
-          finishTimer = window.setTimeout(() => {
-            setAnimatedPos((prev) => ({ ...prev, [rolledById]: toPos }));
-            hoppingPlayerIdRef.current = null;
-            isAnimatingMoveRef.current = false;
-            setHoppingPlayerId(null);
-            setIsAnimatingMove(false);
-          }, 140);
-        }
-      };
-      runHop();
-    }, 360);
+      // Pause briefly on the landed dice faces before stepping tile-by-tile
+      startHopTimer = window.setTimeout(() => {
+        let stepIdx = 0;
+        const runHop = () => {
+          const pos = steps[stepIdx];
+          if (pos !== undefined) {
+            setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
+            playSound("tick");
+          }
+          stepIdx += 1;
+          if (stepIdx < steps.length) {
+            stepTimer = window.setTimeout(runHop, steps.length > 7 ? 175 : 220);
+          } else {
+            finishTimer = window.setTimeout(() => {
+              setAnimatedPos((prev) => ({ ...prev, [rolledById]: toPos }));
+              hoppingPlayerIdRef.current = null;
+              isAnimatingMoveRef.current = false;
+              setHoppingPlayerId(null);
+              setIsAnimatingMove(false);
+            }, 280);
+          }
+        };
+        runHop();
+      }, 240);
+    }, 880);
 
     return () => {
       window.clearTimeout(settleRollTimer);
+      if (startHopTimer) window.clearTimeout(startHopTimer);
       if (stepTimer) window.clearTimeout(stepTimer);
       if (finishTimer) window.clearTimeout(finishTimer);
     };
@@ -1177,13 +1182,13 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     animate={{
                       left: `${leftPct}%`,
                       top: `${topPct}%`,
-                      scale: isHopping ? 1.25 : 1,
+                      scale: isHopping ? 1.24 : 1,
                     }}
                     transition={{
                       type: "spring",
-                      stiffness: 420,
-                      damping: 26,
-                      mass: 0.6,
+                      stiffness: 220,
+                      damping: 22,
+                      mass: 0.9,
                     }}
                     className="absolute"
                   >

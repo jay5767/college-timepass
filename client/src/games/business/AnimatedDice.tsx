@@ -25,40 +25,53 @@ function SingleDieCube({
   rolling,
   highlight,
   compact,
+  reverseSpin,
 }: {
   face: number;
   rolling: boolean;
   highlight: boolean;
   compact?: boolean;
+  reverseSpin?: boolean;
 }) {
   const pips = PIP_LAYOUTS[face] ?? PIP_LAYOUTS[1]!;
 
   return (
     <motion.div
-      key={rolling ? `rolling-${face}` : `settled-${face}`}
       animate={
         rolling
           ? {
-              rotate: [0, -18, 22, -14, 10, 0],
-              scale: [0.95, 1.18, 1.06, 1.15, 1.03],
-              y: [0, -8, 2, -5, 0],
+              rotate: reverseSpin ? [0, -180, -360] : [0, 180, 360],
+              rotateX: [0, 28, -24, 18, 0],
+              rotateY: [0, -24, 28, -16, 0],
+              scale: [0.95, 1.12, 1.0, 1.1, 0.98],
+              y: [0, -14, 2, -9, 0],
             }
           : {
-              rotate: [10, -4, 0],
-              scale: [1.12, 0.96, 1],
-              y: [-3, 0],
+              rotate: 0,
+              rotateX: 0,
+              rotateY: 0,
+              scale: [1.14, 0.96, 1],
+              y: [-4, 0],
             }
       }
-      transition={{
-        duration: rolling ? 0.42 : 0.28,
-        repeat: rolling ? Infinity : 0,
-        ease: "easeOut",
-      }}
+      transition={
+        rolling
+          ? {
+              duration: 0.72,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }
+          : {
+              duration: 0.34,
+              ease: "easeOut",
+            }
+      }
+      style={{ perspective: 600 }}
       className={`${
         compact
           ? "w-10 h-10 sm:w-12 sm:h-12 p-1.5 rounded-xl"
           : "w-14 h-14 sm:w-16 sm:h-16 p-2.5 rounded-2xl"
-      } bg-gradient-to-br from-white via-slate-50 to-slate-200 shadow-[0_8px_18px_rgba(0,0,0,0.28)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
+      } bg-gradient-to-br from-white via-slate-50 to-slate-200 shadow-[0_10px_22px_rgba(0,0,0,0.32)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
         highlight
           ? "border-amber-400 ring-4 ring-amber-400/35"
           : "border-slate-300"
@@ -87,7 +100,7 @@ function SingleDieCube({
   );
 }
 
-/** 3D tactile tumbling 1-die or 2-dice renderer that cycles pips smoothly before landing. */
+/** 3D tactile tumbling 1-die or 2-dice renderer that spins smoothly before settling on the true roll. */
 export function AnimatedDice({
   value,
   dice,
@@ -110,9 +123,9 @@ export function AnimatedDice({
       return;
     }
     const id = window.setInterval(() => {
-      setFaceA((prev) => (prev % 6) + 1);
-      setFaceB((prev) => ((prev + 2) % 6) + 1);
-    }, 68);
+      setFaceA((prev) => ((prev + Math.floor(Math.random() * 5) + 1) % 6) + 1);
+      setFaceB((prev) => ((prev + Math.floor(Math.random() * 5) + 1) % 6) + 1);
+    }, 115);
     return () => window.clearInterval(id);
   }, [rolling, targetA, targetB]);
 
@@ -123,10 +136,16 @@ export function AnimatedDice({
       data-testid="business-animated-dice"
       className="flex flex-col items-center justify-center gap-1.5 select-none pointer-events-none"
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <SingleDieCube face={faceA} rolling={rolling} highlight={highlight} compact={compact} />
         {(twoDice || dice) && (
-          <SingleDieCube face={faceB} rolling={rolling} highlight={highlight} compact={compact} />
+          <SingleDieCube
+            face={faceB}
+            rolling={rolling}
+            highlight={highlight}
+            compact={compact}
+            reverseSpin
+          />
         )}
       </div>
 
@@ -134,7 +153,7 @@ export function AnimatedDice({
         className={`px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-tabular shadow-sm ${
           highlight
             ? "bg-amber-400 text-slate-950"
-            : "bg-white/90 text-slate-900"
+            : "bg-white/95 text-slate-900"
         }`}
       >
         {rolling
