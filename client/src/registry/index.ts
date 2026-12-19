@@ -7,6 +7,7 @@ import { emojiClientModule } from "../games/emoji";
 import { flagClientModule } from "../games/flags";
 import { spotClientModule } from "../games/spot";
 import { higherLowerClientModule } from "../games/higherlower";
+import { agarClientModule } from "../games/agar";
 import { registerClientGame } from "./GameRegistry";
 
 /** Registers all enabled lazy-loaded client game modules. */
@@ -20,6 +21,7 @@ export function registerAllClientGames(): void {
   registerClientGame(flagClientModule);
   registerClientGame(spotClientModule);
   registerClientGame(higherLowerClientModule);
+  registerClientGame(agarClientModule);
 }
 
 export * from "./GameRegistry";

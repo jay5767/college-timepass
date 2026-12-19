@@ -339,6 +339,26 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
     defaultSettings: {},
     implemented: true,
   },
+  {
+    id: "agar-arena",
+    name: "Agar Arena",
+    description: "Eat pellets, split, dodge spiky viruses, and rule the cell leaderboard.",
+    minPlayers: 1,
+    maxPlayers: 12,
+    soloAllowed: true,
+    howToPlay: {
+      summary:
+        "Guide your glowing cell across the arena, absorb pellets, split to catch smaller rivals, and grow to #1.",
+      steps: [
+        "Steer smoothly toward your mouse cursor (or touch joystick on mobile). Larger cells have higher mass but move more slowly.",
+        "Press Space (or Split) to launch half your mass forward in two pieces (up to 4–16 cells). Cells automatically merge back once their cooldown ends.",
+        "Press W (or Eject) to shoot a small mass pellet forward — feed teammates or push spiky green viruses! Watch out: big cells hitting a virus burst into pieces.",
+      ],
+    },
+    settingsSchema: [],
+    defaultSettings: {},
+    implemented: true,
+  },
 ];
 
 export const GameSettingsSchemaValidator = z.record(z.unknown());

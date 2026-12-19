@@ -8,6 +8,7 @@ import { emojiServerModule } from "./emoji/index.js";
 import { flagServerModule } from "./flags/index.js";
 import { spotServerModule } from "./spot/index.js";
 import { higherLowerServerModule } from "./higherlower/index.js";
+import { agarServerModule } from "./agar/index.js";
 
 /** Registers all server-side game modules. */
 export function registerAllServerGames(registry: GameRegistry): void {
@@ -20,4 +21,5 @@ export function registerAllServerGames(registry: GameRegistry): void {
   registry.register(flagServerModule);
   registry.register(spotServerModule);
   registry.register(higherLowerServerModule);
+  registry.register(agarServerModule);
 }

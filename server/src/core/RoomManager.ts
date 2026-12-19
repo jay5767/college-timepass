@@ -616,14 +616,17 @@ export class RoomManager {
     return true;
   }
 
-  /** Periodic tick: processes host auto-transfers, active game ticks, and idle room TTL cleanup. */
-  tick(now = Date.now()): { updatedRooms: RoomRecord[]; expiredCodes: string[] } {
+  /** Periodic tick: 'standard' (250ms) handles host transfers, TTL cleanup & turn games; 'fast' (50ms) ticks real-time action modules. */
+  tick(
+    now = Date.now(),
+    mode: "standard" | "fast" = "standard"
+  ): { updatedRooms: RoomRecord[]; expiredCodes: string[] } {
     const updatedRooms: RoomRecord[] = [];
 
     for (const room of this.store.all()) {
       let dirty = false;
 
-      if (room.hostTransferDeadline !== null && now >= room.hostTransferDeadline) {
+      if (mode === "standard" && room.hostTransferDeadline !== null && now >= room.hostTransferDeadline) {
         const host = room.players.find((p) => p.isHost);
         if (!host || !host.connected) {
           if (this.transferHostNow(room)) {
@@ -638,7 +641,8 @@ export class RoomManager {
 
       if (room.status === "PLAYING" && room.gameState !== null) {
         const mod = this.registry.get(room.selectedGameId);
-        if (mod?.onTick) {
+        const isFastMod = Boolean(mod?.tickIntervalMs && mod.tickIntervalMs < 250);
+        if (mod?.onTick && ((mode === "fast" && isFastMod) || (mode === "standard" && !isFastMod))) {
           const res = mod.onTick(room.gameState, now);
           if (res.changed) {
             room.gameState = res.state;
@@ -657,7 +661,8 @@ export class RoomManager {
       }
     }
 
-    const expiredCodes = this.store.purgeExpired(now, SITE_CONFIG.roomTtlMs);
+    const expiredCodes =
+      mode === "standard" ? this.store.purgeExpired(now, SITE_CONFIG.roomTtlMs) : [];
     if (expiredCodes.length > 0) {
       const expiredSet = new Set(expiredCodes);
       for (const [sid, b] of this.socketBindings.entries()) {

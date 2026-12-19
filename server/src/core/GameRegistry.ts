@@ -26,6 +26,8 @@ export interface ServerGameModule<TState = unknown, TSettings = Record<string, u
     now: number
   ): { state: TState; changed: boolean; error?: string; finished?: GameResultSummary };
   onTick?(state: TState, now: number): GameTickResult<TState>;
+  /** Optional tick cadence in ms (< 250 uses the high-frequency real-time loop). */
+  tickIntervalMs?: number;
   onPlayerDisconnect?(state: TState, playerId: string, now: number): GameTickResult<TState>;
   onPlayerReconnect?(state: TState, playerId: string, now: number): GameTickResult<TState>;
   viewFor(state: TState, playerId: string): unknown;

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpDown,
+  CircleDot,
   EyeOff,
   Flag,
   Gamepad2,
@@ -23,6 +24,7 @@ import {
   type GameMeta,
 } from "@ctp/shared";
 import {
+  AgarArenaCardArt,
   EmojiDecoderCardArt,
   FlagFrenzyCardArt,
   GuessLogoCardArt,
@@ -75,6 +77,10 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string }> = {
   "higher-or-lower": {
     borderHover: "hover:border-orange-500",
     badge: "border-orange-500/30 bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  },
+  "agar-arena": {
+    borderHover: "hover:border-cyan-500",
+    badge: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
   },
 };
 
@@ -211,6 +217,8 @@ export function HomePage() {
                     <SpotDifferenceCardArt />
                   ) : game.id === "higher-or-lower" ? (
                     <HigherLowerCardArt />
+                  ) : game.id === "agar-arena" ? (
+                    <AgarArenaCardArt />
                   ) : (
                     <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
                       <Gamepad2 className="w-8 h-8 text-[var(--muted)]" />
@@ -238,6 +246,8 @@ export function HomePage() {
                           <Search className="w-4 h-4 text-rose-500" />
                         ) : game.id === "higher-or-lower" ? (
                           <ArrowUpDown className="w-4 h-4 text-orange-500" />
+                        ) : game.id === "agar-arena" ? (
+                          <CircleDot className="w-4 h-4 text-cyan-500" />
                         ) : (
                           <Gamepad2 className="w-4 h-4" />
                         )}
