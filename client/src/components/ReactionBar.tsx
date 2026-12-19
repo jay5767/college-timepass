@@ -33,7 +33,7 @@ export function ReactionBar() {
               }, 350);
             }}
             aria-label={`React ${label}`}
-            className={`relative min-h-[42px] px-3 rounded-xl border bg-[var(--bg)] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${theme.pillClasses}`}
+            className={`relative min-h-[36px] px-2.5 rounded-xl border bg-[var(--bg)] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${theme.pillClasses}`}
           >
             <DefaultCommentIcon label={label} className={`w-3.5 h-3.5 ${theme.iconColorClass}`} />
             <span>{label}</span>

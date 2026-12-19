@@ -31,5 +31,21 @@ export const FEATURE_FLAGS = {
   ] as readonly string[],
 } as const;
 
-export const ALLOWED_REACTIONS = ["Sus", "Agree", "Same", "Not me", "Nice", "GG"] as const;
+export const ALLOWED_REACTIONS = [
+  "Sus",
+  "Agree",
+  "Same",
+  "Not me",
+  "Nice",
+  "GG",
+  "LUL",
+  "Loser",
+  "Clutch",
+  "RIP",
+  "Cap",
+  "GOAT",
+  "Cooked",
+  "W",
+  "L",
+] as const;
 export type AllowedReaction = (typeof ALLOWED_REACTIONS)[number];

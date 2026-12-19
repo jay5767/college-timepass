@@ -6,7 +6,13 @@ export type CommentEffectKind =
   | "echowave"
   | "shield"
   | "starburst"
-  | "trophy";
+  | "trophy"
+  | "laughbounce"
+  | "lshake"
+  | "flameburst"
+  | "ghostfloat"
+  | "capbuzz"
+  | "crownpop";
 
 export interface DefaultCommentTheme {
   label: AllowedReaction;
@@ -17,7 +23,7 @@ export interface DefaultCommentTheme {
   iconColorClass: string;
   stageCardClasses: string;
   chatBadgeClasses: string;
-  sound: "tap" | "success" | "tick" | "notify";
+  sound: "tap" | "success" | "tick" | "notify" | "error";
 }
 
 export const DEFAULT_COMMENT_THEMES: Record<AllowedReaction, DefaultCommentTheme> = {
@@ -105,6 +111,132 @@ export const DEFAULT_COMMENT_THEMES: Record<AllowedReaction, DefaultCommentTheme
       "border-indigo-500/45 bg-gradient-to-r from-indigo-500/20 to-rose-500/20 text-indigo-700 dark:text-indigo-200",
     sound: "success",
   },
+  LUL: {
+    label: "LUL",
+    effectKind: "laughbounce",
+    accentHex: "#eab308",
+    secondaryHex: "#ec4899",
+    pillClasses:
+      "border-yellow-500/40 hover:border-yellow-500 hover:bg-yellow-500/15 text-yellow-700 dark:text-yellow-300",
+    iconColorClass: "text-yellow-500",
+    stageCardClasses:
+      "border-yellow-400 bg-gradient-to-r from-yellow-500/25 via-amber-500/20 to-pink-500/15 shadow-lg shadow-yellow-500/30 text-yellow-700 dark:text-yellow-200",
+    chatBadgeClasses:
+      "border-yellow-500/45 bg-yellow-500/15 text-yellow-700 dark:text-yellow-200",
+    sound: "tick",
+  },
+  Loser: {
+    label: "Loser",
+    effectKind: "lshake",
+    accentHex: "#dc2626",
+    secondaryHex: "#f97316",
+    pillClasses:
+      "border-red-500/40 hover:border-red-500 hover:bg-red-500/15 text-red-700 dark:text-red-300",
+    iconColorClass: "text-red-500",
+    stageCardClasses:
+      "border-red-500 bg-gradient-to-r from-red-600/25 via-rose-500/20 to-[var(--bg)] shadow-lg shadow-red-500/30 text-red-600 dark:text-red-300",
+    chatBadgeClasses:
+      "border-red-500/45 bg-red-500/15 text-red-700 dark:text-red-300",
+    sound: "error",
+  },
+  Clutch: {
+    label: "Clutch",
+    effectKind: "flameburst",
+    accentHex: "#f97316",
+    secondaryHex: "#fbbf24",
+    pillClasses:
+      "border-orange-500/40 hover:border-orange-500 hover:bg-orange-500/15 text-orange-700 dark:text-orange-300",
+    iconColorClass: "text-orange-500",
+    stageCardClasses:
+      "border-orange-500 bg-gradient-to-r from-orange-500/25 via-amber-500/20 to-rose-500/15 shadow-lg shadow-orange-500/30 text-orange-600 dark:text-orange-200",
+    chatBadgeClasses:
+      "border-orange-500/45 bg-orange-500/15 text-orange-700 dark:text-orange-200",
+    sound: "success",
+  },
+  RIP: {
+    label: "RIP",
+    effectKind: "ghostfloat",
+    accentHex: "#64748b",
+    secondaryHex: "#a855f7",
+    pillClasses:
+      "border-slate-500/40 hover:border-purple-500 hover:bg-purple-500/10 text-slate-700 dark:text-slate-300",
+    iconColorClass: "text-purple-500",
+    stageCardClasses:
+      "border-purple-500 bg-gradient-to-r from-slate-600/25 via-purple-600/20 to-[var(--bg)] shadow-lg shadow-purple-500/25 text-slate-800 dark:text-purple-200",
+    chatBadgeClasses:
+      "border-purple-500/40 bg-purple-500/15 text-slate-800 dark:text-purple-200",
+    sound: "notify",
+  },
+  Cap: {
+    label: "Cap",
+    effectKind: "capbuzz",
+    accentHex: "#ef4444",
+    secondaryHex: "#38bdf8",
+    pillClasses:
+      "border-rose-500/35 hover:border-sky-500 hover:bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    iconColorClass: "text-rose-500",
+    stageCardClasses:
+      "border-rose-500 bg-gradient-to-r from-rose-500/25 via-sky-500/15 to-[var(--bg)] shadow-lg shadow-rose-500/25 text-rose-600 dark:text-rose-200",
+    chatBadgeClasses:
+      "border-rose-500/40 bg-rose-500/15 text-rose-700 dark:text-rose-200",
+    sound: "notify",
+  },
+  GOAT: {
+    label: "GOAT",
+    effectKind: "crownpop",
+    accentHex: "#eab308",
+    secondaryHex: "#10b981",
+    pillClasses:
+      "border-amber-500/40 hover:border-amber-400 hover:bg-amber-500/15 text-amber-700 dark:text-amber-300",
+    iconColorClass: "text-amber-500",
+    stageCardClasses:
+      "border-amber-400 bg-gradient-to-r from-amber-500/30 via-yellow-500/20 to-emerald-500/15 shadow-lg shadow-amber-500/30 text-amber-700 dark:text-amber-200",
+    chatBadgeClasses:
+      "border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-200",
+    sound: "success",
+  },
+  Cooked: {
+    label: "Cooked",
+    effectKind: "flameburst",
+    accentHex: "#ea580c",
+    secondaryHex: "#ef4444",
+    pillClasses:
+      "border-orange-600/40 hover:border-red-500 hover:bg-orange-500/15 text-orange-700 dark:text-orange-300",
+    iconColorClass: "text-orange-600",
+    stageCardClasses:
+      "border-orange-600 bg-gradient-to-r from-orange-600/25 via-red-500/20 to-[var(--bg)] shadow-lg shadow-orange-600/30 text-orange-700 dark:text-orange-200",
+    chatBadgeClasses:
+      "border-orange-600/45 bg-orange-500/15 text-orange-700 dark:text-orange-200",
+    sound: "error",
+  },
+  W: {
+    label: "W",
+    effectKind: "crownpop",
+    accentHex: "#22c55e",
+    secondaryHex: "#eab308",
+    pillClasses:
+      "border-emerald-500/40 hover:border-emerald-500 hover:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+    iconColorClass: "text-emerald-500",
+    stageCardClasses:
+      "border-emerald-500 bg-gradient-to-r from-emerald-500/25 via-lime-500/20 to-amber-500/15 shadow-lg shadow-emerald-500/30 text-emerald-700 dark:text-emerald-200",
+    chatBadgeClasses:
+      "border-emerald-500/45 bg-emerald-500/15 text-emerald-700 dark:text-emerald-200",
+    sound: "success",
+  },
+  L: {
+    label: "L",
+    effectKind: "lshake",
+    accentHex: "#e11d48",
+    secondaryHex: "#f43f5e",
+    pillClasses:
+      "border-rose-600/40 hover:border-rose-600 hover:bg-rose-600/15 text-rose-700 dark:text-rose-300",
+    iconColorClass: "text-rose-600",
+    stageCardClasses:
+      "border-rose-600 bg-gradient-to-r from-rose-600/25 via-red-500/20 to-[var(--bg)] shadow-lg shadow-rose-600/30 text-rose-700 dark:text-rose-200",
+    chatBadgeClasses:
+      "border-rose-600/45 bg-rose-600/15 text-rose-700 dark:text-rose-200",
+    sound: "error",
+  },
 };
 
 export function getCommentTheme(label: string): DefaultCommentTheme {
@@ -114,7 +246,7 @@ export function getCommentTheme(label: string): DefaultCommentTheme {
   return DEFAULT_COMMENT_THEMES.GG;
 }
 
-/** Matches exact default quick comment typed into chat (case-insensitive, trailing !/. ignored). */
+/** Matches quick reaction comments typed into chat (case-insensitive, trailing !/. ignored, includes slang aliases like Looser/LOL). */
 export function matchDefaultComment(rawText: string): AllowedReaction | null {
   const cleaned = rawText
     .trim()
@@ -134,6 +266,29 @@ export function matchDefaultComment(rawText: string): AllowedReaction | null {
       return "Nice";
     case "gg":
       return "GG";
+    case "lul":
+    case "lol":
+    case "lmao":
+    case "haha":
+      return "LUL";
+    case "loser":
+    case "looser":
+      return "Loser";
+    case "clutch":
+      return "Clutch";
+    case "rip":
+      return "RIP";
+    case "cap":
+    case "no cap":
+      return "Cap";
+    case "goat":
+      return "GOAT";
+    case "cooked":
+      return "Cooked";
+    case "w":
+      return "W";
+    case "l":
+      return "L";
     default:
       return null;
   }

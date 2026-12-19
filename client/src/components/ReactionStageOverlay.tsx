@@ -1,5 +1,20 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Eye, ShieldCheck, Sparkles, ThumbsUp, Zap } from "lucide-react";
+import {
+  Check,
+  Crown,
+  Eye,
+  Flame,
+  Ghost,
+  Laugh,
+  ShieldAlert,
+  ShieldCheck,
+  Skull,
+  Sparkles,
+  ThumbsUp,
+  TrendingDown,
+  Trophy,
+  Zap,
+} from "lucide-react";
 import { useSocket } from "../context/SocketContext";
 import { getCommentTheme, type DefaultCommentTheme } from "../utils/defaultComments";
 
@@ -30,17 +45,41 @@ export function DefaultCommentIcon({
       return <ShieldCheck className={className} />;
     case "Nice":
       return <ThumbsUp className={className} />;
+    case "LUL":
+      return <Laugh className={className} />;
+    case "Loser":
+      return <Skull className={className} />;
+    case "Clutch":
+      return <Flame className={className} />;
+    case "RIP":
+      return <Ghost className={className} />;
+    case "Cap":
+      return <ShieldAlert className={className} />;
+    case "GOAT":
+      return <Crown className={className} />;
+    case "Cooked":
+      return <Flame className={className} />;
+    case "W":
+      return <Trophy className={className} />;
+    case "L":
+      return <TrendingDown className={className} />;
     default:
       return <Sparkles className={className} />;
   }
 }
 
 function BurstSparks({ theme }: { theme: DefaultCommentTheme }) {
-  const particleCount = theme.effectKind === "trophy" ? 8 : 6;
+  const particleCount =
+    theme.effectKind === "trophy" || theme.effectKind === "crownpop"
+      ? 10
+      : theme.effectKind === "laughbounce" || theme.effectKind === "flameburst"
+      ? 8
+      : 6;
+
   return (
     <div className="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
-      {/* Effect-specific ring / echo */}
-      {theme.effectKind === "radar" && (
+      {/* Effect-specific ring / echo / shockwave */}
+      {(theme.effectKind === "radar" || theme.effectKind === "capbuzz") && (
         <>
           <motion.span
             initial={{ scale: 0.7, opacity: 0.85 }}
@@ -57,6 +96,26 @@ function BurstSparks({ theme }: { theme: DefaultCommentTheme }) {
             className="absolute -inset-1 rounded-2xl border"
           />
         </>
+      )}
+
+      {theme.effectKind === "lshake" && (
+        <motion.span
+          initial={{ scale: 0.85, opacity: 0.9 }}
+          animate={{ scale: [1, 1.35, 1.75], opacity: [0.9, 0.4, 0] }}
+          transition={{ duration: 0.75, ease: "easeOut" }}
+          style={{ borderColor: theme.accentHex }}
+          className="absolute -inset-1 rounded-2xl border-2"
+        />
+      )}
+
+      {theme.effectKind === "flameburst" && (
+        <motion.span
+          initial={{ scale: 0.9, opacity: 0.75, y: 0 }}
+          animate={{ scale: 1.45, opacity: 0, y: -22 }}
+          transition={{ duration: 0.95, ease: "easeOut" }}
+          style={{ borderColor: theme.accentHex, backgroundColor: `${theme.accentHex}22` }}
+          className="absolute -inset-1 rounded-2xl border-2"
+        />
       )}
 
       {theme.effectKind === "echowave" && (
@@ -79,21 +138,32 @@ function BurstSparks({ theme }: { theme: DefaultCommentTheme }) {
         />
       )}
 
+      {theme.effectKind === "ghostfloat" && (
+        <motion.span
+          initial={{ scale: 1, opacity: 0.5 }}
+          animate={{ scale: 1.65, opacity: 0, y: -18 }}
+          transition={{ duration: 1.3, ease: "easeOut" }}
+          style={{ borderColor: theme.secondaryHex }}
+          className="absolute -inset-1 rounded-2xl border border-dashed"
+        />
+      )}
+
       {/* Radial confetti / spark particles */}
       {Array.from({ length: particleCount }).map((_, idx) => {
         const angle = (idx / particleCount) * Math.PI * 2;
-        const dist = theme.effectKind === "trophy" ? 56 : 42;
+        const dist =
+          theme.effectKind === "trophy" || theme.effectKind === "crownpop" ? 58 : 44;
         const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 14;
+        const dy = Math.sin(angle) * dist - (theme.effectKind === "flameburst" ? 26 : 14);
         const color = idx % 2 === 0 ? theme.accentHex : theme.secondaryHex;
         return (
           <motion.span
             key={idx}
             initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
-            animate={{ x: dx, y: dy, scale: 0, opacity: 0, rotate: 180 }}
+            animate={{ x: dx, y: dy, scale: 0, opacity: 0, rotate: 200 }}
             transition={{
-              duration: 0.85,
-              delay: idx * 0.03,
+              duration: 0.9,
+              delay: idx * 0.025,
               ease: "easeOut",
             }}
             style={{ backgroundColor: color }}
@@ -118,7 +188,17 @@ function getIconMotion(kind: DefaultCommentTheme["effectKind"]) {
     case "starburst":
       return { rotate: [0, -22, 18, 0], y: [0, -5, 0], scale: [1, 1.3, 1] };
     case "trophy":
-      return { rotate: [0, -15, 15, -10, 10, 0], scale: [0.8, 1.4, 1.1] };
+    case "crownpop":
+      return { rotate: [0, -16, 16, -10, 10, 0], scale: [0.8, 1.45, 1.1] };
+    case "laughbounce":
+      return { rotate: [-18, 18, -14, 14, 0], y: [0, -8, 2, -6, 0], scale: [0.9, 1.35, 1] };
+    case "lshake":
+    case "capbuzz":
+      return { x: [0, -6, 6, -5, 5, 0], rotate: [0, -12, 12, 0], scale: [1, 1.25, 1] };
+    case "flameburst":
+      return { scale: [1, 1.38, 1.15, 1.3, 1], y: [0, -5, 0] };
+    case "ghostfloat":
+      return { y: [0, -7, 0], opacity: [0.7, 1, 0.85, 1] };
   }
 }
 
@@ -134,9 +214,10 @@ export function ReactionStageOverlay() {
         {reactions.map((r) => {
           const theme = getCommentTheme(r.emoji);
           const seed = hashId(r.id);
-          const rightPct = 3 + (seed % 22); // Float up right-side lane without covering center cards
+          const rightPct = 3 + (seed % 22);
           const swayX = ((seed % 3) - 1) * 18;
           const tilt = ((seed % 5) - 2) * 2;
+          const isShakeCard = theme.effectKind === "lshake" || theme.effectKind === "capbuzz";
 
           return (
             <motion.div
@@ -146,8 +227,10 @@ export function ReactionStageOverlay() {
               animate={{
                 opacity: [0, 1, 1, 0],
                 y: [24, -40, -150, -240],
-                x: [0, swayX, -swayX * 0.6, swayX * 0.4],
-                scale: [0.45, 1.12, 1, 0.92],
+                x: isShakeCard
+                  ? [0, -12, 12, -8, 8, swayX * 0.4]
+                  : [0, swayX, -swayX * 0.6, swayX * 0.4],
+                scale: [0.45, 1.16, 1, 0.92],
                 rotate: [tilt, 0, -tilt * 0.5, 0],
               }}
               exit={{ opacity: 0, scale: 0.7 }}
@@ -162,7 +245,7 @@ export function ReactionStageOverlay() {
 
               <motion.span
                 animate={getIconMotion(theme.effectKind)}
-                transition={{ duration: 0.75, ease: "easeOut" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
                 className="w-7 h-7 rounded-xl bg-[var(--bg)]/85 border border-current/25 flex items-center justify-center shrink-0"
               >
                 <DefaultCommentIcon label={r.emoji} className="w-4 h-4" />

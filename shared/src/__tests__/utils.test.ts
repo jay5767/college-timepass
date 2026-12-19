@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALLOWED_REACTIONS,
   SITE_CONFIG,
   extractRoomCode,
   generateRoomCode,
   getInitials,
   isValidRoomCode,
   makeUniqueNickname,
+  reactionSchema,
   sanitizeNickname,
 } from "../index.js";
 
@@ -58,5 +60,13 @@ describe("shared utils", () => {
     expect(extractRoomCode("https://example.com/r/kq7m2")).toBe("KQ7M2");
     expect(extractRoomCode("http://localhost:3001/r/KQ7M2?x=1")).toBe("KQ7M2");
     expect(extractRoomCode("invalid")).toBeNull();
+  });
+
+  it("validates all allowed quick-comment reactions", () => {
+    for (const label of ["Sus", "GG", "LUL", "Loser", "Clutch", "RIP", "Cap", "GOAT", "Cooked", "W", "L"]) {
+      expect(ALLOWED_REACTIONS).toContain(label);
+      expect(reactionSchema.safeParse({ emoji: label }).success).toBe(true);
+    }
+    expect(reactionSchema.safeParse({ emoji: "NotAllowedReaction" }).success).toBe(false);
   });
 });
