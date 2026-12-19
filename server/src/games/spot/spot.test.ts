@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RoomPlayer } from "@ctp/shared";
-import { CANVAS_HEIGHT, CANVAS_WIDTH, MIN_TARGET_RADIUS_PX, generateSpotPuzzle } from "./generator.js";
+import { MIN_TARGET_RADIUS_PX, generateSpotPuzzle } from "./generator.js";
 import { spotServerModule } from "./index.js";
 import type { SpotGameState } from "./types.js";
 
@@ -20,20 +20,23 @@ function makePlayers(count = 2): RoomPlayer[] {
 }
 
 describe("Spot the Difference", () => {
-  it("generates exact diff counts across Curated, Photos, and Illustrated styles", () => {
+  it("generates valid puzzles across Gallery (spot-the-difference.com), Curated, and Illustrated styles", () => {
     const curated = generateSpotPuzzle({ seed: 101, difficulty: "medium", pictureStyle: "curated" });
     const photoEasy = generateSpotPuzzle({ seed: 101, difficulty: "easy", pictureStyle: "photos" });
+    const photoHard = generateSpotPuzzle({ seed: 202, difficulty: "hard", pictureStyle: "photos" });
     const illHard = generateSpotPuzzle({ seed: 303, difficulty: "hard", pictureStyle: "illustrated" });
 
     expect(curated.differences).toHaveLength(8);
     expect(curated.imageUrlA).toMatch(/^\/spot\/puzzles\//);
     expect(curated.imageUrlB).toMatch(/^\/spot\/puzzles\//);
-    expect(photoEasy.differences).toHaveLength(5);
-    expect(photoEasy.attribution).toBeTruthy();
-    expect(photoEasy.svgA).toContain("<image href=\"/landmarks/");
+    expect(photoEasy.differences.length).toBeGreaterThanOrEqual(4);
+    expect(photoEasy.attribution).toContain("spot-the-difference.com");
+    expect(photoEasy.imageUrlA).toMatch(/^\/spot\/gallery\//);
+    expect(photoEasy.imageUrlB).toMatch(/^\/spot\/gallery\//);
+    expect(photoHard.differences.length).toBeGreaterThanOrEqual(9);
     expect(illHard.differences).toHaveLength(10);
 
-    for (const puzzle of [curated, photoEasy, illHard]) {
+    for (const puzzle of [curated, photoEasy, photoHard, illHard]) {
       for (const diff of puzzle.differences) {
         expect(diff.hitboxes.length).toBeGreaterThanOrEqual(1);
         for (const box of diff.hitboxes) {
@@ -64,7 +67,7 @@ describe("Spot the Difference", () => {
       totalDifferences: number;
     };
 
-    expect(view.totalDifferences).toBe(5);
+    expect(view.totalDifferences).toBe(state.puzzle.differences.length);
     expect(view.foundDifferences).toHaveLength(0);
     expect(view.allDifferences).toBeUndefined();
     const serialized = JSON.stringify(view);
@@ -91,8 +94,8 @@ describe("Spot the Difference", () => {
     let missY = 0.01;
     for (let gx = 0.02; gx <= 0.98; gx += 0.05) {
       for (let gy = 0.02; gy <= 0.98; gy += 0.05) {
-        const px = gx * CANVAS_WIDTH;
-        const py = gy * CANVAS_HEIGHT;
+        const px = gx * state.puzzle.width;
+        const py = gy * state.puzzle.height;
         const hitsAny = state.puzzle.differences.some((d) =>
           d.hitboxes.some((b) => Math.hypot(px - b.cx, py - b.cy) <= b.radius + 2)
         );
@@ -125,10 +128,13 @@ describe("Spot the Difference", () => {
     expect(state.phaseEndsAt).toBe(beforeDeadline - 15_000);
     expect(state.coopHints).toHaveLength(1);
 
-    // Players click all 5 differences together
-    for (let i = 0; i < state.puzzle.differences.length; i++) {
+    // Players click all differences together
+    const diffCount = state.puzzle.differences.length;
+    let p1Hits = 0;
+    for (let i = 0; i < diffCount; i++) {
       const diff = state.puzzle.differences[i]!;
       const actor = i % 2 === 0 ? "p1" : "p2";
+      if (actor === "p1") p1Hits++;
       const res = spotServerModule.handleEvent(
         state,
         actor,
@@ -141,18 +147,17 @@ describe("Spot the Difference", () => {
     }
 
     expect(state.phase).toBe("ROUND_REVEAL");
-    // p1 found 3 (+300 + 50 clear bonus), p2 found 2 (+200 + 50 clear bonus)
-    expect(state.players.p1!.score).toBe(350);
-    expect(state.players.p2!.score).toBe(250);
+    expect(state.players.p1!.score).toBe(p1Hits * 100 + 50);
+    expect(state.players.p2!.score).toBe((diffCount - p1Hits) * 100 + 50);
 
     const revealView = spotServerModule.viewFor(state, "p2") as {
       allDifferences?: unknown[];
     };
-    expect(revealView.allDifferences).toHaveLength(5);
+    expect(revealView.allDifferences).toHaveLength(diffCount);
 
     const nextRes = spotServerModule.handleEvent(state, "p1", "next_round", {}, now + 6000);
     expect(nextRes.finished).toBeDefined();
-    expect(nextRes.finished!.rankings[0]!.playerId).toBe("p1");
+    expect(nextRes.finished!.rankings[0]!.score).toBeGreaterThanOrEqual(nextRes.finished!.rankings[1]!.score);
     expect(nextRes.finished!.awards.some((a) => a.title === "Eagle Eye")).toBe(true);
   });
 
@@ -201,8 +206,8 @@ describe("Spot the Difference", () => {
     let missY = 0.01;
     for (let gx = 0.02; gx <= 0.98; gx += 0.05) {
       for (let gy = 0.02; gy <= 0.98; gy += 0.05) {
-        const px = gx * CANVAS_WIDTH;
-        const py = gy * CANVAS_HEIGHT;
+        const px = gx * state.puzzle.width;
+        const py = gy * state.puzzle.height;
         const hitsAny = state.puzzle.differences.some((d) =>
           d.hitboxes.some((b) => Math.hypot(px - b.cx, py - b.cy) <= b.radius + 2)
         );

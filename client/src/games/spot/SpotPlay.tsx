@@ -197,6 +197,7 @@ export function SpotPlay({ room, sendAction }: GamePlayProps) {
     1,
     Math.round((game.phaseEndsAt - game.phaseStartedAt) / 1000)
   );
+  const aspectRatio = (game.width || 4) / (game.height || 3);
   const avatarById = new Map(room.players.map((p) => [p.id, p.avatarId]));
 
   async function handleCanvasClick(event: MouseEvent<HTMLDivElement>) {
@@ -260,8 +261,11 @@ export function SpotPlay({ room, sendAction }: GamePlayProps) {
           <div
             data-testid={testId}
             onClick={handleCanvasClick}
-            style={{ width: zoomed ? "180%" : "100%" }}
-            className={`relative aspect-[4/3] select-none ${
+            style={{
+              width: zoomed ? "180%" : "100%",
+              aspectRatio: `${game?.width || 4} / ${game?.height || 3}`,
+            }}
+            className={`relative select-none ${
               game?.phase === "PLAY" && !isSpectator && !isLocked
                 ? "cursor-crosshair"
                 : "cursor-default"
@@ -272,7 +276,7 @@ export function SpotPlay({ room, sendAction }: GamePlayProps) {
                 src={imageUrl}
                 alt={`${game?.sceneName} — ${title}`}
                 draggable={false}
-                className="w-full h-full block object-cover pointer-events-none"
+                className="w-full h-full block object-contain pointer-events-none"
               />
             ) : (
               <div
@@ -308,7 +312,7 @@ export function SpotPlay({ room, sendAction }: GamePlayProps) {
                     left: `${hint.normX * 100}%`,
                     top: `${hint.normY * 100}%`,
                     width: `${hint.normRadius * 200}%`,
-                    height: `${hint.normRadius * 200 * (4 / 3)}%`,
+                    height: `${hint.normRadius * 200 * aspectRatio}%`,
                   }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-amber-500 bg-amber-500/10 pointer-events-none"
                 />
@@ -317,27 +321,30 @@ export function SpotPlay({ room, sendAction }: GamePlayProps) {
             {/* Found difference rings (during PLAY) */}
             {game?.phase === "PLAY" &&
               game.foundDifferences.flatMap((diff) =>
-                diff.hitboxes.map((box, idx) => (
-                  <motion.div
-                    key={`${diff.id}-${idx}`}
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                    style={{
-                      left: `${box.normX * 100}%`,
-                      top: `${box.normY * 100}%`,
-                      width: `${Math.max(10, box.normRadius * 200)}%`,
-                      height: `${Math.max(13, box.normRadius * 200 * (4 / 3))}%`,
-                    }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-emerald-500 bg-emerald-500/10 pointer-events-none flex items-start justify-end"
-                  >
-                    {idx === 0 && (
-                      <span className="-mt-2 -mr-2 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
-                        <Check className="w-3 h-3 stroke-[3]" />
-                      </span>
-                    )}
-                  </motion.div>
-                ))
+                diff.hitboxes.map((box, idx) => {
+                  const boxWidthPct = Math.max(10, box.normRadius * 200);
+                  return (
+                    <motion.div
+                      key={`${diff.id}-${idx}`}
+                      initial={{ scale: 0.4, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.2 }}
+                      style={{
+                        left: `${box.normX * 100}%`,
+                        top: `${box.normY * 100}%`,
+                        width: `${boxWidthPct}%`,
+                        height: `${boxWidthPct * aspectRatio}%`,
+                      }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-emerald-500 bg-emerald-500/10 pointer-events-none flex items-start justify-end"
+                    >
+                      {idx === 0 && (
+                        <span className="-mt-2 -mr-2 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
+                          <Check className="w-3 h-3 stroke-[3]" />
+                        </span>
+                      )}
+                    </motion.div>
+                  );
+                })
               )}
 
             {/* Reveal all differences (found + missed) during ROUND_REVEAL */}
@@ -350,35 +357,38 @@ export function SpotPlay({ room, sendAction }: GamePlayProps) {
                 const isOk =
                   game.mode === "coop" ? foundByAnyone : foundByViewer;
 
-                return diff.hitboxes.map((box, idx) => (
-                  <motion.div
-                    key={`rev-${diff.id}-${idx}`}
-                    initial={{ scale: 0.88, opacity: 1 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.15 }}
-                    style={{
-                      left: `${box.normX * 100}%`,
-                      top: `${box.normY * 100}%`,
-                      width: `${Math.max(10, box.normRadius * 200)}%`,
-                      height: `${Math.max(13, box.normRadius * 200 * (4 / 3))}%`,
-                    }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none flex items-start justify-end ${
-                      isOk
-                        ? "border-[3px] border-emerald-500 bg-emerald-500/15"
-                        : "border-[3px] border-dashed border-rose-600 bg-rose-500/10"
-                    }`}
-                  >
-                    {idx === 0 && (
-                      <span
-                        className={`-mt-2 -mr-2 px-1.5 h-5 rounded-full text-[10px] font-bold font-mono-tabular text-white flex items-center justify-center shadow-sm ${
-                          isOk ? "bg-emerald-600" : "bg-rose-600"
-                        }`}
-                      >
-                        {dIdx + 1}
-                      </span>
-                    )}
-                  </motion.div>
-                ));
+                return diff.hitboxes.map((box, idx) => {
+                  const boxWidthPct = Math.max(10, box.normRadius * 200);
+                  return (
+                    <motion.div
+                      key={`rev-${diff.id}-${idx}`}
+                      initial={{ scale: 0.88, opacity: 1 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.15 }}
+                      style={{
+                        left: `${box.normX * 100}%`,
+                        top: `${box.normY * 100}%`,
+                        width: `${boxWidthPct}%`,
+                        height: `${boxWidthPct * aspectRatio}%`,
+                      }}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none flex items-start justify-end ${
+                        isOk
+                          ? "border-[3px] border-emerald-500 bg-emerald-500/15"
+                          : "border-[3px] border-dashed border-rose-600 bg-rose-500/10"
+                      }`}
+                    >
+                      {idx === 0 && (
+                        <span
+                          className={`-mt-2 -mr-2 px-1.5 h-5 rounded-full text-[10px] font-bold font-mono-tabular text-white flex items-center justify-center shadow-sm ${
+                            isOk ? "bg-emerald-600" : "bg-rose-600"
+                          }`}
+                        >
+                          {dIdx + 1}
+                        </span>
+                      )}
+                    </motion.div>
+                  );
+                });
               })}
           </div>
         </div>

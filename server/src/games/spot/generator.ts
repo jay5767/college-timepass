@@ -21,12 +21,25 @@ export const CANVAS_WIDTH = 640;
 export const CANVAS_HEIGHT = 480;
 export const MIN_TARGET_RADIUS_PX = 36;
 
-interface LandmarkPhotoRecord {
+interface GalleryDiffPoint {
+  id: string;
+  label: string;
+  description: string;
+  normX: number;
+  normY: number;
+  normRadius: number;
+}
+
+interface GalleryPuzzleRecord {
   id: string;
   name: string;
-  country: string;
-  imageFile: string;
+  difficulty: SpotDifficulty;
+  width: number;
+  height: number;
+  imageA: string;
+  imageB: string;
   attribution: string;
+  differences: GalleryDiffPoint[];
 }
 
 interface CuratedPuzzleRecord {
@@ -47,7 +60,7 @@ interface CuratedPuzzleRecord {
 }
 
 let cachedTemplates: SpotTemplatesData | null = null;
-let cachedPhotos: LandmarkPhotoRecord[] | null = null;
+let cachedGallery: GalleryPuzzleRecord[] | null = null;
 let cachedCurated: CuratedPuzzleRecord[] | null = null;
 
 function resolveDataFile(subpath: string[]): string {
@@ -70,12 +83,12 @@ export function loadSpotTemplates(): SpotTemplatesData {
   return cachedTemplates;
 }
 
-export function loadVerifiedPhotos(): LandmarkPhotoRecord[] {
-  if (cachedPhotos) return cachedPhotos;
-  const raw = fs.readFileSync(resolveDataFile(["geo", "landmarks.json"]), "utf8");
-  const parsed = JSON.parse(raw) as { landmarks: LandmarkPhotoRecord[] };
-  cachedPhotos = parsed.landmarks;
-  return cachedPhotos;
+export function loadGalleryPuzzles(): GalleryPuzzleRecord[] {
+  if (cachedGallery) return cachedGallery;
+  const raw = fs.readFileSync(resolveDataFile(["spot", "gallery.json"]), "utf8");
+  const parsed = JSON.parse(raw) as { puzzles: GalleryPuzzleRecord[] };
+  cachedGallery = parsed.puzzles;
+  return cachedGallery;
 }
 
 export function loadCuratedPuzzles(): CuratedPuzzleRecord[] {
@@ -279,168 +292,58 @@ export function diffCountForDifficulty(difficulty: SpotDifficulty): number {
   }
 }
 
-function generatePhotoSpotPuzzle(options: {
+function generateGallerySpotPuzzle(options: {
   seed: number;
   difficulty: SpotDifficulty;
   excludeSceneIds: string[];
 }): GeneratedPuzzle {
   const { seed, difficulty, excludeSceneIds } = options;
   const rng = createRng(seed);
-  const photos = loadVerifiedPhotos();
+  const all = loadGalleryPuzzles();
 
-  const freshPhotos = photos.filter((p) => !excludeSceneIds.includes(p.id));
-  const photo = pick(rng, freshPhotos.length > 0 ? freshPhotos : photos);
-  const uid = `sp${(seed >>> 0).toString(36)}`;
+  const byDifficulty = all.filter((p) => p.difficulty === difficulty);
+  const freshMatching = byDifficulty.filter((p) => !excludeSceneIds.includes(p.id));
+  const freshAny = all.filter((p) => !excludeSceneIds.includes(p.id));
+  const pool =
+    freshMatching.length > 0
+      ? freshMatching
+      : byDifficulty.length > 0
+      ? byDifficulty
+      : freshAny.length > 0
+      ? freshAny
+      : all;
 
-  const targetCount = diffCountForDifficulty(difficulty);
-  const minDist = difficulty === "hard" ? 82 : 96;
-  const patchRadius = difficulty === "hard" ? 32 : difficulty === "medium" ? 38 : 42;
-  const hitRadius = Math.max(42, patchRadius + 8);
+  const picked = pick(rng, pool);
+  const pw = picked.width || CANVAS_WIDTH;
+  const ph = picked.height || CANVAS_HEIGHT;
 
-  const centers: Array<{ cx: number; cy: number }> = [];
-  for (let attempt = 0; attempt < 400 && centers.length < targetCount; attempt++) {
-    // Concentrate spots in the focal 70% where landmarks & foreground detail live
-    const cx = Math.round(randRange(rng, 105, CANVAS_WIDTH - 105));
-    const cy = Math.round(randRange(rng, 105, CANVAS_HEIGHT - 85));
-    const tooClose = centers.some(
-      (c) => Math.hypot(c.cx - cx, c.cy - cy) < minDist
-    );
-    if (!tooClose) centers.push({ cx, cy });
-  }
-
-  // Fallback fill on focal grid if random scattering fell short
-  if (centers.length < targetCount) {
-    const cols = 4;
-    const rows = 3;
-    for (let rIdx = 0; rIdx < rows && centers.length < targetCount; rIdx++) {
-      for (let cIdx = 0; cIdx < cols && centers.length < targetCount; cIdx++) {
-        const cx = Math.round(115 + (cIdx * (CANVAS_WIDTH - 230)) / (cols - 1));
-        const cy = Math.round(115 + (rIdx * (CANVAS_HEIGHT - 205)) / (rows - 1));
-        if (!centers.some((c) => Math.hypot(c.cx - cx, c.cy - cy) < 75)) {
-          centers.push({ cx, cy });
-        }
-      }
-    }
-  }
-
-  const mutationKinds: Array<{
-    kind: MutationKind;
-    title: string;
-    describe: (idx: number) => string;
-  }> = [
-    {
-      kind: "photo_recolor",
-      title: "Color Shift",
-      describe: () => "Region hue & color shifted",
-    },
-    {
-      kind: "photo_flip",
-      title: "Mirrored Detail",
-      describe: () => "Section horizontally mirrored",
-    },
-    {
-      kind: "photo_erase",
-      title: "Retouched Patch",
-      describe: () => "Detail blended with nearby texture",
-    },
-    {
-      kind: "photo_zoom",
-      title: "Magnified Detail",
-      describe: () => "Section subtly zoomed in",
-    },
-    {
-      kind: "photo_bw",
-      title: "Color Drained",
-      describe: () => "Spot desaturated / faded",
-    },
-    {
-      kind: "photo_bright",
-      title: "Lighting Shift",
-      describe: () => "Contrast & exposure altered",
-    },
-  ];
-
-  const defsParts: string[] = [
-    `<filter id="${uid}-hue"><feColorMatrix type="hueRotate" values="145"/><feColorMatrix type="saturate" values="1.85"/></filter>`,
-    `<filter id="${uid}-bw"><feColorMatrix type="saturate" values="0.05"/><feComponentTransfer><feFuncR type="linear" slope="1.3" intercept="-0.15"/><feFuncG type="linear" slope="1.3" intercept="-0.15"/><feFuncB type="linear" slope="1.3" intercept="-0.15"/></feComponentTransfer></filter>`,
-    `<filter id="${uid}-bright"><feComponentTransfer><feFuncR type="linear" slope="1.65" intercept="-0.25"/><feFuncG type="linear" slope="1.45" intercept="-0.18"/><feFuncB type="linear" slope="1.25" intercept="-0.12"/></feComponentTransfer></filter>`,
-  ];
-
-  const patchLayers: string[] = [];
-  const differences: SpotDifferenceSecret[] = [];
-  const safeHref = photo.imageFile.replace(/"/g, "&quot;");
-
-  centers.forEach((pt, idx) => {
-    const spec = mutationKinds[idx % mutationKinds.length]!;
-    const gradId = `${uid}-g${idx}`;
-    const maskId = `${uid}-m${idx}`;
-
-    defsParts.push(
-      `<radialGradient id="${gradId}" cx="50%" cy="50%" r="50%"><stop offset="68%" stop-color="white"/><stop offset="100%" stop-color="black"/></radialGradient>`,
-      `<mask id="${maskId}"><circle cx="${pt.cx}" cy="${pt.cy}" r="${patchRadius}" fill="url(#${gradId})"/></mask>`
-    );
-
-    const baseImg = `<image href="${safeHref}" x="0" y="0" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="xMidYMid slice"/>`;
-
-    if (spec.kind === "photo_recolor") {
-      patchLayers.push(
-        `<g mask="url(#${maskId})" filter="url(#${uid}-hue)">${baseImg}</g>`
-      );
-    } else if (spec.kind === "photo_bw") {
-      patchLayers.push(
-        `<g mask="url(#${maskId})" filter="url(#${uid}-bw)">${baseImg}</g>`
-      );
-    } else if (spec.kind === "photo_bright") {
-      patchLayers.push(
-        `<g mask="url(#${maskId})" filter="url(#${uid}-bright)">${baseImg}</g>`
-      );
-    } else if (spec.kind === "photo_flip") {
-      patchLayers.push(
-        `<g mask="url(#${maskId})"><g transform="translate(${2 * pt.cx},0) scale(-1,1)">${baseImg}</g></g>`
-      );
-    } else if (spec.kind === "photo_zoom") {
-      patchLayers.push(
-        `<g mask="url(#${maskId})"><g transform="translate(${pt.cx},${pt.cy}) scale(1.48) translate(${-pt.cx},${-pt.cy})">${baseImg}</g></g>`
-      );
-    } else {
-      // photo_erase: clone neighboring texture over (cx, cy)
-      const shiftX = pt.cx > CANVAS_WIDTH / 2 ? -68 : 68;
-      const shiftY = pt.cy > CANVAS_HEIGHT / 2 ? -42 : 42;
-      patchLayers.push(
-        `<g mask="url(#${maskId})"><g transform="translate(${shiftX},${shiftY})">${baseImg}</g></g>`
-      );
-    }
-
-    differences.push({
-      id: `diff-${idx + 1}`,
-      label: spec.title,
-      kind: spec.kind,
-      description: spec.describe(idx),
-      hitboxes: [{ cx: pt.cx, cy: pt.cy, radius: hitRadius }],
-      normX: pt.cx / CANVAS_WIDTH,
-      normY: pt.cy / CANVAS_HEIGHT,
-      normRadius: hitRadius / CANVAS_WIDTH,
-    });
+  const differences: SpotDifferenceSecret[] = picked.differences.map((d) => {
+    const cx = d.normX * pw;
+    const cy = d.normY * ph;
+    const minRadiusPx = Math.max(MIN_TARGET_RADIUS_PX, Math.round(0.055 * pw));
+    const hr = Math.max(minRadiusPx, Math.round(d.normRadius * pw));
+    return {
+      id: d.id,
+      label: d.label,
+      kind: "curated_edit",
+      description: d.description,
+      hitboxes: [{ cx, cy, radius: hr }],
+      normX: d.normX,
+      normY: d.normY,
+      normRadius: hr / pw,
+    };
   });
 
-  const svgA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-  <image href="${safeHref}" x="0" y="0" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="xMidYMid slice"/>
-</svg>`;
-
-  const svgB = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
-  <defs>${defsParts.join("")}</defs>
-  <image href="${safeHref}" x="0" y="0" width="${CANVAS_WIDTH}" height="${CANVAS_HEIGHT}" preserveAspectRatio="xMidYMid slice"/>
-  ${patchLayers.join("")}
-</svg>`;
-
   return {
-    sceneId: photo.id,
-    sceneName: `${photo.name} (${photo.country})`,
-    attribution: photo.attribution,
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
-    svgA,
-    svgB,
+    sceneId: picked.id,
+    sceneName: picked.name,
+    attribution: picked.attribution,
+    imageUrlA: picked.imageA,
+    imageUrlB: picked.imageB,
+    width: pw,
+    height: ph,
+    svgA: "",
+    svgB: "",
     differences,
   };
 }
@@ -455,10 +358,16 @@ function generateCuratedSpotPuzzle(options: {
   const fresh = all.filter((p) => !excludeSceneIds.includes(p.id));
   const picked = pick(rng, fresh.length > 0 ? fresh : all);
 
+  const pw = picked.width || CANVAS_WIDTH;
+  const ph = picked.height || CANVAS_HEIGHT;
+
   const differences: SpotDifferenceSecret[] = picked.differences.map((d) => {
-    const cx = d.normX * CANVAS_WIDTH;
-    const cy = d.normY * CANVAS_HEIGHT;
-    const hr = Math.max(MIN_TARGET_RADIUS_PX, Math.round(d.normRadius * CANVAS_WIDTH));
+    const cx = d.normX * pw;
+    const cy = d.normY * ph;
+    const hr = Math.max(
+      Math.max(MIN_TARGET_RADIUS_PX, Math.round(0.055 * pw)),
+      Math.round(d.normRadius * pw)
+    );
     return {
       id: d.id,
       label: d.label,
@@ -467,7 +376,7 @@ function generateCuratedSpotPuzzle(options: {
       hitboxes: [{ cx, cy, radius: hr }],
       normX: d.normX,
       normY: d.normY,
-      normRadius: hr / CANVAS_WIDTH,
+      normRadius: hr / pw,
     };
   });
 
@@ -476,8 +385,8 @@ function generateCuratedSpotPuzzle(options: {
     sceneName: picked.name,
     imageUrlA: picked.imageA,
     imageUrlB: picked.imageB,
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
+    width: pw,
+    height: ph,
     svgA: "",
     svgB: "",
     differences,
@@ -493,7 +402,7 @@ export function generateSpotPuzzle(options: {
   const {
     seed,
     difficulty,
-    pictureStyle = "curated",
+    pictureStyle = "photos",
     excludeSceneIds = [],
   } = options;
 
@@ -502,7 +411,7 @@ export function generateSpotPuzzle(options: {
   }
 
   if (pictureStyle === "photos") {
-    return generatePhotoSpotPuzzle({ seed, difficulty, excludeSceneIds });
+    return generateGallerySpotPuzzle({ seed, difficulty, excludeSceneIds });
   }
 
   const rng = createRng(seed);

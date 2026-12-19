@@ -46,7 +46,7 @@ test("Spot the Difference E2E: 2 players, side-by-side SVGs, hint, zoom, reveal 
   await expect(p1.getByTestId("spot-scene-b")).toBeVisible({ timeout: 6_000 });
   await expect(p2.getByTestId("spot-scene-a").locator("img")).toBeVisible();
   await expect(p2.getByTestId("spot-scene-b").locator("img")).toBeVisible();
-  await expect(p1.getByTestId("spot-progress-counter")).toContainText("0 / 8 found");
+  await expect(p1.getByTestId("spot-progress-counter")).toHaveText(/0 \/ [45] found/);
 
   // Hint + Zoom toggle + tap interaction on p1
   await p1.getByRole("button", { name: /Hint \(2 left/i }).click();
@@ -69,9 +69,9 @@ test("Spot the Difference E2E: 2 players, side-by-side SVGs, hint, zoom, reveal 
   const boxB = await p2.getByTestId("spot-scene-b").boundingBox();
   expect(boxA && boxB && boxB.y > boxA.y + 80).toBeTruthy();
 
-  // Host ends round cleanly -> Reveal shows all 8 differences
+  // Host ends round cleanly -> Reveal shows all differences
   await p1.getByRole("button", { name: "End Scene Now" }).click();
-  await expect(p1.getByText("All 8 Differences")).toBeVisible({ timeout: 5_000 });
+  await expect(p1.getByText(/All [45] Differences/)).toBeVisible({ timeout: 5_000 });
   await p1.waitForTimeout(250);
   await p1.screenshot({ path: path.join(SCREENSHOT_DIR, "39-spot-reveal-1440-light.png") });
 

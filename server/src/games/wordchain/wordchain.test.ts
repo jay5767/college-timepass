@@ -312,4 +312,35 @@ describe("Word Chain server module", () => {
     expect(state.chainRound).toBe(4);
     expect(state.turnTotalSec).toBe(25);
   });
+
+  it("accepts icecream and extra everyday single-word entries even with Gen Z toggle off", () => {
+    const players = makePlayers(2);
+    let state = wordChainServerModule.initGame(
+      players,
+      {
+        ...wordChainServerModule.defaultSettings,
+        allowGenZ: false,
+      },
+      1000
+    );
+    state = { ...state, requiredStartLetter: "I" };
+    const iceRes = wordChainServerModule.handleEvent(
+      state,
+      state.activePlayerId,
+      "submit_word",
+      { word: "icecream" },
+      1100
+    );
+    expect(iceRes.error).toBeUndefined();
+    expect(iceRes.state.requiredStartLetter).toBe("M");
+
+    const masalaRes = wordChainServerModule.handleEvent(
+      iceRes.state,
+      iceRes.state.activePlayerId,
+      "submit_word",
+      { word: "masaladosa" },
+      1300
+    );
+    expect(masalaRes.error).toBeUndefined();
+  });
 });

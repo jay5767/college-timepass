@@ -7,7 +7,7 @@ import type {
   RoomPlayer,
 } from "@ctp/shared";
 import type { ServerGameModule } from "../../core/GameRegistry.js";
-import { CANVAS_HEIGHT, CANVAS_WIDTH, generateSpotPuzzle } from "./generator.js";
+import { generateSpotPuzzle } from "./generator.js";
 import type {
   FoundDiffPublic,
   SpotDifferenceSecret,
@@ -30,7 +30,7 @@ export const spotSettingsSchema = z.object({
 const DEFAULT_SPOT_SETTINGS: SpotSettings = {
   mode: "coop",
   difficulty: "medium",
-  pictureStyle: "curated",
+  pictureStyle: "photos",
   rounds: 2,
   timePerRound: 90,
   hintCount: 2,
@@ -39,7 +39,7 @@ const DEFAULT_SPOT_SETTINGS: SpotSettings = {
 export const SPOT_META: GameMeta = {
   id: "spot-the-difference",
   name: "Spot the Difference",
-  description: "Find hidden object changes across real Spot the Difference scenes.",
+  description: "Find hidden object changes across curated picture & photo puzzles.",
   minPlayers: 1,
   maxPlayers: 12,
   soloAllowed: true,
@@ -48,7 +48,7 @@ export const SPOT_META: GameMeta = {
     summary:
       "Compare two side-by-side pictures and tap every subtle visual difference before time runs out.",
     steps: [
-      "Play Classic Spot Puzzles (8 hand-crafted object edits per scene: missing items, swapped props, recolored details), Real Photos (Wikimedia), or Procedural Vector scenes.",
+      "Play Spot Gallery (50 hand-picked picture & photo puzzles matched to Easy/Medium/Hard), Classic Scenes (5 bespoke scenes), or Procedural Vector scenes.",
       "Co-op Mode shares one board & timer: finding a spot scores +100 (+50 bonus if team clears all), while a wrong click deducts 5 seconds and a hint costs 10 seconds.",
       "Race Mode gives each player their own board: first player to spot each difference claims +100 + up to +30 speed bonus! Wrong clicks cost 25 pts + 2s lockout, and hints cost 25 pts.",
     ],
@@ -60,8 +60,8 @@ export const SPOT_META: GameMeta = {
       label: "Pictures",
       type: "select",
       options: [
-        { value: "curated", label: "Classic Spot Puzzles (8 diffs)" },
-        { value: "photos", label: "Real Photos (Wikimedia)" },
+        { value: "photos", label: "Spot Gallery (50 Picture Puzzles)" },
+        { value: "curated", label: "Classic Scenes (5 Hand-Crafted)" },
         { value: "illustrated", label: "Procedural Vector Scenes" },
       ],
     },
@@ -117,7 +117,9 @@ function toFoundPublic(
   playerId: string,
   playerName: string,
   firstClaimed: boolean,
-  foundAt: number
+  foundAt: number,
+  puzzleWidth: number,
+  puzzleHeight: number
 ): FoundDiffPublic {
   return {
     id: diff.id,
@@ -132,9 +134,9 @@ function toFoundPublic(
     firstClaimed,
     foundAt,
     hitboxes: diff.hitboxes.map((h) => ({
-      normX: h.cx / CANVAS_WIDTH,
-      normY: h.cy / CANVAS_HEIGHT,
-      normRadius: h.radius / CANVAS_WIDTH,
+      normX: h.cx / puzzleWidth,
+      normY: h.cy / puzzleHeight,
+      normRadius: h.radius / puzzleWidth,
     })),
   };
 }
@@ -233,7 +235,7 @@ function advanceRound(state: SpotGameState, now: number): SpotGameState {
     state.settings.pictureStyle === "curated"
       ? 5
       : state.settings.pictureStyle === "photos"
-      ? 80
+      ? 50
       : 9;
   const puzzle = generateSpotPuzzle({
     seed: state.seedCounter,
@@ -432,8 +434,10 @@ export const spotServerModule: ServerGameModule<SpotGameState, SpotSettings> = {
         return { state, changed: false, error: "Invalid tap coordinates." };
       }
 
-      const px = parsed.data.x * CANVAS_WIDTH;
-      const py = parsed.data.y * CANVAS_HEIGHT;
+      const puzzleWidth = state.puzzle.width;
+      const puzzleHeight = state.puzzle.height;
+      const px = parsed.data.x * puzzleWidth;
+      const py = parsed.data.y * puzzleHeight;
 
       const foundRecord =
         state.settings.mode === "coop"
@@ -489,7 +493,9 @@ export const spotServerModule: ServerGameModule<SpotGameState, SpotSettings> = {
           playerId,
           player.nickname,
           true,
-          now
+          now,
+          puzzleWidth,
+          puzzleHeight
         );
         state.coopFound[matchedDiff.id] = publicEntry;
         player.foundIds.push(matchedDiff.id);
@@ -528,7 +534,9 @@ export const spotServerModule: ServerGameModule<SpotGameState, SpotSettings> = {
         alreadyClaimed ? alreadyClaimed.playerId : playerId,
         alreadyClaimed ? alreadyClaimed.nickname : player.nickname,
         isFirst,
-        now
+        now,
+        puzzleWidth,
+        puzzleHeight
       );
 
       foundRecord[matchedDiff.id] = publicEntry;
@@ -639,9 +647,9 @@ export const spotServerModule: ServerGameModule<SpotGameState, SpotSettings> = {
               foundById: claim?.foundById ?? null,
               foundByName: claim?.foundByName ?? null,
               hitboxes: d.hitboxes.map((h) => ({
-                normX: h.cx / CANVAS_WIDTH,
-                normY: h.cy / CANVAS_HEIGHT,
-                normRadius: h.radius / CANVAS_WIDTH,
+                normX: h.cx / state.puzzle.width,
+                normY: h.cy / state.puzzle.height,
+                normRadius: h.radius / state.puzzle.width,
               })),
             };
           })

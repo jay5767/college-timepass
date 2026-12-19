@@ -29,6 +29,17 @@ export function getWordChainDictionary(): WordChainDictionary {
   readLinesIntoSet(path.join(dir, "enable1.txt"), baseWords);
   readLinesIntoSet(path.join(dir, "words_alpha.txt"), baseWords);
 
+  const extrasPath = path.join(dir, "extras.json");
+  if (fs.existsSync(extrasPath)) {
+    const parsed = JSON.parse(fs.readFileSync(extrasPath, "utf8")) as { words: string[] };
+    for (const raw of parsed.words ?? []) {
+      const w = raw.trim().toLowerCase();
+      if (w.length >= 2 && /^[a-z]+$/.test(w)) {
+        baseWords.add(w);
+      }
+    }
+  }
+
   const genzWords = new Set<string>();
   const genzPath = path.join(dir, "genz.json");
   if (fs.existsSync(genzPath)) {

@@ -92,6 +92,7 @@ function validateWordChain() {
   const enablePath = path.join(dir, "enable1.txt");
   const alphaPath = path.join(dir, "words_alpha.txt");
   const genzPath = path.join(dir, "genz.json");
+  const extrasPath = path.join(dir, "extras.json");
 
   if (!fs.existsSync(enablePath) || !fs.existsSync(alphaPath)) {
     throw new Error("Missing data/wordchain/enable1.txt or words_alpha.txt");
@@ -105,7 +106,23 @@ function validateWordChain() {
     }
     seen.add(w);
   }
-  console.log(`data/wordchain: OK (genz=${parsed.words.length} words + enable1 + words_alpha)`);
+  let extrasCount = 0;
+  if (fs.existsSync(extrasPath)) {
+    const extrasParsed = z
+      .object({ words: z.array(z.string().regex(/^[a-z]{2,}$/)).min(1) })
+      .parse(JSON.parse(fs.readFileSync(extrasPath, "utf8")));
+    const extraSeen = new Set<string>();
+    for (const w of extrasParsed.words) {
+      if (extraSeen.has(w)) {
+        throw new Error(`Duplicate word "${w}" in data/wordchain/extras.json`);
+      }
+      extraSeen.add(w);
+    }
+    extrasCount = extrasParsed.words.length;
+  }
+  console.log(
+    `data/wordchain: OK (genz=${parsed.words.length}, extras=${extrasCount} + enable1 + words_alpha)`
+  );
 }
 
 function validateTrivia() {
@@ -598,6 +615,49 @@ function validateSpot() {
     }
   }
   console.log(`data/spot/curated: OK (puzzles=${curated.puzzles.length})`);
+
+  const galleryPath = path.join(__dirname, "spot", "gallery.json");
+  const GallerySchema = z.object({
+    puzzles: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          name: z.string().min(1),
+          difficulty: z.enum(["easy", "medium", "hard"]),
+          width: z.number().positive(),
+          height: z.number().positive(),
+          imageA: z.string().min(1),
+          imageB: z.string().min(1),
+          attribution: z.string().min(1),
+          differences: z
+            .array(
+              z.object({
+                id: z.string().min(1),
+                label: z.string().min(1),
+                description: z.string().min(1),
+                normX: z.number().min(0).max(1),
+                normY: z.number().min(0).max(1),
+                normRadius: z.number().positive().max(0.5),
+              })
+            )
+            .min(4),
+        })
+      )
+      .min(40),
+  });
+
+  const gallery = GallerySchema.parse(JSON.parse(fs.readFileSync(galleryPath, "utf8")));
+  for (const pz of gallery.puzzles) {
+    const fileA = path.join(publicRoot, pz.imageA.replace(/^\//, ""));
+    const fileB = path.join(publicRoot, pz.imageB.replace(/^\//, ""));
+    if (!fs.existsSync(fileA) || fs.statSync(fileA).size < 1000) {
+      throw new Error(`Missing or empty gallery imageA for ${pz.id}`);
+    }
+    if (!fs.existsSync(fileB) || fs.statSync(fileB).size < 1000) {
+      throw new Error(`Missing or empty gallery imageB for ${pz.id}`);
+    }
+  }
+  console.log(`data/spot/gallery: OK (puzzles=${gallery.puzzles.length})`);
 }
 
 function validateHigherLower() {

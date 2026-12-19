@@ -1,0 +1,3276 @@
+{
+  "puzzles": [
+    {
+      "id": "underwater-paradise",
+      "name": "Underwater Paradise",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/underwater-paradise-a.png",
+      "imageB": "/spot/gallery/underwater-paradise-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Underwater Paradise — Difference 1",
+          "normX": 0.49,
+          "normY": 0.13,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Underwater Paradise — Difference 2",
+          "normX": 0.4218,
+          "normY": 0.2248,
+          "normRadius": 0.0514
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Underwater Paradise — Difference 3",
+          "normX": 0.54,
+          "normY": 0.56,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Underwater Paradise — Difference 4",
+          "normX": 0.5,
+          "normY": 0.87,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Underwater Paradise — Difference 5",
+          "normX": 0.12,
+          "normY": 0.91,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "modern-apartment-building",
+      "name": "Modern Apartment Building",
+      "difficulty": "hard",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/modern-apartment-building-a.png",
+      "imageB": "/spot/gallery/modern-apartment-building-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Modern Apartment Building — Difference 1",
+          "normX": 0.8,
+          "normY": 0.18,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Modern Apartment Building — Difference 2",
+          "normX": 0.28,
+          "normY": 0.2242,
+          "normRadius": 0.0801
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Modern Apartment Building — Difference 3",
+          "normX": 0.09,
+          "normY": 0.27,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Modern Apartment Building — Difference 4",
+          "normX": 0.3097,
+          "normY": 0.3485,
+          "normRadius": 0.0514
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Modern Apartment Building — Difference 5",
+          "normX": 0.42,
+          "normY": 0.36,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Modern Apartment Building — Difference 6",
+          "normX": 0.79,
+          "normY": 0.42,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Modern Apartment Building — Difference 7",
+          "normX": 0.6,
+          "normY": 0.49,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Modern Apartment Building — Difference 8",
+          "normX": 0.238,
+          "normY": 0.5233,
+          "normRadius": 0.0521
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Modern Apartment Building — Difference 9",
+          "normX": 0.91,
+          "normY": 0.66,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "Modern Apartment Building — Difference 10",
+          "normX": 0.31,
+          "normY": 0.89,
+          "normRadius": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cute-animals",
+      "name": "Cute Animals",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/cute-animals-a.png",
+      "imageB": "/spot/gallery/cute-animals-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Cute Animals — Difference 1",
+          "normX": 0.73,
+          "normY": 0.346,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Cute Animals — Difference 2",
+          "normX": 0.182,
+          "normY": 0.362,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Cute Animals — Difference 3",
+          "normX": 0.186,
+          "normY": 0.5,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Cute Animals — Difference 4",
+          "normX": 0.482,
+          "normY": 0.741,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "sunny-beach",
+      "name": "Sunny Beach",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/sunny-beach-a.png",
+      "imageB": "/spot/gallery/sunny-beach-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Sunny Beach — Difference 1",
+          "normX": 0.335,
+          "normY": 0.56,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Sunny Beach — Difference 2",
+          "normX": 0.02,
+          "normY": 0.65,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Sunny Beach — Difference 3",
+          "normX": 0.73,
+          "normY": 0.664,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Sunny Beach — Difference 4",
+          "normX": 0.944,
+          "normY": 0.688,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "kitchen-baking-scene",
+      "name": "Kitchen Baking Scene",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/kitchen-baking-scene-a.png",
+      "imageB": "/spot/gallery/kitchen-baking-scene-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Kitchen Baking Scene — Difference 1",
+          "normX": 0.75,
+          "normY": 0.13,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Kitchen Baking Scene — Difference 2",
+          "normX": 0.42,
+          "normY": 0.24,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Kitchen Baking Scene — Difference 3",
+          "normX": 0.72,
+          "normY": 0.35,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Kitchen Baking Scene — Difference 4",
+          "normX": 0.43,
+          "normY": 0.52,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Kitchen Baking Scene — Difference 5",
+          "normX": 0.6,
+          "normY": 0.58,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "happy-playground",
+      "name": "Happy Playground",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/happy-playground-a.png",
+      "imageB": "/spot/gallery/happy-playground-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Happy Playground — Difference 1",
+          "normX": 0.55,
+          "normY": 0.09,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Happy Playground — Difference 2",
+          "normX": 0.21,
+          "normY": 0.59,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Happy Playground — Difference 3",
+          "normX": 0.69,
+          "normY": 0.8,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Happy Playground — Difference 4",
+          "normX": 0.2,
+          "normY": 0.91,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "epic-monster-battle",
+      "name": "Epic Monster Battle",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/epic-monster-battle-a.png",
+      "imageB": "/spot/gallery/epic-monster-battle-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Epic Monster Battle — Difference 1",
+          "normX": 0.19,
+          "normY": 0.11,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Epic Monster Battle — Difference 2",
+          "normX": 0.75,
+          "normY": 0.48,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Epic Monster Battle — Difference 3",
+          "normX": 0.09,
+          "normY": 0.74,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Epic Monster Battle — Difference 4",
+          "normX": 0.5,
+          "normY": 0.84,
+          "normRadius": 0.1
+        }
+      ]
+    },
+    {
+      "id": "vintage-matchbox-collection",
+      "name": "Vintage Matchbox Collection",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/vintage-matchbox-collection-a.jpg",
+      "imageB": "/spot/gallery/vintage-matchbox-collection-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Vintage Matchbox Collection — Difference 1",
+          "normX": 0.32,
+          "normY": 0.27,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Vintage Matchbox Collection — Difference 2",
+          "normX": 0.33,
+          "normY": 0.44,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Vintage Matchbox Collection — Difference 3",
+          "normX": 0.77,
+          "normY": 0.48,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Vintage Matchbox Collection — Difference 4",
+          "normX": 0.4816,
+          "normY": 0.8068,
+          "normRadius": 0.0729
+        }
+      ]
+    },
+    {
+      "id": "mediterranean-yacht-party",
+      "name": "Mediterranean Yacht Party",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/mediterranean-yacht-party-a.png",
+      "imageB": "/spot/gallery/mediterranean-yacht-party-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Mediterranean Yacht Party — Difference 1",
+          "normX": 0.54,
+          "normY": 0.3,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Mediterranean Yacht Party — Difference 2",
+          "normX": 0.33,
+          "normY": 0.63,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Mediterranean Yacht Party — Difference 3",
+          "normX": 0.91,
+          "normY": 0.65,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Mediterranean Yacht Party — Difference 4",
+          "normX": 0.55,
+          "normY": 0.76,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Mediterranean Yacht Party — Difference 5",
+          "normX": 0.21,
+          "normY": 0.86,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "citrus-burst",
+      "name": "Citrus Burst",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/citrus-burst-a.png",
+      "imageB": "/spot/gallery/citrus-burst-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Citrus Burst — Difference 1",
+          "normX": 0.25,
+          "normY": 0.22,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Citrus Burst — Difference 2",
+          "normX": 0.55,
+          "normY": 0.51,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Citrus Burst — Difference 3",
+          "normX": 0.78,
+          "normY": 0.73,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Citrus Burst — Difference 4",
+          "normX": 0.22,
+          "normY": 0.76,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "carnival-celebration",
+      "name": "Carnival Celebration",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/carnival-celebration-a.png",
+      "imageB": "/spot/gallery/carnival-celebration-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Carnival Celebration — Difference 1",
+          "normX": 0.38,
+          "normY": 0.6,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Carnival Celebration — Difference 2",
+          "normX": 0.27,
+          "normY": 0.65,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Carnival Celebration — Difference 3",
+          "normX": 0.74,
+          "normY": 0.74,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Carnival Celebration — Difference 4",
+          "normX": 0.88,
+          "normY": 0.82,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "korean-alleyway",
+      "name": "Korean Alleyway",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/korean-alleyway-a.png",
+      "imageB": "/spot/gallery/korean-alleyway-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Korean Alleyway — Difference 1",
+          "normX": 0.35,
+          "normY": 0.18,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Korean Alleyway — Difference 2",
+          "normX": 0.36,
+          "normY": 0.49,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Korean Alleyway — Difference 3",
+          "normX": 0.12,
+          "normY": 0.52,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Korean Alleyway — Difference 4",
+          "normX": 0.94,
+          "normY": 0.53,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Korean Alleyway — Difference 5",
+          "normX": 0.66,
+          "normY": 0.9,
+          "normRadius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "tokyo-street-crossing",
+      "name": "Tokyo Street Crossing",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/tokyo-street-crossing-a.png",
+      "imageB": "/spot/gallery/tokyo-street-crossing-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Tokyo Street Crossing — Difference 1",
+          "normX": 0.28,
+          "normY": 0.15,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Tokyo Street Crossing — Difference 2",
+          "normX": 0.39,
+          "normY": 0.43,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Tokyo Street Crossing — Difference 3",
+          "normX": 0.54,
+          "normY": 0.43,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Tokyo Street Crossing — Difference 4",
+          "normX": 0.71,
+          "normY": 0.48,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Tokyo Street Crossing — Difference 5",
+          "normX": 0.85,
+          "normY": 0.67,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "venice-grand-canal",
+      "name": "Venice Grand Canal",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/venice-grand-canal-a.jpg",
+      "imageB": "/spot/gallery/venice-grand-canal-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Venice Grand Canal — Difference 1",
+          "normX": 0.08,
+          "normY": 0.13,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Venice Grand Canal — Difference 2",
+          "normX": 0.89,
+          "normY": 0.13,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Venice Grand Canal — Difference 3",
+          "normX": 0.68,
+          "normY": 0.36,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Venice Grand Canal — Difference 4",
+          "normX": 0.04,
+          "normY": 0.41,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Venice Grand Canal — Difference 5",
+          "normX": 0.4,
+          "normY": 0.54,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "spring-at-mount-fuji",
+      "name": "Spring at Mount Fuji",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/spring-at-mount-fuji-a.jpg",
+      "imageB": "/spot/gallery/spring-at-mount-fuji-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Spring at Mount Fuji — Difference 1",
+          "normX": 0.8,
+          "normY": 0.63,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Spring at Mount Fuji — Difference 2",
+          "normX": 0.27,
+          "normY": 0.7,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Spring at Mount Fuji — Difference 3",
+          "normX": 0.67,
+          "normY": 0.75,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Spring at Mount Fuji — Difference 4",
+          "normX": 0.08,
+          "normY": 0.76,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Spring at Mount Fuji — Difference 5",
+          "normX": 0.8,
+          "normY": 0.77,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "copenhagen-waterfront",
+      "name": "Colorful Copenhagen Waterfront",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/copenhagen-waterfront-a.jpg",
+      "imageB": "/spot/gallery/copenhagen-waterfront-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Colorful Copenhagen Waterfront — Difference 1",
+          "normX": 0.15,
+          "normY": 0.18,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Colorful Copenhagen Waterfront — Difference 2",
+          "normX": 0.15,
+          "normY": 0.37,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Colorful Copenhagen Waterfront — Difference 3",
+          "normX": 0.46,
+          "normY": 0.39,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Colorful Copenhagen Waterfront — Difference 4",
+          "normX": 0.77,
+          "normY": 0.43,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Colorful Copenhagen Waterfront — Difference 5",
+          "normX": 0.75,
+          "normY": 0.64,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "greek-island-alley",
+      "name": "Greek Island Alley",
+      "difficulty": "easy",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/greek-island-alley-a.jpg",
+      "imageB": "/spot/gallery/greek-island-alley-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Greek Island Alley — Difference 1",
+          "normX": 0.57,
+          "normY": 0.18,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Greek Island Alley — Difference 2",
+          "normX": 0.42,
+          "normY": 0.32,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Greek Island Alley — Difference 3",
+          "normX": 0.36,
+          "normY": 0.43,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Greek Island Alley — Difference 4",
+          "normX": 0.89,
+          "normY": 0.53,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Greek Island Alley — Difference 5",
+          "normX": 0.92,
+          "normY": 0.78,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "hawa-mahal-facade",
+      "name": "Hawa Mahal Facade",
+      "difficulty": "easy",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/hawa-mahal-facade-a.webp",
+      "imageB": "/spot/gallery/hawa-mahal-facade-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Hawa Mahal Facade — Difference 1",
+          "normX": 0.89,
+          "normY": 0.08,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Hawa Mahal Facade — Difference 2",
+          "normX": 0.5,
+          "normY": 0.14,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Hawa Mahal Facade — Difference 3",
+          "normX": 0.77,
+          "normY": 0.41,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Hawa Mahal Facade — Difference 4",
+          "normX": 0.5,
+          "normY": 0.66,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Hawa Mahal Facade — Difference 5",
+          "normX": 0.24,
+          "normY": 0.95,
+          "normRadius": 0.1
+        }
+      ]
+    },
+    {
+      "id": "baking-cookies",
+      "name": "Baking Cookies",
+      "difficulty": "easy",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/baking-cookies-a.webp",
+      "imageB": "/spot/gallery/baking-cookies-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Baking Cookies — Difference 1",
+          "normX": 0.56,
+          "normY": 0.23,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Baking Cookies — Difference 2",
+          "normX": 0.71,
+          "normY": 0.53,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Baking Cookies — Difference 3",
+          "normX": 0.35,
+          "normY": 0.54,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Baking Cookies — Difference 4",
+          "normX": 0.29,
+          "normY": 0.75,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Baking Cookies — Difference 5",
+          "normX": 0.9,
+          "normY": 0.84,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "arcade-room-interior",
+      "name": "Retro Arcade Room Interior",
+      "difficulty": "easy",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/arcade-room-interior-a.webp",
+      "imageB": "/spot/gallery/arcade-room-interior-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Retro Arcade Room Interior — Difference 1",
+          "normX": 0.51,
+          "normY": 0.28,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Retro Arcade Room Interior — Difference 2",
+          "normX": 0.93,
+          "normY": 0.44,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Retro Arcade Room Interior — Difference 3",
+          "normX": 0.19,
+          "normY": 0.49,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Retro Arcade Room Interior — Difference 4",
+          "normX": 0.87,
+          "normY": 0.62,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Retro Arcade Room Interior — Difference 5",
+          "normX": 0.48,
+          "normY": 0.75,
+          "normRadius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "kitchen-fun",
+      "name": "Kitchen Fun",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/kitchen-fun-a.png",
+      "imageB": "/spot/gallery/kitchen-fun-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Kitchen Fun — Difference 1",
+          "normX": 0.163,
+          "normY": 0.05,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Kitchen Fun — Difference 2",
+          "normX": 0.4843,
+          "normY": 0.4773,
+          "normRadius": 0.0736
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Kitchen Fun — Difference 3",
+          "normX": 0.5,
+          "normY": 0.592,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Kitchen Fun — Difference 4",
+          "normX": 0.766,
+          "normY": 0.646,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Kitchen Fun — Difference 5",
+          "normX": 0.184,
+          "normY": 0.676,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Kitchen Fun — Difference 6",
+          "normX": 0.92,
+          "normY": 0.844,
+          "normRadius": 0.08
+        }
+      ]
+    },
+    {
+      "id": "christmas-shopping-spree",
+      "name": "Christmas Shopping Spree",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/christmas-shopping-spree-a.png",
+      "imageB": "/spot/gallery/christmas-shopping-spree-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Christmas Shopping Spree — Difference 1",
+          "normX": 0.8925,
+          "normY": 0.2023,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Christmas Shopping Spree — Difference 2",
+          "normX": 0.86,
+          "normY": 0.32,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Christmas Shopping Spree — Difference 3",
+          "normX": 0.06,
+          "normY": 0.33,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Christmas Shopping Spree — Difference 4",
+          "normX": 0.98,
+          "normY": 0.38,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Christmas Shopping Spree — Difference 5",
+          "normX": 0.85,
+          "normY": 0.53,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Christmas Shopping Spree — Difference 6",
+          "normX": 0.36,
+          "normY": 0.75,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Christmas Shopping Spree — Difference 7",
+          "normX": 0.05,
+          "normY": 0.93,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "halloween-trick-or-treat",
+      "name": "Halloween Trick-or-Treat",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/halloween-trick-or-treat-a.png",
+      "imageB": "/spot/gallery/halloween-trick-or-treat-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Halloween Trick-or-Treat — Difference 1",
+          "normX": 0.18,
+          "normY": 0.29,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Halloween Trick-or-Treat — Difference 2",
+          "normX": 0.11,
+          "normY": 0.39,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Halloween Trick-or-Treat — Difference 3",
+          "normX": 0.3,
+          "normY": 0.42,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Halloween Trick-or-Treat — Difference 4",
+          "normX": 0.1995,
+          "normY": 0.4379,
+          "normRadius": 0.0573
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Halloween Trick-or-Treat — Difference 5",
+          "normX": 0.83,
+          "normY": 0.48,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Halloween Trick-or-Treat — Difference 6",
+          "normX": 0.24,
+          "normY": 0.54,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Halloween Trick-or-Treat — Difference 7",
+          "normX": 0.68,
+          "normY": 0.7,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Halloween Trick-or-Treat — Difference 8",
+          "normX": 0.7037,
+          "normY": 0.8408,
+          "normRadius": 0.045
+        }
+      ]
+    },
+    {
+      "id": "classic-racing-car-collection",
+      "name": "Classic Racing Car Collection",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/classic-racing-car-collection-a.png",
+      "imageB": "/spot/gallery/classic-racing-car-collection-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Classic Racing Car Collection — Difference 1",
+          "normX": 0.91,
+          "normY": 0.18,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Classic Racing Car Collection — Difference 2",
+          "normX": 0.6,
+          "normY": 0.32,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Classic Racing Car Collection — Difference 3",
+          "normX": 0.93,
+          "normY": 0.41,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Classic Racing Car Collection — Difference 4",
+          "normX": 0.76,
+          "normY": 0.52,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Classic Racing Car Collection — Difference 5",
+          "normX": 0.6828,
+          "normY": 0.5597,
+          "normRadius": 0.0482
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Classic Racing Car Collection — Difference 6",
+          "normX": 0.8053,
+          "normY": 0.5799,
+          "normRadius": 0.0677
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Classic Racing Car Collection — Difference 7",
+          "normX": 0.4124,
+          "normY": 0.9229,
+          "normRadius": 0.0495
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Classic Racing Car Collection — Difference 8",
+          "normX": 0.33,
+          "normY": 0.93,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "vintage-stamp-collection",
+      "name": "Vintage Stamp Collection",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/vintage-stamp-collection-a.jpg",
+      "imageB": "/spot/gallery/vintage-stamp-collection-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Vintage Stamp Collection — Difference 1",
+          "normX": 0.49,
+          "normY": 0.31,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Vintage Stamp Collection — Difference 2",
+          "normX": 0.6437,
+          "normY": 0.3379,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Vintage Stamp Collection — Difference 3",
+          "normX": 0.5316,
+          "normY": 0.4034,
+          "normRadius": 0.0866
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Vintage Stamp Collection — Difference 4",
+          "normX": 0.62,
+          "normY": 0.54,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Vintage Stamp Collection — Difference 5",
+          "normX": 0.17,
+          "normY": 0.62,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Vintage Stamp Collection — Difference 6",
+          "normX": 0.79,
+          "normY": 0.71,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Vintage Stamp Collection — Difference 7",
+          "normX": 0.95,
+          "normY": 0.8,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "mediterranean-feast",
+      "name": "Mediterranean Feast",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/mediterranean-feast-a.png",
+      "imageB": "/spot/gallery/mediterranean-feast-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Mediterranean Feast — Difference 1",
+          "normX": 0.5,
+          "normY": 0.28,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Mediterranean Feast — Difference 2",
+          "normX": 0.83,
+          "normY": 0.69,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Mediterranean Feast — Difference 3",
+          "normX": 0.94,
+          "normY": 0.7,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Mediterranean Feast — Difference 4",
+          "normX": 0.5,
+          "normY": 0.71,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Mediterranean Feast — Difference 5",
+          "normX": 0.83,
+          "normY": 0.78,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Mediterranean Feast — Difference 6",
+          "normX": 0.48,
+          "normY": 0.92,
+          "normRadius": 0.1
+        }
+      ]
+    },
+    {
+      "id": "healthy-brunch-spread",
+      "name": "Healthy Brunch Spread",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/healthy-brunch-spread-a.png",
+      "imageB": "/spot/gallery/healthy-brunch-spread-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Healthy Brunch Spread — Difference 1",
+          "normX": 0.48,
+          "normY": 0.05,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Healthy Brunch Spread — Difference 2",
+          "normX": 0.71,
+          "normY": 0.06,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Healthy Brunch Spread — Difference 3",
+          "normX": 0.55,
+          "normY": 0.09,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Healthy Brunch Spread — Difference 4",
+          "normX": 0.06,
+          "normY": 0.22,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Healthy Brunch Spread — Difference 5",
+          "normX": 0.4809,
+          "normY": 0.4905,
+          "normRadius": 0.1257
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Healthy Brunch Spread — Difference 6",
+          "normX": 0.43,
+          "normY": 0.79,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "art-studio-collaboration",
+      "name": "Art Studio Collaboration",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/art-studio-collaboration-a.png",
+      "imageB": "/spot/gallery/art-studio-collaboration-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Art Studio Collaboration — Difference 1",
+          "normX": 0.63,
+          "normY": 0.1,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Art Studio Collaboration — Difference 2",
+          "normX": 0.38,
+          "normY": 0.29,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Art Studio Collaboration — Difference 3",
+          "normX": 0.46,
+          "normY": 0.54,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Art Studio Collaboration — Difference 4",
+          "normX": 0.52,
+          "normY": 0.7,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Art Studio Collaboration — Difference 5",
+          "normX": 0.82,
+          "normY": 0.81,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Art Studio Collaboration — Difference 6",
+          "normX": 0.9134,
+          "normY": 0.8222,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Art Studio Collaboration — Difference 7",
+          "normX": 0.7927,
+          "normY": 0.8747,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Art Studio Collaboration — Difference 8",
+          "normX": 0.26,
+          "normY": 0.96,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "tokyo-vending-machines",
+      "name": "Tokyo Vending Machines",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/tokyo-vending-machines-a.jpg",
+      "imageB": "/spot/gallery/tokyo-vending-machines-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Tokyo Vending Machines — Difference 1",
+          "normX": 0.7,
+          "normY": 0.16,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Tokyo Vending Machines — Difference 2",
+          "normX": 0.12,
+          "normY": 0.3,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Tokyo Vending Machines — Difference 3",
+          "normX": 0.41,
+          "normY": 0.35,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Tokyo Vending Machines — Difference 4",
+          "normX": 0.61,
+          "normY": 0.42,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Tokyo Vending Machines — Difference 5",
+          "normX": 0.4137,
+          "normY": 0.4318,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Tokyo Vending Machines — Difference 6",
+          "normX": 0.67,
+          "normY": 0.49,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Tokyo Vending Machines — Difference 7",
+          "normX": 0.29,
+          "normY": 0.58,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "mountain-adventure",
+      "name": "Mountain Adventure",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/mountain-adventure-a.png",
+      "imageB": "/spot/gallery/mountain-adventure-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Mountain Adventure — Difference 1",
+          "normX": 0.24,
+          "normY": 0.07,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Mountain Adventure — Difference 2",
+          "normX": 0.13,
+          "normY": 0.1,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Mountain Adventure — Difference 3",
+          "normX": 0.58,
+          "normY": 0.26,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Mountain Adventure — Difference 4",
+          "normX": 0.43,
+          "normY": 0.49,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Mountain Adventure — Difference 5",
+          "normX": 0.78,
+          "normY": 0.71,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Mountain Adventure — Difference 6",
+          "normX": 0.06,
+          "normY": 0.79,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "vintage-home-shop",
+      "name": "Vintage Home Shop",
+      "difficulty": "medium",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/vintage-home-shop-a.jpg",
+      "imageB": "/spot/gallery/vintage-home-shop-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Vintage Home Shop — Difference 1",
+          "normX": 0.68,
+          "normY": 0.14,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Vintage Home Shop — Difference 2",
+          "normX": 0.28,
+          "normY": 0.22,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Vintage Home Shop — Difference 3",
+          "normX": 0.78,
+          "normY": 0.28,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Vintage Home Shop — Difference 4",
+          "normX": 0.54,
+          "normY": 0.48,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Vintage Home Shop — Difference 5",
+          "normX": 0.0122,
+          "normY": 0.6527,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Vintage Home Shop — Difference 6",
+          "normX": 0.23,
+          "normY": 0.68,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Vintage Home Shop — Difference 7",
+          "normX": 0.88,
+          "normY": 0.78,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Vintage Home Shop — Difference 8",
+          "normX": 0.9845,
+          "normY": 0.7828,
+          "normRadius": 0.045
+        }
+      ]
+    },
+    {
+      "id": "taj-mahal-at-dawn",
+      "name": "Taj Mahal at Dawn",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/taj-mahal-at-dawn-a.webp",
+      "imageB": "/spot/gallery/taj-mahal-at-dawn-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Taj Mahal at Dawn — Difference 1",
+          "normX": 0.26,
+          "normY": 0.23,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Taj Mahal at Dawn — Difference 2",
+          "normX": 0.49,
+          "normY": 0.26,
+          "normRadius": 0.12
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Taj Mahal at Dawn — Difference 3",
+          "normX": 0.21,
+          "normY": 0.51,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Taj Mahal at Dawn — Difference 4",
+          "normX": 0.88,
+          "normY": 0.59,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Taj Mahal at Dawn — Difference 5",
+          "normX": 0.03,
+          "normY": 0.61,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Taj Mahal at Dawn — Difference 6",
+          "normX": 0.72,
+          "normY": 0.71,
+          "normRadius": 0.1
+        }
+      ]
+    },
+    {
+      "id": "old-delhi-spice-market",
+      "name": "Old Delhi Spice Market",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/old-delhi-spice-market-a.webp",
+      "imageB": "/spot/gallery/old-delhi-spice-market-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Old Delhi Spice Market — Difference 1",
+          "normX": 0.82,
+          "normY": 0.05,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Old Delhi Spice Market — Difference 2",
+          "normX": 0.94,
+          "normY": 0.28,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Old Delhi Spice Market — Difference 3",
+          "normX": 0.51,
+          "normY": 0.5,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Old Delhi Spice Market — Difference 4",
+          "normX": 0.93,
+          "normY": 0.69,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Old Delhi Spice Market — Difference 5",
+          "normX": 0.44,
+          "normY": 0.72,
+          "normRadius": 0.12
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Old Delhi Spice Market — Difference 6",
+          "normX": 0.23,
+          "normY": 0.75,
+          "normRadius": 0.08
+        }
+      ]
+    },
+    {
+      "id": "varanasi-ghats-morning-ritual",
+      "name": "Varanasi Ghats Morning Ritual",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/varanasi-ghats-morning-ritual-a.webp",
+      "imageB": "/spot/gallery/varanasi-ghats-morning-ritual-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Varanasi Ghats Morning Ritual — Difference 1",
+          "normX": 0.78,
+          "normY": 0.21,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Varanasi Ghats Morning Ritual — Difference 2",
+          "normX": 0.12,
+          "normY": 0.32,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Varanasi Ghats Morning Ritual — Difference 3",
+          "normX": 0.71,
+          "normY": 0.33,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Varanasi Ghats Morning Ritual — Difference 4",
+          "normX": 0.34,
+          "normY": 0.47,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Varanasi Ghats Morning Ritual — Difference 5",
+          "normX": 0.49,
+          "normY": 0.74,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Varanasi Ghats Morning Ritual — Difference 6",
+          "normX": 0.6166,
+          "normY": 0.8237,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Varanasi Ghats Morning Ritual — Difference 7",
+          "normX": 0.58,
+          "normY": 0.92,
+          "normRadius": 0.08
+        }
+      ]
+    },
+    {
+      "id": "meenakshi-temple-gopuram",
+      "name": "Meenakshi Temple Gopuram",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/meenakshi-temple-gopuram-a.webp",
+      "imageB": "/spot/gallery/meenakshi-temple-gopuram-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Meenakshi Temple Gopuram — Difference 1",
+          "normX": 0.68,
+          "normY": 0.06,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Meenakshi Temple Gopuram — Difference 2",
+          "normX": 0.64,
+          "normY": 0.29,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Meenakshi Temple Gopuram — Difference 3",
+          "normX": 0.5,
+          "normY": 0.41,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Meenakshi Temple Gopuram — Difference 4",
+          "normX": 0.7,
+          "normY": 0.42,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Meenakshi Temple Gopuram — Difference 5",
+          "normX": 0.27,
+          "normY": 0.54,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Meenakshi Temple Gopuram — Difference 6",
+          "normX": 0.66,
+          "normY": 0.81,
+          "normRadius": 0.1
+        }
+      ]
+    },
+    {
+      "id": "golden-gate-foggy-morning",
+      "name": "Golden Gate Foggy Morning",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/golden-gate-foggy-morning-a.webp",
+      "imageB": "/spot/gallery/golden-gate-foggy-morning-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Golden Gate Foggy Morning — Difference 1",
+          "normX": 0.66,
+          "normY": 0.28,
+          "normRadius": 0.14
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Golden Gate Foggy Morning — Difference 2",
+          "normX": 0.39,
+          "normY": 0.67,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Golden Gate Foggy Morning — Difference 3",
+          "normX": 0.66,
+          "normY": 0.86,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Golden Gate Foggy Morning — Difference 4",
+          "normX": 0.51,
+          "normY": 0.87,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Golden Gate Foggy Morning — Difference 5",
+          "normX": 0.96,
+          "normY": 0.89,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Golden Gate Foggy Morning — Difference 6",
+          "normX": 0.81,
+          "normY": 0.93,
+          "normRadius": 0.1
+        }
+      ]
+    },
+    {
+      "id": "santorini-balcony-terrace",
+      "name": "Santorini Balcony Terrace",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/santorini-balcony-terrace-a.webp",
+      "imageB": "/spot/gallery/santorini-balcony-terrace-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Santorini Balcony Terrace — Difference 1",
+          "normX": 0.35,
+          "normY": 0.29,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Santorini Balcony Terrace — Difference 2",
+          "normX": 0.94,
+          "normY": 0.35,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Santorini Balcony Terrace — Difference 3",
+          "normX": 0.15,
+          "normY": 0.38,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Santorini Balcony Terrace — Difference 4",
+          "normX": 0.54,
+          "normY": 0.61,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Santorini Balcony Terrace — Difference 5",
+          "normX": 0.66,
+          "normY": 0.71,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Santorini Balcony Terrace — Difference 6",
+          "normX": 0.5693,
+          "normY": 0.7327,
+          "normRadius": 0.045
+        }
+      ]
+    },
+    {
+      "id": "futuristic-cyberpunk-gamer-room",
+      "name": "Futuristic Cyberpunk Gamer Room",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/futuristic-cyberpunk-gamer-room-a.webp",
+      "imageB": "/spot/gallery/futuristic-cyberpunk-gamer-room-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 1",
+          "normX": 0.13,
+          "normY": 0.21,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 2",
+          "normX": 0.73,
+          "normY": 0.31,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 3",
+          "normX": 0.41,
+          "normY": 0.32,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 4",
+          "normX": 0.39,
+          "normY": 0.55,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 5",
+          "normX": 0.77,
+          "normY": 0.56,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 6",
+          "normX": 0.7,
+          "normY": 0.64,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Futuristic Cyberpunk Gamer Room — Difference 7",
+          "normX": 0.46,
+          "normY": 0.75,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "underwater-scuba-diving",
+      "name": "Underwater Scuba Diving",
+      "difficulty": "medium",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/underwater-scuba-diving-a.webp",
+      "imageB": "/spot/gallery/underwater-scuba-diving-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Underwater Scuba Diving — Difference 1",
+          "normX": 0.13,
+          "normY": 0.21,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Underwater Scuba Diving — Difference 2",
+          "normX": 0.87,
+          "normY": 0.25,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Underwater Scuba Diving — Difference 3",
+          "normX": 0.49,
+          "normY": 0.36,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Underwater Scuba Diving — Difference 4",
+          "normX": 0.84,
+          "normY": 0.38,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Underwater Scuba Diving — Difference 5",
+          "normX": 0.12,
+          "normY": 0.68,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Underwater Scuba Diving — Difference 6",
+          "normX": 0.5,
+          "normY": 0.85,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Underwater Scuba Diving — Difference 7",
+          "normX": 0.75,
+          "normY": 0.92,
+          "normRadius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "cozy-christmas-family",
+      "name": "Cozy Christmas Family",
+      "difficulty": "hard",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/cozy-christmas-family-a.png",
+      "imageB": "/spot/gallery/cozy-christmas-family-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Cozy Christmas Family — Difference 1",
+          "normX": 0.8561,
+          "normY": 0.2077,
+          "normRadius": 0.0573
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Cozy Christmas Family — Difference 2",
+          "normX": 0.97,
+          "normY": 0.27,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Cozy Christmas Family — Difference 3",
+          "normX": 0.72,
+          "normY": 0.28,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Cozy Christmas Family — Difference 4",
+          "normX": 0.49,
+          "normY": 0.3,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Cozy Christmas Family — Difference 5",
+          "normX": 0.9095,
+          "normY": 0.3341,
+          "normRadius": 0.0632
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Cozy Christmas Family — Difference 6",
+          "normX": 0.16,
+          "normY": 0.36,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Cozy Christmas Family — Difference 7",
+          "normX": 0.47,
+          "normY": 0.76,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Cozy Christmas Family — Difference 8",
+          "normX": 0.7,
+          "normY": 0.81,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Cozy Christmas Family — Difference 9",
+          "normX": 0.5358,
+          "normY": 0.8609,
+          "normRadius": 0.045
+        }
+      ]
+    },
+    {
+      "id": "banana-wearing-a-costume",
+      "name": "Banana in a Costume",
+      "difficulty": "hard",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/banana-wearing-a-costume-a.png",
+      "imageB": "/spot/gallery/banana-wearing-a-costume-b.png",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Banana in a Costume — Difference 1",
+          "normX": 0.523,
+          "normY": 0.195,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Banana in a Costume — Difference 2",
+          "normX": 0.4848,
+          "normY": 0.5259,
+          "normRadius": 0.0495
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Banana in a Costume — Difference 3",
+          "normX": 0.434,
+          "normY": 0.621,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Banana in a Costume — Difference 4",
+          "normX": 0.34,
+          "normY": 0.6885,
+          "normRadius": 0.0618
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Banana in a Costume — Difference 5",
+          "normX": 0.3268,
+          "normY": 0.7977,
+          "normRadius": 0.0547
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Banana in a Costume — Difference 6",
+          "normX": 0.5,
+          "normY": 0.809,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Banana in a Costume — Difference 7",
+          "normX": 0.9405,
+          "normY": 0.9395,
+          "normRadius": 0.0534
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Banana in a Costume — Difference 8",
+          "normX": 0.7208,
+          "normY": 0.9487,
+          "normRadius": 0.15
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Banana in a Costume — Difference 9",
+          "normX": 0.1318,
+          "normY": 0.9539,
+          "normRadius": 0.0605
+        }
+      ]
+    },
+    {
+      "id": "city-tower-at-night",
+      "name": "City Tower at Night",
+      "difficulty": "hard",
+      "width": 768,
+      "height": 768,
+      "imageA": "/spot/gallery/city-tower-at-night-a.jpg",
+      "imageB": "/spot/gallery/city-tower-at-night-b.jpg",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "City Tower at Night — Difference 1",
+          "normX": 0.47,
+          "normY": 0.19,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "City Tower at Night — Difference 2",
+          "normX": 0.71,
+          "normY": 0.41,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "City Tower at Night — Difference 3",
+          "normX": 0.42,
+          "normY": 0.5,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "City Tower at Night — Difference 4",
+          "normX": 0.66,
+          "normY": 0.5,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "City Tower at Night — Difference 5",
+          "normX": 0.74,
+          "normY": 0.7,
+          "normRadius": 0.07
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "City Tower at Night — Difference 6",
+          "normX": 0.65,
+          "normY": 0.72,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "City Tower at Night — Difference 7",
+          "normX": 0.76,
+          "normY": 0.79,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "City Tower at Night — Difference 8",
+          "normX": 0.51,
+          "normY": 0.85,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "City Tower at Night — Difference 9",
+          "normX": 0.63,
+          "normY": 0.92,
+          "normRadius": 0.05
+        }
+      ]
+    },
+    {
+      "id": "victorian-study-murder-mystery",
+      "name": "Victorian Study Murder Mystery",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/victorian-study-murder-mystery-a.webp",
+      "imageB": "/spot/gallery/victorian-study-murder-mystery-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Victorian Study Murder Mystery — Difference 1",
+          "normX": 0.11,
+          "normY": 0.21,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Victorian Study Murder Mystery — Difference 2",
+          "normX": 0.1178,
+          "normY": 0.3127,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Victorian Study Murder Mystery — Difference 3",
+          "normX": 0.78,
+          "normY": 0.38,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Victorian Study Murder Mystery — Difference 4",
+          "normX": 0.7441,
+          "normY": 0.5301,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Victorian Study Murder Mystery — Difference 5",
+          "normX": 0.72,
+          "normY": 0.62,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Victorian Study Murder Mystery — Difference 6",
+          "normX": 0.24,
+          "normY": 0.65,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Victorian Study Murder Mystery — Difference 7",
+          "normX": 0.75,
+          "normY": 0.68,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Victorian Study Murder Mystery — Difference 8",
+          "normX": 0.88,
+          "normY": 0.76,
+          "normRadius": 0.05
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Victorian Study Murder Mystery — Difference 9",
+          "normX": 0.266,
+          "normY": 0.7609,
+          "normRadius": 0.045
+        }
+      ]
+    },
+    {
+      "id": "safari-expedition-camp",
+      "name": "Safari Expedition Camp",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/safari-expedition-camp-a.webp",
+      "imageB": "/spot/gallery/safari-expedition-camp-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Safari Expedition Camp — Difference 1",
+          "normX": 0.5,
+          "normY": 0.23,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Safari Expedition Camp — Difference 2",
+          "normX": 0.58,
+          "normY": 0.28,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Safari Expedition Camp — Difference 3",
+          "normX": 0.89,
+          "normY": 0.37,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Safari Expedition Camp — Difference 4",
+          "normX": 0.33,
+          "normY": 0.52,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Safari Expedition Camp — Difference 5",
+          "normX": 0.73,
+          "normY": 0.55,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Safari Expedition Camp — Difference 6",
+          "normX": 0.69,
+          "normY": 0.71,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Safari Expedition Camp — Difference 7",
+          "normX": 0.4,
+          "normY": 0.74,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Safari Expedition Camp — Difference 8",
+          "normX": 0.52,
+          "normY": 0.74,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Safari Expedition Camp — Difference 9",
+          "normX": 0.84,
+          "normY": 0.76,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "Safari Expedition Camp — Difference 10",
+          "normX": 0.8839,
+          "normY": 0.8316,
+          "normRadius": 0.045
+        }
+      ]
+    },
+    {
+      "id": "1990s-teenager-bedroom",
+      "name": "1990s Teenager Bedroom",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/1990s-teenager-bedroom-a.webp",
+      "imageB": "/spot/gallery/1990s-teenager-bedroom-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "1990s Teenager Bedroom — Difference 1",
+          "normX": 0.77,
+          "normY": 0.05,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "1990s Teenager Bedroom — Difference 2",
+          "normX": 0.12,
+          "normY": 0.07,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "1990s Teenager Bedroom — Difference 3",
+          "normX": 0.36,
+          "normY": 0.4,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "1990s Teenager Bedroom — Difference 4",
+          "normX": 0.44,
+          "normY": 0.44,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "1990s Teenager Bedroom — Difference 5",
+          "normX": 0.78,
+          "normY": 0.44,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "1990s Teenager Bedroom — Difference 6",
+          "normX": 0.12,
+          "normY": 0.46,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "1990s Teenager Bedroom — Difference 7",
+          "normX": 0.2334,
+          "normY": 0.5276,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "1990s Teenager Bedroom — Difference 8",
+          "normX": 0.37,
+          "normY": 0.62,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "1990s Teenager Bedroom — Difference 9",
+          "normX": 0.66,
+          "normY": 0.63,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "1990s Teenager Bedroom — Difference 10",
+          "normX": 0.53,
+          "normY": 0.74,
+          "normRadius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "vintage-barbershop",
+      "name": "Classic Vintage Barbershop Interior",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/vintage-barbershop-a.webp",
+      "imageB": "/spot/gallery/vintage-barbershop-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Classic Vintage Barbershop Interior — Difference 1",
+          "normX": 0.43,
+          "normY": 0.07,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Classic Vintage Barbershop Interior — Difference 2",
+          "normX": 0.3,
+          "normY": 0.19,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Classic Vintage Barbershop Interior — Difference 3",
+          "normX": 0.79,
+          "normY": 0.23,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Classic Vintage Barbershop Interior — Difference 4",
+          "normX": 0.07,
+          "normY": 0.26,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Classic Vintage Barbershop Interior — Difference 5",
+          "normX": 0.2,
+          "normY": 0.28,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Classic Vintage Barbershop Interior — Difference 6",
+          "normX": 0.45,
+          "normY": 0.35,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Classic Vintage Barbershop Interior — Difference 7",
+          "normX": 0.77,
+          "normY": 0.49,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Classic Vintage Barbershop Interior — Difference 8",
+          "normX": 0.37,
+          "normY": 0.78,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Classic Vintage Barbershop Interior — Difference 9",
+          "normX": 0.11,
+          "normY": 0.81,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "Classic Vintage Barbershop Interior — Difference 10",
+          "normX": 0.69,
+          "normY": 0.89,
+          "normRadius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "vinyl-record-store",
+      "name": "Vintage Vinyl Record Store",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/vinyl-record-store-a.webp",
+      "imageB": "/spot/gallery/vinyl-record-store-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Vintage Vinyl Record Store — Difference 1",
+          "normX": 0.48,
+          "normY": 0.08,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Vintage Vinyl Record Store — Difference 2",
+          "normX": 0.68,
+          "normY": 0.12,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Vintage Vinyl Record Store — Difference 3",
+          "normX": 0.37,
+          "normY": 0.37,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Vintage Vinyl Record Store — Difference 4",
+          "normX": 0.11,
+          "normY": 0.39,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Vintage Vinyl Record Store — Difference 5",
+          "normX": 0.93,
+          "normY": 0.43,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Vintage Vinyl Record Store — Difference 6",
+          "normX": 0.02,
+          "normY": 0.55,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Vintage Vinyl Record Store — Difference 7",
+          "normX": 0.52,
+          "normY": 0.55,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Vintage Vinyl Record Store — Difference 8",
+          "normX": 0.25,
+          "normY": 0.57,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Vintage Vinyl Record Store — Difference 9",
+          "normX": 0.45,
+          "normY": 0.61,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "Vintage Vinyl Record Store — Difference 10",
+          "normX": 0.87,
+          "normY": 0.66,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-11",
+          "label": "Spot 11",
+          "description": "Vintage Vinyl Record Store — Difference 11",
+          "normX": 0.76,
+          "normY": 0.87,
+          "normRadius": 0.08
+        }
+      ]
+    },
+    {
+      "id": "cricket",
+      "name": "Cricket Batsman & Wicketkeeper",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/cricket-a.webp",
+      "imageB": "/spot/gallery/cricket-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 1",
+          "normX": 0.41,
+          "normY": 0.05,
+          "normRadius": 0.12
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 2",
+          "normX": 0.86,
+          "normY": 0.11,
+          "normRadius": 0.12
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 3",
+          "normX": 0.69,
+          "normY": 0.22,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 4",
+          "normX": 0.4,
+          "normY": 0.24,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 5",
+          "normX": 0.18,
+          "normY": 0.29,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 6",
+          "normX": 0.9377,
+          "normY": 0.4367,
+          "normRadius": 0.0575
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 7",
+          "normX": 0.6842,
+          "normY": 0.4512,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 8",
+          "normX": 0.49,
+          "normY": 0.66,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 9",
+          "normX": 0.16,
+          "normY": 0.74,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 10",
+          "normX": 0.4695,
+          "normY": 0.7813,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-11",
+          "label": "Spot 11",
+          "description": "Cricket Batsman & Wicketkeeper — Difference 11",
+          "normX": 0.83,
+          "normY": 0.85,
+          "normRadius": 0.08
+        }
+      ]
+    },
+    {
+      "id": "world-cup-party",
+      "name": "World Cup Watch Party",
+      "difficulty": "hard",
+      "width": 1000,
+      "height": 1000,
+      "imageA": "/spot/gallery/world-cup-party-a.webp",
+      "imageB": "/spot/gallery/world-cup-party-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "World Cup Watch Party — Difference 1",
+          "normX": 0.57,
+          "normY": 0.25,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "World Cup Watch Party — Difference 2",
+          "normX": 0.13,
+          "normY": 0.26,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "World Cup Watch Party — Difference 3",
+          "normX": 0.81,
+          "normY": 0.48,
+          "normRadius": 0.06
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "World Cup Watch Party — Difference 4",
+          "normX": 0.49,
+          "normY": 0.57,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "World Cup Watch Party — Difference 5",
+          "normX": 0.73,
+          "normY": 0.65,
+          "normRadius": 0.12
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "World Cup Watch Party — Difference 6",
+          "normX": 0.9239,
+          "normY": 0.7415,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "World Cup Watch Party — Difference 7",
+          "normX": 0.6651,
+          "normY": 0.77,
+          "normRadius": 0.045
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "World Cup Watch Party — Difference 8",
+          "normX": 0.475,
+          "normY": 0.8614,
+          "normRadius": 0.1035
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "World Cup Watch Party — Difference 9",
+          "normX": 0.04,
+          "normY": 0.87,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-10",
+          "label": "Spot 10",
+          "description": "World Cup Watch Party — Difference 10",
+          "normX": 0.74,
+          "normY": 0.89,
+          "normRadius": 0.1
+        },
+        {
+          "id": "diff-11",
+          "label": "Spot 11",
+          "description": "World Cup Watch Party — Difference 11",
+          "normX": 0.25,
+          "normY": 0.97,
+          "normRadius": 0.08
+        }
+      ]
+    },
+    {
+      "id": "dragon-boat",
+      "name": "Dragon Boat Team Celebrating by the Waterfront",
+      "difficulty": "hard",
+      "width": 1300,
+      "height": 1300,
+      "imageA": "/spot/gallery/dragon-boat-a.webp",
+      "imageB": "/spot/gallery/dragon-boat-b.webp",
+      "attribution": "Puzzle image from spot-the-difference.com",
+      "differences": [
+        {
+          "id": "diff-1",
+          "label": "Spot 1",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 1",
+          "normX": 0.76,
+          "normY": 0.24,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-2",
+          "label": "Spot 2",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 2",
+          "normX": 0.57,
+          "normY": 0.31,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-3",
+          "label": "Spot 3",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 3",
+          "normX": 0.74,
+          "normY": 0.46,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-4",
+          "label": "Spot 4",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 4",
+          "normX": 0.62,
+          "normY": 0.61,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-5",
+          "label": "Spot 5",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 5",
+          "normX": 0.29,
+          "normY": 0.66,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-6",
+          "label": "Spot 6",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 6",
+          "normX": 0.43,
+          "normY": 0.69,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-7",
+          "label": "Spot 7",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 7",
+          "normX": 0.35,
+          "normY": 0.79,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-8",
+          "label": "Spot 8",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 8",
+          "normX": 0.55,
+          "normY": 0.82,
+          "normRadius": 0.08
+        },
+        {
+          "id": "diff-9",
+          "label": "Spot 9",
+          "description": "Dragon Boat Team Celebrating by the Waterfront — Difference 9",
+          "normX": 0.69,
+          "normY": 0.85,
+          "normRadius": 0.08
+        }
+      ]
+    }
+  ]
+}
