@@ -71,6 +71,7 @@ export type BusinessPhase =
   | "CARD_POPUP"
   | "AUCTION_SELECT"
   | "AUCTION_BID"
+  | "AUCTION_REVIEW"
   | "POST_ACTION"
   | "NEGATIVE_CASH"
   | "GAME_OVER";
@@ -110,13 +111,18 @@ export interface BusinessPlayerState {
 export interface AuctionBidProposal {
   bidderId: string;
   tileIndex: number;
+  submittedAt?: number;
 }
 
 export interface AuctionState {
   initiatorId: string;
+  tradeBoxOpen?: boolean;
   offeredTileIndex: number | null;
   proposals: AuctionBidProposal[];
   offerDeadlineAt: number | null;
+  selectedBidderId?: string | null;
+  origin?: "tile" | "turn";
+  returnBonusRoll?: boolean;
 }
 
 export interface CashAuctionState {
@@ -199,8 +205,12 @@ export type BusinessAction =
   | { type: "PAY_JAIL"; playerId: string }
   | { type: "USE_JAIL_CARD"; playerId: string }
   | { type: "WAIT_JAIL"; playerId: string }
+  | { type: "OPEN_TRADE_BOX"; playerId: string }
   | { type: "AUCTION_OFFER"; playerId: string; tileIndex: number }
+  | { type: "AUCTION_REMOVE_OFFER"; playerId: string }
   | { type: "AUCTION_BID"; playerId: string; tileIndex: number }
+  | { type: "AUCTION_WITHDRAW_BID"; playerId: string }
+  | { type: "AUCTION_SELECT_TARGET"; playerId: string; bidderId: string | null }
   | { type: "AUCTION_ACCEPT"; playerId: string; bidderId: string }
   | { type: "AUCTION_CANCEL"; playerId: string }
   | { type: "ACK_CARD"; playerId: string }

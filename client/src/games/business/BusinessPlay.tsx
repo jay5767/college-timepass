@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Anchor,
   ArrowLeft,
+  ArrowLeftRight,
   Building2,
   Car,
   Clock,
@@ -35,6 +36,10 @@ import {
   TileCardPanel,
   type BusinessTilePublic,
 } from "./TileCardPanel";
+import {
+  TicketTradingBox,
+  type AuctionStatePublic,
+} from "./TicketTradingBox";
 
 interface BusinessPlayerPublic {
   playerId: string;
@@ -64,6 +69,7 @@ interface BusinessView {
     | "CARD_POPUP"
     | "AUCTION_SELECT"
     | "AUCTION_BID"
+    | "AUCTION_REVIEW"
     | "POST_ACTION"
     | "NEGATIVE_CASH"
     | "GAME_OVER";
@@ -92,12 +98,7 @@ interface BusinessView {
     deck: "Chance" | "Community Chest";
     text: string;
   } | null;
-  auction: {
-    initiatorId: string;
-    offeredTileIndex: number | null;
-    proposals: Array<{ bidderId: string; tileIndex: number }>;
-    offerDeadlineAt: number | null;
-  } | null;
+  auction: AuctionStatePublic | null;
   cashAuction?: {
     tileIndex: number;
     highestBid: number;
@@ -107,6 +108,7 @@ interface BusinessView {
     deadlineAt: number;
   } | null;
   selfTradableTiles: number[];
+  canOpenTradeBox?: boolean;
   tiles: BusinessTilePublic[];
   players: BusinessPlayerPublic[];
   feed: Array<{ id: string; text: string; at: number }>;
@@ -194,10 +196,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const [isRollingDice, setIsRollingDice] = useState(false);
   const [isAnimatingMove, setIsAnimatingMove] = useState(false);
   const [passingStartBanner, setPassingStartBanner] = useState<string | null>(null);
+  const [tradeSuccessBanner, setTradeSuccessBanner] = useState<string | null>(null);
   const [cashDeltas, setCashDeltas] = useState<Record<string, CashDeltaBadge>>({});
-  const [selectedBidTile, setSelectedBidTile] = useState<number | null>(null);
 
   const prevRollAtRef = useRef<number>(0);
+  const prevTopFeedIdRef = useRef<string | null>(null);
   const prevCashRef = useRef<Record<string, number>>({});
   const isAnimatingMoveRef = useRef<boolean>(false);
   const hoppingPlayerIdRef = useRef<string | null>(null);
@@ -243,6 +246,15 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
   // Sync initial positions & non-roll teleports (cards/jail) when not actively hopping
   useEffect(() => {
+    const topFeed = game?.feed[0];
+    if (topFeed && topFeed.id !== prevTopFeedIdRef.current) {
+      prevTopFeedIdRef.current = topFeed.id;
+      if (topFeed.text.startsWith("Trade successful!")) {
+        setTradeSuccessBanner(topFeed.text);
+        playSound("success");
+        window.setTimeout(() => setTradeSuccessBanner(null), 3200);
+      }
+    }
     if (!game || isAnimatingMoveRef.current) return;
     setAnimatedPos((prev) => {
       const next: Record<string, number> = { ...prev };
@@ -366,7 +378,8 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
         game.phase === "CARD_POPUP" ||
         game.phase === "CASH_AUCTION" ||
         game.phase === "AUCTION_SELECT" ||
-        game.phase === "AUCTION_BID"
+        game.phase === "AUCTION_BID" ||
+        game.phase === "AUCTION_REVIEW"
       ) {
         setSelectedTileIdx(null);
       }
@@ -538,6 +551,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
       game.phase === "CASH_AUCTION" ||
       game.phase === "AUCTION_SELECT" ||
       game.phase === "AUCTION_BID" ||
+      game.phase === "AUCTION_REVIEW" ||
       (inspectedTile && (inspectedTile.kind === "city" || inspectedTile.kind === "public")));
 
   return (
@@ -653,22 +667,35 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 const isSelected = selectedTileIdx === tile.index;
                 const isActiveStandingTile =
                   (animatedPos[activePlayer.playerId] ?? activePlayer.position) === tile.index;
+                const isGlowingTradeTile =
+                  game.phase === "AUCTION_BID" &&
+                  Boolean(game.auction) &&
+                  game.auction!.initiatorId !== room.selfId &&
+                  !isSpectator &&
+                  game.selfTradableTiles.includes(tile.index);
 
                 return (
                   <button
                     key={tile.index}
                     type="button"
                     data-testid={`business-tile-${tile.index}`}
-                    onClick={() =>
-                      setSelectedTileIdx((prev) => (prev === tile.index ? null : tile.index))
-                    }
+                    data-glowing-trade={isGlowingTradeTile ? "true" : undefined}
+                    onClick={() => {
+                      if (isGlowingTradeTile) {
+                        void dispatch("AUCTION_BID", { tileIndex: tile.index });
+                      } else {
+                        setSelectedTileIdx((prev) => (prev === tile.index ? null : tile.index));
+                      }
+                    }}
                     style={{ gridColumn: pos.gridColumn, gridRow: pos.gridRow }}
                     className={`relative ${
                       isMonopoly ? "bg-[#e3f1e5]" : "bg-[#f8fafc]"
                     } text-slate-900 ${
                       isMonopoly ? "rounded-[2px]" : "rounded-[4px]"
                     } flex flex-col justify-between overflow-hidden text-center transition ${
-                      isSelected
+                      isGlowingTradeTile
+                        ? "ring-2 ring-amber-400 shadow-[0_0_14px_rgba(251,191,36,0.9)] animate-pulse z-10"
+                        : isSelected
                         ? "ring-2 ring-sky-400 z-10"
                         : isActiveStandingTile
                         ? "ring-2 ring-amber-400/80"
@@ -899,7 +926,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     : "col-start-2 col-span-6 row-start-2 row-span-6 bg-[#cbd7df]"
                 } rounded-lg text-slate-900 relative overflow-hidden flex items-center justify-center p-2 sm:p-3`}
               >
-                {/* Pass Start floating celebration banner */}
+                {/* Pass Start / Trade Success floating celebration banners */}
                 <AnimatePresence>
                   {passingStartBanner && (
                     <motion.div
@@ -910,6 +937,19 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     >
                       <span className="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-md">
                         {passingStartBanner}
+                      </span>
+                    </motion.div>
+                  )}
+                  {tradeSuccessBanner && (
+                    <motion.div
+                      data-testid="trade-success-banner"
+                      initial={{ opacity: 0, y: -12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      className="absolute top-2 inset-x-2 flex justify-center z-30 pointer-events-none"
+                    >
+                      <span className="px-3 py-1.5 rounded-xl bg-emerald-600 border border-white/30 text-white text-[11px] font-extrabold shadow-lg text-center">
+                        {tradeSuccessBanner}
                       </span>
                     </motion.div>
                   )}
@@ -952,140 +992,30 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                         )}
                       </div>
                     </motion.div>
-                  ) : game.phase === "AUCTION_SELECT" && game.auction ? (
-                    <div
-                      data-testid="business-auction-panel"
-                      className="w-full h-full rounded-xl bg-white border border-slate-300 shadow-lg flex flex-col overflow-hidden"
-                    >
-                      <div className="px-3 py-2 bg-amber-600 text-white text-xs font-bold uppercase flex items-center justify-between">
-                        <span>Auction Trade</span>
-                        <Gavel className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
-                        {isMyTurn ? (
-                          <>
-                            <p className="font-semibold text-slate-700">
-                              Choose one property to offer (+$100 trade bonus each):
-                            </p>
-                            <div className="grid grid-cols-1 gap-1.5">
-                              {game.selfTradableTiles.map((idx) => {
-                                const t = game.tiles[idx]!;
-                                return (
-                                  <button
-                                    key={idx}
-                                    type="button"
-                                    onClick={() => dispatch("AUCTION_OFFER", { tileIndex: idx })}
-                                    className="px-2.5 py-2 rounded-lg border border-slate-300 hover:bg-amber-50 text-left font-semibold flex items-center justify-between"
-                                  >
-                                    <span>{t.name}</span>
-                                    <span className="font-mono-tabular text-slate-500">
-                                      ${t.price}
-                                    </span>
-                                  </button>
-                                );
-                              })}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => dispatch("AUCTION_CANCEL")}
-                              className="w-full min-h-[34px] rounded-lg border border-slate-300 bg-slate-100 font-semibold"
-                            >
-                              Cancel Auction
-                            </button>
-                          </>
-                        ) : (
-                          <p className="text-slate-600 text-center py-6">
-                            {activePlayer.nickname} is selecting a property to auction…
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  ) : game.phase === "AUCTION_BID" && game.auction ? (
-                    <div
-                      data-testid="business-auction-bid-panel"
-                      className="w-full h-full rounded-xl bg-white border border-slate-300 shadow-lg flex flex-col overflow-hidden"
-                    >
-                      <div className="px-3 py-2 bg-amber-600 text-white text-xs font-bold uppercase flex items-center justify-between">
-                        <span>
-                          Offered: {game.tiles[game.auction.offeredTileIndex ?? 0]?.name} ($
-                          {game.tiles[game.auction.offeredTileIndex ?? 0]?.price})
-                        </span>
-                        <span className="font-mono-tabular">{secondsLeft}s</span>
-                      </div>
-                      <div className="flex-1 overflow-y-auto p-2.5 space-y-2 text-xs">
-                        {isMyTurn ? (
-                          <>
-                            <p className="font-semibold text-slate-700">Incoming Trade Offers:</p>
-                            {game.auction.proposals.length === 0 ? (
-                              <p className="text-slate-500 py-2">Waiting for players to propose…</p>
-                            ) : (
-                              game.auction.proposals.map((prop) => {
-                                const bidder = game.players.find(
-                                  (p) => p.playerId === prop.bidderId
-                                );
-                                const t = game.tiles[prop.tileIndex]!;
-                                return (
-                                  <button
-                                    key={prop.bidderId}
-                                    type="button"
-                                    onClick={() =>
-                                      dispatch("AUCTION_ACCEPT", { bidderId: prop.bidderId })
-                                    }
-                                    className="w-full px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-between"
-                                  >
-                                    <span>
-                                      {bidder?.nickname}: {t.name} (${t.price})
-                                    </span>
-                                    <span>Accept</span>
-                                  </button>
-                                );
-                              })
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => dispatch("AUCTION_CANCEL")}
-                              className="w-full min-h-[34px] rounded-lg border border-slate-300 bg-slate-100 font-semibold text-slate-800"
-                            >
-                              Cancel Trade
-                            </button>
-                          </>
-                        ) : !isSpectator && game.selfTradableTiles.length > 0 ? (
-                          <div className="space-y-2">
-                            <p className="font-semibold text-slate-700">
-                              Propose one of your properties to swap (+$100 bonus):
-                            </p>
-                            <div className="grid grid-cols-1 gap-1">
-                              {game.selfTradableTiles.map((idx) => {
-                                const t = game.tiles[idx]!;
-                                const chosen = selectedBidTile === idx;
-                                return (
-                                  <button
-                                    key={idx}
-                                    type="button"
-                                    onClick={() => {
-                                      setSelectedBidTile(idx);
-                                      void dispatch("AUCTION_BID", { tileIndex: idx });
-                                    }}
-                                    className={`px-2.5 py-1.5 rounded-lg border text-left font-semibold flex items-center justify-between ${
-                                      chosen
-                                        ? "border-amber-600 bg-amber-50"
-                                        : "border-slate-300 hover:bg-slate-50"
-                                    }`}
-                                  >
-                                    <span>{t.name}</span>
-                                    <span className="font-mono-tabular">${t.price}</span>
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        ) : (
-                          <p className="text-slate-500 text-center py-6">
-                            You have no tradable unbuilt properties for this auction.
-                          </p>
-                        )}
-                      </div>
-                    </div>
+                  ) : (game.phase === "AUCTION_SELECT" ||
+                      game.phase === "AUCTION_BID" ||
+                      game.phase === "AUCTION_REVIEW") &&
+                    game.auction ? (
+                    <TicketTradingBox
+                      phase={game.phase}
+                      auction={game.auction}
+                      tiles={game.tiles}
+                      players={game.players}
+                      selfId={room.selfId}
+                      isSpectator={isSpectator}
+                      selfTradableTiles={game.selfTradableTiles}
+                      secondsLeft={secondsLeft}
+                      onOpenBox={() => dispatch("OPEN_TRADE_BOX")}
+                      onOfferTile={(tileIndex) => dispatch("AUCTION_OFFER", { tileIndex })}
+                      onRemoveOffer={() => dispatch("AUCTION_REMOVE_OFFER")}
+                      onSubmitBid={(tileIndex) => dispatch("AUCTION_BID", { tileIndex })}
+                      onWithdrawBid={() => dispatch("AUCTION_WITHDRAW_BID")}
+                      onSelectTarget={(bidderId) =>
+                        dispatch("AUCTION_SELECT_TARGET", { bidderId })
+                      }
+                      onConfirmTrade={(bidderId) => dispatch("AUCTION_ACCEPT", { bidderId })}
+                      onCancel={() => dispatch("AUCTION_CANCEL")}
+                    />
                   ) : game.phase === "CASH_AUCTION" && game.cashAuction ? (
                     (() => {
                       const auc = game.cashAuction;
@@ -1299,22 +1229,35 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
             {/* Center Primary Blue Action Cluster */}
             <div className="flex flex-col items-center gap-1.5 shrink-0">
               {isMyTurn && game.phase === "ROLL" && !isAnimatingMove && (
-                <button
-                  type="button"
-                  data-testid="business-roll-btn"
-                  onClick={() => dispatch("ROLL")}
-                  className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 font-extrabold tracking-wide shadow-lg transition ${
-                    game.bonusRollPending
-                      ? "bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm sm:text-base"
-                      : "bg-[#1d9bf0] hover:bg-sky-500 text-white text-base"
-                  }`}
-                >
-                  {game.bonusRollPending
-                    ? isMonopoly
-                      ? "DOUBLES · ROLL AGAIN"
-                      : "ROLL 6 AGAIN"
-                    : "ROLL"}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    data-testid="business-roll-btn"
+                    onClick={() => dispatch("ROLL")}
+                    className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 font-extrabold tracking-wide shadow-lg transition ${
+                      game.bonusRollPending
+                        ? "bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm sm:text-base"
+                        : "bg-[#1d9bf0] hover:bg-sky-500 text-white text-base"
+                    }`}
+                  >
+                    {game.bonusRollPending
+                      ? isMonopoly
+                        ? "DOUBLES · ROLL AGAIN"
+                        : "ROLL 6 AGAIN"
+                      : "ROLL"}
+                  </button>
+                  {game.canOpenTradeBox && (
+                    <button
+                      type="button"
+                      data-testid="open-trade-box-turn-btn"
+                      onClick={() => dispatch("OPEN_TRADE_BOX")}
+                      className="min-h-[30px] px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] font-bold flex items-center gap-1 transition"
+                    >
+                      <ArrowLeftRight className="w-3 h-3" />
+                      Offer Ticket for Trade
+                    </button>
+                  )}
+                </>
               )}
 
               {isMyTurn && game.phase === "JAIL_DECISION" && !isAnimatingMove && (

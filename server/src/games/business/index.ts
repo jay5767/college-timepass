@@ -292,6 +292,11 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
       }
 
       case "AUCTION_BID": {
+        // Wait for the trading window timer to close so opponents have full time to contribute/edit tickets
+        return null;
+      }
+
+      case "AUCTION_REVIEW": {
         if (!next.auction) return { type: "AUCTION_CANCEL", playerId: activeId };
         const offeredPrice =
           next.auction.offeredTileIndex !== null
@@ -303,20 +308,7 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
         if (fair) {
           return { type: "AUCTION_ACCEPT", playerId: activeId, bidderId: fair.bidderId };
         }
-        if (
-          next.auction.offerDeadlineAt &&
-          now >= next.auction.offerDeadlineAt - 3000
-        ) {
-          if (next.auction.proposals.length > 0) {
-            return {
-              type: "AUCTION_ACCEPT",
-              playerId: activeId,
-              bidderId: next.auction.proposals[0]!.bidderId,
-            };
-          }
-          return { type: "AUCTION_CANCEL", playerId: activeId };
-        }
-        return null;
+        return { type: "AUCTION_CANCEL", playerId: activeId };
       }
 
       case "NEGATIVE_CASH": {
@@ -364,6 +356,7 @@ function stepComputerBots(state: BusinessState, now: number): BusinessState | nu
 
 const TileActionSchema = z.object({ tileIndex: z.number().int().min(0).max(39) });
 const AcceptSchema = z.object({ bidderId: z.string().min(1) });
+const SelectTargetSchema = z.object({ bidderId: z.string().min(1).nullable() });
 const CashBidSchema = z.object({ amount: z.number().int().min(10).max(100000) });
 
 export const businessServerModule: ServerGameModule<
@@ -430,11 +423,22 @@ export const businessServerModule: ServerGameModule<
       case "USE_JAIL_CARD":
       case "WAIT_JAIL":
       case "CASH_PASS":
+      case "OPEN_TRADE_BOX":
+      case "AUCTION_REMOVE_OFFER":
+      case "AUCTION_WITHDRAW_BID":
       case "AUCTION_CANCEL":
       case "ACK_CARD":
       case "END_TURN":
         action = { type: eventType, playerId };
         break;
+      case "AUCTION_SELECT_TARGET": {
+        const parsed = SelectTargetSchema.safeParse(payload);
+        if (!parsed.success) {
+          return { state: container, changed: false, error: "Invalid target selection." };
+        }
+        action = { type: "AUCTION_SELECT_TARGET", playerId, bidderId: parsed.data.bidderId };
+        break;
+      }
       case "CASH_BID": {
         const parsed = CashBidSchema.safeParse(payload);
         if (!parsed.success) {
@@ -611,6 +615,18 @@ export const businessServerModule: ServerGameModule<
       };
     });
 
+    const selfTradableTiles = listTradableProperties(eng, playerId);
+    const canOpenTradeBox =
+      activeId === playerId &&
+      (eng.phase === "ROLL" || eng.phase === "POST_ACTION" || eng.phase === "AUCTION_SELECT") &&
+      selfTradableTiles.length > 0 &&
+      eng.playerOrder.some(
+        (id) =>
+          id !== playerId &&
+          !eng.players[id]!.bankrupt &&
+          listTradableProperties(eng, id).length > 0
+      );
+
     return {
       rulesMode: eng.rulesMode,
       boardSize: eng.boardSize,
@@ -631,7 +647,8 @@ export const businessServerModule: ServerGameModule<
       pendingCard: eng.pendingCard,
       auction: eng.auction,
       cashAuction: eng.cashAuction,
-      selfTradableTiles: listTradableProperties(eng, playerId),
+      selfTradableTiles,
+      canOpenTradeBox,
       tiles,
       players,
       feed: eng.feed,

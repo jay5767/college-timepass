@@ -676,4 +676,107 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(s.phase).toBe("GAME_OVER");
     expect(s.winnerId).toBeTruthy();
   });
+
+  it("runs full Interactive Box-Based Ticket Trading lifecycle (open, offer, multi-bid/replace/withdraw, timer close -> review -> select -> confirm)", () => {
+    let s = makeMonopolyState(3);
+    s.properties[1]!.ownerId = "p1"; // Mediterranean $60
+    s.properties[6]!.ownerId = "p2"; // Oriental $100
+    s.properties[8]!.ownerId = "p2"; // Vermont $100
+    s.properties[11]!.ownerId = "p3"; // St. Charles $140
+
+    // Open trade box mid-turn during ROLL
+    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000).state;
+    expect(s.phase).toBe("AUCTION_SELECT");
+    expect(s.auction?.tradeBoxOpen).toBe(true);
+    expect(s.auction?.origin).toBe("turn");
+
+    // Initiator puts ticket #1 in box -> starts synchronized 15s countdown (AUCTION_BID)
+    s = applyAction(s, { type: "AUCTION_OFFER", playerId: "p1", tileIndex: 1 }, 11_000).state;
+    expect(s.phase).toBe("AUCTION_BID");
+    expect(s.auction?.offeredTileIndex).toBe(1);
+    expect(s.auction?.offerDeadlineAt).toBe(26_000);
+
+    // Non-owner rejected; initiator cannot bid on own box
+    expect(
+      applyAction(s, { type: "AUCTION_BID", playerId: "p1", tileIndex: 6 }, 12_000).error
+    ).toBeTruthy();
+    expect(
+      applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 6 }, 12_000).error
+    ).toBeTruthy();
+
+    // Multiple opponents contribute; p2 contributes 6 then replaces with 8; p3 contributes 11 then withdraws
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 6 }, 12_000).state;
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 11 }, 12_500).state;
+    expect(s.auction?.proposals).toHaveLength(2);
+
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 8 }, 13_000).state;
+    expect(s.auction?.proposals.find((p) => p.bidderId === "p2")?.tileIndex).toBe(8);
+
+    s = applyAction(s, { type: "AUCTION_WITHDRAW_BID", playerId: "p3" }, 13_500).state;
+    expect(s.auction?.proposals).toHaveLength(1);
+
+    // p3 contributes 11 again; bidding after deadline rejected
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 11 }, 14_000).state;
+    expect(
+      applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 6 }, 27_000).error
+    ).toBeTruthy();
+
+    // Timer hits zero -> transitions to AUCTION_REVIEW keeping all proposals visible!
+    s = applyAction(s, { type: "TIMEOUT" }, 26_000).state;
+    expect(s.phase).toBe("AUCTION_REVIEW");
+    expect(s.auction?.proposals).toHaveLength(2);
+
+    // Original player highlights p3's St. Charles (#11), then confirms swap
+    s = applyAction(
+      s,
+      { type: "AUCTION_SELECT_TARGET", playerId: "p1", bidderId: "p3" },
+      27_000
+    ).state;
+    expect(s.auction?.selectedBidderId).toBe("p3");
+
+    const p1CashBefore = s.players.p1!.cash;
+    const p3CashBefore = s.players.p3!.cash;
+    const confirmed = applyAction(
+      s,
+      { type: "AUCTION_ACCEPT", playerId: "p1", bidderId: "p3" },
+      28_000
+    );
+    s = confirmed.state;
+    expect(confirmed.error).toBeUndefined();
+    expect(s.properties[1]!.ownerId).toBe("p3");
+    expect(s.properties[11]!.ownerId).toBe("p1");
+    // Mid-turn trade stays cash-neutral (no free $100 farming) and returns to p1's ROLL phase!
+    expect(s.players.p1!.cash).toBe(p1CashBefore);
+    expect(s.players.p3!.cash).toBe(p3CashBefore);
+    expect(s.phase).toBe("ROLL");
+    expect(getActivePlayerId(s)).toBe("p1");
+    expect(s.auction).toBeNull();
+
+    // Duplicate confirm is rejected cleanly
+    expect(
+      applyAction(s, { type: "AUCTION_ACCEPT", playerId: "p1", bidderId: "p3" }, 28_100).error
+    ).toBeTruthy();
+  });
+
+  it("allows initiator to retrieve offered ticket when no opponents trade", () => {
+    let s = makeMonopolyState(2);
+    s.properties[1]!.ownerId = "p1";
+    s.properties[6]!.ownerId = "p2";
+
+    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000).state;
+    s = applyAction(s, { type: "AUCTION_OFFER", playerId: "p1", tileIndex: 1 }, 11_000).state;
+    s = applyAction(s, { type: "TIMEOUT" }, 26_000).state;
+    expect(s.phase).toBe("AUCTION_REVIEW");
+    expect(s.auction?.proposals).toHaveLength(0);
+
+    // Retrieve ticket returns cleanly to AUCTION_SELECT (empty box) and cancel returns to ROLL
+    s = applyAction(s, { type: "AUCTION_REMOVE_OFFER", playerId: "p1" }, 27_000).state;
+    expect(s.phase).toBe("AUCTION_SELECT");
+    expect(s.auction?.offeredTileIndex).toBeNull();
+    expect(s.properties[1]!.ownerId).toBe("p1");
+
+    s = applyAction(s, { type: "AUCTION_CANCEL", playerId: "p1" }, 28_000).state;
+    expect(s.phase).toBe("ROLL");
+    expect(s.auction).toBeNull();
+  });
 });

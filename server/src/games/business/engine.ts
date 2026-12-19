@@ -488,6 +488,19 @@ function forfeitOrBankruptPlayer(
   }
   p.jailCardIds = [];
 
+  if (state.auction) {
+    if (state.auction.initiatorId === playerId) {
+      state.auction = null;
+    } else {
+      state.auction.proposals = state.auction.proposals.filter(
+        (pr) => pr.bidderId !== playerId
+      );
+      if (state.auction.selectedBidderId === playerId) {
+        state.auction.selectedBidderId = null;
+      }
+    }
+  }
+
   addFeed(state, events, "BANKRUPT", `${p.nickname} ${reasonLabel}`, now, { playerId });
 }
 
@@ -851,9 +864,13 @@ function resolveLandedTile(
 
     state.auction = {
       initiatorId: player.playerId,
+      tradeBoxOpen: false,
       offeredTileIndex: null,
       proposals: [],
       offerDeadlineAt: null,
+      selectedBidderId: null,
+      origin: "tile",
+      returnBonusRoll: state.bonusRollPending,
     };
     state.phase = "AUCTION_SELECT";
     state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
@@ -1184,9 +1201,41 @@ export function applyAction(
     }
 
     if (state.phase === "AUCTION_BID" && state.auction) {
-      // Auction offer window expired -> cancel without penalty to active player
-      addFeed(state, events, "AUCTION_EXPIRED", "Auction offer window ended with no trade.", now);
-      enterPostActionOrEnd(state, state.players[activeId]!, events, now);
+      state.phase = "AUCTION_REVIEW";
+      state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+      const initiator = state.players[state.auction.initiatorId];
+      const count = state.auction.proposals.length;
+      addFeed(
+        state,
+        events,
+        "AUCTION_WINDOW_CLOSED",
+        count > 0
+          ? `Trading window closed! ${initiator?.nickname ?? "Player"} is selecting a ticket from ${count} offer(s).`
+          : `Trading window closed with no opponent tickets — ${initiator?.nickname ?? "Player"} may retrieve their ticket.`,
+        now,
+        { playerId: state.auction.initiatorId }
+      );
+      return { state, events };
+    }
+
+    if (state.phase === "AUCTION_REVIEW" && state.auction) {
+      const origin = state.auction.origin ?? "tile";
+      const retBonus = Boolean(state.auction.returnBonusRoll);
+      state.auction = null;
+      addFeed(
+        state,
+        events,
+        "AUCTION_REVIEW_TIMEOUT",
+        "Trade selection timed out; original ticket returned.",
+        now
+      );
+      if (origin === "turn") {
+        state.bonusRollPending = retBonus;
+        state.phase = "ROLL";
+        state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+      } else {
+        enterPostActionOrEnd(state, state.players[activeId]!, events, now);
+      }
       return { state, events };
     }
 
@@ -1291,37 +1340,86 @@ export function applyAction(
     return { state, events };
   }
 
-  // Only non-active players may send AUCTION_BID during AUCTION_BID phase
+  // Only non-active players may contribute or withdraw tickets during AUCTION_BID phase
   if (action.type === "AUCTION_BID") {
     if (state.phase !== "AUCTION_BID" || !state.auction) {
-      return { state, events, error: "No active auction bidding." };
+      return { state, events, error: "No active trading window." };
+    }
+    if (state.auction.offerDeadlineAt !== null && now > state.auction.offerDeadlineAt) {
+      return { state, events, error: "Trading window has already closed." };
     }
     if (action.playerId === state.auction.initiatorId) {
-      return { state, events, error: "Initiator cannot bid on own auction." };
+      return { state, events, error: "Initiator cannot bid on their own trade box." };
+    }
+    if (action.tileIndex === state.auction.offeredTileIndex) {
+      return { state, events, error: "That ticket is already in the offer slot." };
+    }
+    const alreadyUsedInBox = state.auction.proposals.some(
+      (p) => p.bidderId !== action.playerId && p.tileIndex === action.tileIndex
+    );
+    if (alreadyUsedInBox) {
+      return { state, events, error: "Ticket is already part of an active trade." };
     }
     if (!isTradableProperty(state, action.playerId, action.tileIndex)) {
       return { state, events, error: "Property cannot be traded while block has buildings." };
     }
     const existing = state.auction.proposals.findIndex((p) => p.bidderId === action.playerId);
+    const tileName = getBoardTiles(state)[action.tileIndex]!.name;
     if (existing >= 0) {
       state.auction.proposals[existing] = {
         bidderId: action.playerId,
         tileIndex: action.tileIndex,
+        submittedAt: now,
       };
+      addFeed(
+        state,
+        events,
+        "AUCTION_BID_UPDATED",
+        `${actor.nickname} updated their trade box ticket to ${tileName}.`,
+        now,
+        { playerId: action.playerId, tileIndex: action.tileIndex }
+      );
     } else {
       state.auction.proposals.push({
         bidderId: action.playerId,
         tileIndex: action.tileIndex,
+        submittedAt: now,
       });
+      addFeed(
+        state,
+        events,
+        "AUCTION_BID",
+        `${actor.nickname} placed ${tileName} into the trading box!`,
+        now,
+        { playerId: action.playerId, tileIndex: action.tileIndex }
+      );
     }
-    const tileName = getBoardTiles(state)[action.tileIndex]!.name;
+    return { state, events };
+  }
+
+  if (action.type === "AUCTION_WITHDRAW_BID") {
+    if (state.phase !== "AUCTION_BID" || !state.auction) {
+      return { state, events, error: "No open trading window to withdraw from." };
+    }
+    if (action.playerId === state.auction.initiatorId) {
+      return { state, events, error: "Use Retrieve Ticket for your offered ticket." };
+    }
+    const idx = state.auction.proposals.findIndex((p) => p.bidderId === action.playerId);
+    if (idx < 0) {
+      return { state, events, error: "You have not contributed a ticket yet." };
+    }
+    const removed = state.auction.proposals.splice(idx, 1)[0]!;
+    if (state.auction.selectedBidderId === action.playerId) {
+      state.auction.selectedBidderId = null;
+    }
+    const tileName = getBoardTiles(state)[removed.tileIndex]?.name ?? "ticket";
     addFeed(
       state,
       events,
-      "AUCTION_BID",
-      `${actor.nickname} proposed ${tileName} for trade.`,
+      "AUCTION_BID_REMOVED",
+      `${actor.nickname} removed ${tileName} from the trading box.`,
       now,
-      { playerId: action.playerId, tileIndex: action.tileIndex }
+      { playerId: action.playerId }
     );
     return { state, events };
   }
@@ -1805,6 +1903,40 @@ export function applyAction(
       return { state, events };
     }
 
+    case "OPEN_TRADE_BOX": {
+      if (state.phase === "AUCTION_SELECT" && state.auction) {
+        state.auction.tradeBoxOpen = true;
+        return { state, events };
+      }
+      if (state.phase !== "ROLL" && state.phase !== "POST_ACTION") {
+        return { state, events, error: "Finish the current action before opening a trade box." };
+      }
+      const myTradable = listTradableProperties(state, actor.playerId);
+      const othersTradable = getActivePlayers(state).some(
+        (p) => p.playerId !== actor.playerId && listTradableProperties(state, p.playerId).length > 0
+      );
+      if (myTradable.length === 0 || !othersTradable) {
+        return {
+          state,
+          events,
+          error: "Both you and an opponent need at least 1 unbuilt property to trade.",
+        };
+      }
+      state.auction = {
+        initiatorId: actor.playerId,
+        tradeBoxOpen: true,
+        offeredTileIndex: null,
+        proposals: [],
+        offerDeadlineAt: null,
+        selectedBidderId: null,
+        origin: "turn",
+        returnBonusRoll: state.bonusRollPending,
+      };
+      state.phase = "AUCTION_SELECT";
+      state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+      return { state, events };
+    }
+
     case "AUCTION_OFFER": {
       if (state.phase !== "AUCTION_SELECT" || !state.auction) {
         return { state, events, error: "Not selecting auction offer." };
@@ -1812,7 +1944,10 @@ export function applyAction(
       if (!isTradableProperty(state, actor.playerId, action.tileIndex)) {
         return { state, events, error: "Selected property is not tradable." };
       }
+      state.auction.tradeBoxOpen = true;
       state.auction.offeredTileIndex = action.tileIndex;
+      state.auction.proposals = [];
+      state.auction.selectedBidderId = null;
       state.auction.offerDeadlineAt = now + ECONOMY_CONFIG.auctionOfferWindowMs;
       state.phase = "AUCTION_BID";
       state.phaseDeadlineAt = state.auction.offerDeadlineAt;
@@ -1820,16 +1955,62 @@ export function applyAction(
         state,
         events,
         "AUCTION_OFFERED",
-        `${actor.nickname} offered ${boardTiles[action.tileIndex]!.name} for trade (15s window)!`,
+        `A player has offered a ticket! ${actor.nickname} placed ${boardTiles[action.tileIndex]!.name} into the trade box — you can trade too!`,
         now,
         { playerId: actor.playerId, tileIndex: action.tileIndex }
       );
       return { state, events };
     }
 
+    case "AUCTION_REMOVE_OFFER": {
+      if (
+        (state.phase !== "AUCTION_BID" && state.phase !== "AUCTION_REVIEW") ||
+        !state.auction
+      ) {
+        return { state, events, error: "No offered ticket to retrieve." };
+      }
+      if (state.phase === "AUCTION_REVIEW" && state.auction.proposals.length > 0) {
+        // Still allow initiator to retrieve/decline offers cleanly
+      }
+      const oldIdx = state.auction.offeredTileIndex;
+      state.auction.offeredTileIndex = null;
+      state.auction.proposals = [];
+      state.auction.selectedBidderId = null;
+      state.auction.offerDeadlineAt = null;
+      state.phase = "AUCTION_SELECT";
+      state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+      const oldName = oldIdx !== null ? boardTiles[oldIdx]?.name ?? "ticket" : "ticket";
+      addFeed(
+        state,
+        events,
+        "AUCTION_OFFER_RETRIEVED",
+        `${actor.nickname} retrieved ${oldName} from the trading box.`,
+        now,
+        { playerId: actor.playerId }
+      );
+      return { state, events };
+    }
+
+    case "AUCTION_SELECT_TARGET": {
+      if (
+        (state.phase !== "AUCTION_REVIEW" && state.phase !== "AUCTION_BID") ||
+        !state.auction
+      ) {
+        return { state, events, error: "No active trade box." };
+      }
+      if (action.bidderId !== null) {
+        const exists = state.auction.proposals.some((p) => p.bidderId === action.bidderId);
+        if (!exists) {
+          return { state, events, error: "Selected opponent ticket was not found." };
+        }
+      }
+      state.auction.selectedBidderId = action.bidderId;
+      return { state, events };
+    }
+
     case "AUCTION_ACCEPT": {
       if (
-        state.phase !== "AUCTION_BID" ||
+        (state.phase !== "AUCTION_BID" && state.phase !== "AUCTION_REVIEW") ||
         !state.auction ||
         state.auction.offeredTileIndex === null
       ) {
@@ -1845,41 +2026,69 @@ export function applyAction(
         !isTradableProperty(state, actor.playerId, offeredIdx) ||
         !isTradableProperty(state, proposal.bidderId, bidIdx)
       ) {
-        return { state, events, error: "Trade invalid due to building rules." };
+        return { state, events, error: "Trade invalid due to building rules or ownership." };
       }
 
-      const partner = state.players[proposal.bidderId]!;
+      const partner = state.players[proposal.bidderId];
+      if (!partner || partner.bankrupt) {
+        return { state, events, error: "Partner player is no longer active." };
+      }
+
       state.properties[offeredIdx]!.ownerId = partner.playerId;
       state.properties[bidIdx]!.ownerId = actor.playerId;
 
-      applyBankDelta(state, actor.playerId, ECONOMY_CONFIG.auctionTradeBonus);
-      applyBankDelta(state, partner.playerId, ECONOMY_CONFIG.auctionTradeBonus);
+      const isTileOrigin = (state.auction.origin ?? "tile") === "tile";
+      const retBonus = Boolean(state.auction.returnBonusRoll);
+
+      if (isTileOrigin) {
+        applyBankDelta(state, actor.playerId, ECONOMY_CONFIG.auctionTradeBonus);
+        applyBankDelta(state, partner.playerId, ECONOMY_CONFIG.auctionTradeBonus);
+      }
 
       addFeed(
         state,
         events,
         "AUCTION_TRADED",
-        `${actor.nickname} traded ${boardTiles[offeredIdx]!.name} ↔ ${
+        `Trade successful! ${actor.nickname} swapped ${boardTiles[offeredIdx]!.name} ↔ ${
           boardTiles[bidIdx]!.name
-        } with ${partner.nickname} (+$100 bonus each)!`,
+        } with ${partner.nickname}${isTileOrigin ? " (+$100 bonus each)" : ""}!`,
         now,
         { playerId: actor.playerId }
       );
 
       state.auction = null;
-      enterPostActionOrEnd(state, actor, events, now);
+      if (!isTileOrigin) {
+        state.bonusRollPending = retBonus;
+        state.phase = "ROLL";
+        state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+        checkBankruptcyAndWin(state, events, now);
+      } else {
+        enterPostActionOrEnd(state, actor, events, now);
+      }
       return { state, events };
     }
 
     case "AUCTION_CANCEL": {
-      if (state.phase !== "AUCTION_SELECT" && state.phase !== "AUCTION_BID") {
+      if (
+        state.phase !== "AUCTION_SELECT" &&
+        state.phase !== "AUCTION_BID" &&
+        state.phase !== "AUCTION_REVIEW"
+      ) {
         return { state, events, error: "No active auction." };
       }
+      const isTurnOrigin = state.auction?.origin === "turn";
+      const retBonus = Boolean(state.auction?.returnBonusRoll);
       state.auction = null;
-      addFeed(state, events, "AUCTION_CANCELED", `${actor.nickname} canceled the auction.`, now, {
+      addFeed(state, events, "AUCTION_CANCELED", `${actor.nickname} closed the trade box.`, now, {
         playerId: actor.playerId,
       });
-      enterPostActionOrEnd(state, actor, events, now);
+      if (isTurnOrigin) {
+        state.bonusRollPending = retBonus;
+        state.phase = "ROLL";
+        state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+      } else {
+        enterPostActionOrEnd(state, actor, events, now);
+      }
       return { state, events };
     }
 
