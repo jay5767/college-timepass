@@ -1007,16 +1007,34 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   game.auction!.initiatorId !== room.selfId &&
                   !isSpectator &&
                   game.selfTradableTiles.includes(tile.index);
+                const isInitiatorTradeTile =
+                  game.phase === "AUCTION_SELECT" &&
+                  Boolean(game.auction) &&
+                  game.auction!.initiatorId === room.selfId &&
+                  !isSpectator &&
+                  game.selfTradableTiles.includes(tile.index);
+                const isDraggableTradeTile = isGlowingTradeTile || isInitiatorTradeTile;
 
                 return (
                   <button
                     key={tile.index}
                     type="button"
+                    draggable={isDraggableTradeTile}
                     data-testid={`business-tile-${tile.index}`}
                     data-glowing-trade={isGlowingTradeTile ? "true" : undefined}
+                    title={
+                      isDraggableTradeTile ? "Drag into the auction box or tap to trade" : undefined
+                    }
+                    onDragStart={(e) => {
+                      if (!isDraggableTradeTile) return;
+                      e.dataTransfer.setData("text/plain", String(tile.index));
+                      e.dataTransfer.effectAllowed = "move";
+                    }}
                     onClick={() => {
                       if (isGlowingTradeTile) {
                         void dispatch("AUCTION_BID", { tileIndex: tile.index });
+                      } else if (isInitiatorTradeTile && game.auction?.tradeBoxOpen) {
+                        void dispatch("AUCTION_OFFER", { tileIndex: tile.index });
                       } else {
                         setSelectedTileIdx((prev) => (prev === tile.index ? null : tile.index));
                       }
@@ -1027,7 +1045,9 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     } text-slate-900 ${
                       isMonopoly ? "rounded-[2px]" : "rounded-[4px]"
                     } flex flex-col justify-between overflow-hidden text-center transition ${
-                      isGlowingTradeTile
+                      isDraggableTradeTile ? "cursor-grab active:cursor-grabbing " : ""
+                    }${
+                      isGlowingTradeTile || isInitiatorTradeTile
                         ? "ring-2 ring-amber-400 shadow-[0_0_14px_rgba(251,191,36,0.9)] animate-pulse z-10"
                         : isSelected
                         ? "ring-2 ring-sky-400 z-10"

@@ -143,7 +143,23 @@ export function TicketTradingBox({
     return (
       <div
         data-testid="business-auction-launcher"
-        className="w-[92%] max-w-[290px] rounded-xl bg-white/95 backdrop-blur-sm border border-slate-300 shadow-xl overflow-hidden text-center z-20"
+        onDragOver={(e) => {
+          if (isInitiator) {
+            e.preventDefault();
+            setDragOverZone("offer");
+          }
+        }}
+        onDragLeave={() => setDragOverZone(null)}
+        onDrop={(e) => {
+          if (!isInitiator) return;
+          e.preventDefault();
+          setDragOverZone(null);
+          const tileIndex = Number(e.dataTransfer.getData("text/plain"));
+          if (Number.isInteger(tileIndex)) onOfferTile(tileIndex);
+        }}
+        className={`w-[92%] max-w-[290px] rounded-xl bg-white/95 backdrop-blur-sm border-2 shadow-xl overflow-hidden text-center z-20 transition ${
+          dragOverZone === "offer" ? "border-amber-400 ring-2 ring-amber-400/60" : "border-slate-300"
+        }`}
       >
         <div className="px-3 py-2 bg-amber-600 text-white text-xs font-extrabold uppercase flex items-center justify-between">
           <span>Auction Trade (+$100 Bonus)</span>
@@ -201,7 +217,21 @@ export function TicketTradingBox({
   return (
     <div
       data-testid="ticket-trading-box"
-      className="w-[96%] max-w-[335px] max-h-[96%] rounded-xl bg-[#cbd7df]/95 backdrop-blur-sm text-slate-900 border-2 border-slate-500/40 shadow-2xl flex flex-col overflow-hidden z-20"
+      onDragOver={(e) => {
+        if ((isInitiator && phase === "AUCTION_SELECT") || (!isInitiator && phase === "AUCTION_BID")) {
+          e.preventDefault();
+          setDragOverZone(isInitiator ? "offer" : "bid");
+        }
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setDragOverZone(null);
+        }
+      }}
+      onDrop={(e) => handleDrop(isInitiator ? "offer" : "bid", e)}
+      className={`w-[96%] max-w-[335px] max-h-[96%] rounded-xl bg-[#cbd7df]/95 backdrop-blur-sm text-slate-900 border-2 shadow-2xl flex flex-col overflow-hidden z-20 transition ${
+        dragOverZone ? "border-amber-400 ring-2 ring-amber-400/60" : "border-slate-500/40"
+      }`}
     >
       {/* Top Notification / Phase Strip */}
       {phase === "AUCTION_BID" && !isInitiator && (
@@ -270,7 +300,7 @@ export function TicketTradingBox({
                 }`}
               >
                 {isInitiator
-                  ? "Drop or tap a property below"
+                  ? "Drag from board or tap below"
                   : `Waiting for ${initiator?.nickname ?? "player"}…`}
               </div>
             )}
