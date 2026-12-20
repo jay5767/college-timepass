@@ -1,25 +1,17 @@
-/** User-provided campus centerpiece photo with horizontal BUSINESS GAME logo at bottom. */
-export function CenterCampusPhoto() {
+/** Mode-specific centerpiece artwork (40-tile Business/Monopoly vs 28-tile Bankroll). */
+export function CenterCampusPhoto({
+  mode = "monopoly",
+}: {
+  mode?: "monopoly" | "bankroll";
+}) {
   return (
-    <div className="absolute inset-0 overflow-hidden select-none pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden select-none pointer-events-none bg-gradient-to-b from-[#070b24] via-[#121740] to-[#080c22] flex items-center justify-center">
       <img
-        src="/business/center-campus.jpg"
-        alt="LNCT Campus"
-        className="w-full h-full object-cover object-center"
+        src={mode === "monopoly" ? "/business/center-monopoly.jpg" : "/business/center-bankroll.jpg"}
+        alt={mode === "monopoly" ? "Business Game Centerpiece" : "Bankroll Centerpiece"}
+        className="w-full h-full object-contain object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-
-      {/* Horizontal BUSINESS GAME banner placed at the bottom of the centerpiece */}
-      <div
-        data-testid="business-center-logo"
-        className="absolute inset-x-0 bottom-1.5 sm:bottom-3 flex justify-center px-3"
-      >
-        <img
-          src="/business/business-logo.png"
-          alt="Business Game"
-          className="w-[122px] sm:w-[196px] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.55)]"
-        />
-      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />
     </div>
   );
 }

@@ -1300,7 +1300,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     : "col-start-2 col-span-6 row-start-2 row-span-6 bg-[#cbd7df]"
                 } rounded-lg text-slate-900 relative overflow-hidden flex items-center justify-center p-2 sm:p-3`}
               >
-                <CenterCampusPhoto />
+                <CenterCampusPhoto mode={isMonopoly ? "monopoly" : "bankroll"} />
                 {/* Pass Start / Trade Success floating celebration banners */}
                 <AnimatePresence>
                   {passingStartBanner && (
@@ -1545,7 +1545,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 ) : (
                   <div className="relative w-full h-full flex flex-col items-center justify-center text-center gap-2">
                     {game.lastRoll && (
-                      <div className="relative z-10 mt-auto mb-12 sm:mb-20">
+                      <div className="relative z-10 mt-auto mb-2 sm:mb-4">
                         <AnimatedDice
                           value={game.lastRoll.value}
                           dice={game.lastRoll.dice}
@@ -1559,7 +1559,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       </div>
                     )}
                     {!game.lastRoll && (
-                      <p className="relative z-10 mt-auto mb-12 sm:mb-20 text-[10px] sm:text-[11px] font-semibold text-slate-800 bg-white/85 backdrop-blur-sm px-2.5 py-0.5 rounded-full shadow">
+                      <p className="relative z-10 mt-auto mb-2 sm:mb-4 text-[10px] sm:text-[11px] font-semibold text-slate-800 bg-white/85 backdrop-blur-sm px-2.5 py-0.5 rounded-full shadow">
                         Tap any property to inspect rent or build
                       </p>
                     )}
