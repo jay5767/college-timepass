@@ -500,8 +500,8 @@ export const businessServerModule: ServerGameModule<
     let eng = container.engine;
     let changed = false;
 
-    // 1. Auto-step computer bot with natural pacing (and wait longer on Lucky Cards / rolls so players can read what landed)
-    const minRollSettleMs = eng.phase === "CARD_POPUP" ? 5200 : 2600;
+    // 1. Auto-step computer bot with natural pacing (wait for dice + visible token hops before acting)
+    const minRollSettleMs = eng.phase === "CARD_POPUP" ? 6500 : 4200;
     const waitingForRollSettle = Boolean(eng.lastRoll && now - eng.lastRoll.at < minRollSettleMs);
     if (!waitingForRollSettle && now - container.lastBotActedAt >= 1600) {
       const botStepped = stepComputerBots(eng, now);

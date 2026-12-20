@@ -49,7 +49,7 @@ test("Business E2E: 2 players, 40-tile Classic Monopoly board, 2 dice & tokens, 
   const p1RollVisible = await p1.getByTestId("business-roll-btn").isVisible();
   const activePage = p1RollVisible ? p1 : p2;
   await activePage.getByTestId("business-roll-btn").click();
-  await activePage.waitForTimeout(3600);
+  await expect(activePage.getByText("Moving…")).toBeHidden({ timeout: 6_500 });
 
   // Handle Buy prompt / Lucky Card if landed on one (handles doubles if rolled too)
   if (await activePage.getByTestId("business-buy-btn").isVisible()) {
@@ -125,7 +125,7 @@ test("Bankroll mode: Auction-only trade (no mid-turn trade button), full-colored
     const active = (await p1.getByTestId("business-roll-btn").isVisible()) ? p1 : p2;
     if (await active.getByTestId("business-roll-btn").isVisible()) {
       await active.getByTestId("business-roll-btn").click();
-      await active.waitForTimeout(2600);
+      await expect(active.getByText("Moving…")).toBeHidden({ timeout: 5_000 });
     }
     if (await active.getByTestId("business-buy-btn").isVisible()) {
       await active.getByTestId("business-buy-btn").click();

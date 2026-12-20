@@ -391,7 +391,7 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
     if (steps.length === 0 || steps[steps.length - 1] !== toPos) {
       steps.push(toPos);
     }
-    const stepMs = steps.length > 6 ? 175 : 210;
+    const stepMs = steps.length > 6 ? 260 : 300;
 
     let stepTimer: number | undefined;
     let startHopTimer: number | undefined;
@@ -401,7 +401,7 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
       diceSettledRef.current();
     }, 460);
 
-    // Start hopping right as the dice complete their drop (~480ms, zero awkward gap)
+    // Brief beat on the landed dice faces (~820ms) before stepping tile-by-tile so every roll is easy to read
     startHopTimer = window.setTimeout(() => {
       let stepIdx = 0;
       const runHop = () => {
@@ -420,11 +420,11 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
             isAnimatingRef.current = false;
             setHoppingPlayerId(null);
             moveFinishedRef.current();
-          }, 140);
+          }, 350);
         }
       };
       runHop();
-    }, 480);
+    }, 820);
 
     return () => {
       window.clearTimeout(settleRollTimer);
@@ -467,9 +467,9 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
             style={{
               left: `${leftPct}%`,
               top: `${topPct}%`,
-              transform: `translate(-50%, -50%) scale(${isHopping ? 1.24 : 1})`,
+              transform: `translate(-50%, -50%) scale(${isHopping ? 1.28 : 1})`,
               transition:
-                "left 170ms cubic-bezier(0.22, 1, 0.36, 1), top 170ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms ease-out",
+                "left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms ease-out",
             }}
             className="absolute will-change-[left,top,transform]"
           >

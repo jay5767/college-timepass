@@ -854,12 +854,12 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     // Land on tile 7 (Lucky Card ?)
     s = rollDie(s, "p1", 2, 10_000).state;
     expect(s.phase).toBe("CARD_POPUP");
-    expect(s.phaseDeadlineAt).toBe(15_500);
+    expect(s.phaseDeadlineAt).toBe(17_000);
     expect(s.pendingCard?.rewardLabel).toBe("Reward: +$50");
     expect(s.pendingCard?.outcomeTone).toBe("gain");
 
     // Auto-continue timer (TIMEOUT) resolves the card cleanly and NEVER penalizes consecutiveTimeouts
-    s = applyAction(s, { type: "TIMEOUT" }, 15_600).state;
+    s = applyAction(s, { type: "TIMEOUT" }, 17_100).state;
     expect(s.phase).toBe("ROLL");
     expect(getActivePlayerId(s)).toBe("p2");
     expect(s.players.p1!.consecutiveTimeouts).toBe(0);
@@ -870,7 +870,7 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
       deck: "Chance",
       rewardLabel: "Got +$50",
       outcomeTone: "gain",
-      resolvedAt: 15_600,
+      resolvedAt: 17_100,
     });
   });
 
