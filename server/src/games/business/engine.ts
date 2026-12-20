@@ -820,6 +820,16 @@ function resolveLandedTile(
   const tile = getBoardTiles(state)[player.position]!;
 
   if (tile.kind === "start") {
+    const landingBonus = 50;
+    applyBankDelta(state, player.playerId, landingBonus);
+    addFeed(
+      state,
+      events,
+      "START_LAND_BONUS",
+      `${player.nickname} landed directly on ${tile.name} (+$${landingBonus} extra bonus)!`,
+      now,
+      { playerId: player.playerId, tileIndex: tile.index }
+    );
     enterPostActionOrEnd(state, player, events, now);
     return;
   }

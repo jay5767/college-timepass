@@ -633,10 +633,13 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     playSoundRef.current("dice");
 
     if (fromPos + value >= boardSize && toPos !== jailIdx) {
+      const label = boardSize === 40 ? "GO" : "Start";
       setPassingStartBanner(
-        `${roller?.nickname ?? "Player"} passed ${boardSize === 40 ? "GO" : "Start"} +$200!`
+        toPos === 0
+          ? `${roller?.nickname ?? "Player"} landed on ${label} +$250 (+$50 bonus)!`
+          : `${roller?.nickname ?? "Player"} passed ${label} +$200!`
       );
-      window.setTimeout(() => setPassingStartBanner(null), 1800);
+      window.setTimeout(() => setPassingStartBanner(null), 2000);
     }
   }, [game?.lastRoll?.at]);
 

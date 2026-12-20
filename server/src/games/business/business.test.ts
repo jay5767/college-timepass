@@ -897,4 +897,15 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     });
     expect(s.feed[0]!.text).toContain("paid $200 rent to");
   });
+
+  it("grants an extra +$50 bonus when landing directly on Start / GO (+$250 total)", () => {
+    let s = makeMonopolyState(2);
+    s.players.p1!.position = 36;
+    const before = s.players.p1!.cash;
+    // Roll 2+2=4 -> lands directly on tile 0 (GO)
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 10_000, () => 0.2).state;
+    expect(s.players.p1!.position).toBe(0);
+    expect(s.players.p1!.cash).toBe(before + 250);
+    expect(s.feed[0]!.text).toContain("+$50 extra bonus");
+  });
 });
