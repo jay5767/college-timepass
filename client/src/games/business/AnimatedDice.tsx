@@ -100,19 +100,21 @@ export function AnimatedDice({
 
   const [faceA, setFaceA] = useState(targetA);
   const [faceB, setFaceB] = useState(targetB);
-  const initialKeyRef = useRef(rollKey);
-  const isWaitingFirstServerRoll = rollKey === 0 && rolling;
-  const shouldAnimateFall =
-    rollKey > 0 && (rolling || rollKey !== initialKeyRef.current);
+  const activeAnimRollKeyRef = useRef<number>(0);
+
+  // Only trigger fall animation ONCE per distinct server rollKey while rolling is true
+  if (rolling && rollKey > 0 && activeAnimRollKeyRef.current !== rollKey) {
+    activeAnimRollKeyRef.current = rollKey;
+  }
+  const shouldAnimateFall = rollKey > 0 && activeAnimRollKeyRef.current === rollKey;
 
   useEffect(() => {
-    if (!rolling) {
+    if (!rolling || rollKey <= 0) {
       setFaceA(targetA);
       setFaceB(targetB);
       return;
     }
 
-    // Flip through crisp mid-air faces only a few times, then lock on true face before final bounce
     const nextFace = (exclude: number) => ((exclude + Math.floor(Math.random() * 4) + 1) % 6) + 1;
     setFaceA(nextFace(targetA));
     setFaceB(nextFace(targetB));
@@ -144,10 +146,7 @@ export function AnimatedDice({
       data-testid="business-animated-dice"
       className="flex flex-col items-center justify-center gap-2 select-none pointer-events-none"
     >
-      <div
-        key={rollKey}
-        className={`flex items-center gap-3 pt-4 ${isWaitingFirstServerRoll ? "opacity-0" : ""}`}
-      >
+      <div key={rollKey} className="flex items-center gap-3 pt-4">
         <SingleDieCube
           face={faceA}
           highlight={highlight}

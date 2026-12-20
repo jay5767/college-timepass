@@ -300,6 +300,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const [animatedPos, setAnimatedPos] = useState<Record<string, number>>({});
   const [hoppingPlayerId, setHoppingPlayerId] = useState<string | null>(null);
   const [isRollingDice, setIsRollingDice] = useState(false);
+  const [rollSubmitting, setRollSubmitting] = useState(false);
   const [isAnimatingMove, setIsAnimatingMove] = useState(false);
   const [passingStartBanner, setPassingStartBanner] = useState<string | null>(null);
   const [tradeSuccessBanner, setTradeSuccessBanner] = useState<string | null>(null);
@@ -314,6 +315,8 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const prevRollAtRef = useRef<number>(0);
   const prevTopFeedIdRef = useRef<string | null>(null);
   const prevCashRef = useRef<Record<string, number>>({});
+  const playSoundRef = useRef(playSound);
+  playSoundRef.current = playSound;
   const isAnimatingMoveRef = useRef<boolean>(false);
   const hoppingPlayerIdRef = useRef<string | null>(null);
   const autoOpenedBuyTileRef = useRef<number | null>(null);
@@ -406,10 +409,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
     isAnimatingMoveRef.current = true;
     hoppingPlayerIdRef.current = rolledById;
+    setRollSubmitting(false);
     setIsRollingDice(true);
     setIsAnimatingMove(true);
     setHoppingPlayerId(rolledById);
-    playSound("dice");
+    playSoundRef.current("dice");
 
     if (fromPos + value >= boardSize && toPos !== jailIdx) {
       setPassingStartBanner(
@@ -438,7 +442,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
           const pos = steps[stepIdx];
           if (pos !== undefined) {
             setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
-            playSound("piece");
+            playSoundRef.current("piece");
           }
           stepIdx += 1;
           if (stepIdx < steps.length) {
@@ -463,7 +467,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
       if (stepTimer) window.clearTimeout(stepTimer);
       if (finishTimer) window.clearTimeout(finishTimer);
     };
-  }, [game?.lastRoll?.at, playSound]);
+  }, [game?.lastRoll?.at]);
 
   // Keep Lucky / Chance / Community Chest card visible after resolution so players never miss what came
   useEffect(() => {
@@ -542,11 +546,14 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     setErrorMsg(null);
     unlockAudio();
     if (type === "ROLL") {
-      setIsRollingDice(true);
+      if (rollSubmitting) return;
+      setRollSubmitting(true);
     }
     const res = await sendAction(type, payload);
+    if (type === "ROLL") {
+      setRollSubmitting(false);
+    }
     if (!res.ok && res.error) {
-      setIsRollingDice(false);
       setErrorMsg(res.error);
       playSound("error");
     } else if (type !== "ROLL") {
@@ -1296,21 +1303,21 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   )
                 ) : (
                   <div className="relative w-full h-full flex flex-col items-center justify-center text-center gap-2">
-                    {(isRollingDice || game.lastRoll) && (
+                    {game.lastRoll && (
                       <div className="relative z-10 mt-auto mb-2 sm:mb-4">
                         <AnimatedDice
-                          value={game.lastRoll?.value ?? 2}
-                          dice={game.lastRoll?.dice}
-                          isDoubles={game.lastRoll?.isDoubles}
+                          value={game.lastRoll.value}
+                          dice={game.lastRoll.dice}
+                          isDoubles={game.lastRoll.isDoubles}
                           twoDice={isMonopoly}
                           rolling={isRollingDice}
-                          rollKey={game.lastRoll?.at ?? 0}
+                          rollKey={game.lastRoll.at}
                           rollerName={lastRoller?.nickname}
                           compact={isMonopoly}
                         />
                       </div>
                     )}
-                    {!isRollingDice && !game.lastRoll && (
+                    {!game.lastRoll && (
                       <p className="relative z-10 mt-auto mb-2 text-[11px] font-semibold text-slate-800 bg-white/85 backdrop-blur-sm px-2.5 py-0.5 rounded-full shadow">
                         Tap any property to inspect rent or build
                       </p>
@@ -1401,14 +1408,17 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   <button
                     type="button"
                     data-testid="business-roll-btn"
+                    disabled={rollSubmitting}
                     onClick={() => dispatch("ROLL")}
-                    className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 font-extrabold tracking-wide shadow-lg transition ${
+                    className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 disabled:opacity-70 font-extrabold tracking-wide shadow-lg transition ${
                       game.bonusRollPending
                         ? "bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm sm:text-base"
                         : "bg-[#1d9bf0] hover:bg-sky-500 text-white text-base"
                     }`}
                   >
-                    {game.bonusRollPending
+                    {rollSubmitting
+                      ? "ROLLING…"
+                      : game.bonusRollPending
                       ? isMonopoly
                         ? "DOUBLES · ROLL AGAIN"
                         : "ROLL 6 AGAIN"
