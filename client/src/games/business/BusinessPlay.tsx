@@ -58,7 +58,7 @@ interface BusinessPlayerPublic {
 }
 
 interface BusinessView {
-  rulesMode?: "monopoly" | "bankroll";
+  rulesMode?: "monopoly" | "bankroll" | "bankroll_in";
   boardSize?: 28 | 40;
   jailBailCost?: number;
   housesRemaining?: number;
@@ -649,7 +649,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
     if (fromPos + value >= boardSize && toPos !== jailIdx) {
       const label = boardSize === 40 ? "GO" : "Start";
-      const sym = boardSize === 40 ? "₹" : "$";
+      const sym = boardSize === 40 || game.rulesMode === "bankroll_in" ? "₹" : "$";
       setPassingStartBanner(
         toPos === 0
           ? `${roller?.nickname ?? "Player"} landed on ${label} +${sym}250 (+${sym}50 bonus)!`
@@ -887,7 +887,8 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
   const isMonopoly =
     game.rulesMode === "monopoly" || (game.boardSize ?? game.tiles.length) === 40;
-  const cur = isMonopoly ? "₹" : "$";
+  const isIndianBankroll = game.rulesMode === "bankroll_in";
+  const cur = isMonopoly || isIndianBankroll ? "₹" : "$";
   const boardSize = isMonopoly ? 40 : 28;
   const gridDim = isMonopoly ? 11 : 8;
 
@@ -929,7 +930,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 </>
               ) : (
                 <span className="text-[#6ee755] font-bold">
-                  {isMonopoly ? "Business Game 🇮🇳 · " : "Bankroll · Last Standing · "}
+                  {isMonopoly
+                    ? "Business Game 🇮🇳 · "
+                    : isIndianBankroll
+                    ? "Indian Bankroll 🇮🇳 · "
+                    : "Bankroll · Last Standing · "}
                 </span>
               )}
               <span className="text-slate-200">
@@ -1280,7 +1285,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                         <span className="text-[4.6px] sm:text-[6.5px] font-bold uppercase text-slate-700 leading-tight line-clamp-2">
                           {tile.deckKind === "Community Chest"
                             ? "CHEST"
-                            : isMonopoly
+                            : isMonopoly || isIndianBankroll
                             ? "KISMAT"
                             : "LUCKY"}
                         </span>
@@ -1623,6 +1628,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       <TileCardPanel
                         tile={inspectedTile}
                         rulesMode={isMonopoly ? "monopoly" : "bankroll"}
+                        currency={cur}
                         selfId={room.selfId}
                         isMyTurn={isMyTurn}
                         isBuyPromptForThisTile={

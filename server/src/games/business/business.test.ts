@@ -22,6 +22,7 @@ import {
   computeTileRent,
   createInitialBusinessState,
   getActivePlayerId,
+  getBoardTiles,
 } from "./engine.js";
 import { businessServerModule } from "./index.js";
 import type { BlockColor, BusinessSettings, BusinessState } from "./types.js";
@@ -939,5 +940,32 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     const bid11 = applyAction(s, { type: "CASH_BID", playerId: "p2", amount: 11 }, 11_200);
     expect(bid11.error).toBeUndefined();
     expect(bid11.state.cashAuction?.highestBid).toBe(11);
+  });
+
+  it("supports Indian Bankroll (bankroll_in) with 28 Indian tiles, Kismat cards, and ₹ starting cash", () => {
+    const s = createInitialBusinessState(
+      [
+        { playerId: "p1", nickname: "Asha" },
+        { playerId: "p2", nickname: "Rohan" },
+      ],
+      {
+        rulesMode: "bankroll_in",
+        netWorthGoal: 3000,
+        maxRounds: 30,
+        botMode: "off",
+        turnTimerSec: 30,
+      },
+      "p1",
+      1_000,
+      () => 0.4
+    );
+    expect(s.rulesMode).toBe("bankroll_in");
+    expect(s.boardSize).toBe(28);
+    expect(getBoardTiles(s)[1]!.name).toBe("Agra");
+    expect(getBoardTiles(s)[11]!.name).toBe("Indian Railways");
+    expect(getBoardTiles(s)[27]!.name).toBe("New Delhi");
+    expect(s.deck).toHaveLength(32);
+    expect(s.deck[0]!.startsWith("in-")).toBe(true);
+    expect(s.feed[0]!.text).toContain("Indian Bankroll");
   });
 });

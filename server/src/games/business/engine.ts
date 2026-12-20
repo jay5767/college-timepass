@@ -3,6 +3,9 @@ import {
   CARD_BY_ID,
   COLOR_BLOCKS,
   ECONOMY_CONFIG,
+  INDIAN_BANKROLL_TILES,
+  INDIAN_CARD_BY_ID,
+  INDIAN_LUCKY_CARDS,
   LUCKY_CARDS,
   TOKEN_COLORS,
 } from "./config.js";
@@ -31,11 +34,19 @@ const MONOPOLY_CARD_BY_ID: Record<string, LuckyCardDef> = Object.fromEntries(
 );
 
 export function getRulesMode(settings: BusinessSettings): RulesMode {
-  return settings.rulesMode === "monopoly" ? "monopoly" : "bankroll";
+  if (settings.rulesMode === "monopoly") return "monopoly";
+  if (settings.rulesMode === "bankroll_in") return "bankroll_in";
+  return "bankroll";
+}
+
+export function isInrMode(state: Pick<BusinessState, "rulesMode">): boolean {
+  return state.rulesMode === "monopoly" || state.rulesMode === "bankroll_in";
 }
 
 export function getBoardTiles(state: Pick<BusinessState, "rulesMode">): readonly TileDef[] {
-  return state.rulesMode === "monopoly" ? MONOPOLY_TILES : BOARD_TILES;
+  if (state.rulesMode === "monopoly") return MONOPOLY_TILES;
+  if (state.rulesMode === "bankroll_in") return INDIAN_BANKROLL_TILES;
+  return BOARD_TILES;
 }
 
 export function getColorBlocks(
@@ -48,7 +59,10 @@ function getCardDef(state: Pick<BusinessState, "rulesMode">, cardId: string): Lu
   if (state.rulesMode === "monopoly") {
     return MONOPOLY_CARD_BY_ID[cardId] ?? CARD_BY_ID[cardId]!;
   }
-  return CARD_BY_ID[cardId] ?? MONOPOLY_CARD_BY_ID[cardId]!;
+  if (state.rulesMode === "bankroll_in") {
+    return INDIAN_CARD_BY_ID[cardId] ?? CARD_BY_ID[cardId]!;
+  }
+  return CARD_BY_ID[cardId] ?? INDIAN_CARD_BY_ID[cardId] ?? MONOPOLY_CARD_BY_ID[cardId]!;
 }
 
 function getBailCost(state: Pick<BusinessState, "rulesMode">): number {
@@ -276,7 +290,7 @@ export function canBuildOnTile(
       return { ok: false, reason: "No hotels left in the bank (12 max)." };
     }
   }
-  const sym = state.rulesMode === "monopoly" ? "₹" : "$";
+  const sym = isInrMode(state) ? "₹" : "$";
   if (p.cash < def.housePrice) {
     return { ok: false, reason: `Need ${sym}${def.housePrice} to build.` };
   }
@@ -679,7 +693,7 @@ function advanceToNextPlayer(
   } else if (nextPlayer.jailTurnsLeft > 0) {
     const bailCost = getBailCost(state);
     if (
-      state.rulesMode === "bankroll" &&
+      state.rulesMode !== "monopoly" &&
       nextPlayer.cash < bailCost &&
       nextPlayer.jailCardIds.length === 0 &&
       autoSkipDepth < total
@@ -1387,6 +1401,11 @@ export function createInitialBusinessState(
     deck:
       rulesMode === "monopoly"
         ? []
+        : rulesMode === "bankroll_in"
+        ? shuffleWithRng(
+            INDIAN_LUCKY_CARDS.map((c) => c.id),
+            rng
+          )
         : shuffleWithRng(
             LUCKY_CARDS.map((c) => c.id),
             rng
@@ -1428,6 +1447,8 @@ export function createInitialBusinessState(
         text:
           rulesMode === "monopoly"
             ? "Business Game 🇮🇳 started! Roll the dice to move."
+            : rulesMode === "bankroll_in"
+            ? "Indian Bankroll 🇮🇳 started! Roll the die to move."
             : "Match started! Roll the die to move.",
         at: now,
       },

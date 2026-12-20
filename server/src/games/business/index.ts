@@ -32,7 +32,7 @@ import type {
 } from "./types.js";
 
 export const businessSettingsSchema = z.object({
-  rulesMode: z.enum(["monopoly", "bankroll"]).default("monopoly"),
+  rulesMode: z.enum(["monopoly", "bankroll_in", "bankroll"]).default("monopoly"),
   netWorthGoal: z.coerce
     .number()
     .refine((n) => n === 0 || n === 3000 || n === 5000 || n === 7000, {
@@ -80,8 +80,9 @@ export const BUSINESS_META: GameMeta = {
       label: "Rules Mode",
       type: "select",
       options: [
-        { value: "monopoly", label: "Business Game 🇮🇳 (40 Tiles · 2 Dice)" },
-        { value: "bankroll", label: "Quick Bankroll (28 Tiles · 1 Die)" },
+        { value: "monopoly", label: "Business Game 🇮🇳 (40 Tiles · 2 Dice · ₹)" },
+        { value: "bankroll_in", label: "Indian Bankroll 🇮🇳 (28 Tiles · 1 Die · ₹)" },
+        { value: "bankroll", label: "Quick Bankroll (28 Tiles · 1 Die · $)" },
       ],
     },
     {

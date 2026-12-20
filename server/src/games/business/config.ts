@@ -325,3 +325,234 @@ export const LUCKY_CARDS: readonly LuckyCardDef[] = [
 export const CARD_BY_ID: Record<string, LuckyCardDef> = Object.fromEntries(
   LUCKY_CARDS.map((c) => [c.id, c])
 );
+
+/** 28 Indian Bankroll tiles clockwise from Start (0, bottom-left corner), priced in INR (₹). */
+export const INDIAN_BANKROLL_TILES: readonly TileDef[] = [
+  { index: 0, name: "Start", kind: "start", price: 0, baseRent: 0, housePrice: 0 },
+  city(1, "Agra", "green", 100),
+  city(2, "Varanasi", "green", 100),
+  city(3, "Bhopal", "light_blue", 130),
+  pub(4, "Mumbai Port", "transport"),
+  city(5, "Jaipur", "light_blue", 150),
+  city(6, "Lucknow", "light_blue", 150),
+  { index: 7, name: "Kismat", kind: "chance", price: 0, baseRent: 0, housePrice: 0 },
+  city(8, "Surat", "magenta", 170),
+  city(9, "Indore", "magenta", 180),
+  city(10, "Pune", "orange", 200),
+  pub(11, "Indian Railways", "transport"),
+  city(12, "Ahmedabad", "orange", 200),
+  city(13, "Chandigarh", "orange", 200),
+  { index: 14, name: "Jail", kind: "jail", price: 0, baseRent: 0, housePrice: 0 },
+  city(15, "Kochi", "teal", 250),
+  city(16, "Goa", "teal", 250),
+  city(17, "Kolkata", "brown", 300),
+  pub(18, "Bijli Board", "utility"),
+  city(19, "Chennai", "brown", 300),
+  city(20, "Hyderabad", "brown", 300),
+  { index: 21, name: "Auction", kind: "auction", price: 0, baseRent: 0, housePrice: 0 },
+  city(22, "Noida", "purple", 350),
+  city(23, "Gurugram", "purple", 350),
+  pub(24, "IGI Airport", "transport"),
+  city(25, "Bengaluru", "coral_red", 420),
+  city(26, "Mumbai", "coral_red", 420),
+  city(27, "New Delhi", "coral_red", 450),
+] as const;
+
+export const INDIAN_LUCKY_CARDS: readonly LuckyCardDef[] = [
+  {
+    id: "in-ch-1",
+    deck: "Chance",
+    text: "Advance to Start (collect ₹200).",
+    effect: { kind: "move_to", tileIndex: 0, allowSalary: true, forceSalary: true },
+  },
+  {
+    id: "in-ch-2",
+    deck: "Chance",
+    text: "Advance to New Delhi (collect ₹200 if you pass Start).",
+    effect: { kind: "move_to", tileIndex: 27, allowSalary: true },
+  },
+  {
+    id: "in-ch-3",
+    deck: "Chance",
+    text: "Advance to Kolkata (collect ₹200 if you pass Start).",
+    effect: { kind: "move_to", tileIndex: 17, allowSalary: true },
+  },
+  {
+    id: "in-ch-4",
+    deck: "Chance",
+    text: "Advance to Surat (collect ₹200 if you pass Start).",
+    effect: { kind: "move_to", tileIndex: 8, allowSalary: true },
+  },
+  {
+    id: "in-ch-5",
+    deck: "Chance",
+    text: "Advance to Indian Railways (collect ₹200 if you pass Start).",
+    effect: { kind: "move_to", tileIndex: 11, allowSalary: true },
+  },
+  {
+    id: "in-ch-6",
+    deck: "Chance",
+    text: "Advance to the nearest transport ahead: Indian Railways, Mumbai Port or IGI Airport.",
+    effect: { kind: "move_nearest", targets: [4, 11, 24], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
+  },
+  {
+    id: "in-ch-7",
+    deck: "Chance",
+    text: "Advance to the nearest transport ahead: Indian Railways, Mumbai Port or IGI Airport.",
+    effect: { kind: "move_nearest", targets: [4, 11, 24], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
+  },
+  {
+    id: "in-ch-8",
+    deck: "Chance",
+    text: "Advance to Bijli Board.",
+    effect: { kind: "move_nearest", targets: [18], multiplier: ECONOMY_CONFIG.nearestRentMultiplier },
+  },
+  {
+    id: "in-ch-9",
+    deck: "Chance",
+    text: "Go back 3 spaces (no salary).",
+    effect: { kind: "move_back", steps: 3 },
+  },
+  {
+    id: "in-ch-10",
+    deck: "Chance",
+    text: "Bank pays you a dividend of ₹50.",
+    effect: { kind: "cash", delta: 50 },
+  },
+  {
+    id: "in-ch-11",
+    deck: "Chance",
+    text: "Your building loan matures: collect ₹150.",
+    effect: { kind: "cash", delta: 150 },
+  },
+  {
+    id: "in-ch-12",
+    deck: "Chance",
+    text: "Traffic challan: pay ₹15.",
+    effect: { kind: "cash", delta: -15 },
+  },
+  {
+    id: "in-ch-13",
+    deck: "Chance",
+    text: "You are elected Chairman of the Board: pay ₹50 to each other player.",
+    effect: { kind: "pay_each_player", amount: 50 },
+  },
+  {
+    id: "in-ch-14",
+    deck: "Chance",
+    text: "General repairs: pay ₹25 per house and ₹100 per hotel you own.",
+    effect: { kind: "repairs", perHouse: 25, perHotel: 100 },
+  },
+  {
+    id: "in-ch-15",
+    deck: "Chance",
+    text: "Go to Jail (no salary).",
+    effect: { kind: "go_to_jail" },
+  },
+  {
+    id: "in-ch-16",
+    deck: "Chance",
+    text: "Get Out of Jail Free.",
+    effect: { kind: "get_out_of_jail" },
+  },
+  {
+    id: "in-cc-1",
+    deck: "Community Chest",
+    text: "Advance to Start (collect ₹200).",
+    effect: { kind: "move_to", tileIndex: 0, allowSalary: true, forceSalary: true },
+  },
+  {
+    id: "in-cc-2",
+    deck: "Community Chest",
+    text: "Bank error in your favor: collect ₹200.",
+    effect: { kind: "cash", delta: 200 },
+  },
+  {
+    id: "in-cc-3",
+    deck: "Community Chest",
+    text: "Sale of shares: collect ₹50.",
+    effect: { kind: "cash", delta: 50 },
+  },
+  {
+    id: "in-cc-4",
+    deck: "Community Chest",
+    text: "Festive bonus matures: collect ₹100.",
+    effect: { kind: "cash", delta: 100 },
+  },
+  {
+    id: "in-cc-5",
+    deck: "Community Chest",
+    text: "Income tax refund: collect ₹20.",
+    effect: { kind: "cash", delta: 20 },
+  },
+  {
+    id: "in-cc-6",
+    deck: "Community Chest",
+    text: "It is your birthday: collect ₹10 from each other player.",
+    effect: { kind: "collect_each_player", amount: 10 },
+  },
+  {
+    id: "in-cc-7",
+    deck: "Community Chest",
+    text: "LIC policy matures: collect ₹100.",
+    effect: { kind: "cash", delta: 100 },
+  },
+  {
+    id: "in-cc-8",
+    deck: "Community Chest",
+    text: "Consultancy fee: collect ₹25.",
+    effect: { kind: "cash", delta: 25 },
+  },
+  {
+    id: "in-cc-9",
+    deck: "Community Chest",
+    text: "Second prize in a talent contest: collect ₹10.",
+    effect: { kind: "cash", delta: 10 },
+  },
+  {
+    id: "in-cc-10",
+    deck: "Community Chest",
+    text: "You inherit ₹100.",
+    effect: { kind: "cash", delta: 100 },
+  },
+  {
+    id: "in-cc-11",
+    deck: "Community Chest",
+    text: "Doctor's fee: pay ₹50.",
+    effect: { kind: "cash", delta: -50 },
+  },
+  {
+    id: "in-cc-12",
+    deck: "Community Chest",
+    text: "Hospital fees: pay ₹100.",
+    effect: { kind: "cash", delta: -100 },
+  },
+  {
+    id: "in-cc-13",
+    deck: "Community Chest",
+    text: "School fees: pay ₹50.",
+    effect: { kind: "cash", delta: -50 },
+  },
+  {
+    id: "in-cc-14",
+    deck: "Community Chest",
+    text: "Street repairs: pay ₹40 per house and ₹115 per hotel you own.",
+    effect: { kind: "repairs", perHouse: 40, perHotel: 115 },
+  },
+  {
+    id: "in-cc-15",
+    deck: "Community Chest",
+    text: "Go to Jail (no salary).",
+    effect: { kind: "go_to_jail" },
+  },
+  {
+    id: "in-cc-16",
+    deck: "Community Chest",
+    text: "Get Out of Jail Free.",
+    effect: { kind: "get_out_of_jail" },
+  },
+] as const;
+
+export const INDIAN_CARD_BY_ID: Record<string, LuckyCardDef> = Object.fromEntries(
+  INDIAN_LUCKY_CARDS.map((c) => [c.id, c])
+);

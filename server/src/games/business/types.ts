@@ -1,4 +1,4 @@
-export type RulesMode = "bankroll" | "monopoly";
+export type RulesMode = "bankroll" | "bankroll_in" | "monopoly";
 
 export type BlockColor =
   | "green"
