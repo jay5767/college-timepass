@@ -59,7 +59,7 @@ export const BUSINESS_META: GameMeta = {
   id: "business-cities",
   name: "Business",
   description:
-    "Classic 40-tile Monopoly & quick 28-tile Bankroll real-estate trading with buildings, Chance & Community Chest.",
+    "Business Game 🇮🇳 (40-tile Indian Cities) & quick 28-tile Bankroll real-estate trading with buildings, Kismat & Community Chest.",
   minPlayers: 1,
   maxPlayers: 4,
   soloAllowed: true,
@@ -68,7 +68,7 @@ export const BUSINESS_META: GameMeta = {
     summary:
       "Bankrupt all opponents (or hit the configured Net Worth Goal) by collecting rent, building houses & hotels, and winning auctions.",
     steps: [
-      "Classic Monopoly: roll 2 dice (doubles roll again; 3 consecutive doubles send you to Jail!). Pass GO for +$200 salary.",
+      "Business Game 🇮🇳: roll 2 dice (doubles roll again; 3 consecutive doubles send you to Jail!). Pass GO for +$200 salary.",
       "Declining a property starts a live Cash Auction among all players. Own a full color group to build houses evenly up to a Hotel.",
       "Need cash? Tap your owned properties to Mortgage (+50% value) or switch Rules Mode in Lobby to Quick Bankroll (28 tiles · 1 die).",
     ],
@@ -80,7 +80,7 @@ export const BUSINESS_META: GameMeta = {
       label: "Rules Mode",
       type: "select",
       options: [
-        { value: "monopoly", label: "Classic Monopoly (40 Tiles · 2 Dice)" },
+        { value: "monopoly", label: "Business Game 🇮🇳 (40 Tiles · 2 Dice)" },
         { value: "bankroll", label: "Quick Bankroll (28 Tiles · 1 Die)" },
       ],
     },
@@ -89,7 +89,7 @@ export const BUSINESS_META: GameMeta = {
       label: "Win Condition / Goal",
       type: "select",
       options: [
-        { value: "0", label: "Last Standing (Monopoly Classic)" },
+        { value: "0", label: "Last Standing (Business Classic)" },
         { value: "3000", label: "$3,000 Net Worth (Quick)" },
         { value: "5000", label: "$5,000 Net Worth (Standard)" },
         { value: "7000", label: "$7,000 Net Worth (Long)" },

@@ -50,30 +50,46 @@ function SingleDieCube({
       />
 
       <div
+        style={{
+          transformStyle: "preserve-3d",
+          boxShadow: highlight
+            ? "0 8px 18px rgba(245,158,11,0.45), inset 0 -3px 0 rgba(180,83,9,0.22), inset 0 2px 2px rgba(255,255,255,0.9)"
+            : "0 8px 16px rgba(0,0,0,0.34), inset 0 -3px 0 rgba(100,116,139,0.28), inset 0 2px 2px rgba(255,255,255,0.95)",
+        }}
         className={`${fallClass} relative ${
           compact
             ? "w-10 h-10 sm:w-12 sm:h-12 p-1.5 rounded-xl"
             : "w-14 h-14 sm:w-16 sm:h-16 p-2.5 rounded-2xl"
-        } bg-gradient-to-br from-white via-slate-50 to-slate-200 shadow-[0_6px_14px_rgba(0,0,0,0.28)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
+        } bg-gradient-to-br from-white via-slate-50 to-slate-200 border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
           highlight
-            ? "border-amber-400 ring-4 ring-amber-400/35"
+            ? "border-amber-400 ring-4 ring-amber-400/45"
             : "border-slate-300"
         }`}
       >
+        {/* Subtle 3D glossy inner bevel */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[2px] rounded-[9px] border border-white/75"
+        />
         {Array.from({ length: 9 }).map((_, idx) => {
           const active = pips.includes(idx);
           return (
             <span
               key={idx}
-              className={`${
+              style={
+                active
+                  ? { boxShadow: "inset 0 1.5px 2px rgba(0,0,0,0.45), 0 0.5px 0 rgba(255,255,255,0.8)" }
+                  : undefined
+              }
+              className={`relative z-10 ${
                 compact ? "w-1.5 h-1.5 sm:w-2 sm:h-2" : "w-2.5 h-2.5 sm:w-3 sm:h-3"
               } rounded-full ${
                 active
                   ? highlight
-                    ? "bg-amber-600 shadow-inner"
+                    ? "bg-amber-600"
                     : face === 1
-                    ? "bg-rose-600 shadow-inner"
-                    : "bg-slate-800 shadow-inner"
+                    ? "bg-rose-600"
+                    : "bg-slate-800"
                   : "opacity-0"
               }`}
             />
@@ -155,9 +171,22 @@ export function AnimatedDice({
   return (
     <div
       data-testid="business-animated-dice"
+      style={{ perspective: "680px" }}
       className="flex flex-col items-center justify-center gap-2 select-none pointer-events-none"
     >
-      <div key={rollKey} className="flex items-center gap-3 pt-4">
+      {highlight && (
+        <div
+          data-testid="bonus-roll-badge"
+          className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-md border border-white/80 animate-bounce"
+        >
+          ★ Bonus Roll Earned!
+        </div>
+      )}
+      <div
+        key={rollKey}
+        style={{ transformStyle: "preserve-3d" }}
+        className="flex items-center gap-3 pt-2"
+      >
         <SingleDieCube
           face={shownFaceA}
           highlight={highlight}

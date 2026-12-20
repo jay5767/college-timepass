@@ -892,7 +892,7 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
       payerId: "p1",
       ownerId: "p2",
       tileIndex: 39,
-      tileName: "Boardwalk",
+      tileName: "Delhi",
       amount: 200,
     });
     expect(s.feed[0]!.text).toContain("paid $200 rent to");

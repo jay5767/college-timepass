@@ -1388,7 +1388,7 @@ export function createInitialBusinessState(
         id: "bc-0",
         text:
           rulesMode === "monopoly"
-            ? "Classic Monopoly started! Roll the dice to move."
+            ? "Business Game 🇮🇳 started! Roll the dice to move."
             : "Match started! Roll the die to move.",
         at: now,
       },

@@ -42,7 +42,7 @@ test("Business E2E: 2 players, 40-tile Classic Monopoly board, 2 dice & tokens, 
 
   await expect(p1.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
   await expect(p2.getByTestId("business-board")).toBeVisible({ timeout: 8_000 });
-  await expect(p1.getByTestId("business-goal-header")).toContainText("Classic Monopoly");
+  await expect(p1.getByTestId("business-goal-header")).toContainText("Business Game");
   await expect(p1.getByTestId("business-tile-39")).toBeVisible();
 
   // Active turn player (random seat order) rolls -> smooth 3D dice tumble + tile hop finishes cleanly
@@ -59,10 +59,10 @@ test("Business E2E: 2 players, 40-tile Classic Monopoly board, 2 dice & tokens, 
     await activePage.getByTestId("business-ack-card-btn").click();
   }
 
-  // Inspect Boardwalk (tile 39) in compact center card on mobile
+  // Inspect Delhi (tile 39) in compact center card on mobile
   await p1.getByTestId("business-tile-39").click();
   await expect(p1.getByTestId("business-property-card")).toBeVisible();
-  await expect(p1.getByTestId("business-property-card")).toContainText("Boardwalk");
+  await expect(p1.getByTestId("business-property-card")).toContainText("Delhi");
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   await p1.waitForTimeout(150);
   await p1.screenshot({ path: path.join(SCREENSHOT_DIR, "49-business-ticket-card.png") });

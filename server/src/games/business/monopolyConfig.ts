@@ -24,7 +24,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   { index: 0, name: "GO", kind: "start", price: 0, baseRent: 0, housePrice: 0, subtitle: "COLLECT $200" },
   {
     index: 1,
-    name: "Mediterranean Ave",
+    name: "Gwalior",
     kind: "city",
     color: "brown",
     price: 60,
@@ -43,7 +43,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 3,
-    name: "Baltic Ave",
+    name: "Jabalpur",
     kind: "city",
     color: "brown",
     price: 60,
@@ -63,7 +63,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 5,
-    name: "Reading Railroad",
+    name: "New Delhi Railway Station",
     kind: "public",
     publicKind: "transport",
     price: 200,
@@ -72,7 +72,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 6,
-    name: "Oriental Ave",
+    name: "Bhopal",
     kind: "city",
     color: "light_blue",
     price: 100,
@@ -82,7 +82,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 7,
-    name: "Chance",
+    name: "Kismat",
     kind: "chance",
     deckKind: "Chance",
     price: 0,
@@ -91,7 +91,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 8,
-    name: "Vermont Ave",
+    name: "Patna",
     kind: "city",
     color: "light_blue",
     price: 100,
@@ -101,7 +101,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 9,
-    name: "Connecticut Ave",
+    name: "Ranchi",
     kind: "city",
     color: "light_blue",
     price: 120,
@@ -122,7 +122,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   // Left column: bottom (11) -> top (20 FREE PARKING)
   {
     index: 11,
-    name: "St. Charles Place",
+    name: "Jaipur",
     kind: "city",
     color: "pink",
     price: 140,
@@ -132,7 +132,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 12,
-    name: "Electric Company",
+    name: "Electricity Board",
     kind: "public",
     publicKind: "utility",
     price: 150,
@@ -141,7 +141,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 13,
-    name: "States Ave",
+    name: "Lucknow",
     kind: "city",
     color: "pink",
     price: 140,
@@ -151,7 +151,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 14,
-    name: "Virginia Ave",
+    name: "Kanpur",
     kind: "city",
     color: "pink",
     price: 160,
@@ -161,7 +161,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 15,
-    name: "Pennsylvania RR",
+    name: "Mumbai Central",
     kind: "public",
     publicKind: "transport",
     price: 200,
@@ -170,7 +170,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 16,
-    name: "St. James Place",
+    name: "Indore",
     kind: "city",
     color: "orange",
     price: 180,
@@ -189,7 +189,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 18,
-    name: "Tennessee Ave",
+    name: "Surat",
     kind: "city",
     color: "orange",
     price: 180,
@@ -199,7 +199,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 19,
-    name: "New York Ave",
+    name: "Chandigarh",
     kind: "city",
     color: "orange",
     price: 200,
@@ -220,7 +220,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   // Top row: left (21) -> right (30 GO TO JAIL)
   {
     index: 21,
-    name: "Kentucky Ave",
+    name: "Ahmedabad",
     kind: "city",
     color: "red",
     price: 220,
@@ -230,7 +230,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 22,
-    name: "Chance",
+    name: "Kismat",
     kind: "chance",
     deckKind: "Chance",
     price: 0,
@@ -239,7 +239,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 23,
-    name: "Indiana Ave",
+    name: "Pune",
     kind: "city",
     color: "red",
     price: 220,
@@ -249,7 +249,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 24,
-    name: "Illinois Ave",
+    name: "Hyderabad",
     kind: "city",
     color: "red",
     price: 240,
@@ -259,7 +259,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 25,
-    name: "B. & O. Railroad",
+    name: "Indian Railways",
     kind: "public",
     publicKind: "transport",
     price: 200,
@@ -268,7 +268,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 26,
-    name: "Atlantic Ave",
+    name: "Bengaluru",
     kind: "city",
     color: "yellow",
     price: 260,
@@ -278,7 +278,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 27,
-    name: "Ventnor Ave",
+    name: "Chennai",
     kind: "city",
     color: "yellow",
     price: 260,
@@ -288,7 +288,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 28,
-    name: "Water Works",
+    name: "Jal Board",
     kind: "public",
     publicKind: "utility",
     price: 150,
@@ -297,7 +297,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 29,
-    name: "Marvin Gardens",
+    name: "Kolkata",
     kind: "city",
     color: "yellow",
     price: 280,
@@ -318,7 +318,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   // Right column: top (31) -> bottom (39)
   {
     index: 31,
-    name: "Pacific Ave",
+    name: "Gurugram",
     kind: "city",
     color: "green",
     price: 300,
@@ -328,7 +328,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 32,
-    name: "N. Carolina Ave",
+    name: "Noida",
     kind: "city",
     color: "green",
     price: 300,
@@ -347,7 +347,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 34,
-    name: "Pennsylvania Ave",
+    name: "Kochi",
     kind: "city",
     color: "green",
     price: 320,
@@ -357,7 +357,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 35,
-    name: "Short Line RR",
+    name: "Howrah Junction",
     kind: "public",
     publicKind: "transport",
     price: 200,
@@ -366,7 +366,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 36,
-    name: "Chance",
+    name: "Kismat",
     kind: "chance",
     deckKind: "Chance",
     price: 0,
@@ -375,7 +375,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 37,
-    name: "Park Place",
+    name: "Mumbai",
     kind: "city",
     color: "dark_blue",
     price: 350,
@@ -395,7 +395,7 @@ export const MONOPOLY_TILES: TileDef[] = [
   },
   {
     index: 39,
-    name: "Boardwalk",
+    name: "Delhi",
     kind: "city",
     color: "dark_blue",
     price: 400,
@@ -421,19 +421,19 @@ export const MONOPOLY_UTILITY_INDICES = [12, 28];
 
 export const MONOPOLY_CHANCE_CARDS: LuckyCardDef[] = [
   { id: "mc_ch_1", deck: "Chance", text: "Advance to GO (Collect $200).", effect: { kind: "move_to", tileIndex: 0, allowSalary: true } },
-  { id: "mc_ch_2", deck: "Chance", text: "Advance to Illinois Ave. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 24, allowSalary: true } },
-  { id: "mc_ch_3", deck: "Chance", text: "Advance to St. Charles Place. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 11, allowSalary: true } },
-  { id: "mc_ch_4", deck: "Chance", text: "Advance token to nearest Utility. If unowned, buy it; if owned, pay 10x dice.", effect: { kind: "move_nearest", targets: [12, 28], multiplier: 1, utilityDiceMultiplier: 10 } },
-  { id: "mc_ch_5", deck: "Chance", text: "Advance to the nearest Railroad. If owned, pay owner 2x rental.", effect: { kind: "move_nearest", targets: [5, 15, 25, 35], multiplier: 2 } },
-  { id: "mc_ch_6", deck: "Chance", text: "Advance to the nearest Railroad. If owned, pay owner 2x rental.", effect: { kind: "move_nearest", targets: [5, 15, 25, 35], multiplier: 2 } },
+  { id: "mc_ch_2", deck: "Chance", text: "Advance to Hyderabad. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 24, allowSalary: true } },
+  { id: "mc_ch_3", deck: "Chance", text: "Advance to Jaipur. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 11, allowSalary: true } },
+  { id: "mc_ch_4", deck: "Chance", text: "Advance token to nearest Utility (Electricity Board / Jal Board). If unowned, buy it; if owned, pay 10x dice.", effect: { kind: "move_nearest", targets: [12, 28], multiplier: 1, utilityDiceMultiplier: 10 } },
+  { id: "mc_ch_5", deck: "Chance", text: "Advance to the nearest Railway Station. If owned, pay owner 2x rental.", effect: { kind: "move_nearest", targets: [5, 15, 25, 35], multiplier: 2 } },
+  { id: "mc_ch_6", deck: "Chance", text: "Advance to the nearest Railway Station. If owned, pay owner 2x rental.", effect: { kind: "move_nearest", targets: [5, 15, 25, 35], multiplier: 2 } },
   { id: "mc_ch_7", deck: "Chance", text: "Bank pays you dividend of $50.", effect: { kind: "cash", delta: 50 } },
   { id: "mc_ch_8", deck: "Chance", text: "Get Out of Jail Free.", effect: { kind: "get_out_of_jail" } },
   { id: "mc_ch_9", deck: "Chance", text: "Go Back 3 Spaces.", effect: { kind: "move_back", steps: 3 } },
   { id: "mc_ch_10", deck: "Chance", text: "Go to Jail. Do not pass GO, do not collect $200.", effect: { kind: "go_to_jail" } },
   { id: "mc_ch_11", deck: "Chance", text: "Make general repairs on all your property: $25 per house, $100 per hotel.", effect: { kind: "repairs", perHouse: 25, perHotel: 100 } },
   { id: "mc_ch_12", deck: "Chance", text: "Speeding fine $15.", effect: { kind: "cash", delta: -15 } },
-  { id: "mc_ch_13", deck: "Chance", text: "Take a trip to Reading Railroad. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 5, allowSalary: true } },
-  { id: "mc_ch_14", deck: "Chance", text: "Take a walk on the Boardwalk. Advance token to Boardwalk.", effect: { kind: "move_to", tileIndex: 39, allowSalary: true } },
+  { id: "mc_ch_13", deck: "Chance", text: "Take a trip to New Delhi Railway Station. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 5, allowSalary: true } },
+  { id: "mc_ch_14", deck: "Chance", text: "Take a walk through Delhi. Advance token to Delhi.", effect: { kind: "move_to", tileIndex: 39, allowSalary: true } },
   { id: "mc_ch_15", deck: "Chance", text: "You have been elected Chairman of the Board. Pay each player $50.", effect: { kind: "pay_each_player", amount: 50 } },
   { id: "mc_ch_16", deck: "Chance", text: "Your building loan matures. Collect $150.", effect: { kind: "cash", delta: 150 } },
 ];

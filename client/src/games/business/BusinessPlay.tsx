@@ -174,10 +174,10 @@ function gridPositionForTile(
 
 /** Multi-token slot offsets inside a single tile so 2-4 tokens never overlap cleanly. */
 const TOKEN_OFFSETS: Array<[number, number]> = [
-  [-1.7, -1.7],
-  [1.7, -1.7],
-  [-1.7, 1.7],
-  [1.7, 1.7],
+  [-1.5, -1.5],
+  [1.5, -1.5],
+  [-1.5, 1.5],
+  [1.5, 1.5],
 ];
 
 function PublicTileIcon({
@@ -481,12 +481,12 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
                   borderColor: p.tokenColor,
                   backgroundColor: p.tokenColor,
                   boxShadow:
-                    "0 3px 10px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(255,255,255,0.92)",
+                    "0 2px 6px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.92)",
                 }}
-                className={`relative flex items-center justify-center rounded-full border-[2.5px] sm:border-[3px] overflow-hidden ${
+                className={`relative flex items-center justify-center rounded-full border-[2px] overflow-hidden ${
                   boardSize === 40
-                    ? "w-5 h-5 sm:w-7 sm:h-7"
-                    : "w-6 h-6 sm:w-8 sm:h-8"
+                    ? "w-3.5 h-3.5 sm:w-5 sm:h-5"
+                    : "w-4.5 h-4.5 sm:w-6 sm:h-6"
                 }`}
               >
                 <PlayerAvatar
@@ -494,11 +494,28 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
                   initials={p.nickname.slice(0, 2).toUpperCase()}
                   size="xs"
                   animated={false}
-                  className="!w-full !h-full !border-0 !shadow-none !bg-transparent !text-white !text-[8px] sm:!text-[10px]"
+                  className="!w-full !h-full !border-0 !shadow-none !bg-transparent !text-white !text-[7px] sm:!text-[9px]"
                 />
               </div>
             </div>
           </div>
+        );
+      })}
+      {/* Small numeric overlap indicator whenever 2+ players share a tile */}
+      {Array.from(tileTokenGroups.entries()).map(([posIdx, group]) => {
+        if (group.length <= 1) return null;
+        const gridPos = gridPositionForTile(posIdx, boardSize);
+        const leftPct = ((gridPos.gridColumn - 0.5) / gridDim) * 100 + 2.4;
+        const topPct = ((gridPos.gridRow - 0.5) / gridDim) * 100 - 2.4;
+        return (
+          <span
+            key={`overlap-${posIdx}`}
+            data-testid={`tile-overlap-${posIdx}`}
+            style={{ left: `${leftPct}%`, top: `${topPct}%`, transform: "translate(-50%, -50%)" }}
+            className="absolute z-20 px-1 py-[0.5px] rounded-full bg-slate-950/90 text-white border border-white/85 text-[7.5px] sm:text-[9px] font-black font-mono-tabular leading-tight shadow"
+          >
+            ×{group.length}
+          </span>
         );
       })}
     </div>
@@ -882,7 +899,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 </>
               ) : (
                 <span className="text-[#6ee755] font-bold">
-                  {isMonopoly ? "Classic Monopoly · " : "Bankroll · Last Standing · "}
+                  {isMonopoly ? "Business Game 🇮🇳 · " : "Bankroll · Last Standing · "}
                 </span>
               )}
               <span className="text-slate-200">
@@ -1004,38 +1021,64 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     }`}
                   >
                     {tile.kind === "city" && tile.color && isMonopoly ? (
-                      <div className="relative w-full h-full flex flex-col justify-between bg-[#e3f1e5]">
-                        {/* Classic Monopoly Top Color Bar */}
+                      <div
+                        style={
+                          tile.mortgaged
+                            ? {
+                                backgroundImage:
+                                  "repeating-linear-gradient(-45deg, rgba(225,29,72,0.16), rgba(225,29,72,0.16) 4px, transparent 4px, transparent 8px)",
+                              }
+                            : tile.ownerColor
+                            ? { boxShadow: `inset 0 0 0 1.5px ${tile.ownerColor}` }
+                            : undefined
+                        }
+                        className={`relative w-full h-full flex flex-col justify-between bg-[#e3f1e5] ${
+                          tile.mortgaged ? "ring-1 ring-inset ring-rose-500/80 opacity-80" : ""
+                        }`}
+                      >
+                        {/* Top Color Bar with Houses / Hotel */}
                         <div
                           style={{ backgroundColor: BLOCK_HEX_UI[tile.color] }}
-                          className="h-[26%] w-full flex items-center justify-center gap-[1px] px-0.5 shrink-0 border-b border-black/15"
+                          className="h-[26%] w-full flex items-center justify-center gap-[1.5px] px-0.5 shrink-0 border-b border-black/15"
                         >
                           {tile.level === 5 ? (
-                            <span className="px-1 rounded-[1px] bg-red-600 text-white text-[5px] sm:text-[7px] font-black leading-none flex items-center">
-                              H
+                            <span
+                              title="Hotel"
+                              className="px-1 rounded-[2px] bg-rose-600 border border-white/80 text-white text-[5px] sm:text-[7px] font-black leading-none flex items-center gap-0.5 shadow-sm"
+                            >
+                              <Building2 className="w-2 h-2 sm:w-2.5 sm:h-2.5" />H
                             </span>
                           ) : tile.level > 0 ? (
                             Array.from({ length: tile.level }).map((_, idx) => (
                               <span
                                 key={idx}
-                                className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-[1px] bg-emerald-400 border border-black/30"
+                                title={`${tile.level} house(s)`}
+                                className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-t-[2px] bg-emerald-400 border border-slate-900/50 shadow-sm"
                               />
                             ))
                           ) : null}
                         </div>
+
+                        {/* Owner corner indicator dot */}
+                        {tile.ownerColor && !tile.mortgaged && (
+                          <span
+                            style={{ backgroundColor: tile.ownerColor }}
+                            className="absolute top-[28%] right-0.5 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-white shadow-sm"
+                          />
+                        )}
 
                         <div className="flex-1 flex flex-col items-center justify-between px-[1px] py-[1px] sm:py-0.5">
                           <span className="text-[4.8px] sm:text-[6.8px] font-bold uppercase tracking-tighter text-slate-900 leading-[1.05] line-clamp-2">
                             {tile.name}
                           </span>
                           {tile.mortgaged ? (
-                            <span className="text-[4.8px] sm:text-[6.5px] font-black text-rose-600 uppercase leading-none">
+                            <span className="px-1 rounded-[2px] bg-rose-600 text-white text-[4.5px] sm:text-[6px] font-black uppercase leading-tight">
                               MORT
                             </span>
                           ) : tile.ownerId ? (
                             <span
                               style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
-                              className="px-1 rounded-[2px] text-[5.5px] sm:text-[7.5px] font-extrabold font-mono-tabular text-white leading-tight"
+                              className="px-1 rounded-[2px] text-[5.5px] sm:text-[7.5px] font-extrabold font-mono-tabular text-white leading-tight shadow-sm"
                             >
                               ${tile.currentRent}
                             </span>
@@ -1048,11 +1091,27 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       </div>
                     ) : tile.kind === "city" && tile.color ? (
                       <div
-                        style={{ backgroundColor: BLOCK_HEX_UI[tile.color] }}
-                        className="relative w-full h-full flex flex-col items-center justify-between px-0.5 py-1 text-white"
+                        style={{
+                          backgroundColor: BLOCK_HEX_UI[tile.color],
+                          ...(tile.mortgaged
+                            ? {
+                                backgroundImage:
+                                  "repeating-linear-gradient(-45deg, rgba(15,23,42,0.28), rgba(15,23,42,0.28) 4px, transparent 4px, transparent 8px)",
+                              }
+                            : tile.ownerColor
+                            ? { boxShadow: `inset 0 0 0 2px ${tile.ownerColor}` }
+                            : {}),
+                        }}
+                        className={`relative w-full h-full flex flex-col items-center justify-between px-0.5 py-1 text-white ${
+                          tile.mortgaged ? "opacity-75 ring-1 ring-inset ring-rose-400" : ""
+                        }`}
                       >
                         <div className="w-full flex items-center justify-center">
-                          {tile.ownerId ? (
+                          {tile.mortgaged ? (
+                            <span className="px-1 py-[1px] rounded bg-rose-600 text-white text-[7px] sm:text-[8.5px] font-black uppercase leading-none">
+                              MORT
+                            </span>
+                          ) : tile.ownerId ? (
                             <span
                               style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
                               className="px-1 py-[1px] rounded text-[7.5px] sm:text-[9px] font-extrabold font-mono-tabular text-white shadow-sm leading-none"
@@ -1088,7 +1147,21 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                         )}
                       </div>
                     ) : tile.kind === "public" ? (
-                      <div className="relative w-full h-full flex flex-col items-center justify-between px-[1px] py-[2px] sm:py-1">
+                      <div
+                        style={
+                          tile.mortgaged
+                            ? {
+                                backgroundImage:
+                                  "repeating-linear-gradient(-45deg, rgba(225,29,72,0.16), rgba(225,29,72,0.16) 4px, transparent 4px, transparent 8px)",
+                              }
+                            : tile.ownerColor
+                            ? { boxShadow: `inset 0 0 0 1.5px ${tile.ownerColor}` }
+                            : undefined
+                        }
+                        className={`relative w-full h-full flex flex-col items-center justify-between px-[1px] py-[2px] sm:py-1 ${
+                          tile.mortgaged ? "ring-1 ring-inset ring-rose-500/80 opacity-80" : ""
+                        }`}
+                      >
                         <span
                           className={`${
                             isMonopoly
@@ -1100,7 +1173,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                         </span>
                         <PublicTileIcon tile={tile} isMonopoly={isMonopoly} />
                         {tile.mortgaged ? (
-                          <span className="text-[4.8px] sm:text-[6.5px] font-black text-rose-600 uppercase leading-none">
+                          <span className="px-1 rounded-[2px] bg-rose-600 text-white text-[4.5px] sm:text-[6px] font-black uppercase leading-tight">
                             MORT
                           </span>
                         ) : tile.ownerId ? (
@@ -1158,7 +1231,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                           {tile.deckKind === "Community Chest"
                             ? "CHEST"
                             : isMonopoly
-                            ? "CHANCE"
+                            ? "KISMAT"
                             : "LUCKY"}
                         </span>
                       </div>
