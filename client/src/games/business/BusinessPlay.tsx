@@ -541,6 +541,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const [isAnimatingMove, setIsAnimatingMove] = useState(false);
   const [passingStartBanner, setPassingStartBanner] = useState<string | null>(null);
   const [tradeSuccessBanner, setTradeSuccessBanner] = useState<string | null>(null);
+  const [boughtBanner, setBoughtBanner] = useState<string | null>(null);
   const [resolvedCardBanner, setResolvedCardBanner] = useState<{
     id: string;
     deck: "Chance" | "Community Chest";
@@ -619,18 +620,37 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     }
   }, [game]);
 
-  // Trade success toast feed listener
+  // Trade success & ticket purchase toast feed listener
   useEffect(() => {
     const topFeed = game?.feed[0];
     if (topFeed && topFeed.id !== prevTopFeedIdRef.current) {
       prevTopFeedIdRef.current = topFeed.id;
+      const useRupee =
+        game?.rulesMode === "monopoly" ||
+        game?.rulesMode === "bankroll_in" ||
+        (game?.boardSize ?? game?.tiles.length) === 40;
+      const formattedText = useRupee ? topFeed.text.replace(/\$/g, "₹") : topFeed.text;
       if (topFeed.text.startsWith("Trade successful!")) {
-        setTradeSuccessBanner(topFeed.text);
+        setTradeSuccessBanner(formattedText);
         playSoundRef.current("success");
-        window.setTimeout(() => setTradeSuccessBanner(null), 3200);
+        const timer = window.setTimeout(() => {
+          transientTimersRef.current.delete(timer);
+          setTradeSuccessBanner(null);
+        }, 3200);
+        transientTimersRef.current.add(timer);
+      } else if (
+        topFeed.text.includes(" bought ") ||
+        (topFeed.text.includes(" won ") && topFeed.text.includes(" at auction"))
+      ) {
+        setBoughtBanner(formattedText);
+        const timer = window.setTimeout(() => {
+          transientTimersRef.current.delete(timer);
+          setBoughtBanner((cur) => (cur === formattedText ? null : cur));
+        }, 3800);
+        transientTimersRef.current.add(timer);
       }
     }
-  }, [game?.feed]);
+  }, [game?.feed, game?.rulesMode, game?.boardSize, game?.tiles.length]);
 
   // Trigger roll sound, Pass GO toast, and animating state on new server roll
   useEffect(() => {
@@ -1007,6 +1027,88 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 : "border-slate-700/80 bg-[#3a3e47]"
             }`}
           >
+            {/* Top-of-board floating announcements (Ticket Bought + Lucky/Chance statement while task runs) */}
+            <div className="absolute top-2 inset-x-2 flex flex-col items-center gap-1.5 z-40 pointer-events-none">
+              <AnimatePresence>
+                {boughtBanner && (
+                  <motion.div
+                    key={boughtBanner}
+                    data-testid="bought-ticket-banner"
+                    initial={{ opacity: 0, y: -12, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="pointer-events-auto max-w-[92%] rounded-xl bg-slate-950/92 backdrop-blur-sm border-2 border-emerald-400/85 text-white px-3 py-1.5 shadow-2xl flex items-center gap-2 text-[11px] sm:text-xs font-extrabold text-center"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                    <span>{boughtBanner}</span>
+                  </motion.div>
+                )}
+                {resolvedCardBanner && game.phase !== "CARD_POPUP" && (
+                  <motion.div
+                    key={resolvedCardBanner.id}
+                    data-testid="resolved-lucky-card-banner"
+                    initial={{ opacity: 0, y: -12, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 0.97 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="pointer-events-auto w-full max-w-[360px] rounded-xl bg-slate-950/94 backdrop-blur-sm border border-white/25 shadow-2xl overflow-hidden"
+                  >
+                    <div className="px-3 py-2 flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1 space-y-0.5 text-left">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider text-white ${
+                              resolvedCardBanner.deck === "Chance" ? "bg-amber-600" : "bg-sky-600"
+                            }`}
+                          >
+                            <Gift className="w-2.5 h-2.5" />
+                            {resolvedCardBanner.deck}
+                          </span>
+                          <span className="text-[11px] font-bold text-slate-200">
+                            {resolvedCardBanner.drawerName}
+                          </span>
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold font-mono-tabular ${
+                              resolvedCardBanner.outcomeTone === "gain"
+                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                                : resolvedCardBanner.outcomeTone === "loss" ||
+                                  resolvedCardBanner.outcomeTone === "jail"
+                                ? "bg-rose-500/20 text-rose-300 border border-rose-400/40"
+                                : resolvedCardBanner.outcomeTone === "move"
+                                ? "bg-sky-500/20 text-sky-300 border border-sky-400/40"
+                                : "bg-white/10 text-slate-200 border border-white/20"
+                            }`}
+                          >
+                            {resolvedCardBanner.rewardLabel}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-100 leading-snug font-medium">
+                          {resolvedCardBanner.text}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Dismiss card result"
+                        onClick={() => setResolvedCardBanner(null)}
+                        className="p-0.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 shrink-0 transition"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <motion.div
+                      initial={{ scaleX: 1 }}
+                      animate={{ scaleX: 0 }}
+                      transition={{ duration: 10, ease: "linear" }}
+                      style={{ transformOrigin: "left center" }}
+                      className={`h-0.5 w-full ${
+                        resolvedCardBanner.deck === "Chance" ? "bg-amber-400" : "bg-sky-400"
+                      }`}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             <div
               data-testid="business-board"
               className={`w-full h-full grid ${
@@ -1808,73 +1910,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               {rightPlayers.map((p) => renderPlayerSlot(p, true))}
             </div>
           </div>
-
-          {/* Downward-side Lucky / Chance / Community Chest reward strip (stays 10s without covering board) */}
-          <AnimatePresence>
-            {resolvedCardBanner && game.phase !== "CARD_POPUP" && (
-              <motion.div
-                key={resolvedCardBanner.id}
-                data-testid="resolved-lucky-card-banner"
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="relative rounded-xl bg-[#20232a] border border-white/15 shadow-lg overflow-hidden"
-              >
-                <div className="px-3 py-2.5 flex items-start justify-between gap-2.5">
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider text-white ${
-                          resolvedCardBanner.deck === "Chance" ? "bg-amber-600" : "bg-sky-600"
-                        }`}
-                      >
-                        <Gift className="w-3 h-3" />
-                        {resolvedCardBanner.deck}
-                      </span>
-                      <span className="text-xs font-bold text-slate-200">
-                        {resolvedCardBanner.drawerName}
-                      </span>
-                      <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold font-mono-tabular ${
-                          resolvedCardBanner.outcomeTone === "gain"
-                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
-                            : resolvedCardBanner.outcomeTone === "loss" ||
-                              resolvedCardBanner.outcomeTone === "jail"
-                            ? "bg-rose-500/20 text-rose-300 border border-rose-400/40"
-                            : resolvedCardBanner.outcomeTone === "move"
-                            ? "bg-sky-500/20 text-sky-300 border border-sky-400/40"
-                            : "bg-white/10 text-slate-200 border border-white/20"
-                        }`}
-                      >
-                        {resolvedCardBanner.rewardLabel}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-200 leading-snug">
-                      {resolvedCardBanner.text}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Dismiss card result"
-                    onClick={() => setResolvedCardBanner(null)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 shrink-0 transition"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-                <motion.div
-                  initial={{ scaleX: 1 }}
-                  animate={{ scaleX: 0 }}
-                  transition={{ duration: 10, ease: "linear" }}
-                  style={{ transformOrigin: "left center" }}
-                  className={`h-0.5 w-full ${
-                    resolvedCardBanner.deck === "Chance" ? "bg-amber-400" : "bg-sky-400"
-                  }`}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Mobile Owned Colored Tickets Strip */}
           {game.tiles.some((t) => t.ownerId === room.selfId) && (

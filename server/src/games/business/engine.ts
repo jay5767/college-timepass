@@ -936,7 +936,7 @@ function resolveLandedTile(
       outcomeTone: preview.outcomeTone,
     };
     state.phase = "CARD_POPUP";
-    state.phaseDeadlineAt = now + 7000;
+    state.phaseDeadlineAt = now + 11000;
     addFeed(
       state,
       events,
