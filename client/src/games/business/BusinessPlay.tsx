@@ -8,6 +8,7 @@ import {
   Clock,
   Coins,
   Droplets,
+  Flag,
   Gavel,
   Gift,
   HelpCircle,
@@ -533,6 +534,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
   const [selectedTileIdx, setSelectedTileIdx] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resignConfirm, setResignConfirm] = useState(false);
   const [feedOpen, setFeedOpen] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -909,6 +911,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     game.rulesMode === "monopoly" || (game.boardSize ?? game.tiles.length) === 40;
   const isIndianBankroll = game.rulesMode === "bankroll_in";
   const cur = isMonopoly || isIndianBankroll ? "₹" : "$";
+  const formatCur = (s: string) => (isMonopoly || isIndianBankroll ? s.replace(/\$/g, "₹") : s);
   const boardSize = isMonopoly ? 40 : 28;
   const gridDim = isMonopoly ? 11 : 8;
 
@@ -1007,6 +1010,25 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     {!soundOn ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                     {!soundOn ? "Unmute Sound" : "Mute Sound"}
                   </button>
+                  {!isSpectator && !myPlayer?.bankrupt && game.phase !== "GAME_OVER" && (
+                    <button
+                      type="button"
+                      data-testid="business-resign-btn"
+                      onClick={() => {
+                        if (!resignConfirm) {
+                          setResignConfirm(true);
+                          return;
+                        }
+                        setResignConfirm(false);
+                        setMenuOpen(false);
+                        void dispatch("RESIGN");
+                      }}
+                      className="w-full px-3 py-2 text-left text-amber-300 hover:bg-white/10 flex items-center gap-2"
+                    >
+                      <Flag className="w-4 h-4 shrink-0" />
+                      <span>{resignConfirm ? "Confirm Resign?" : "Resign Game"}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => leaveRoom()}
@@ -1464,11 +1486,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                                     : "bg-white/10 text-slate-200 border border-white/20"
                                 }`}
                               >
-                                {resolvedCardBanner.rewardLabel}
+                                {formatCur(resolvedCardBanner.rewardLabel)}
                               </span>
                             </div>
                             <p className="text-[10px] sm:text-[11px] text-slate-100 leading-snug font-medium">
-                              {resolvedCardBanner.text}
+                              {formatCur(resolvedCardBanner.text)}
                             </p>
                           </div>
                           <button
@@ -1574,7 +1596,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       </div>
                       <div className="p-3.5 sm:p-4 space-y-2.5">
                         <p className="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
-                          {game.pendingCard.text}
+                          {formatCur(game.pendingCard.text)}
                         </p>
                         {game.pendingCard.rewardLabel && (
                           <div className="flex justify-center">
@@ -1590,7 +1612,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                                   : "bg-slate-100 text-slate-700 border border-slate-300"
                               }`}
                             >
-                              {game.pendingCard.rewardLabel}
+                              {formatCur(game.pendingCard.rewardLabel)}
                             </span>
                           </div>
                         )}
@@ -1628,6 +1650,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     game.auction ? (
                     <TicketTradingBox
                       phase={game.phase}
+                      currency={cur}
                       auction={game.auction}
                       tiles={game.tiles}
                       players={game.players}
@@ -1948,7 +1971,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               <div className="max-h-40 overflow-y-auto space-y-1 text-xs text-slate-300">
                 {game.feed.map((f) => (
                   <div key={f.id} className="border-b border-white/5 pb-1">
-                    {f.text}
+                    {formatCur(f.text)}
                   </div>
                 ))}
               </div>
@@ -2006,7 +2029,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
             <div className="max-h-72 overflow-y-auto space-y-2 text-xs text-slate-300">
               {game.feed.map((f) => (
                 <div key={f.id} className="border-b border-white/5 pb-1.5 leading-relaxed">
-                  {f.text}
+                  {formatCur(f.text)}
                 </div>
               ))}
             </div>

@@ -431,6 +431,7 @@ export const businessServerModule: ServerGameModule<
       case "AUCTION_CANCEL":
       case "ACK_CARD":
       case "END_TURN":
+      case "RESIGN":
         action = { type: eventType, playerId };
         break;
       case "AUCTION_SELECT_TARGET": {

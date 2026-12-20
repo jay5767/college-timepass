@@ -29,6 +29,7 @@ interface PlayerLite {
 
 interface TicketTradingBoxProps {
   phase: "AUCTION_SELECT" | "AUCTION_BID" | "AUCTION_REVIEW";
+  currency?: string;
   auction: AuctionStatePublic;
   tiles: BusinessTilePublic[];
   players: PlayerLite[];
@@ -95,6 +96,7 @@ function MiniTicketSquare({
 
 export function TicketTradingBox({
   phase,
+  currency = "$",
   auction,
   tiles,
   players,
@@ -162,7 +164,7 @@ export function TicketTradingBox({
         }`}
       >
         <div className="px-3 py-2 bg-amber-600 text-white text-xs font-extrabold uppercase flex items-center justify-between">
-          <span>Auction Trade (+$100 Bonus)</span>
+          <span>Auction Trade (+{currency}100 Bonus)</span>
           <Gavel className="w-4 h-4" />
         </div>
         <div className="p-3.5 space-y-2.5 text-xs text-slate-700">

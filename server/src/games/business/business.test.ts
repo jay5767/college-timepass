@@ -968,4 +968,68 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(s.deck[0]!.startsWith("in-")).toBe(true);
     expect(s.feed[0]!.text).toContain("Indian Bankroll");
   });
+
+  it("forfeits a player after 3 consecutive idle timeouts and returns their tickets to non-owned", () => {
+    let s = makeState(3);
+    s.properties[1]!.ownerId = "p1";
+    s.properties[2]!.ownerId = "p1";
+    s.properties[1]!.level = 2;
+
+    // 1st timeout on p1's ROLL -> consecutiveTimeouts becomes 1 and auto-resolves
+    s = applyAction(s, { type: "TIMEOUT" }, 100_000, () => 0.2).state;
+    if (s.phase === "BUY_PROMPT") {
+      // p1 manually skips buy? No, simulate p1 timing out on BUY_PROMPT -> 2nd timeout!
+      s = applyAction(s, { type: "TIMEOUT" }, 130_000, () => 0.2).state;
+      expect(s.players.p1!.consecutiveTimeouts).toBe(2);
+      expect(s.players.p1!.bankrupt).toBe(false);
+    } else {
+      expect(s.players.p1!.consecutiveTimeouts).toBe(1);
+      // Advance p2 & p3 turns
+      s = rollDie(s, "p2", 2, 131_000).state;
+      if (s.phase === "BUY_PROMPT") s = applyAction(s, { type: "SKIP_BUY", playerId: "p2" }, 131_100).state;
+      s = rollDie(s, "p3", 2, 132_000).state;
+      if (s.phase === "BUY_PROMPT") s = applyAction(s, { type: "SKIP_BUY", playerId: "p3" }, 132_100).state;
+      // 2nd timeout on p1's ROLL
+      s = applyAction(s, { type: "TIMEOUT" }, 200_000, () => 0.2).state;
+      expect(s.players.p1!.consecutiveTimeouts).toBe(2);
+    }
+
+    // Ensure it reaches p1's turn again for the 3rd timeout
+    let guard = 0;
+    while (getActivePlayerId(s) !== "p1" && guard++ < 10) {
+      const aid = getActivePlayerId(s);
+      if (s.phase === "ROLL") s = rollDie(s, aid, 2, 210_000 + guard).state;
+      else if (s.phase === "BUY_PROMPT") s = applyAction(s, { type: "SKIP_BUY", playerId: aid }, 210_000 + guard).state;
+      else if (s.phase === "CARD_POPUP") s = applyAction(s, { type: "ACK_CARD", playerId: aid }, 210_000 + guard).state;
+      else s = applyAction(s, { type: "END_TURN", playerId: aid }, 210_000 + guard).state;
+    }
+
+    // 3rd timeout on p1 forfeits p1 and returns all owned tickets to bank (ownerId = null)
+    s = applyAction(s, { type: "TIMEOUT" }, 300_000, () => 0.2).state;
+    expect(s.players.p1!.bankrupt).toBe(true);
+    expect(s.properties[1]!.ownerId).toBeNull();
+    expect(s.properties[1]!.level).toBe(0);
+    expect(s.properties[2]!.ownerId).toBeNull();
+  });
+
+  it("allows a player to RESIGN, returning all their owned tickets to non-owned", () => {
+    let s = makeState(3);
+    s.properties[1]!.ownerId = "p2";
+    s.properties[2]!.ownerId = "p2";
+    s.properties[1]!.level = 3;
+
+    const res = applyAction(s, { type: "RESIGN", playerId: "p2" }, 50_000);
+    expect(res.error).toBeUndefined();
+    s = res.state;
+    expect(s.players.p2!.bankrupt).toBe(true);
+    expect(s.properties[1]!.ownerId).toBeNull();
+    expect(s.properties[1]!.level).toBe(0);
+    expect(s.properties[2]!.ownerId).toBeNull();
+    expect(s.phase).not.toBe("GAME_OVER"); // p1 & p3 remain
+
+    // Now p1 resigns -> p3 wins
+    const res2 = applyAction(s, { type: "RESIGN", playerId: "p1" }, 51_000);
+    expect(res2.state.phase).toBe("GAME_OVER");
+    expect(res2.state.winnerId).toBe("p3");
+  });
 });

@@ -60,7 +60,7 @@ export const BLOCK_HEX_UI: Record<string, string> = {
 
 interface TileCardPanelProps {
   tile: BusinessTilePublic;
-  rulesMode: "monopoly" | "bankroll";
+  rulesMode: "monopoly" | "bankroll" | "bankroll_in";
   currency?: string;
   selfId: string;
   isMyTurn: boolean;
@@ -94,7 +94,7 @@ export function TileCardPanel({
   onClose,
 }: TileCardPanelProps) {
   const isOwner = tile.ownerId === selfId;
-  const cur = currency ?? (rulesMode === "monopoly" ? "₹" : "$");
+  const cur = currency ?? (rulesMode === "monopoly" || rulesMode === "bankroll_in" ? "₹" : "$");
   const headerHex = tile.color
     ? BLOCK_HEX_UI[tile.color] ?? "#475569"
     : tile.publicKind === "utility"
@@ -135,7 +135,7 @@ export function TileCardPanel({
         </div>
         {tile.mortgaged && (
           <div className="text-[9px] font-black uppercase tracking-widest opacity-90">
-            MORTGAGED ($0 RENT)
+            MORTGAGED ({cur}0 RENT)
           </div>
         )}
         {!isBuyPromptForThisTile && (

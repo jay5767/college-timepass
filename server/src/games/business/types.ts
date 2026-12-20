@@ -248,6 +248,7 @@ export type BusinessAction =
   | { type: "AUCTION_CANCEL"; playerId: string }
   | { type: "ACK_CARD"; playerId: string }
   | { type: "END_TURN"; playerId: string }
+  | { type: "RESIGN"; playerId: string }
   | { type: "TIMEOUT"; playerId?: string };
 
 export interface BusinessEngineEvent {

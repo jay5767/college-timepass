@@ -1533,18 +1533,34 @@ export function applyAction(
       return { state, events };
     }
 
-    // Auto-resolve current pending phase
+    // Auto-resolve current pending phase while preserving the incremented consecutiveTimeouts count
+    const nextTimeouts = activePlayer.consecutiveTimeouts;
+    const preserveTimeouts = (res: ReturnType<typeof applyAction>): ReturnType<typeof applyAction> => {
+      if (res.state.players[activeId] && !res.state.players[activeId]!.bankrupt) {
+        res.state.players[activeId]!.consecutiveTimeouts = nextTimeouts;
+      }
+      return res;
+    };
+
     if (state.phase === "JAIL_DECISION") {
-      return applyAction(prevState, { type: "WAIT_JAIL", playerId: activeId }, now, rng);
+      return preserveTimeouts(
+        applyAction(prevState, { type: "WAIT_JAIL", playerId: activeId }, now, rng)
+      );
     }
     if (state.phase === "ROLL") {
-      return applyAction(prevState, { type: "ROLL", playerId: activeId }, now, rng);
+      return preserveTimeouts(
+        applyAction(prevState, { type: "ROLL", playerId: activeId }, now, rng)
+      );
     }
     if (state.phase === "BUY_PROMPT") {
-      return applyAction(prevState, { type: "SKIP_BUY", playerId: activeId }, now, rng);
+      return preserveTimeouts(
+        applyAction(prevState, { type: "SKIP_BUY", playerId: activeId }, now, rng)
+      );
     }
     if (state.phase === "AUCTION_SELECT") {
-      return applyAction(prevState, { type: "AUCTION_CANCEL", playerId: activeId }, now, rng);
+      return preserveTimeouts(
+        applyAction(prevState, { type: "AUCTION_CANCEL", playerId: activeId }, now, rng)
+      );
     }
     if (state.phase === "NEGATIVE_CASH") {
       forfeitOrBankruptPlayer(
@@ -1559,12 +1575,23 @@ export function applyAction(
       }
       return { state, events };
     }
-    return applyAction(prevState, { type: "END_TURN", playerId: activeId }, now, rng);
+    return preserveTimeouts(
+      applyAction(prevState, { type: "END_TURN", playerId: activeId }, now, rng)
+    );
   }
 
   const actor = state.players[action.playerId];
   if (!actor || actor.bankrupt) {
     return { state, events, error: "Inactive or bankrupt player." };
+  }
+
+  if (action.type === "RESIGN") {
+    const wasActive = getActivePlayerId(state) === actor.playerId;
+    forfeitOrBankruptPlayer(state, actor.playerId, events, now, "resigned from the game.");
+    if (!checkBankruptcyAndWin(state, events, now) && wasActive) {
+      advanceToNextPlayer(state, events, now);
+    }
+    return { state, events };
   }
 
   // Cash auction bidding belongs to any eligible non-bankrupt player
@@ -1577,7 +1604,7 @@ export function applyAction(
       return { state, events, error: "You have already passed this auction." };
     }
     const minBid = auc.highestBid === 0 ? 10 : auc.highestBid + 1;
-    const sym = state.rulesMode === "monopoly" ? "₹" : "$";
+    const sym = isInrMode(state) ? "₹" : "$";
     if (!Number.isFinite(action.amount) || action.amount < minBid) {
       return { state, events, error: `Bid must be at least ${sym}${minBid}.` };
     }
