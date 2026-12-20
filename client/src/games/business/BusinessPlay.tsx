@@ -460,18 +460,30 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
               {p.isTurn && (
                 <span
                   style={{ backgroundColor: p.tokenColor }}
-                  className="absolute inset-0 rounded-full animate-ping opacity-55"
+                  className="absolute -inset-1 rounded-full animate-ping opacity-55"
                 />
               )}
-              <span
+              <div
                 style={{
+                  borderColor: p.tokenColor,
                   backgroundColor: p.tokenColor,
-                  boxShadow: "0 3px 8px rgba(0,0,0,0.45)",
+                  boxShadow:
+                    "0 3px 10px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(255,255,255,0.92)",
                 }}
-                className="relative flex items-center justify-center w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full border-2 border-white"
+                className={`relative flex items-center justify-center rounded-full border-[2.5px] sm:border-[3px] overflow-hidden ${
+                  boardSize === 40
+                    ? "w-5 h-5 sm:w-7 sm:h-7"
+                    : "w-6 h-6 sm:w-8 sm:h-8"
+                }`}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-white/85" />
-              </span>
+                <PlayerAvatar
+                  avatarId={p.avatarId}
+                  initials={p.nickname.slice(0, 2).toUpperCase()}
+                  size="xs"
+                  animated={false}
+                  className="!w-full !h-full !border-0 !shadow-none !bg-transparent !text-white !text-[8px] sm:!text-[10px]"
+                />
+              </div>
             </div>
           </div>
         );
