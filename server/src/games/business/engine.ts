@@ -877,14 +877,17 @@ function resolveLandedTile(
   if (tile.kind === "chance") {
     const cardId = drawTopCardId(state, rng, tile.deckKind);
     const card = getCardDef(state, cardId);
+    const preview = describePendingCardPreview(state, player, card);
     state.pendingCard = {
       cardId,
       drawerId: player.playerId,
       deck: card.deck,
       text: card.text,
+      rewardLabel: preview.rewardLabel,
+      outcomeTone: preview.outcomeTone,
     };
     state.phase = "CARD_POPUP";
-    state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
+    state.phaseDeadlineAt = now + 5500;
     addFeed(
       state,
       events,
@@ -989,6 +992,93 @@ function resolveLandedTile(
   enterPostActionOrEnd(state, player, events, now);
 }
 
+function describePendingCardPreview(
+  state: BusinessState,
+  player: BusinessPlayerState,
+  card: LuckyCardDef
+): { rewardLabel: string; outcomeTone: "gain" | "loss" | "move" | "jail" | "neutral" } {
+  const eff = card.effect;
+  const boardTiles = getBoardTiles(state);
+  const othersCount = getActivePlayers(state).filter((p) => p.playerId !== player.playerId).length;
+  switch (eff.kind) {
+    case "get_out_of_jail":
+      return { rewardLabel: "Keep Card: Get Out of Jail Free", outcomeTone: "gain" };
+    case "cash":
+      return eff.delta >= 0
+        ? { rewardLabel: `Reward: +$${eff.delta}`, outcomeTone: "gain" }
+        : { rewardLabel: `Fee: -$${Math.abs(eff.delta)}`, outcomeTone: "loss" };
+    case "pay_each_player":
+      return {
+        rewardLabel: `Pay -$${eff.amount * othersCount} ($${eff.amount} × ${othersCount})`,
+        outcomeTone: othersCount > 0 ? "loss" : "neutral",
+      };
+    case "collect_each_player":
+      return {
+        rewardLabel: `Reward: +$${eff.amount * othersCount} ($${eff.amount} × ${othersCount})`,
+        outcomeTone: othersCount > 0 ? "gain" : "neutral",
+      };
+    case "repairs": {
+      let houses = 0;
+      let hotels = 0;
+      for (const prop of Object.values(state.properties)) {
+        if (prop.ownerId === player.playerId) {
+          if (prop.level === 5) hotels += 1;
+          else houses += prop.level;
+        }
+      }
+      const bill = houses * eff.perHouse + hotels * eff.perHotel;
+      return bill > 0
+        ? { rewardLabel: `Repairs: -$${bill} (${houses}h, ${hotels} hotel)`, outcomeTone: "loss" }
+        : { rewardLabel: "$0 Repairs (No buildings)", outcomeTone: "neutral" };
+    }
+    case "go_to_jail":
+      return { rewardLabel: "Sent to Jail", outcomeTone: "jail" };
+    case "move_to": {
+      const targetName = boardTiles[eff.tileIndex]?.name ?? "Tile";
+      const passesStart =
+        eff.forceSalary ||
+        (eff.allowSalary &&
+          (eff.tileIndex < player.position || eff.tileIndex === 0) &&
+          !(eff.tileIndex === 0 && player.position === 0 && !eff.forceSalary));
+      return {
+        rewardLabel: passesStart ? `Move → ${targetName} (+$200)` : `Move → ${targetName}`,
+        outcomeTone: passesStart ? "gain" : "move",
+      };
+    }
+    case "move_nearest":
+      return {
+        rewardLabel: eff.utilityDiceMultiplier
+          ? `Nearest Utility (${eff.utilityDiceMultiplier}× Dice)`
+          : eff.multiplier > 1
+          ? `Nearest Transport (${eff.multiplier}× Rent)`
+          : "Move → Nearest Hub",
+        outcomeTone: "move",
+      };
+    case "move_back":
+      return { rewardLabel: `Go Back ${eff.steps} Spaces`, outcomeTone: "move" };
+  }
+}
+
+function recordResolvedCard(
+  state: BusinessState,
+  player: BusinessPlayerState,
+  card: LuckyCardDef,
+  rewardLabel: string,
+  outcomeTone: "gain" | "loss" | "move" | "jail" | "neutral",
+  now: number
+): void {
+  state.lastResolvedCard = {
+    cardId: card.id,
+    drawerId: player.playerId,
+    drawerName: player.nickname,
+    deck: card.deck,
+    text: card.text,
+    rewardLabel,
+    outcomeTone,
+    resolvedAt: now,
+  };
+}
+
 function resolveCardEffect(
   state: BusinessState,
   player: BusinessPlayerState,
@@ -1004,6 +1094,7 @@ function resolveCardEffect(
   if (eff.kind === "get_out_of_jail") {
     player.jailCardIds.push(cardId);
     state.heldJailCards[cardId] = player.playerId;
+    recordResolvedCard(state, player, card, "Kept: Get Out of Jail Free", "gain", now);
     enterPostActionOrEnd(state, player, events, now);
     return;
   }
@@ -1013,6 +1104,14 @@ function resolveCardEffect(
   switch (eff.kind) {
     case "cash": {
       applyBankDelta(state, player.playerId, eff.delta);
+      recordResolvedCard(
+        state,
+        player,
+        card,
+        eff.delta >= 0 ? `Got +$${eff.delta}` : `Paid -$${Math.abs(eff.delta)}`,
+        eff.delta >= 0 ? "gain" : "loss",
+        now
+      );
       enterPostActionOrEnd(state, player, events, now);
       return;
     }
@@ -1022,6 +1121,16 @@ function resolveCardEffect(
         player.cash -= eff.amount;
         other.cash += eff.amount;
       }
+      recordResolvedCard(
+        state,
+        player,
+        card,
+        others.length > 0
+          ? `Paid -$${eff.amount * others.length} ($${eff.amount} × ${others.length})`
+          : "No other players to pay",
+        others.length > 0 ? "loss" : "neutral",
+        now
+      );
       enterPostActionOrEnd(state, player, events, now);
       return;
     }
@@ -1031,6 +1140,16 @@ function resolveCardEffect(
         other.cash -= eff.amount;
         player.cash += eff.amount;
       }
+      recordResolvedCard(
+        state,
+        player,
+        card,
+        others.length > 0
+          ? `Collected +$${eff.amount * others.length} ($${eff.amount} × ${others.length})`
+          : "No other players",
+        others.length > 0 ? "gain" : "neutral",
+        now
+      );
       enterPostActionOrEnd(state, player, events, now);
       return;
     }
@@ -1055,10 +1174,19 @@ function resolveCardEffect(
           { playerId: player.playerId }
         );
       }
+      recordResolvedCard(
+        state,
+        player,
+        card,
+        bill > 0 ? `Paid -$${bill} repairs` : "No buildings ($0 repairs)",
+        bill > 0 ? "loss" : "neutral",
+        now
+      );
       enterPostActionOrEnd(state, player, events, now);
       return;
     }
     case "go_to_jail": {
+      recordResolvedCard(state, player, card, "Sent directly to Jail", "jail", now);
       sendPlayerToJail(state, player, events, now);
       return;
     }
@@ -1067,13 +1195,25 @@ function resolveCardEffect(
       const target = eff.tileIndex;
       const passedOrLandedStart =
         eff.forceSalary || (eff.allowSalary && (target < oldPos || target === 0));
+      const gotSalary = Boolean(
+        passedOrLandedStart && !(target === 0 && oldPos === 0 && !eff.forceSalary)
+      );
+      const targetName = getBoardTiles(state)[target]?.name ?? "Tile";
       player.position = target;
-      if (passedOrLandedStart && !(target === 0 && oldPos === 0 && !eff.forceSalary)) {
+      if (gotSalary) {
         applyBankDelta(state, player.playerId, ECONOMY_CONFIG.startSalary);
         addFeed(state, events, "SALARY", `${player.nickname} collected +$200 GO salary.`, now, {
           playerId: player.playerId,
         });
       }
+      recordResolvedCard(
+        state,
+        player,
+        card,
+        gotSalary ? `Moved → ${targetName} (+$200 GO)` : `Moved → ${targetName}`,
+        gotSalary ? "gain" : "move",
+        now
+      );
       checkBankruptcyAndWin(state, events, now);
       if (state.phase === "GAME_OVER") return;
       resolveLandedTile(state, player, events, now, rng);
@@ -1091,13 +1231,23 @@ function resolveCardEffect(
           bestTarget = t;
         }
       }
+      const targetName = getBoardTiles(state)[bestTarget]?.name ?? "Tile";
+      const gotSalary = bestTarget < oldPos;
       player.position = bestTarget;
-      if (bestTarget < oldPos) {
+      if (gotSalary) {
         applyBankDelta(state, player.playerId, ECONOMY_CONFIG.startSalary);
         addFeed(state, events, "SALARY", `${player.nickname} collected +$200 GO salary.`, now, {
           playerId: player.playerId,
         });
       }
+      recordResolvedCard(
+        state,
+        player,
+        card,
+        gotSalary ? `Moved → ${targetName} (+$200 GO)` : `Moved → ${targetName}`,
+        gotSalary ? "gain" : "move",
+        now
+      );
       if (checkBankruptcyAndWin(state, events, now)) return;
 
       let fixedUtilRent: number | undefined;
@@ -1115,7 +1265,9 @@ function resolveCardEffect(
     }
     case "move_back": {
       const newPos = (player.position - eff.steps + boardLen) % boardLen;
+      const targetName = getBoardTiles(state)[newPos]?.name ?? "Tile";
       player.position = newPos;
+      recordResolvedCard(state, player, card, `Moved back ${eff.steps} → ${targetName}`, "move", now);
       // Moving backward NEVER pays salary
       resolveLandedTile(state, player, events, now, rng);
       return;
@@ -1210,6 +1362,7 @@ export function createInitialBusinessState(
     heldJailCards: {},
     pendingBuyTile: null,
     pendingCard: null,
+    lastResolvedCard: null,
     auction: null,
     cashAuction: null,
     lastRoll: null,
@@ -1291,6 +1444,10 @@ export function applyAction(
       return { state, events };
     }
 
+    if (state.phase === "CARD_POPUP") {
+      return applyAction(prevState, { type: "ACK_CARD", playerId: activeId }, now, rng);
+    }
+
     const activePlayer = state.players[activeId]!;
     activePlayer.consecutiveTimeouts += 1;
     if (activePlayer.consecutiveTimeouts >= ECONOMY_CONFIG.consecutiveTimeoutsToForfeit) {
@@ -1310,9 +1467,6 @@ export function applyAction(
     }
     if (state.phase === "BUY_PROMPT") {
       return applyAction(prevState, { type: "SKIP_BUY", playerId: activeId }, now, rng);
-    }
-    if (state.phase === "CARD_POPUP") {
-      return applyAction(prevState, { type: "ACK_CARD", playerId: activeId }, now, rng);
     }
     if (state.phase === "AUCTION_SELECT") {
       return applyAction(prevState, { type: "AUCTION_CANCEL", playerId: activeId }, now, rng);

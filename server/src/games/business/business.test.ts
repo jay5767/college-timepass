@@ -843,4 +843,33 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(getActivePlayerId(s)).toBe("p2");
     expect(s.cashAuction).toBeNull();
   });
+
+  it("auto-advances CARD_POPUP without timeout penalty and records lastResolvedCard with exact reward", () => {
+    let s = makeState(2);
+    s.deck = ["ch-10"]; // Bank pays you a dividend of $50
+    s.players.p1!.position = 5;
+    const cashBefore = s.players.p1!.cash;
+
+    // Land on tile 7 (Lucky Card ?)
+    s = rollDie(s, "p1", 2, 10_000).state;
+    expect(s.phase).toBe("CARD_POPUP");
+    expect(s.phaseDeadlineAt).toBe(15_500);
+    expect(s.pendingCard?.rewardLabel).toBe("Reward: +$50");
+    expect(s.pendingCard?.outcomeTone).toBe("gain");
+
+    // Auto-continue timer (TIMEOUT) resolves the card cleanly and NEVER penalizes consecutiveTimeouts
+    s = applyAction(s, { type: "TIMEOUT" }, 15_600).state;
+    expect(s.phase).toBe("ROLL");
+    expect(getActivePlayerId(s)).toBe("p2");
+    expect(s.players.p1!.consecutiveTimeouts).toBe(0);
+    expect(s.players.p1!.cash).toBe(cashBefore + 50);
+    expect(s.lastResolvedCard).toMatchObject({
+      cardId: "ch-10",
+      drawerId: "p1",
+      deck: "Chance",
+      rewardLabel: "Got +$50",
+      outcomeTone: "gain",
+      resolvedAt: 15_600,
+    });
+  });
 });

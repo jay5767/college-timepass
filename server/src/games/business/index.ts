@@ -649,6 +649,7 @@ export const businessServerModule: ServerGameModule<
       lastRoll: eng.lastRoll,
       pendingBuyTile: eng.pendingBuyTile,
       pendingCard: eng.pendingCard,
+      lastResolvedCard: eng.lastResolvedCard,
       auction: eng.auction,
       cashAuction: eng.cashAuction,
       selfTradableTiles,

@@ -140,6 +140,19 @@ export interface PendingCardState {
   drawerId: string;
   deck: CardDeckKind;
   text: string;
+  rewardLabel?: string;
+  outcomeTone?: "gain" | "loss" | "move" | "jail" | "neutral";
+}
+
+export interface LastResolvedCardSnapshot {
+  cardId: string;
+  drawerId: string;
+  drawerName: string;
+  deck: CardDeckKind;
+  text: string;
+  rewardLabel: string;
+  outcomeTone: "gain" | "loss" | "move" | "jail" | "neutral";
+  resolvedAt: number;
 }
 
 export interface BusinessFeedEntry {
@@ -182,6 +195,7 @@ export interface BusinessState {
   heldJailCards: Record<string, string>; // cardId -> ownerId
   pendingBuyTile: number | null;
   pendingCard: PendingCardState | null;
+  lastResolvedCard: LastResolvedCardSnapshot | null;
   auction: AuctionState | null;
   cashAuction: CashAuctionState | null;
   lastRoll: DiceRollSnapshot | null;
