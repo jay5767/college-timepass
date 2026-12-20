@@ -279,7 +279,54 @@
 @media (prefers-reduced-motion: reduce) {
   .ctp-dice-fall-a,
   .ctp-dice-fall-b,
-  .ctp-dice-shadow {
+  .ctp-dice-shadow,
+  .ctp-av-rock,
+  .ctp-av-bob,
+  .ctp-av-pulse,
+  .ctp-av-buzz,
+  .ctp-av-jelly {
     animation: none !important;
   }
+}
+
+@keyframes ctp-av-rock {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
+  50% { transform: translate3d(0, -1px, 0) rotate(3deg) scale(1.04); }
+}
+
+@keyframes ctp-av-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -2.5px, 0) scale(1.04); }
+}
+
+@keyframes ctp-av-pulse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, 0, 0) scale(1.09); }
+}
+
+@keyframes ctp-av-buzz {
+  0%, 82%, 100% { transform: translate3d(0, 0, 0); }
+  86% { transform: translate3d(-1.5px, -1px, 0); }
+  90% { transform: translate3d(1.5px, 1px, 0); }
+  94% { transform: translate3d(-1px, 0, 0); }
+}
+
+@keyframes ctp-av-jelly {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+  45% { transform: translate3d(0, -1px, 0) scale(1.06, 0.95); }
+  75% { transform: translate3d(0, -1.5px, 0) scale(0.96, 1.05); }
+}
+
+.ctp-av-rock { will-change: transform; animation: ctp-av-rock 2.6s ease-in-out infinite; }
+.ctp-av-bob { will-change: transform; animation: ctp-av-bob 2.2s ease-in-out infinite; }
+.ctp-av-pulse { will-change: transform; animation: ctp-av-pulse 2.0s ease-in-out infinite; }
+.ctp-av-buzz { will-change: transform; animation: ctp-av-buzz 2.1s linear infinite; }
+.ctp-av-jelly { will-change: transform; animation: ctp-av-jelly 1.9s ease-in-out infinite; }
+
+.ctp-game-card {
+  contain: layout style;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.ctp-game-card:hover {
+  transform: translate3d(0, -3px, 0);
 }

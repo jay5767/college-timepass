@@ -247,6 +247,7 @@ export function AvatarPicker({
                 avatarId={preset.id}
                 initials={initialsPreview}
                 size={compact ? "sm" : "md"}
+                animated={selected}
               />
               {!compact && (
                 <span className="text-[10px] font-medium truncate max-w-full">

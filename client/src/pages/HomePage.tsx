@@ -1,16 +1,19 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpDown,
   Building2,
+  Dices,
   EyeOff,
   Flag,
   Gamepad2,
   Grid3x3,
   Link2,
+  Plus,
   ScanSearch,
   Search,
+  Share2,
   Smile,
   Sparkles,
   Timer,
@@ -43,50 +46,89 @@ const DEFAULT_ENABLED_GAMES = PLANNED_GAME_CATALOG.filter((g) =>
   FEATURE_FLAGS.enabledGameIds.includes(g.id)
 );
 
-const CARD_STYLES: Record<string, { borderHover: string; badge: string }> = {
+type HomeFilterTab = "all" | "social" | "board" | "quiz" | "solo";
+
+const FILTER_TABS: Array<{ id: HomeFilterTab; label: string }> = [
+  { id: "all", label: "All Games" },
+  { id: "board", label: "Board & Strategy" },
+  { id: "social", label: "Social & Words" },
+  { id: "quiz", label: "Quiz & Visual" },
+  { id: "solo", label: "Solo Friendly" },
+];
+
+function matchesFilter(game: GameMeta, tab: HomeFilterTab): boolean {
+  if (tab === "all") return true;
+  if (tab === "solo") return game.soloAllowed;
+  if (tab === "board") {
+    return game.id === "business-cities" || game.id === "dots-and-boxes" || game.id === "stopwatch";
+  }
+  if (tab === "social") {
+    return game.id === "imposter" || game.id === "word-chain" || game.id === "emoji-decoder";
+  }
+  return (
+    game.id === "trivia-blitz" ||
+    game.id === "guess-the-logo" ||
+    game.id === "flag-frenzy" ||
+    game.id === "spot-the-difference" ||
+    game.id === "higher-or-lower"
+  );
+}
+
+const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: string }> = {
   imposter: {
-    borderHover: "hover:border-indigo-500",
+    borderHover: "hover:border-indigo-500 hover:shadow-[0_10px_28px_rgba(99,102,241,0.12)]",
     badge: "border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+    tag: "Social",
   },
   "word-chain": {
-    borderHover: "hover:border-emerald-500",
+    borderHover: "hover:border-emerald-500 hover:shadow-[0_10px_28px_rgba(16,185,129,0.12)]",
     badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    tag: "Words",
   },
   stopwatch: {
-    borderHover: "hover:border-sky-500",
+    borderHover: "hover:border-sky-500 hover:shadow-[0_10px_28px_rgba(14,165,233,0.12)]",
     badge: "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    tag: "Precision",
   },
   "trivia-blitz": {
-    borderHover: "hover:border-violet-500",
+    borderHover: "hover:border-violet-500 hover:shadow-[0_10px_28px_rgba(139,92,246,0.12)]",
     badge: "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    tag: "Quiz",
   },
   "guess-the-logo": {
-    borderHover: "hover:border-amber-500",
+    borderHover: "hover:border-amber-500 hover:shadow-[0_10px_28px_rgba(245,158,11,0.12)]",
     badge: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    tag: "Visual",
   },
   "emoji-decoder": {
-    borderHover: "hover:border-fuchsia-500",
+    borderHover: "hover:border-fuchsia-500 hover:shadow-[0_10px_28px_rgba(217,70,239,0.12)]",
     badge: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
+    tag: "Puzzle",
   },
   "flag-frenzy": {
-    borderHover: "hover:border-teal-500",
+    borderHover: "hover:border-teal-500 hover:shadow-[0_10px_28px_rgba(20,184,166,0.12)]",
     badge: "border-teal-500/30 bg-teal-500/10 text-teal-600 dark:text-teal-400",
+    tag: "World",
   },
   "spot-the-difference": {
-    borderHover: "hover:border-rose-500",
+    borderHover: "hover:border-rose-500 hover:shadow-[0_10px_28px_rgba(244,63,94,0.12)]",
     badge: "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400",
+    tag: "Observation",
   },
   "higher-or-lower": {
-    borderHover: "hover:border-orange-500",
+    borderHover: "hover:border-orange-500 hover:shadow-[0_10px_28px_rgba(249,115,22,0.12)]",
     badge: "border-orange-500/30 bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    tag: "Stats",
   },
   "business-cities": {
-    borderHover: "hover:border-blue-500",
+    borderHover: "hover:border-blue-500 hover:shadow-[0_10px_28px_rgba(59,130,246,0.14)]",
     badge: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
+    tag: "Board",
   },
   "dots-and-boxes": {
-    borderHover: "hover:border-cyan-500",
+    borderHover: "hover:border-cyan-500 hover:shadow-[0_10px_28px_rgba(6,182,212,0.14)]",
     badge: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+    tag: "Strategy",
   },
 };
 
@@ -105,6 +147,8 @@ export function HomePage() {
   const [publicRooms, setPublicRooms] = useState<PublicRoomSummary[]>([]);
   const [joinInput, setJoinInput] = useState("");
   const [joinError, setJoinError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<HomeFilterTab>("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -129,6 +173,18 @@ export function HomePage() {
     };
   }, []);
 
+  const filteredGames = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return games.filter((g) => {
+      if (!matchesFilter(g, activeTab)) return false;
+      if (!q) return true;
+      return (
+        g.name.toLowerCase().includes(q) ||
+        g.description.toLowerCase().includes(q)
+      );
+    });
+  }, [games, activeTab, searchQuery]);
+
   const handleJoinSubmit = (e: FormEvent) => {
     e.preventDefault();
     setJoinError(null);
@@ -150,206 +206,315 @@ export function HomePage() {
     setJoinInput(raw.toUpperCase());
   };
 
+  const handleSurpriseMe = () => {
+    if (games.length === 0) return;
+    const pick = games[Math.floor(Math.random() * games.length)]!;
+    navigate(`/create?game=${encodeURIComponent(pick.id)}`);
+  };
+
   return (
-    <div className="ctp-container py-12 space-y-12">
-      {/* Hero with site title and large Join with code input */}
-      <section className="space-y-8">
-        <div className="space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--muted)]">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>Zero sign-up · Instant room codes · Mobile & desktop</span>
-          </div>
-          <h1 className="text-[40px] sm:text-[48px] font-bold tracking-tight leading-[1.1]">
-            {SITE_CONFIG.name}
-          </h1>
-          <p className="text-base text-[var(--muted)]">
-            {SITE_CONFIG.tagline} Create a room, share a 5-character code or link, and play together on any device.
-          </p>
-        </div>
+    <div className="ctp-container py-6 sm:py-10 space-y-10">
+      {/* Engaging Interactive Arcade Hero */}
+      <section className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8">
+        {/* Lightweight subtle radial ambiance */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/12"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/10"
+        />
 
-        <form
-          onSubmit={handleJoinSubmit}
-          className="ctp-card max-w-xl space-y-3"
-          aria-label="Join room by code"
-        >
-          <label htmlFor="home-join-code" className="block text-sm font-semibold">
-            Join with code
-          </label>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <input
-              id="home-join-code"
-              type="text"
-              value={joinInput}
-              onChange={(e) => handleCodeChange(e.target.value)}
-              placeholder="Code or invite link"
-              autoComplete="off"
-              spellCheck={false}
-              className="ctp-input flex-1 font-mono-tabular text-lg tracking-widest font-semibold"
-            />
-            <button type="submit" className="ctp-btn-primary sm:w-40 shrink-0">
-              <span>Join Room</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-          {joinError && (
-            <p className="text-sm font-medium text-rose-500" role="alert">
-              {joinError}
-            </p>
-          )}
-        </form>
-
-        {publicRooms.length > 0 && (
-          <div className="space-y-2 pt-1">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-              Open Public Rooms
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          {/* Left Hero Story & Quick Actions */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-[var(--bg)] text-xs font-semibold">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>{games.length} Party Games · Live Multiplayer · Zero Sign-Up</span>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {publicRooms.map((r) => (
-                <button
-                  key={r.code}
-                  type="button"
-                  onClick={() => navigate(`/r/${r.code}`)}
-                  className="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--text)] text-xs font-medium flex items-center gap-2 transition"
-                >
-                  <span className="font-mono-tabular font-bold">{r.code}</span>
-                  <span>{r.gameName}</span>
-                  <span className="text-[var(--muted)] font-mono-tabular">
-                    ({r.playerCount}/{r.maxPlayers})
-                  </span>
-                </button>
-              ))}
+
+            <div className="space-y-2.5">
+              <h1 className="text-[36px] sm:text-[48px] font-extrabold tracking-tight leading-[1.06]">
+                {SITE_CONFIG.name}
+              </h1>
+              <p className="text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
+                {SITE_CONFIG.tagline} Jump straight into Monopoly-style Business, social deduction, word chains, trivia & arcade battles with friends across phones and PCs.
+              </p>
             </div>
-          </div>
-        )}
-      </section>
 
-      {/* Game Grid */}
-      <section className="space-y-5">
-        <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-          <h2 className="text-2xl font-semibold tracking-tight">Games</h2>
-          <span className="text-sm text-[var(--muted)] font-mono-tabular">
-            {games.length} {games.length === 1 ? "game" : "games"}
-          </span>
-        </div>
+            {/* Quick 3-step guide strip */}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 flex items-center gap-1.5">
+                <Gamepad2 className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <span className="font-medium whitespace-nowrap">1. Pick Game</span>
+              </div>
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 flex items-center gap-1.5">
+                <Share2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <span className="font-medium whitespace-nowrap">2. Share Code</span>
+              </div>
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span className="font-medium whitespace-nowrap">3. Play Live</span>
+              </div>
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {games.map((game) => {
-            const style = CARD_STYLES[game.id] ?? {
-              borderHover: "hover:border-[var(--text)]",
-              badge: "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]",
-            };
-            return (
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
-                key={game.id}
                 type="button"
-                onClick={() => navigate(`/create?game=${encodeURIComponent(game.id)}`)}
-                className={`ctp-card-solid p-5 text-left flex flex-col justify-between gap-5 transition-colors ${style.borderHover}`}
+                onClick={() => navigate("/create")}
+                className="ctp-btn-primary px-5"
               >
-                <div className="space-y-4">
-                  {game.id === "imposter" ? (
-                    <ImposterCardArt />
-                  ) : game.id === "word-chain" ? (
-                    <WordChainCardArt />
-                  ) : game.id === "stopwatch" ? (
-                    <StopwatchCardArt />
-                  ) : game.id === "trivia-blitz" ? (
-                    <TriviaCardArt />
-                  ) : game.id === "guess-the-logo" ? (
-                    <GuessLogoCardArt />
-                  ) : game.id === "emoji-decoder" ? (
-                    <EmojiDecoderCardArt />
-                  ) : game.id === "flag-frenzy" ? (
-                    <FlagFrenzyCardArt />
-                  ) : game.id === "spot-the-difference" ? (
-                    <SpotDifferenceCardArt />
-                  ) : game.id === "higher-or-lower" ? (
-                    <HigherLowerCardArt />
-                  ) : game.id === "business-cities" ? (
-                    <BusinessCitiesCardArt />
-                  ) : game.id === "dots-and-boxes" ? (
-                    <DotsBoxesCardArt />
-                  ) : (
-                    <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
-                      <Gamepad2 className="w-8 h-8 text-[var(--muted)]" />
-                    </div>
-                  )}
+                <Plus className="w-4 h-4" />
+                <span>Host New Room</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSurpriseMe}
+                className="ctp-btn-secondary px-4"
+              >
+                <Dices className="w-4 h-4 text-indigo-500" />
+                <span>Surprise Me</span>
+              </button>
+            </div>
+          </div>
 
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xl font-semibold tracking-tight flex items-center gap-2">
-                        {game.id === "imposter" ? (
-                          <EyeOff className="w-4 h-4 text-indigo-500" />
-                        ) : game.id === "word-chain" ? (
-                          <Link2 className="w-4 h-4 text-emerald-500" />
-                        ) : game.id === "stopwatch" ? (
-                          <Timer className="w-4 h-4 text-sky-500" />
-                        ) : game.id === "trivia-blitz" ? (
-                          <Zap className="w-4 h-4 text-violet-500" />
-                        ) : game.id === "guess-the-logo" ? (
-                          <ScanSearch className="w-4 h-4 text-amber-500" />
-                        ) : game.id === "emoji-decoder" ? (
-                          <Smile className="w-4 h-4 text-fuchsia-500" />
-                        ) : game.id === "flag-frenzy" ? (
-                          <Flag className="w-4 h-4 text-teal-500" />
-                        ) : game.id === "spot-the-difference" ? (
-                          <Search className="w-4 h-4 text-rose-500" />
-                        ) : game.id === "higher-or-lower" ? (
-                          <ArrowUpDown className="w-4 h-4 text-orange-500" />
-                        ) : game.id === "business-cities" ? (
-                          <Building2 className="w-4 h-4 text-blue-500" />
-                        ) : game.id === "dots-and-boxes" ? (
-                          <Grid3x3 className="w-4 h-4 text-cyan-500" />
-                        ) : (
-                          <Gamepad2 className="w-4 h-4" />
-                        )}
-                        <span>{game.name}</span>
-                      </h3>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {game.soloAllowed && (
-                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]">
-                            Solo OK
-                          </span>
-                        )}
-                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${style.badge}`}>
-                          {game.id === "imposter"
-                            ? "Social"
-                            : game.id === "stopwatch"
-                              ? "Precision"
-                              : game.id === "trivia-blitz"
-                                ? "Quiz"
-                                : game.id === "guess-the-logo"
-                                  ? "Visual"
-                                  : game.id === "emoji-decoder"
-                                    ? "Puzzle"
-                                    : game.id === "flag-frenzy"
-                                      ? "World"
-                                      : game.id === "spot-the-difference"
-                                        ? "Observation"
-                                        : game.id === "higher-or-lower"
-                                          ? "Stats"
-                                          : "Arcade"}
+          {/* Right Join Room Card */}
+          <div className="lg:col-span-5">
+            <form
+              onSubmit={handleJoinSubmit}
+              className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 space-y-3.5 shadow-sm"
+              aria-label="Join room by code"
+            >
+              <div className="flex items-center justify-between">
+                <label htmlFor="home-join-code" className="text-sm font-bold">
+                  Join with code
+                </label>
+                <span className="text-[11px] font-mono-tabular text-[var(--muted)]">
+                  5-CHAR ROOM CODE
+                </span>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="home-join-code"
+                  type="text"
+                  value={joinInput}
+                  onChange={(e) => handleCodeChange(e.target.value)}
+                  placeholder="Code or link"
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="ctp-input min-w-0 w-full sm:flex-1 font-mono-tabular text-base tracking-widest font-bold"
+                />
+                <button type="submit" className="ctp-btn-primary w-full sm:w-auto px-4 shrink-0 whitespace-nowrap">
+                  <span>Join Room</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+              <p className="text-xs text-[var(--muted)]">
+                Tip: paste a full invite URL and we’ll extract the room code automatically.
+              </p>
+              {joinError && (
+                <p className="text-sm font-medium text-rose-500" role="alert">
+                  {joinError}
+                </p>
+              )}
+
+              {publicRooms.length > 0 && (
+                <div className="pt-2 border-t border-[var(--border)] space-y-2">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    Open Public Rooms ({publicRooms.length})
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {publicRooms.map((r) => (
+                      <button
+                        key={r.code}
+                        type="button"
+                        onClick={() => navigate(`/r/${r.code}`)}
+                        className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--text)] text-xs font-medium flex items-center gap-1.5 transition"
+                      >
+                        <span className="font-mono-tabular font-bold">{r.code}</span>
+                        <span>{r.gameName}</span>
+                        <span className="text-[var(--muted)] font-mono-tabular">
+                          {r.playerCount}/{r.maxPlayers}
                         </span>
-                      </div>
-                    </div>
-                    <p className="text-sm text-[var(--muted)] leading-relaxed">
-                      {game.description}
-                    </p>
+                      </button>
+                    ))}
                   </div>
                 </div>
-
-                <div className="flex items-center justify-between pt-4 border-t border-[var(--border)] text-sm text-[var(--muted)]">
-                  <span className="inline-flex items-center gap-2 font-mono-tabular">
-                    <Users className="w-4 h-4" />
-                    {game.minPlayers}-{game.maxPlayers} players
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[var(--text)] font-medium">
-                    Create Room <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+              )}
+            </form>
+          </div>
         </div>
+      </section>
+
+      {/* Interactive Filter + Search + Game Grid */}
+      <section className="space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div className="flex items-baseline gap-2.5">
+            <h2 className="text-2xl font-bold tracking-tight">Choose a Game</h2>
+            <span className="text-xs text-[var(--muted)] font-mono-tabular">
+              {filteredGames.length} / {games.length}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 sm:flex-initial">
+              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search games…"
+                aria-label="Search games"
+                className="h-9 pl-9 pr-3 w-full sm:w-44 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm focus:border-[var(--text)] focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {FILTER_TABS.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                      active
+                        ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)]"
+                        : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--muted)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {filteredGames.length === 0 ? (
+          <div className="ctp-card text-center py-10 space-y-3">
+            <p className="text-sm text-[var(--muted)]">
+              No games match "{searchQuery}" in this category.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("all");
+                setSearchQuery("");
+              }}
+              className="ctp-btn-secondary"
+            >
+              Show All Games
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredGames.map((game) => {
+              const style = CARD_STYLES[game.id] ?? {
+                borderHover: "hover:border-[var(--text)]",
+                badge: "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]",
+                tag: "Arcade",
+              };
+              return (
+                <button
+                  key={game.id}
+                  type="button"
+                  onClick={() => navigate(`/create?game=${encodeURIComponent(game.id)}`)}
+                  className={`group ctp-game-card ctp-card-solid p-5 text-left flex flex-col justify-between gap-5 ${style.borderHover}`}
+                >
+                  <div className="space-y-4">
+                    {game.id === "imposter" ? (
+                      <ImposterCardArt />
+                    ) : game.id === "word-chain" ? (
+                      <WordChainCardArt />
+                    ) : game.id === "stopwatch" ? (
+                      <StopwatchCardArt />
+                    ) : game.id === "trivia-blitz" ? (
+                      <TriviaCardArt />
+                    ) : game.id === "guess-the-logo" ? (
+                      <GuessLogoCardArt />
+                    ) : game.id === "emoji-decoder" ? (
+                      <EmojiDecoderCardArt />
+                    ) : game.id === "flag-frenzy" ? (
+                      <FlagFrenzyCardArt />
+                    ) : game.id === "spot-the-difference" ? (
+                      <SpotDifferenceCardArt />
+                    ) : game.id === "higher-or-lower" ? (
+                      <HigherLowerCardArt />
+                    ) : game.id === "business-cities" ? (
+                      <BusinessCitiesCardArt />
+                    ) : game.id === "dots-and-boxes" ? (
+                      <DotsBoxesCardArt />
+                    ) : (
+                      <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
+                        <Gamepad2 className="w-8 h-8 text-[var(--muted)]" />
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xl font-semibold tracking-tight flex items-center gap-2">
+                          {game.id === "imposter" ? (
+                            <EyeOff className="w-4 h-4 text-indigo-500" />
+                          ) : game.id === "word-chain" ? (
+                            <Link2 className="w-4 h-4 text-emerald-500" />
+                          ) : game.id === "stopwatch" ? (
+                            <Timer className="w-4 h-4 text-sky-500" />
+                          ) : game.id === "trivia-blitz" ? (
+                            <Zap className="w-4 h-4 text-violet-500" />
+                          ) : game.id === "guess-the-logo" ? (
+                            <ScanSearch className="w-4 h-4 text-amber-500" />
+                          ) : game.id === "emoji-decoder" ? (
+                            <Smile className="w-4 h-4 text-fuchsia-500" />
+                          ) : game.id === "flag-frenzy" ? (
+                            <Flag className="w-4 h-4 text-teal-500" />
+                          ) : game.id === "spot-the-difference" ? (
+                            <Search className="w-4 h-4 text-rose-500" />
+                          ) : game.id === "higher-or-lower" ? (
+                            <ArrowUpDown className="w-4 h-4 text-orange-500" />
+                          ) : game.id === "business-cities" ? (
+                            <Building2 className="w-4 h-4 text-blue-500" />
+                          ) : game.id === "dots-and-boxes" ? (
+                            <Grid3x3 className="w-4 h-4 text-cyan-500" />
+                          ) : (
+                            <Gamepad2 className="w-4 h-4" />
+                          )}
+                          <span>{game.name}</span>
+                        </h3>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {game.soloAllowed && (
+                            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]">
+                              Solo OK
+                            </span>
+                          )}
+                          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${style.badge}`}>
+                            {style.tag}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-sm text-[var(--muted)] leading-relaxed">
+                        {game.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-[var(--border)] text-sm text-[var(--muted)]">
+                    <span className="inline-flex items-center gap-2 font-mono-tabular">
+                      <Users className="w-4 h-4" />
+                      {game.minPlayers}-{game.maxPlayers} players
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[var(--text)] font-semibold transition-transform duration-200 group-hover:translate-x-1">
+                      Create Room <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );
