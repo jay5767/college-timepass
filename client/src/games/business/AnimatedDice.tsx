@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 interface AnimatedDiceProps {
   value: number;
@@ -7,6 +6,7 @@ interface AnimatedDiceProps {
   isDoubles?: boolean;
   twoDice?: boolean;
   rolling: boolean;
+  rollKey?: number;
   rollerName?: string;
   compact?: boolean;
 }
@@ -22,91 +22,76 @@ const PIP_LAYOUTS: Record<number, number[]> = {
 
 function SingleDieCube({
   face,
-  rolling,
   highlight,
   compact,
-  reverseSpin,
+  fallClass,
+  animateShadow,
 }: {
   face: number;
-  rolling: boolean;
   highlight: boolean;
   compact?: boolean;
-  reverseSpin?: boolean;
+  fallClass: string;
+  animateShadow: boolean;
 }) {
   const pips = PIP_LAYOUTS[face] ?? PIP_LAYOUTS[1]!;
 
   return (
-    <motion.div
-      animate={
-        rolling
-          ? {
-              rotate: reverseSpin ? [0, -180, -360] : [0, 180, 360],
-              rotateX: [0, 28, -24, 18, 0],
-              rotateY: [0, -24, 28, -16, 0],
-              scale: [0.95, 1.12, 1.0, 1.1, 0.98],
-              y: [0, -14, 2, -9, 0],
-            }
-          : {
-              rotate: 0,
-              rotateX: 0,
-              rotateY: 0,
-              scale: [1.14, 0.96, 1],
-              y: [-4, 0],
-            }
-      }
-      transition={
-        rolling
-          ? {
-              duration: 0.72,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }
-          : {
-              duration: 0.34,
-              ease: "easeOut",
-            }
-      }
-      style={{ perspective: 600 }}
-      className={`${
-        compact
-          ? "w-10 h-10 sm:w-12 sm:h-12 p-1.5 rounded-xl"
-          : "w-14 h-14 sm:w-16 sm:h-16 p-2.5 rounded-2xl"
-      } bg-gradient-to-br from-white via-slate-50 to-slate-200 shadow-[0_10px_22px_rgba(0,0,0,0.32)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
-        highlight
-          ? "border-amber-400 ring-4 ring-amber-400/35"
-          : "border-slate-300"
-      }`}
-    >
-      {Array.from({ length: 9 }).map((_, idx) => {
-        const active = pips.includes(idx);
-        return (
-          <span
-            key={idx}
-            className={`${
-              compact ? "w-1.5 h-1.5 sm:w-2 sm:h-2" : "w-2.5 h-2.5 sm:w-3 sm:h-3"
-            } rounded-full transition-opacity duration-75 ${
-              active
-                ? highlight
-                  ? "bg-amber-600 shadow-inner opacity-100"
-                  : face === 1
-                  ? "bg-rose-600 shadow-inner opacity-100"
-                  : "bg-slate-800 shadow-inner opacity-100"
-                : "opacity-0"
-            }`}
-          />
-        );
-      })}
-    </motion.div>
+    <div className="relative flex flex-col items-center">
+      {/* Ground shadow that scales & darkens cleanly on GPU as the die falls and hits the board */}
+      <span
+        aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0) 72%)",
+        }}
+        className={`pointer-events-none absolute -bottom-1.5 rounded-full ${
+          compact ? "w-9 h-2.5" : "w-12 h-3"
+        } ${animateShadow ? "ctp-dice-shadow" : "opacity-35"}`}
+      />
+
+      <div
+        className={`${fallClass} relative ${
+          compact
+            ? "w-10 h-10 sm:w-12 sm:h-12 p-1.5 rounded-xl"
+            : "w-14 h-14 sm:w-16 sm:h-16 p-2.5 rounded-2xl"
+        } bg-gradient-to-br from-white via-slate-50 to-slate-200 shadow-[0_6px_14px_rgba(0,0,0,0.28)] border-2 grid grid-cols-3 grid-rows-3 place-items-center ${
+          highlight
+            ? "border-amber-400 ring-4 ring-amber-400/35"
+            : "border-slate-300"
+        }`}
+      >
+        {Array.from({ length: 9 }).map((_, idx) => {
+          const active = pips.includes(idx);
+          return (
+            <span
+              key={idx}
+              className={`${
+                compact ? "w-1.5 h-1.5 sm:w-2 sm:h-2" : "w-2.5 h-2.5 sm:w-3 sm:h-3"
+              } rounded-full ${
+                active
+                  ? highlight
+                    ? "bg-amber-600 shadow-inner"
+                    : face === 1
+                    ? "bg-rose-600 shadow-inner"
+                    : "bg-slate-800 shadow-inner"
+                  : "opacity-0"
+              }`}
+            />
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
-/** 3D tactile tumbling 1-die or 2-dice renderer that spins smoothly before settling on the true roll. */
+/** GPU-composited 60fps gravity-drop & double-bounce dice renderer (1 or 2 dice). */
 export function AnimatedDice({
   value,
   dice,
   isDoubles,
   twoDice,
   rolling,
+  rollKey = 0,
   rollerName,
   compact,
 }: AnimatedDiceProps) {
@@ -115,6 +100,10 @@ export function AnimatedDice({
 
   const [faceA, setFaceA] = useState(targetA);
   const [faceB, setFaceB] = useState(targetB);
+  const initialKeyRef = useRef(rollKey);
+  const isWaitingFirstServerRoll = rollKey === 0 && rolling;
+  const shouldAnimateFall =
+    rollKey > 0 && (rolling || rollKey !== initialKeyRef.current);
 
   useEffect(() => {
     if (!rolling) {
@@ -122,29 +111,57 @@ export function AnimatedDice({
       setFaceB(targetB);
       return;
     }
-    const id = window.setInterval(() => {
-      setFaceA((prev) => ((prev + Math.floor(Math.random() * 5) + 1) % 6) + 1);
-      setFaceB((prev) => ((prev + Math.floor(Math.random() * 5) + 1) % 6) + 1);
-    }, 115);
-    return () => window.clearInterval(id);
-  }, [rolling, targetA, targetB]);
+
+    // Flip through crisp mid-air faces only a few times, then lock on true face before final bounce
+    const nextFace = (exclude: number) => ((exclude + Math.floor(Math.random() * 4) + 1) % 6) + 1;
+    setFaceA(nextFace(targetA));
+    setFaceB(nextFace(targetB));
+
+    const t1 = window.setTimeout(() => {
+      setFaceA(nextFace(targetA));
+      setFaceB(nextFace(targetB));
+    }, 105);
+    const t2 = window.setTimeout(() => {
+      setFaceA(nextFace(targetA));
+      setFaceB(nextFace(targetB));
+    }, 215);
+    const t3 = window.setTimeout(() => {
+      setFaceA(targetA);
+      setFaceB(targetB);
+    }, 340);
+
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [rolling, rollKey, targetA, targetB]);
 
   const highlight = !rolling && (twoDice ? Boolean(isDoubles) : value === 6);
 
   return (
     <div
       data-testid="business-animated-dice"
-      className="flex flex-col items-center justify-center gap-1.5 select-none pointer-events-none"
+      className="flex flex-col items-center justify-center gap-2 select-none pointer-events-none"
     >
-      <div className="flex items-center gap-2.5">
-        <SingleDieCube face={faceA} rolling={rolling} highlight={highlight} compact={compact} />
+      <div
+        key={rollKey}
+        className={`flex items-center gap-3 pt-4 ${isWaitingFirstServerRoll ? "opacity-0" : ""}`}
+      >
+        <SingleDieCube
+          face={faceA}
+          highlight={highlight}
+          compact={compact}
+          fallClass={shouldAnimateFall ? "ctp-dice-fall-a" : ""}
+          animateShadow={shouldAnimateFall}
+        />
         {(twoDice || dice) && (
           <SingleDieCube
             face={faceB}
-            rolling={rolling}
             highlight={highlight}
             compact={compact}
-            reverseSpin
+            fallClass={shouldAnimateFall ? "ctp-dice-fall-b" : ""}
+            animateShadow={shouldAnimateFall}
           />
         )}
       </div>

@@ -1,4 +1,4 @@
-import { useState, type DragEvent } from "react";
+import { useEffect, useState, type DragEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeftRight, Check, Gavel, Sparkles, X } from "lucide-react";
 import { BLOCK_HEX_UI, type BusinessTilePublic } from "./TileCardPanel";
@@ -35,7 +35,8 @@ interface TicketTradingBoxProps {
   selfId: string;
   isSpectator: boolean;
   selfTradableTiles: number[];
-  secondsLeft: number;
+  phaseDeadlineAt: number;
+  getServerNow: () => number;
   onOpenBox: () => void;
   onOfferTile: (tileIndex: number) => void;
   onRemoveOffer: () => void;
@@ -100,7 +101,8 @@ export function TicketTradingBox({
   selfId,
   isSpectator,
   selfTradableTiles,
-  secondsLeft,
+  phaseDeadlineAt,
+  getServerNow,
   onOpenBox,
   onOfferTile,
   onRemoveOffer,
@@ -112,6 +114,19 @@ export function TicketTradingBox({
   onCancel,
 }: TicketTradingBoxProps) {
   const [dragOverZone, setDragOverZone] = useState<"offer" | "bid" | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(() =>
+    Math.max(0, Math.ceil((phaseDeadlineAt - getServerNow()) / 1000))
+  );
+
+  useEffect(() => {
+    const update = () => {
+      setSecondsLeft(Math.max(0, Math.ceil((phaseDeadlineAt - getServerNow()) / 1000)));
+    };
+    update();
+    if (phase !== "AUCTION_BID") return;
+    const id = window.setInterval(update, 250);
+    return () => window.clearInterval(id);
+  }, [phase, phaseDeadlineAt, getServerNow]);
 
   const isInitiator = auction.initiatorId === selfId;
   const initiator = players.find((p) => p.playerId === auction.initiatorId);
@@ -402,21 +417,20 @@ export function TicketTradingBox({
                           onSubmitBid(idx);
                         }
                       }}
-                      className={`shrink-0 rounded-md border px-2 py-1 text-left bg-white transition flex items-center gap-1.5 ${
+                      style={{ backgroundColor: colorHex }}
+                      className={`shrink-0 rounded-md border px-2 py-1 text-left text-white transition flex items-center gap-1.5 ${
                         alreadyInBox
-                          ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-400/60"
+                          ? "border-white ring-2 ring-emerald-400 scale-[1.03]"
                           : showOpponentGlow
-                          ? "border-amber-400 ring-2 ring-amber-400/80 shadow-[0_0_10px_rgba(251,191,36,0.75)] animate-pulse"
-                          : "border-slate-300 hover:bg-slate-50"
+                          ? "border-amber-200 ring-2 ring-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.9)] animate-pulse"
+                          : "border-white/75 hover:brightness-110"
                       }`}
                     >
-                      <span
-                        className="w-2 h-2 rounded-sm shrink-0"
-                        style={{ backgroundColor: colorHex }}
-                      />
-                      <span className="font-bold text-[10px] whitespace-nowrap">{t.name}</span>
-                      <span className="font-mono-tabular text-[9.5px] font-bold text-slate-500">
+                      <span className="px-1 rounded bg-black/25 font-mono-tabular text-[9px] font-extrabold">
                         ${t.price}
+                      </span>
+                      <span className="font-extrabold text-[10px] whitespace-nowrap drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]">
+                        {t.name}
                       </span>
                     </button>
                   );

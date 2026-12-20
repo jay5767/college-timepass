@@ -44,14 +44,14 @@ export interface BusinessTilePublic {
 }
 
 export const BLOCK_HEX_UI: Record<string, string> = {
-  green: "#16a34a",
-  light_blue: "#38bdf8",
-  magenta: "#b83b72",
-  orange: "#f97316",
-  teal: "#0e806f",
-  brown: "#854d27",
-  purple: "#7c4dff",
-  coral_red: "#df4e40",
+  green: "#6cb43f",
+  light_blue: "#48b6ed",
+  magenta: "#ba3b71",
+  orange: "#ec9233",
+  teal: "#0e8e79",
+  brown: "#8c4b23",
+  purple: "#8f54c4",
+  coral_red: "#e35643",
   pink: "#d9468f",
   red: "#dc2626",
   yellow: "#eab308",
@@ -92,7 +92,15 @@ export function TileCardPanel({
   onClose,
 }: TileCardPanelProps) {
   const isOwner = tile.ownerId === selfId;
-  const headerHex = tile.color ? BLOCK_HEX_UI[tile.color] ?? "#475569" : "#334155";
+  const headerHex = tile.color
+    ? BLOCK_HEX_UI[tile.color] ?? "#475569"
+    : tile.publicKind === "utility"
+    ? "#d97706"
+    : tile.index === 4
+    ? "#0284c7"
+    : tile.index === 24
+    ? "#ea580c"
+    : "#0f766e";
   const isLightHeader = tile.color === "yellow" || tile.color === "light_blue";
   const sellPrice =
     rulesMode === "monopoly"

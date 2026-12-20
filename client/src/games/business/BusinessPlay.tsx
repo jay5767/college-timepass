@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Anchor,
   ArrowLeft,
-  ArrowLeftRight,
   Building2,
   Car,
   Clock,
@@ -179,9 +178,118 @@ function PublicTileIcon({
   return <Plane className={`${cls} text-orange-500`} />;
 }
 
+function TurnTimerStrip({
+  phaseDeadlineAt,
+  phase,
+  turnTimerSec,
+  getServerNow,
+}: {
+  phaseDeadlineAt: number;
+  phase: BusinessView["phase"];
+  turnTimerSec: number;
+  getServerNow: () => number;
+}) {
+  const [secondsLeft, setSecondsLeft] = useState(30);
+  const [timeProgress, setTimeProgress] = useState(1);
+
+  useEffect(() => {
+    const totalMs =
+      phase === "AUCTION_BID"
+        ? 15_000
+        : phase === "CASH_AUCTION"
+        ? 12_000
+        : Math.max(5_000, (turnTimerSec || 30) * 1000);
+    const update = () => {
+      const remMs = Math.max(0, phaseDeadlineAt - getServerNow());
+      setSecondsLeft(Math.ceil(remMs / 1000));
+      setTimeProgress(Math.max(0, Math.min(1, remMs / totalMs)));
+    };
+    update();
+    const id = window.setInterval(update, 200);
+    return () => window.clearInterval(id);
+  }, [phaseDeadlineAt, phase, turnTimerSec, getServerNow]);
+
+  return (
+    <>
+      <Clock className="w-3.5 h-3.5 text-slate-200" />
+      <div className="w-16 h-2 rounded-full bg-black/45 overflow-hidden border border-white/15">
+        <div
+          style={{ width: `${Math.round(timeProgress * 100)}%` }}
+          className="h-full bg-amber-400 transition-[width] duration-200"
+        />
+      </div>
+      <span className="text-[10px] font-mono-tabular text-amber-300">
+        {secondsLeft}s
+      </span>
+    </>
+  );
+}
+
+function PhaseSecondsSpan({
+  phaseDeadlineAt,
+  getServerNow,
+}: {
+  phaseDeadlineAt: number;
+  getServerNow: () => number;
+}) {
+  const [sec, setSec] = useState(() =>
+    Math.max(0, Math.ceil((phaseDeadlineAt - getServerNow()) / 1000))
+  );
+
+  useEffect(() => {
+    const update = () => {
+      setSec(Math.max(0, Math.ceil((phaseDeadlineAt - getServerNow()) / 1000)));
+    };
+    update();
+    const id = window.setInterval(update, 250);
+    return () => window.clearInterval(id);
+  }, [phaseDeadlineAt, getServerNow]);
+
+  return <span className="font-mono-tabular shrink-0 ml-2">{sec}s</span>;
+}
+
+function PortfolioMiniTicket({
+  tile,
+  onClick,
+}: {
+  tile: BusinessTilePublic;
+  onClick: () => void;
+}) {
+  const bgHex = tile.color
+    ? BLOCK_HEX_UI[tile.color] ?? "#475569"
+    : tile.publicKind === "utility"
+    ? "#d97706"
+    : tile.index === 4
+    ? "#0284c7"
+    : tile.index === 24
+    ? "#ea580c"
+    : "#0f766e";
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{ backgroundColor: bgHex }}
+      className="relative rounded-lg p-1.5 min-h-[58px] text-white border border-white/75 shadow-sm hover:brightness-110 active:scale-95 transition flex flex-col items-center justify-between text-center overflow-hidden"
+    >
+      <span className="px-1.5 py-[1px] rounded bg-black/30 border border-white/45 text-[9px] font-extrabold font-mono-tabular leading-tight">
+        {tile.mortgaged ? "MORT" : `$${tile.currentRent}`}
+      </span>
+      <span className="text-[9px] font-extrabold uppercase tracking-tight leading-tight line-clamp-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
+        {tile.name}
+      </span>
+      {tile.level > 0 && (
+        <span className="text-[8px] font-black px-1 rounded bg-white/90 text-emerald-700 leading-tight">
+          {tile.level === 5 ? "HOTEL" : `${tile.level}H`}
+        </span>
+      )}
+    </button>
+  );
+}
+
 export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const { leaveRoom, getServerNow } = useSocket();
-  const { soundOn, toggleSound, playSound } = useSound();
+  const { soundOn, toggleSound, unlockAudio, playSound } = useSound();
   const game = (room.gameView as BusinessView | null | undefined) ?? null;
 
   const [selectedTileIdx, setSelectedTileIdx] = useState<number | null>(null);
@@ -189,14 +297,18 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const [feedOpen, setFeedOpen] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [timeProgress, setTimeProgress] = useState(1);
-  const [secondsLeft, setSecondsLeft] = useState(30);
   const [animatedPos, setAnimatedPos] = useState<Record<string, number>>({});
   const [hoppingPlayerId, setHoppingPlayerId] = useState<string | null>(null);
   const [isRollingDice, setIsRollingDice] = useState(false);
   const [isAnimatingMove, setIsAnimatingMove] = useState(false);
   const [passingStartBanner, setPassingStartBanner] = useState<string | null>(null);
   const [tradeSuccessBanner, setTradeSuccessBanner] = useState<string | null>(null);
+  const [resolvedCardBanner, setResolvedCardBanner] = useState<{
+    id: string;
+    deck: "Chance" | "Community Chest";
+    drawerName: string;
+    text: string;
+  } | null>(null);
   const [cashDeltas, setCashDeltas] = useState<Record<string, CashDeltaBadge>>({});
 
   const prevRollAtRef = useRef<number>(0);
@@ -205,6 +317,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const isAnimatingMoveRef = useRef<boolean>(false);
   const hoppingPlayerIdRef = useRef<string | null>(null);
   const autoOpenedBuyTileRef = useRef<number | null>(null);
+  const activePendingCardRef = useRef<{
+    cardId: string;
+    deck: "Chance" | "Community Chest";
+    drawerName: string;
+    text: string;
+  } | null>(null);
 
   const self = room.players.find((p) => p.id === room.selfId);
   const isSpectator = Boolean(self?.spectator);
@@ -291,6 +409,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     setIsRollingDice(true);
     setIsAnimatingMove(true);
     setHoppingPlayerId(rolledById);
+    playSound("dice");
 
     if (fromPos + value >= boardSize && toPos !== jailIdx) {
       setPassingStartBanner(
@@ -319,11 +438,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
           const pos = steps[stepIdx];
           if (pos !== undefined) {
             setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
-            playSound("tick");
+            playSound("piece");
           }
           stepIdx += 1;
           if (stepIdx < steps.length) {
-            stepTimer = window.setTimeout(runHop, steps.length > 7 ? 175 : 220);
+            stepTimer = window.setTimeout(runHop, steps.length > 7 ? 165 : 205);
           } else {
             finishTimer = window.setTimeout(() => {
               setAnimatedPos((prev) => ({ ...prev, [rolledById]: toPos }));
@@ -331,12 +450,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               isAnimatingMoveRef.current = false;
               setHoppingPlayerId(null);
               setIsAnimatingMove(false);
-            }, 280);
+            }, 220);
           }
         };
         runHop();
-      }, 240);
-    }, 880);
+      }, 170);
+    }, 580);
 
     return () => {
       window.clearTimeout(settleRollTimer);
@@ -346,24 +465,39 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     };
   }, [game?.lastRoll?.at, playSound]);
 
-  // Countdown progress bar timer
+  // Keep Lucky / Chance / Community Chest card visible after resolution so players never miss what came
   useEffect(() => {
     if (!game) return;
-    const totalMs =
-      game.phase === "AUCTION_BID"
-        ? 15_000
-        : game.phase === "CASH_AUCTION"
-        ? 12_000
-        : Math.max(5_000, (game.turnTimerSec || 30) * 1000);
-    const update = () => {
-      const remMs = Math.max(0, game.phaseDeadlineAt - getServerNow());
-      setSecondsLeft(Math.ceil(remMs / 1000));
-      setTimeProgress(Math.max(0, Math.min(1, remMs / totalMs)));
-    };
-    update();
-    const id = setInterval(update, 150);
-    return () => clearInterval(id);
-  }, [game?.phaseDeadlineAt, game?.phase, game?.turnTimerSec, getServerNow]);
+    if (game.phase === "CARD_POPUP" && game.pendingCard) {
+      const drawer = game.players.find((p) => p.playerId === game.pendingCard!.drawerId);
+      activePendingCardRef.current = {
+        cardId: game.pendingCard.cardId,
+        deck: game.pendingCard.deck,
+        drawerName: drawer?.nickname ?? "Player",
+        text: game.pendingCard.text,
+      };
+      setResolvedCardBanner(null);
+      return;
+    }
+
+    if (activePendingCardRef.current) {
+      const resolved = activePendingCardRef.current;
+      activePendingCardRef.current = null;
+      setResolvedCardBanner({
+        id: `${resolved.cardId}-${Date.now()}`,
+        deck: resolved.deck,
+        drawerName: resolved.drawerName,
+        text: resolved.text,
+      });
+      playSound("notify");
+      const timer = window.setTimeout(() => {
+        setResolvedCardBanner((cur) =>
+          cur?.text === resolved.text ? null : cur
+        );
+      }, 3800);
+      return () => window.clearTimeout(timer);
+    }
+  }, [game?.phase, game?.pendingCard?.cardId, playSound]);
 
   // Auto-open card inspector during BUY_PROMPT after token finishes hopping, and close after Buy/Skip
   useEffect(() => {
@@ -406,6 +540,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
   async function dispatch(type: string, payload?: unknown) {
     setErrorMsg(null);
+    unlockAudio();
     if (type === "ROLL") {
       setIsRollingDice(true);
     }
@@ -414,7 +549,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
       setIsRollingDice(false);
       setErrorMsg(res.error);
       playSound("error");
-    } else {
+    } else if (type !== "ROLL") {
       playSound("tap");
     }
   }
@@ -454,19 +589,13 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
         {/* Yellow countdown timer bar matching screenshot */}
         <div className="h-4 flex items-center gap-1 mb-1">
-          {showTimerBar && (
-            <>
-              <Clock className="w-3.5 h-3.5 text-slate-200" />
-              <div className="w-16 h-2 rounded-full bg-black/45 overflow-hidden border border-white/15">
-                <div
-                  style={{ width: `${Math.round(timeProgress * 100)}%` }}
-                  className="h-full bg-amber-400 transition-[width] duration-150"
-                />
-              </div>
-              <span className="text-[10px] font-mono-tabular text-amber-300">
-                {secondsLeft}s
-              </span>
-            </>
+          {showTimerBar && game && (
+            <TurnTimerStrip
+              phaseDeadlineAt={game.phaseDeadlineAt}
+              phase={game.phase}
+              turnTimerSec={game.turnTimerSec}
+              getServerNow={getServerNow}
+            />
           )}
         </div>
 
@@ -587,7 +716,9 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   <span className="text-slate-100">net worth to win. </span>
                 </>
               ) : (
-                <span className="text-[#6ee755] font-bold">Classic Monopoly · </span>
+                <span className="text-[#6ee755] font-bold">
+                  {isMonopoly ? "Classic Monopoly · " : "Bankroll · Last Standing · "}
+                </span>
               )}
               <span className="text-slate-200">
                 {game.roundsLeft !== null
@@ -959,27 +1090,54 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       </span>
                     </motion.div>
                   )}
+                  {resolvedCardBanner && game.phase !== "CARD_POPUP" && !isAnimatingMove && (
+                    <motion.div
+                      key={resolvedCardBanner.id}
+                      data-testid="resolved-lucky-card-banner"
+                      initial={{ opacity: 0, y: -12, scale: 0.94 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -10, scale: 0.94 }}
+                      className="absolute top-2 inset-x-2 flex justify-center z-30 pointer-events-none"
+                    >
+                      <div className="max-w-[270px] rounded-xl bg-white border-2 border-amber-400 shadow-xl overflow-hidden text-center">
+                        <div
+                          className={`px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white ${
+                            resolvedCardBanner.deck === "Chance" ? "bg-amber-600" : "bg-sky-600"
+                          }`}
+                        >
+                          {resolvedCardBanner.deck} · {resolvedCardBanner.drawerName}
+                        </div>
+                        <div className="px-3 py-1.5 text-[11px] font-bold text-slate-800 leading-snug">
+                          {resolvedCardBanner.text}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
                 </AnimatePresence>
 
                 {showActionModalInCenter ? (
                   game.phase === "CARD_POPUP" && game.pendingCard ? (
                     <motion.div
                       key={game.pendingCard.cardId}
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.22 }}
+                      initial={{ scale: 0.88, opacity: 0, rotateX: 16 }}
+                      animate={{ scale: 1, opacity: 1, rotateX: 0 }}
+                      transition={{ duration: 0.28, ease: "easeOut" }}
                       data-testid="business-card-popup"
-                      className="w-full max-w-[270px] rounded-xl bg-white border border-slate-300 shadow-xl overflow-hidden text-center"
+                      className="w-full max-w-[278px] rounded-xl bg-white border-2 border-slate-300 shadow-2xl overflow-hidden text-center"
                     >
                       <div
-                        className={`px-3 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white ${
+                        className={`px-3 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white flex items-center justify-between ${
                           game.pendingCard.deck === "Chance" ? "bg-amber-600" : "bg-sky-600"
                         }`}
                       >
-                        {game.pendingCard.deck}
+                        <span>{game.pendingCard.deck}</span>
+                        <span className="text-[10px] font-bold opacity-95">
+                          {game.players.find((p) => p.playerId === game.pendingCard!.drawerId)
+                            ?.nickname ?? activePlayer.nickname}
+                        </span>
                       </div>
-                      <div className="p-3 sm:p-4 space-y-3">
-                        <p className="text-xs sm:text-sm font-semibold text-slate-800">
+                      <div className="p-3.5 sm:p-4 space-y-3">
+                        <p className="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
                           {game.pendingCard.text}
                         </p>
                         {isMyTurn ? (
@@ -987,12 +1145,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                             type="button"
                             data-testid="business-ack-card-btn"
                             onClick={() => dispatch("ACK_CARD")}
-                            className="w-full min-h-[38px] rounded-lg bg-[#1d9bf0] hover:bg-sky-600 text-white text-xs font-bold"
+                            className="w-full min-h-[38px] rounded-lg bg-[#1d9bf0] hover:bg-sky-600 text-white text-xs font-bold shadow"
                           >
                             OK
                           </button>
                         ) : (
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] font-medium text-slate-500">
                             Waiting for {activePlayer.nickname}…
                           </p>
                         )}
@@ -1010,7 +1168,8 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       selfId={room.selfId}
                       isSpectator={isSpectator}
                       selfTradableTiles={game.selfTradableTiles}
-                      secondsLeft={secondsLeft}
+                      phaseDeadlineAt={game.phaseDeadlineAt}
+                      getServerNow={getServerNow}
                       onOpenBox={() => dispatch("OPEN_TRADE_BOX")}
                       onOfferTile={(tileIndex) => dispatch("AUCTION_OFFER", { tileIndex })}
                       onRemoveOffer={() => dispatch("AUCTION_REMOVE_OFFER")}
@@ -1047,7 +1206,10 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                             className="px-3 py-2 text-white flex items-center justify-between text-xs font-extrabold uppercase"
                           >
                             <span className="truncate">{aucTile.name}</span>
-                            <span className="font-mono-tabular shrink-0 ml-2">{secondsLeft}s</span>
+                            <PhaseSecondsSpan
+                              phaseDeadlineAt={game.phaseDeadlineAt}
+                              getServerNow={getServerNow}
+                            />
                           </div>
                           <div className="p-3 space-y-2.5">
                             <div className="text-[11px] text-slate-500">
@@ -1142,6 +1304,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                           isDoubles={game.lastRoll?.isDoubles}
                           twoDice={isMonopoly}
                           rolling={isRollingDice}
+                          rollKey={game.lastRoll?.at ?? 0}
                           rollerName={lastRoller?.nickname}
                           compact={isMonopoly}
                         />
@@ -1186,10 +1349,9 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       scale: isHopping ? 1.24 : 1,
                     }}
                     transition={{
-                      type: "spring",
-                      stiffness: 220,
-                      damping: 22,
-                      mass: 0.9,
+                      type: "tween",
+                      duration: 0.16,
+                      ease: "easeOut",
                     }}
                     className="absolute"
                   >
@@ -1252,17 +1414,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                         : "ROLL 6 AGAIN"
                       : "ROLL"}
                   </button>
-                  {game.canOpenTradeBox && (
-                    <button
-                      type="button"
-                      data-testid="open-trade-box-turn-btn"
-                      onClick={() => dispatch("OPEN_TRADE_BOX")}
-                      className="min-h-[30px] px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] font-bold flex items-center gap-1 transition"
-                    >
-                      <ArrowLeftRight className="w-3 h-3" />
-                      Offer Ticket for Trade
-                    </button>
-                  )}
                 </>
               )}
 
@@ -1342,6 +1493,26 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
             </div>
           </div>
 
+          {/* Mobile Owned Colored Tickets Strip */}
+          {game.tiles.some((t) => t.ownerId === room.selfId) && (
+            <div className="lg:hidden rounded-xl bg-[#20232a] border border-white/10 p-2.5 space-y-2">
+              <div className="text-[10px] font-mono-tabular uppercase tracking-wider text-slate-300 font-semibold">
+                Your Tickets
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {game.tiles
+                  .filter((t) => t.ownerId === room.selfId)
+                  .map((t) => (
+                    <PortfolioMiniTicket
+                      key={t.index}
+                      tile={t}
+                      onClick={() => setSelectedTileIdx(t.index)}
+                    />
+                  ))}
+              </div>
+            </div>
+          )}
+
           {/* Mobile expandable transaction feed */}
           {feedOpen && (
             <div className="lg:hidden rounded-xl bg-[#1f2228] border border-white/10 p-3 space-y-2">
@@ -1370,39 +1541,23 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 {myPlayer ? `$${myPlayer.cash.toLocaleString()}` : "Spectator"}
               </span>
             </div>
-            <div className="space-y-1.5 max-h-52 overflow-y-auto">
+            <div className="max-h-56 overflow-y-auto">
               {game.tiles.filter((t) => t.ownerId === room.selfId).length === 0 ? (
                 <p className="text-xs text-slate-400">
                   No properties owned yet. Land on cities or public hubs to buy!
                 </p>
               ) : (
-                game.tiles
-                  .filter((t) => t.ownerId === room.selfId)
-                  .map((t) => (
-                    <button
-                      key={t.index}
-                      type="button"
-                      onClick={() => setSelectedTileIdx(t.index)}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-between text-xs text-left"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span
-                          className="w-2.5 h-2.5 rounded-sm"
-                          style={{
-                            backgroundColor: t.color ? BLOCK_HEX_UI[t.color] : "#64748b",
-                          }}
-                        />
-                        <span className="font-semibold">{t.name}</span>
-                      </span>
-                      <span className="font-mono-tabular text-slate-300">
-                        {t.level === 5
-                          ? "Hotel"
-                          : t.level > 0
-                          ? `${t.level}H`
-                          : `Rent $${t.currentRent}`}
-                      </span>
-                    </button>
-                  ))
+                <div className="grid grid-cols-3 gap-2 pr-0.5">
+                  {game.tiles
+                    .filter((t) => t.ownerId === room.selfId)
+                    .map((t) => (
+                      <PortfolioMiniTicket
+                        key={t.index}
+                        tile={t}
+                        onClick={() => setSelectedTileIdx(t.index)}
+                      />
+                    ))}
+                </div>
               )}
             </div>
           </div>

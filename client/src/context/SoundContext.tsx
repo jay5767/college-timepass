@@ -1,24 +1,89 @@
-import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
-type SoundKind = "tap" | "success" | "error" | "tick" | "notify";
+type SoundKind = "tap" | "success" | "error" | "tick" | "notify" | "dice" | "piece";
 
 interface SoundContextValue {
   soundOn: boolean;
   toggleSound: () => void;
+  unlockAudio: () => void;
   playSound: (kind: SoundKind) => void;
 }
 
 const SoundContext = createContext<SoundContextValue | null>(null);
 const SOUND_KEY = "ctp-sound";
 
+const SAMPLE_URLS: Partial<Record<SoundKind, string>> = {
+  dice: "/sounds/dice-roll.mp3",
+  piece: "/sounds/piece-step.mp3",
+};
+
 export function SoundProvider({ children }: { children: ReactNode }) {
-  // Muted by default on first visit
   const [soundOn, setSoundOn] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
-    return localStorage.getItem(SOUND_KEY) === "on";
+    return localStorage.getItem(SOUND_KEY) !== "off";
   });
 
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const bufferCacheRef = useRef<Map<SoundKind, AudioBuffer>>(new Map());
+  const loadingRef = useRef<Set<SoundKind>>(new Set());
+
+  const ensureContext = useCallback((): AudioContext | null => {
+    if (typeof window === "undefined") return null;
+    if (!audioCtxRef.current) {
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtxRef.current = new Ctx();
+    }
+    const ctx = audioCtxRef.current;
+    if (ctx.state === "suspended") {
+      void ctx.resume();
+    }
+    return ctx;
+  }, []);
+
+  const preloadSample = useCallback(
+    (kind: SoundKind) => {
+      const url = SAMPLE_URLS[kind];
+      if (!url || bufferCacheRef.current.has(kind) || loadingRef.current.has(kind)) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      loadingRef.current.add(kind);
+      fetch(url)
+        .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error("Audio fetch failed"))))
+        .then((raw) => ctx.decodeAudioData(raw))
+        .then((decoded) => {
+          bufferCacheRef.current.set(kind, decoded);
+        })
+        .catch(() => {})
+        .finally(() => {
+          loadingRef.current.delete(kind);
+        });
+    },
+    [ensureContext]
+  );
+
+  useEffect(() => {
+    if (!soundOn || typeof window === "undefined") return;
+    preloadSample("dice");
+    preloadSample("piece");
+  }, [soundOn, preloadSample]);
+
+  const unlockAudio = useCallback(() => {
+    if (!soundOn) return;
+    ensureContext();
+    preloadSample("dice");
+    preloadSample("piece");
+  }, [soundOn, ensureContext, preloadSample]);
 
   const toggleSound = useCallback(() => {
     setSoundOn((prev) => {
@@ -32,17 +97,31 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     (kind: SoundKind) => {
       if (!soundOn || typeof window === "undefined") return;
       try {
-        if (!audioCtxRef.current) {
-          const Ctx =
-            window.AudioContext ||
-            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-          if (!Ctx) return;
-          audioCtxRef.current = new Ctx();
+        const ctx = ensureContext();
+
+        if (kind === "dice" || kind === "piece") {
+          const cached = bufferCacheRef.current.get(kind);
+          if (ctx && cached) {
+            const source = ctx.createBufferSource();
+            const gain = ctx.createGain();
+            source.buffer = cached;
+            gain.gain.setValueAtTime(kind === "dice" ? 0.78 : 0.72, ctx.currentTime);
+            source.connect(gain);
+            gain.connect(ctx.destination);
+            source.start(0);
+            return;
+          }
+          const url = SAMPLE_URLS[kind];
+          if (url) {
+            preloadSample(kind);
+            const audio = new Audio(url);
+            audio.volume = kind === "dice" ? 0.78 : 0.72;
+            void audio.play().catch(() => {});
+            return;
+          }
         }
-        const ctx = audioCtxRef.current;
-        if (ctx.state === "suspended") {
-          void ctx.resume();
-        }
+
+        if (!ctx) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -87,11 +166,11 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         // Ignore audio context blocks
       }
     },
-    [soundOn]
+    [soundOn, ensureContext, preloadSample]
   );
 
   return (
-    <SoundContext.Provider value={{ soundOn, toggleSound, playSound }}>
+    <SoundContext.Provider value={{ soundOn, toggleSound, unlockAudio, playSound }}>
       {children}
     </SoundContext.Provider>
   );

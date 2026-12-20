@@ -677,20 +677,26 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(s.winnerId).toBeTruthy();
   });
 
-  it("runs full Interactive Box-Based Ticket Trading lifecycle (open, offer, multi-bid/replace/withdraw, timer close -> review -> select -> confirm)", () => {
-    let s = makeMonopolyState(3);
-    s.properties[1]!.ownerId = "p1"; // Mediterranean $60
-    s.properties[6]!.ownerId = "p2"; // Oriental $100
-    s.properties[8]!.ownerId = "p2"; // Vermont $100
-    s.properties[11]!.ownerId = "p3"; // St. Charles $140
+  it("rejects mid-turn trading and runs exclusive Auction-tile Interactive Box-Based Ticket Trading lifecycle", () => {
+    let s = makeState(3);
+    s.properties[1]!.ownerId = "p1"; // Rio $100
+    s.properties[3]!.ownerId = "p2"; // Bangkok $130
+    s.properties[5]!.ownerId = "p2"; // Cairo $150
+    s.properties[8]!.ownerId = "p3"; // Jakarta $170
 
-    // Open trade box mid-turn during ROLL
-    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000).state;
+    // Anytime trade outside Auction tile is rejected
+    const blocked = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000);
+    expect(blocked.error).toContain("Auction");
+
+    // Land on Bankroll Auction tile (21) by rolling 3 from tile 18
+    s.players.p1!.position = 18;
+    s = rollDie(s, "p1", 3, 10_000).state;
     expect(s.phase).toBe("AUCTION_SELECT");
-    expect(s.auction?.tradeBoxOpen).toBe(true);
-    expect(s.auction?.origin).toBe("turn");
+    expect(s.auction?.origin).toBe("tile");
 
-    // Initiator puts ticket #1 in box -> starts synchronized 15s countdown (AUCTION_BID)
+    // Initiator opens box and places Rio (#1) -> starts synchronized 15s countdown (AUCTION_BID)
+    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_200).state;
+    expect(s.auction?.tradeBoxOpen).toBe(true);
     s = applyAction(s, { type: "AUCTION_OFFER", playerId: "p1", tileIndex: 1 }, 11_000).state;
     expect(s.phase).toBe("AUCTION_BID");
     expect(s.auction?.offeredTileIndex).toBe(1);
@@ -698,27 +704,27 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
 
     // Non-owner rejected; initiator cannot bid on own box
     expect(
-      applyAction(s, { type: "AUCTION_BID", playerId: "p1", tileIndex: 6 }, 12_000).error
+      applyAction(s, { type: "AUCTION_BID", playerId: "p1", tileIndex: 3 }, 12_000).error
     ).toBeTruthy();
     expect(
-      applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 6 }, 12_000).error
+      applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 3 }, 12_000).error
     ).toBeTruthy();
 
-    // Multiple opponents contribute; p2 contributes 6 then replaces with 8; p3 contributes 11 then withdraws
-    s = applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 6 }, 12_000).state;
-    s = applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 11 }, 12_500).state;
+    // Multiple opponents contribute; p2 contributes 3 then replaces with 5; p3 contributes 8 then withdraws
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 3 }, 12_000).state;
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 8 }, 12_500).state;
     expect(s.auction?.proposals).toHaveLength(2);
 
-    s = applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 8 }, 13_000).state;
-    expect(s.auction?.proposals.find((p) => p.bidderId === "p2")?.tileIndex).toBe(8);
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 5 }, 13_000).state;
+    expect(s.auction?.proposals.find((p) => p.bidderId === "p2")?.tileIndex).toBe(5);
 
     s = applyAction(s, { type: "AUCTION_WITHDRAW_BID", playerId: "p3" }, 13_500).state;
     expect(s.auction?.proposals).toHaveLength(1);
 
-    // p3 contributes 11 again; bidding after deadline rejected
-    s = applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 11 }, 14_000).state;
+    // p3 contributes 8 again; bidding after deadline rejected
+    s = applyAction(s, { type: "AUCTION_BID", playerId: "p3", tileIndex: 8 }, 14_000).state;
     expect(
-      applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 6 }, 27_000).error
+      applyAction(s, { type: "AUCTION_BID", playerId: "p2", tileIndex: 3 }, 27_000).error
     ).toBeTruthy();
 
     // Timer hits zero -> transitions to AUCTION_REVIEW keeping all proposals visible!
@@ -726,7 +732,7 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(s.phase).toBe("AUCTION_REVIEW");
     expect(s.auction?.proposals).toHaveLength(2);
 
-    // Original player highlights p3's St. Charles (#11), then confirms swap
+    // Original player highlights p3's Jakarta (#8), then confirms swap (+$100 bonus each on Auction!)
     s = applyAction(
       s,
       { type: "AUCTION_SELECT_TARGET", playerId: "p1", bidderId: "p3" },
@@ -744,12 +750,11 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     s = confirmed.state;
     expect(confirmed.error).toBeUndefined();
     expect(s.properties[1]!.ownerId).toBe("p3");
-    expect(s.properties[11]!.ownerId).toBe("p1");
-    // Mid-turn trade stays cash-neutral (no free $100 farming) and returns to p1's ROLL phase!
-    expect(s.players.p1!.cash).toBe(p1CashBefore);
-    expect(s.players.p3!.cash).toBe(p3CashBefore);
+    expect(s.properties[8]!.ownerId).toBe("p1");
+    expect(s.players.p1!.cash).toBe(p1CashBefore + 100);
+    expect(s.players.p3!.cash).toBe(p3CashBefore + 100);
     expect(s.phase).toBe("ROLL");
-    expect(getActivePlayerId(s)).toBe("p1");
+    expect(getActivePlayerId(s)).toBe("p2");
     expect(s.auction).toBeNull();
 
     // Duplicate confirm is rejected cleanly
@@ -759,17 +764,20 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
   });
 
   it("allows initiator to retrieve offered ticket when no opponents trade", () => {
-    let s = makeMonopolyState(2);
+    let s = makeState(2);
     s.properties[1]!.ownerId = "p1";
-    s.properties[6]!.ownerId = "p2";
+    s.properties[3]!.ownerId = "p2";
+    s.players.p1!.position = 18;
+    s = rollDie(s, "p1", 3, 10_000).state;
+    expect(s.phase).toBe("AUCTION_SELECT");
 
-    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000).state;
+    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_200).state;
     s = applyAction(s, { type: "AUCTION_OFFER", playerId: "p1", tileIndex: 1 }, 11_000).state;
     s = applyAction(s, { type: "TIMEOUT" }, 26_000).state;
     expect(s.phase).toBe("AUCTION_REVIEW");
     expect(s.auction?.proposals).toHaveLength(0);
 
-    // Retrieve ticket returns cleanly to AUCTION_SELECT (empty box) and cancel returns to ROLL
+    // Retrieve ticket returns cleanly to AUCTION_SELECT (empty box) and cancel advances turn to p2
     s = applyAction(s, { type: "AUCTION_REMOVE_OFFER", playerId: "p1" }, 27_000).state;
     expect(s.phase).toBe("AUCTION_SELECT");
     expect(s.auction?.offeredTileIndex).toBeNull();
@@ -777,16 +785,19 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
 
     s = applyAction(s, { type: "AUCTION_CANCEL", playerId: "p1" }, 28_000).state;
     expect(s.phase).toBe("ROLL");
+    expect(getActivePlayerId(s)).toBe("p2");
     expect(s.auction).toBeNull();
   });
 
   it("tracks opponent PASS decisions and closes trading window early if every opponent passes", () => {
-    let s = makeMonopolyState(3);
+    let s = makeState(3);
     s.properties[1]!.ownerId = "p1";
-    s.properties[6]!.ownerId = "p2";
-    s.properties[11]!.ownerId = "p3";
+    s.properties[3]!.ownerId = "p2";
+    s.properties[8]!.ownerId = "p3";
+    s.players.p1!.position = 18;
+    s = rollDie(s, "p1", 3, 10_000).state;
 
-    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_000).state;
+    s = applyAction(s, { type: "OPEN_TRADE_BOX", playerId: "p1" }, 10_200).state;
     s = applyAction(s, { type: "AUCTION_OFFER", playerId: "p1", tileIndex: 1 }, 11_000).state;
     s = applyAction(s, { type: "AUCTION_PASS_BID", playerId: "p2" }, 12_000).state;
     expect(s.phase).toBe("AUCTION_BID");
@@ -796,5 +807,40 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     s = applyAction(s, { type: "AUCTION_PASS_BID", playerId: "p3" }, 12_500).state;
     expect(s.phase).toBe("AUCTION_REVIEW");
     expect(s.auction?.passedBidderIds).toEqual(["p2", "p3"]);
+  });
+
+  it("automatically skips Bankroll Jail turn when player has no money to pay bail", () => {
+    let s = makeState(2);
+    s.players.p2!.position = 14;
+    s.players.p2!.jailTurnsLeft = 2;
+    s.players.p2!.cash = 40; // Below $150 bail, and owns Rio so netWorth > 0
+    s.properties[1]!.ownerId = "p2";
+
+    // P1 skips buying Rio? No, P1 lands on Rio and buys, advancing turn past P2 directly back to P1!
+    s.players.p1!.position = 19; // Beijing owned by no one; roll 3 -> 22? No, land on Start or Jail!
+    // Roll 5 from 23 -> tile 0 (Start) -> ends P1's turn and evaluates P2!
+    s.players.p1!.position = 23;
+    s = rollDie(s, "p1", 5, 10_000).state;
+
+    // P2 should have been auto-skipped (jailTurnsLeft 2 -> 1), and active turn wraps back to P1!
+    expect(s.players.p2!.jailTurnsLeft).toBe(1);
+    expect(getActivePlayerId(s)).toBe("p1");
+    expect(s.phase).toBe("ROLL");
+    expect(s.feed[0]!.text).toContain("skipped automatically");
+  });
+
+  it("automatically passes broke players in Monopoly Cash Auction so auction finishes cleanly", () => {
+    let s = makeMonopolyState(2);
+    s.players.p1!.cash = 5; // Below $10 minimum bid
+    s.players.p2!.cash = 5;
+    // Both have < $10, so skipping Oriental (tile 6, $100) opens & auto-closes auction with no bids!
+    s.players.p1!.position = 5;
+    s.phase = "BUY_PROMPT";
+    s.pendingBuyTile = 6;
+    const res = applyAction(s, { type: "SKIP_BUY", playerId: "p1" }, 10_000);
+    s = res.state;
+    expect(s.phase).toBe("ROLL");
+    expect(getActivePlayerId(s)).toBe("p2");
+    expect(s.cashAuction).toBeNull();
   });
 });

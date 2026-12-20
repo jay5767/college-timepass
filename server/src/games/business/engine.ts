@@ -599,7 +599,8 @@ function sendPlayerToJail(
 function advanceToNextPlayer(
   state: BusinessState,
   events: BusinessEngineEvent[],
-  now: number
+  now: number,
+  autoSkipDepth = 0
 ): void {
   if (state.phase === "GAME_OVER") return;
 
@@ -651,6 +652,25 @@ function advanceToNextPlayer(
   if (nextPlayer.cash < 0) {
     state.phase = "NEGATIVE_CASH";
   } else if (nextPlayer.jailTurnsLeft > 0) {
+    const bailCost = getBailCost(state);
+    if (
+      state.rulesMode === "bankroll" &&
+      nextPlayer.cash < bailCost &&
+      nextPlayer.jailCardIds.length === 0 &&
+      autoSkipDepth < total
+    ) {
+      nextPlayer.jailTurnsLeft = Math.max(0, nextPlayer.jailTurnsLeft - 1);
+      addFeed(
+        state,
+        events,
+        "JAIL_AUTO_SKIP",
+        `${nextPlayer.nickname} has $${nextPlayer.cash} (cannot pay $${bailCost} bail) — Jail turn skipped automatically (${nextPlayer.jailTurnsLeft} left).`,
+        now,
+        { playerId: nextPlayer.playerId }
+      );
+      advanceToNextPlayer(state, events, now, autoSkipDepth + 1);
+      return;
+    }
     state.phase = "JAIL_DECISION";
   } else {
     state.phase = "ROLL";
@@ -686,6 +706,32 @@ function enterPostActionOrEnd(
   advanceToNextPlayer(state, events, now);
 }
 
+function pruneUnfundedCashAuctionBidders(
+  state: BusinessState,
+  events: BusinessEngineEvent[],
+  now: number
+): boolean {
+  const auc = state.cashAuction;
+  if (!auc) return false;
+  const minBid = Math.max(10, auc.highestBid + 10);
+  for (const id of auc.eligibleIds) {
+    if (id === auc.highestBidderId || auc.passedIds.includes(id)) continue;
+    const p = state.players[id];
+    if (!p || p.bankrupt || p.cash < minBid) {
+      auc.passedIds.push(id);
+    }
+  }
+  const remaining = auc.eligibleIds.filter((id) => !auc.passedIds.includes(id));
+  if (
+    remaining.length === 0 ||
+    (remaining.length === 1 && auc.highestBidderId !== null && remaining[0] === auc.highestBidderId)
+  ) {
+    settleCashAuction(state, events, now);
+    return true;
+  }
+  return false;
+}
+
 function startCashAuctionOrEnd(
   state: BusinessState,
   player: BusinessPlayerState,
@@ -714,6 +760,7 @@ function startCashAuctionOrEnd(
       now,
       { playerId: player.playerId, tileIndex: tile.index }
     );
+    pruneUnfundedCashAuctionBidders(state, events, now);
     return;
   }
   enterPostActionOrEnd(state, player, events, now);
@@ -1320,10 +1367,7 @@ export function applyAction(
       now,
       { playerId: actor.playerId, tileIndex: auc.tileIndex }
     );
-    const remaining = auc.eligibleIds.filter((id) => !auc.passedIds.includes(id));
-    if (remaining.length === 1 && remaining[0] === auc.highestBidderId) {
-      settleCashAuction(state, events, now);
-    }
+    pruneUnfundedCashAuctionBidders(state, events, now);
     return { state, events };
   }
 
@@ -1954,33 +1998,11 @@ export function applyAction(
         state.auction.tradeBoxOpen = true;
         return { state, events };
       }
-      if (state.phase !== "ROLL" && state.phase !== "POST_ACTION") {
-        return { state, events, error: "Finish the current action before opening a trade box." };
-      }
-      const myTradable = listTradableProperties(state, actor.playerId);
-      const othersTradable = getActivePlayers(state).some(
-        (p) => p.playerId !== actor.playerId && listTradableProperties(state, p.playerId).length > 0
-      );
-      if (myTradable.length === 0 || !othersTradable) {
-        return {
-          state,
-          events,
-          error: "Both you and an opponent need at least 1 unbuilt property to trade.",
-        };
-      }
-      state.auction = {
-        initiatorId: actor.playerId,
-        tradeBoxOpen: true,
-        offeredTileIndex: null,
-        proposals: [],
-        offerDeadlineAt: null,
-        selectedBidderId: null,
-        origin: "turn",
-        returnBonusRoll: state.bonusRollPending,
+      return {
+        state,
+        events,
+        error: "Ticket trading is exclusive to the Auction space.",
       };
-      state.phase = "AUCTION_SELECT";
-      state.phaseDeadlineAt = now + state.settings.turnTimerSec * 1000;
-      return { state, events };
     }
 
     case "AUCTION_OFFER": {
