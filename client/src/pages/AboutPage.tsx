@@ -1,8 +1,27 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
-import { SITE_CONFIG, type AboutInfo } from "@ctp/shared";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  Check,
+  Code2,
+  Copy,
+  Flame,
+  Gamepad2,
+  Github,
+  Globe,
+  Layers,
+  Linkedin,
+  Mail,
+  Play,
+  Share2,
+  Sparkles,
+  Users,
+  Zap,
+} from "lucide-react";
+import { PLANNED_GAME_CATALOG, SITE_CONFIG, type AboutInfo } from "@ctp/shared";
 import { useToast } from "../components/Toast";
+import { useSound } from "../context/SoundContext";
 import { copyToClipboard } from "../utils/clipboard";
 import { apiUrl } from "../utils/api";
 
@@ -14,8 +33,31 @@ function isPopulated(value?: string): value is string {
   return true;
 }
 
+const TECH_STACK = [
+  { name: "React 18", detail: "Interactive UI", color: "from-sky-500/20 to-cyan-500/20 border-sky-400/35 text-sky-300" },
+  { name: "TypeScript", detail: "End-to-End Types", color: "from-blue-500/20 to-indigo-500/20 border-blue-400/35 text-blue-300" },
+  { name: "Socket.IO", detail: "Real-Time Rooms", color: "from-emerald-500/20 to-teal-500/20 border-emerald-400/35 text-emerald-300" },
+  { name: "Framer Motion", detail: "Smooth Animations", color: "from-fuchsia-500/20 to-purple-500/20 border-fuchsia-400/35 text-fuchsia-300" },
+  { name: "Node + Express", detail: "Authoritative Server", color: "from-lime-500/20 to-emerald-500/20 border-lime-400/35 text-lime-300" },
+  { name: "Tailwind CSS", detail: "Responsive Design", color: "from-cyan-500/20 to-sky-500/20 border-cyan-400/35 text-cyan-300" },
+];
+
+const REACTIONS = [
+  { id: "fire", emoji: "🔥", label: "Fire" },
+  { id: "gg", emoji: "🎮", label: "GG" },
+  { id: "rocket", emoji: "🚀", label: "Hype" },
+  { id: "love", emoji: "❤️", label: "Love" },
+] as const;
+
+interface FloatingBurst {
+  id: number;
+  emoji: string;
+  x: number;
+}
+
 export function AboutPage() {
   const { showToast } = useToast();
+  const { playSound } = useSound();
   const [about, setAbout] = useState<AboutInfo>({
     name: "Ashutosh Pandey",
     tagline: "",
@@ -27,6 +69,17 @@ export function AboutPage() {
   });
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [activeTab, setActiveTab] = useState<"games" | "stack" | "flow">("games");
+  const [selectedGameId, setSelectedGameId] = useState<string>(
+    PLANNED_GAME_CATALOG[0]?.id ?? "imposter"
+  );
+  const [reactionCounts, setReactionCounts] = useState<Record<string, number>>({
+    fire: 12,
+    gg: 9,
+    rocket: 7,
+    love: 15,
+  });
+  const [bursts, setBursts] = useState<FloatingBurst[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -51,6 +104,7 @@ export function AboutPage() {
     const ok = await copyToClipboard(about.email);
     if (ok) {
       setCopiedEmail(true);
+      playSound("success");
       showToast("Email copied to clipboard", "success");
       window.setTimeout(() => setCopiedEmail(false), 1600);
     } else {
@@ -58,47 +112,117 @@ export function AboutPage() {
     }
   };
 
+  const triggerReaction = (id: string, emoji: string) => {
+    playSound("notify");
+    setReactionCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+    const burstId = Date.now() + Math.random();
+    const x = Math.round((Math.random() - 0.5) * 44);
+    setBursts((prev) => [...prev.slice(-10), { id: burstId, emoji, x }]);
+    window.setTimeout(() => {
+      setBursts((prev) => prev.filter((b) => b.id !== burstId));
+    }, 900);
+  };
+
+  const selectedGame =
+    PLANNED_GAME_CATALOG.find((g) => g.id === selectedGameId) ?? PLANNED_GAME_CATALOG[0];
+
   return (
-    <div className="ctp-container py-12">
-      <div className="max-w-2xl mx-auto space-y-8">
-        <Link to="/" className="ctp-btn-secondary w-fit">
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Home</span>
-        </Link>
+    <div className="ctp-container py-8 sm:py-12 relative overflow-hidden">
+      {/* Subtle animated ambient background orbs */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 1.15, 1], opacity: [0.14, 0.24, 0.14] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-emerald-500/20 blur-3xl"
+      />
 
-        <section className="ctp-card p-6 space-y-6">
+      <div className="max-w-3xl mx-auto space-y-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.25 }}
+          className="flex items-center justify-between gap-3"
+        >
+          <Link to="/" className="ctp-btn-secondary w-fit">
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Home</span>
+          </Link>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 text-xs font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Live Multiplayer Hub
+          </span>
+        </motion.div>
+
+        {/* Hero Profile Card */}
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="ctp-card p-6 sm:p-7 space-y-6 relative overflow-hidden"
+        >
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-            {hasPhoto ? (
-              <img
-                src={about.photo}
-                alt={about.name}
-                onError={() => setImgFailed(true)}
-                className="w-32 h-40 rounded-2xl object-cover object-top border border-[var(--border)] shrink-0"
-              />
-            ) : (
-              <div
-                aria-label="AP monogram"
-                className="w-28 h-28 rounded-xl border border-[var(--text)] bg-[var(--bg)] flex items-center justify-center text-3xl font-bold font-mono-tabular shrink-0"
+            <motion.div
+              whileHover={{ scale: 1.04, rotate: 1.5 }}
+              transition={{ type: "spring", stiffness: 280, damping: 18 }}
+              className="relative shrink-0 group"
+            >
+              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-sky-500 via-emerald-400 to-amber-400 opacity-50 blur-sm group-hover:opacity-85 transition duration-300" />
+              {hasPhoto ? (
+                <img
+                  src={about.photo}
+                  alt={about.name}
+                  onError={() => setImgFailed(true)}
+                  className="relative w-32 h-40 rounded-2xl object-cover object-top border-2 border-white/25 shadow-xl"
+                />
+              ) : (
+                <div
+                  aria-label="AP monogram"
+                  className="relative w-28 h-28 rounded-2xl border border-[var(--text)] bg-[var(--bg)] flex items-center justify-center text-3xl font-bold font-mono-tabular"
+                >
+                  AP
+                </div>
+              )}
+              <motion.span
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-slate-950 border border-amber-400/60 text-amber-300 text-[10px] font-extrabold shadow-lg flex items-center gap-1"
               >
-                AP
-              </div>
-            )}
+                <Sparkles className="w-3 h-3" /> Creator
+              </motion.span>
+            </motion.div>
 
-            <div className="space-y-2">
-              <h1 className="text-[40px] font-bold tracking-tight leading-tight">{about.name}</h1>
+            <div className="space-y-2.5 flex-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-[var(--border)] text-[11px] font-semibold text-[var(--muted)]">
+                <Code2 className="w-3.5 h-3.5 text-sky-400" />
+                Developer &amp; Game Designer
+              </div>
+              <h1 className="text-3xl sm:text-[40px] font-bold tracking-tight leading-tight">
+                {about.name}
+              </h1>
               {isPopulated(about.tagline) && (
-                <p className="text-sm font-medium text-[var(--muted)]">{about.tagline}</p>
+                <p className="text-sm font-semibold text-sky-400">{about.tagline}</p>
               )}
               {isPopulated(about.bio) && (
-                <p className="text-base leading-relaxed">{about.bio}</p>
+                <p className="text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+                  {about.bio}
+                </p>
               )}
             </div>
           </div>
 
+          {/* Contact & Social Actions */}
           {(hasGithub || hasLinkedin || hasEmail) && (
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-4 border-t border-[var(--border)]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-4 border-t border-[var(--border)]">
               {hasGithub && (
-                <a
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href={about.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -106,10 +230,12 @@ export function AboutPage() {
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub</span>
-                </a>
+                </motion.a>
               )}
               {hasLinkedin && (
-                <a
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href={about.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -117,41 +243,322 @@ export function AboutPage() {
                 >
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn</span>
-                </a>
+                </motion.a>
               )}
               {hasEmail && (
                 <div className="inline-flex items-center gap-2">
-                  <a href={`mailto:${about.email}`} className="ctp-btn-secondary">
+                  <motion.a
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    href={`mailto:${about.email}`}
+                    className="ctp-btn-secondary"
+                  >
                     <Mail className="w-4 h-4" />
                     <span>{about.email}</span>
-                  </a>
-                  <button
+                  </motion.a>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.92 }}
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
                     className="ctp-btn-secondary min-w-[44px] p-0"
                   >
                     {copiedEmail ? (
-                      <Check className="w-4 h-4" />
+                      <Check className="w-4 h-4 text-emerald-400" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
-                  </button>
+                  </motion.button>
                 </div>
               )}
             </div>
           )}
-        </section>
+        </motion.section>
 
-        <section className="ctp-card-solid p-6 space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight">About this project</h2>
-          <p className="text-base leading-relaxed text-[var(--muted)]">
-            <strong className="text-[var(--text)]">{SITE_CONFIG.name}</strong> is a real-time multiplayer party game collection built for quick sessions with friends across phones and laptops—no accounts, no sign-up, just share a 5-character code or link and play.
-          </p>
-          <p className="text-sm text-[var(--muted)] pt-1 font-mono-tabular">
-            React · Vite · TypeScript · Tailwind CSS · Node.js · Express · Socket.IO
-          </p>
-        </section>
+        {/* Animated Quick Stats Strip */}
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.08 }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+        >
+          {[
+            { icon: Gamepad2, value: `${PLANNED_GAME_CATALOG.length}`, label: "Party Games", tint: "text-amber-400" },
+            { icon: Zap, value: "Real-Time", label: "Socket.IO Sync", tint: "text-emerald-400" },
+            { icon: Users, value: "Zero", label: "Login Required", tint: "text-sky-400" },
+            { icon: Globe, value: "Any Device", label: "Phone & PC", tint: "text-fuchsia-400" },
+          ].map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              whileHover={{ y: -3, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 320, damping: 20 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="ctp-card-solid p-4 flex flex-col items-center text-center gap-1 cursor-default"
+            >
+              <stat.icon className={`w-5 h-5 ${stat.tint}`} />
+              <div className="text-lg sm:text-xl font-extrabold font-mono-tabular">
+                {stat.value}
+              </div>
+              <div className="text-[11px] text-[var(--muted)] font-medium">{stat.label}</div>
+              <span className="sr-only">{idx}</span>
+            </motion.div>
+          ))}
+        </motion.section>
+
+        {/* Interactive Explorer Tabs: Games / Tech Stack / How It Works */}
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.14 }}
+          className="ctp-card-solid p-5 sm:p-6 space-y-5"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                Inside {SITE_CONFIG.name}
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--muted)]">
+                Explore the games, tech stack, and instant multiplayer flow.
+              </p>
+            </div>
+            <div className="inline-flex rounded-xl bg-black/20 p-1 border border-[var(--border)] self-start">
+              {[
+                { id: "games" as const, label: "Games", icon: Gamepad2 },
+                { id: "stack" as const, label: "Tech Stack", icon: Layers },
+                { id: "flow" as const, label: "How It Works", icon: Share2 },
+              ].map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      playSound("notify");
+                      setActiveTab(tab.id);
+                    }}
+                    className={`relative px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
+                      active ? "text-white" : "text-[var(--muted)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="about-tab-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-lg bg-sky-600 shadow-sm"
+                      />
+                    )}
+                    <tab.icon className="w-3.5 h-3.5 relative z-10" />
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            {activeTab === "games" && (
+              <motion.div
+                key="games"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-4"
+              >
+                <div className="flex flex-wrap gap-2">
+                  {PLANNED_GAME_CATALOG.map((g) => {
+                    const isSel = g.id === selectedGame?.id;
+                    return (
+                      <motion.button
+                        key={g.id}
+                        whileTap={{ scale: 0.95 }}
+                        type="button"
+                        onClick={() => {
+                          playSound("notify");
+                          setSelectedGameId(g.id);
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                          isSel
+                            ? "bg-sky-600 text-white border-sky-400 shadow-md"
+                            : "bg-white/5 text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:bg-white/10"
+                        }`}
+                      >
+                        {g.name}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                {selectedGame && (
+                  <motion.div
+                    key={selectedGame.id}
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="rounded-xl bg-black/20 border border-[var(--border)] p-4 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-extrabold">
+                          {selectedGame.name}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[var(--muted)]">
+                          {selectedGame.description}
+                        </p>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-bold font-mono-tabular">
+                        {selectedGame.minPlayers}–{selectedGame.maxPlayers} Players
+                      </span>
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-[var(--muted)]">
+                      {selectedGame.howToPlay.steps.slice(0, 3).map((step, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="w-4 h-4 rounded-full bg-sky-500/20 text-sky-400 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                            {i + 1}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="pt-1">
+                      <Link
+                        to={`/create?game=${selectedGame.id}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        Play {selectedGame.name} Now
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </motion.div>
+            )}
+
+            {activeTab === "stack" && (
+              <motion.div
+                key="stack"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-2 sm:grid-cols-3 gap-3"
+              >
+                {TECH_STACK.map((item, idx) => (
+                  <motion.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.04 }}
+                    whileHover={{ y: -3, scale: 1.02 }}
+                    className={`rounded-xl bg-gradient-to-br ${item.color} border p-3.5 space-y-1`}
+                  >
+                    <div className="text-sm font-extrabold">{item.name}</div>
+                    <div className="text-[11px] opacity-85">{item.detail}</div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+
+            {activeTab === "flow" && (
+              <motion.div
+                key="flow"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+              >
+                {[
+                  {
+                    step: "01",
+                    title: "Create a Room",
+                    desc: "Pick any game, choose bots or friends, and start in one tap.",
+                  },
+                  {
+                    step: "02",
+                    title: "Share Link or Code",
+                    desc: "Send your 5-character room code across phones or laptops.",
+                  },
+                  {
+                    step: "03",
+                    title: "Play Live Together",
+                    desc: "Server-authoritative sync keeps scores, turns, and timers fair.",
+                  },
+                ].map((card, i) => (
+                  <motion.div
+                    key={card.step}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    whileHover={{ y: -3 }}
+                    className="rounded-xl bg-black/20 border border-[var(--border)] p-4 space-y-1.5"
+                  >
+                    <span className="text-xs font-black font-mono-tabular text-sky-400">
+                      STEP {card.step}
+                    </span>
+                    <div className="text-sm font-extrabold">{card.title}</div>
+                    <p className="text-xs text-[var(--muted)] leading-relaxed">{card.desc}</p>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.section>
+
+        {/* Interactive Cheer / Reaction Bar */}
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.2 }}
+          className="ctp-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-visible"
+        >
+          <div className="text-center sm:text-left">
+            <div className="text-sm font-extrabold flex items-center justify-center sm:justify-start gap-1.5">
+              <Flame className="w-4 h-4 text-amber-400" />
+              Enjoying {SITE_CONFIG.name}?
+            </div>
+            <p className="text-xs text-[var(--muted)]">
+              Tap a reaction to send a live cheer!
+            </p>
+          </div>
+
+          <div className="relative flex flex-wrap items-center justify-center gap-2">
+            {/* Floating emoji burst particles */}
+            <AnimatePresence>
+              {bursts.map((b) => (
+                <motion.span
+                  key={b.id}
+                  initial={{ opacity: 1, y: 0, x: b.x, scale: 0.8 }}
+                  animate={{ opacity: 0, y: -56, x: b.x * 1.4, scale: 1.5 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.85, ease: "easeOut" }}
+                  className="pointer-events-none absolute -top-4 left-1/2 text-xl select-none z-30"
+                >
+                  {b.emoji}
+                </motion.span>
+              ))}
+            </AnimatePresence>
+
+            {REACTIONS.map((r) => (
+              <motion.button
+                key={r.id}
+                whileHover={{ y: -2, scale: 1.05 }}
+                whileTap={{ scale: 0.9 }}
+                type="button"
+                onClick={() => triggerReaction(r.id, r.emoji)}
+                className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[var(--border)] text-xs font-bold flex items-center gap-1.5 transition"
+              >
+                <span>{r.emoji}</span>
+                <span>{r.label}</span>
+                <span className="font-mono-tabular text-[var(--muted)]">
+                  {reactionCounts[r.id] ?? 0}
+                </span>
+              </motion.button>
+            ))}
+          </div>
+        </motion.section>
       </div>
     </div>
   );
