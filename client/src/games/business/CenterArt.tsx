@@ -1,14 +1,27 @@
-/** Mode-specific centerpiece artwork (40-tile Business/Monopoly vs 28-tile Bankroll). */
+/** Mode-specific centerpiece artwork (40-tile Business/Monopoly, 28-tile Bankroll, or Indian Bankroll). */
 export function CenterCampusPhoto({
   mode = "monopoly",
 }: {
-  mode?: "monopoly" | "bankroll";
+  mode?: "monopoly" | "bankroll" | "bankroll_in";
 }) {
+  const src =
+    mode === "monopoly"
+      ? "/business/center-monopoly.jpg"
+      : mode === "bankroll_in"
+        ? "/business/center-bankroll-in.jpg"
+        : "/business/center-bankroll.jpg";
+  const alt =
+    mode === "monopoly"
+      ? "Business Game Centerpiece"
+      : mode === "bankroll_in"
+        ? "Indian Bankroll Centerpiece"
+        : "Bankroll Centerpiece";
+
   return (
     <div className="absolute inset-0 overflow-hidden select-none pointer-events-none bg-gradient-to-b from-[#070b24] via-[#121740] to-[#080c22] flex items-center justify-center">
       <img
-        src={mode === "monopoly" ? "/business/center-monopoly.jpg" : "/business/center-bankroll.jpg"}
-        alt={mode === "monopoly" ? "Business Game Centerpiece" : "Bankroll Centerpiece"}
+        src={src}
+        alt={alt}
         className="w-full h-full object-contain object-center"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />

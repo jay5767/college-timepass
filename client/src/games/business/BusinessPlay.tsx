@@ -1355,7 +1355,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     : "col-start-2 col-span-6 row-start-2 row-span-6 bg-[#cbd7df]"
                 } rounded-lg text-slate-900 relative overflow-hidden flex items-center justify-center p-2 sm:p-3`}
               >
-                <CenterCampusPhoto mode={isMonopoly ? "monopoly" : "bankroll"} />
+                <CenterCampusPhoto mode={isMonopoly ? "monopoly" : isIndianBankroll ? "bankroll_in" : "bankroll"} />
                 {/* Pass Start / Trade Success floating celebration banners */}
                 <AnimatePresence>
                   {passingStartBanner && (
