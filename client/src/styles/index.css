@@ -263,17 +263,17 @@
 
 .ctp-dice-fall-a {
   will-change: transform, opacity;
-  animation: ctp-dice-fall-a 580ms cubic-bezier(0.5, 0.05, 0.85, 0.35) both;
+  animation: ctp-dice-fall-a 460ms cubic-bezier(0.5, 0.05, 0.85, 0.35) both;
 }
 
 .ctp-dice-fall-b {
   will-change: transform, opacity;
-  animation: ctp-dice-fall-b 600ms 35ms cubic-bezier(0.5, 0.05, 0.85, 0.35) both;
+  animation: ctp-dice-fall-b 460ms 20ms cubic-bezier(0.5, 0.05, 0.85, 0.35) both;
 }
 
 .ctp-dice-shadow {
   will-change: transform, opacity;
-  animation: ctp-dice-shadow-fall 580ms ease-out both;
+  animation: ctp-dice-shadow-fall 460ms ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

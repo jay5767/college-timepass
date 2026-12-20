@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Anchor,
@@ -300,6 +300,186 @@ function PortfolioMiniTicket({
   );
 }
 
+/** Isolated GPU-friendly floating token layer so 12-tile hops never re-render the 40-tile board. */
+const BusinessTokensLayer = memo(function BusinessTokensLayer({
+  players,
+  lastRoll,
+  boardSize,
+  gridDim,
+  onPieceSound,
+  onDiceSettled,
+  onMoveFinished,
+}: {
+  players: BusinessPlayerPublic[];
+  lastRoll: BusinessView["lastRoll"];
+  boardSize: number;
+  gridDim: number;
+  onPieceSound: () => void;
+  onDiceSettled: () => void;
+  onMoveFinished: () => void;
+}) {
+  const [animatedPos, setAnimatedPos] = useState<Record<string, number>>(() => {
+    const init: Record<string, number> = {};
+    for (const p of players) init[p.playerId] = p.position;
+    return init;
+  });
+  const [hoppingPlayerId, setHoppingPlayerId] = useState<string | null>(null);
+  const prevRollAtRef = useRef<number>(lastRoll?.at ?? 0);
+  const isAnimatingRef = useRef<boolean>(false);
+  const hoppingIdRef = useRef<string | null>(null);
+  const pieceSoundRef = useRef(onPieceSound);
+  pieceSoundRef.current = onPieceSound;
+  const diceSettledRef = useRef(onDiceSettled);
+  diceSettledRef.current = onDiceSettled;
+  const moveFinishedRef = useRef(onMoveFinished);
+  moveFinishedRef.current = onMoveFinished;
+
+  // Sync initial positions & non-roll teleports (Chance cards / Jail) when not actively hopping
+  useEffect(() => {
+    if (isAnimatingRef.current) return;
+    setAnimatedPos((prev) => {
+      const next: Record<string, number> = { ...prev };
+      let changed = false;
+      for (const p of players) {
+        if (next[p.playerId] === undefined) {
+          next[p.playerId] = p.position;
+          changed = true;
+        } else if (
+          p.playerId !== hoppingIdRef.current &&
+          (!lastRoll || lastRoll.at === prevRollAtRef.current) &&
+          next[p.playerId] !== p.position
+        ) {
+          next[p.playerId] = p.position;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [players, lastRoll]);
+
+  // Sequenced Roll Settle (460ms) -> Immediate Brisk Tile-by-Tile Hop (95-115ms/step) -> Finish (60ms)
+  useEffect(() => {
+    if (!lastRoll || lastRoll.at === prevRollAtRef.current) return;
+    prevRollAtRef.current = lastRoll.at;
+
+    const { rolledById, fromPos, toPos, value } = lastRoll;
+    isAnimatingRef.current = true;
+    hoppingIdRef.current = rolledById;
+    setHoppingPlayerId(rolledById);
+
+    const steps: number[] = [];
+    for (let s = 1; s <= value; s++) {
+      steps.push((fromPos + s) % boardSize);
+    }
+    if (steps.length === 0 || steps[steps.length - 1] !== toPos) {
+      steps.push(toPos);
+    }
+    const stepMs = steps.length > 6 ? 95 : 115;
+
+    let stepTimer: number | undefined;
+    let startHopTimer: number | undefined;
+    let finishTimer: number | undefined;
+
+    const settleRollTimer = window.setTimeout(() => {
+      diceSettledRef.current();
+    }, 460);
+
+    // Start hopping right as the dice complete their drop (~480ms, zero awkward gap)
+    startHopTimer = window.setTimeout(() => {
+      let stepIdx = 0;
+      const runHop = () => {
+        const pos = steps[stepIdx];
+        if (pos !== undefined) {
+          setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
+          pieceSoundRef.current();
+        }
+        stepIdx += 1;
+        if (stepIdx < steps.length) {
+          stepTimer = window.setTimeout(runHop, stepMs);
+        } else {
+          finishTimer = window.setTimeout(() => {
+            setAnimatedPos((prev) => ({ ...prev, [rolledById]: toPos }));
+            hoppingIdRef.current = null;
+            isAnimatingRef.current = false;
+            setHoppingPlayerId(null);
+            moveFinishedRef.current();
+          }, 60);
+        }
+      };
+      runHop();
+    }, 480);
+
+    return () => {
+      window.clearTimeout(settleRollTimer);
+      if (startHopTimer) window.clearTimeout(startHopTimer);
+      if (stepTimer) window.clearTimeout(stepTimer);
+      if (finishTimer) window.clearTimeout(finishTimer);
+    };
+  }, [lastRoll?.at, boardSize]);
+
+  const tileTokenGroups = new Map<number, BusinessPlayerPublic[]>();
+  for (const p of players) {
+    if (p.bankrupt) continue;
+    const posIdx = animatedPos[p.playerId] ?? p.position;
+    const arr = tileTokenGroups.get(posIdx) ?? [];
+    arr.push(p);
+    tileTokenGroups.set(posIdx, arr);
+  }
+
+  return (
+    <div className="pointer-events-none absolute inset-[2px] z-10">
+      {players.map((p) => {
+        if (p.bankrupt) return null;
+        const posIdx = animatedPos[p.playerId] ?? p.position;
+        const gridPos = gridPositionForTile(posIdx, boardSize);
+        const group = tileTokenGroups.get(posIdx) ?? [p];
+        const slotInGroup = Math.max(
+          0,
+          group.findIndex((g) => g.playerId === p.playerId)
+        );
+        const [ox, oy] = group.length > 1 ? TOKEN_OFFSETS[slotInGroup % 4]! : [0, 0];
+
+        const leftPct = ((gridPos.gridColumn - 0.5) / gridDim) * 100 + ox;
+        const topPct = ((gridPos.gridRow - 0.5) / gridDim) * 100 + oy;
+        const isHopping = hoppingPlayerId === p.playerId;
+
+        return (
+          <div
+            key={p.playerId}
+            data-testid={`business-token-${p.playerId}`}
+            style={{
+              left: `${leftPct}%`,
+              top: `${topPct}%`,
+              transform: `translate(-50%, -50%) scale(${isHopping ? 1.24 : 1})`,
+              transition:
+                "left 95ms cubic-bezier(0.22, 1, 0.36, 1), top 95ms cubic-bezier(0.22, 1, 0.36, 1), transform 110ms ease-out",
+            }}
+            className="absolute will-change-[left,top,transform]"
+          >
+            <div className="relative">
+              {p.isTurn && (
+                <span
+                  style={{ backgroundColor: p.tokenColor }}
+                  className="absolute inset-0 rounded-full animate-ping opacity-55"
+                />
+              )}
+              <span
+                style={{
+                  backgroundColor: p.tokenColor,
+                  boxShadow: "0 3px 8px rgba(0,0,0,0.45)",
+                }}
+                className="relative flex items-center justify-center w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full border-2 border-white"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-white/85" />
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+});
+
 export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const { leaveRoom, getServerNow } = useSocket();
   const { soundOn, toggleSound, unlockAudio, playSound } = useSound();
@@ -310,8 +490,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const [feedOpen, setFeedOpen] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [animatedPos, setAnimatedPos] = useState<Record<string, number>>({});
-  const [hoppingPlayerId, setHoppingPlayerId] = useState<string | null>(null);
   const [isRollingDice, setIsRollingDice] = useState(false);
   const [rollSubmitting, setRollSubmitting] = useState(false);
   const [isAnimatingMove, setIsAnimatingMove] = useState(false);
@@ -327,15 +505,20 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   } | null>(null);
   const [cashDeltas, setCashDeltas] = useState<Record<string, CashDeltaBadge>>({});
 
-  const prevRollAtRef = useRef<number>(0);
+  const prevRollAtRef = useRef<number>(game?.lastRoll?.at ?? 0);
   const prevTopFeedIdRef = useRef<string | null>(null);
   const prevCashRef = useRef<Record<string, number>>({});
   const playSoundRef = useRef(playSound);
   playSoundRef.current = playSound;
-  const isAnimatingMoveRef = useRef<boolean>(false);
-  const hoppingPlayerIdRef = useRef<string | null>(null);
   const autoOpenedBuyTileRef = useRef<number | null>(null);
   const lastResolvedCardKeyRef = useRef<string | null>(null);
+
+  // Synchronous on-frame detection so Render #1 NEVER flashes settled dice or Buy/Chance modal before rolling!
+  const isNewPendingRoll = Boolean(
+    game?.lastRoll && game.lastRoll.at !== prevRollAtRef.current
+  );
+  const effectiveRollingDice = isRollingDice || isNewPendingRoll;
+  const effectiveAnimatingMove = isAnimatingMove || isNewPendingRoll;
 
   const self = room.players.find((p) => p.id === room.selfId);
   const isSpectator = Boolean(self?.spectator);
@@ -375,39 +558,20 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     }
   }, [game]);
 
-  // Sync initial positions & non-roll teleports (cards/jail) when not actively hopping
+  // Trade success toast feed listener
   useEffect(() => {
     const topFeed = game?.feed[0];
     if (topFeed && topFeed.id !== prevTopFeedIdRef.current) {
       prevTopFeedIdRef.current = topFeed.id;
       if (topFeed.text.startsWith("Trade successful!")) {
         setTradeSuccessBanner(topFeed.text);
-        playSound("success");
+        playSoundRef.current("success");
         window.setTimeout(() => setTradeSuccessBanner(null), 3200);
       }
     }
-    if (!game || isAnimatingMoveRef.current) return;
-    setAnimatedPos((prev) => {
-      const next: Record<string, number> = { ...prev };
-      let changed = false;
-      for (const p of game.players) {
-        if (next[p.playerId] === undefined) {
-          next[p.playerId] = p.position;
-          changed = true;
-        } else if (
-          p.playerId !== hoppingPlayerIdRef.current &&
-          (!game.lastRoll || game.lastRoll.at === prevRollAtRef.current) &&
-          next[p.playerId] !== p.position
-        ) {
-          next[p.playerId] = p.position;
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
-  }, [game]);
+  }, [game?.feed]);
 
-  // Sequenced Roll -> Tumble Die -> Tile-by-Tile Smooth Token Hop -> Settle (keyed strictly by roll timestamp!)
+  // Trigger roll sound, Pass GO toast, and animating state on new server roll
   useEffect(() => {
     if (!game?.lastRoll || game.lastRoll.at === prevRollAtRef.current) return;
 
@@ -417,12 +581,9 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     const boardSize = game.boardSize ?? game.tiles.length;
     const jailIdx = boardSize === 40 ? 10 : 14;
 
-    isAnimatingMoveRef.current = true;
-    hoppingPlayerIdRef.current = rolledById;
     setRollSubmitting(false);
     setIsRollingDice(true);
     setIsAnimatingMove(true);
-    setHoppingPlayerId(rolledById);
     playSoundRef.current("dice");
 
     if (fromPos + value >= boardSize && toPos !== jailIdx) {
@@ -431,52 +592,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
       );
       window.setTimeout(() => setPassingStartBanner(null), 1800);
     }
-
-    const steps: number[] = [];
-    for (let s = 1; s <= value; s++) {
-      steps.push((fromPos + s) % boardSize);
-    }
-    if (steps.length === 0 || steps[steps.length - 1] !== toPos) {
-      steps.push(toPos);
-    }
-
-    let stepTimer: number | undefined;
-    let startHopTimer: number | undefined;
-    let finishTimer: number | undefined;
-    const settleRollTimer = window.setTimeout(() => {
-      setIsRollingDice(false);
-      // Pause briefly on the landed dice faces before stepping tile-by-tile
-      startHopTimer = window.setTimeout(() => {
-        let stepIdx = 0;
-        const runHop = () => {
-          const pos = steps[stepIdx];
-          if (pos !== undefined) {
-            setAnimatedPos((prev) => ({ ...prev, [rolledById]: pos }));
-            playSoundRef.current("piece");
-          }
-          stepIdx += 1;
-          if (stepIdx < steps.length) {
-            stepTimer = window.setTimeout(runHop, steps.length > 7 ? 165 : 205);
-          } else {
-            finishTimer = window.setTimeout(() => {
-              setAnimatedPos((prev) => ({ ...prev, [rolledById]: toPos }));
-              hoppingPlayerIdRef.current = null;
-              isAnimatingMoveRef.current = false;
-              setHoppingPlayerId(null);
-              setIsAnimatingMove(false);
-            }, 220);
-          }
-        };
-        runHop();
-      }, 170);
-    }, 580);
-
-    return () => {
-      window.clearTimeout(settleRollTimer);
-      if (startHopTimer) window.clearTimeout(startHopTimer);
-      if (stepTimer) window.clearTimeout(stepTimer);
-      if (finishTimer) window.clearTimeout(finishTimer);
-    };
   }, [game?.lastRoll?.at]);
 
   // Keep Lucky / Chance / Community Chest card & exact reward visible in the downward tray for 10s
@@ -509,7 +624,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
   // Auto-open card inspector during BUY_PROMPT after token finishes hopping, and close after Buy/Skip
   useEffect(() => {
-    if (!game || isAnimatingMove) return;
+    if (!game || effectiveAnimatingMove) return;
     if (game.phase === "BUY_PROMPT" && game.pendingBuyTile !== null) {
       if (autoOpenedBuyTileRef.current !== game.pendingBuyTile) {
         autoOpenedBuyTileRef.current = game.pendingBuyTile;
@@ -531,7 +646,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
         setSelectedTileIdx(null);
       }
     }
-  }, [game?.phase, game?.pendingBuyTile, isAnimatingMove]);
+  }, [game?.phase, game?.pendingBuyTile, effectiveAnimatingMove]);
 
   if (!game) return null;
 
@@ -675,23 +790,13 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const leftPlayers = game.players.filter((_, idx) => idx % 2 === 0);
   const rightPlayers = game.players.filter((_, idx) => idx % 2 === 1);
 
-  // Group living players per tile so overlapping tokens offset cleanly
-  const tileTokenGroups = new Map<number, BusinessPlayerPublic[]>();
-  for (const p of game.players) {
-    if (p.bankrupt) continue;
-    const posIdx = animatedPos[p.playerId] ?? p.position;
-    const arr = tileTokenGroups.get(posIdx) ?? [];
-    arr.push(p);
-    tileTokenGroups.set(posIdx, arr);
-  }
-
   const isMonopoly =
     game.rulesMode === "monopoly" || (game.boardSize ?? game.tiles.length) === 40;
   const boardSize = isMonopoly ? 40 : 28;
   const gridDim = isMonopoly ? 11 : 8;
 
   const showActionModalInCenter =
-    !isAnimatingMove &&
+    !effectiveAnimatingMove &&
     (game.phase === "CARD_POPUP" ||
       game.phase === "CASH_AUCTION" ||
       game.phase === "AUCTION_SELECT" ||
@@ -813,7 +918,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 const pos = gridPositionForTile(tile.index, boardSize);
                 const isSelected = selectedTileIdx === tile.index;
                 const isActiveStandingTile =
-                  (animatedPos[activePlayer.playerId] ?? activePlayer.position) === tile.index;
+                  !effectiveAnimatingMove && activePlayer.position === tile.index;
                 const isGlowingTradeTile =
                   game.phase === "AUCTION_BID" &&
                   Boolean(game.auction) &&
@@ -1324,7 +1429,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                           dice={game.lastRoll.dice}
                           isDoubles={game.lastRoll.isDoubles}
                           twoDice={isMonopoly}
-                          rolling={isRollingDice}
+                          rolling={effectiveRollingDice}
                           rollKey={game.lastRoll.at}
                           rollerName={lastRoller?.nickname}
                           compact={isMonopoly}
@@ -1341,66 +1446,16 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               </div>
             </div>
 
-            {/* Smooth Animated Floating Player Token Dots Layer */}
-            <div className="pointer-events-none absolute inset-[2px] z-10">
-              {game.players.map((p) => {
-                if (p.bankrupt) return null;
-                const posIdx = animatedPos[p.playerId] ?? p.position;
-                const gridPos = gridPositionForTile(posIdx, boardSize);
-                const group = tileTokenGroups.get(posIdx) ?? [p];
-                const slotInGroup = Math.max(
-                  0,
-                  group.findIndex((g) => g.playerId === p.playerId)
-                );
-                const [ox, oy] =
-                  group.length > 1 ? TOKEN_OFFSETS[slotInGroup % 4]! : [0, 0];
-
-                const leftPct = ((gridPos.gridColumn - 0.5) / gridDim) * 100 + ox;
-                const topPct = ((gridPos.gridRow - 0.5) / gridDim) * 100 + oy;
-                const isHopping = hoppingPlayerId === p.playerId;
-
-                return (
-                  <motion.div
-                    key={p.playerId}
-                    data-testid={`business-token-${p.playerId}`}
-                    initial={false}
-                    animate={{
-                      left: `${leftPct}%`,
-                      top: `${topPct}%`,
-                      scale: isHopping ? 1.24 : 1,
-                    }}
-                    transition={{
-                      type: "tween",
-                      duration: 0.16,
-                      ease: "easeOut",
-                    }}
-                    className="absolute"
-                  >
-                    <div className="relative -translate-x-1/2 -translate-y-1/2">
-                      {/* Active turn pulsing halo */}
-                      {p.isTurn && (
-                        <motion.span
-                          animate={{ scale: [1, 1.55, 1], opacity: [0.75, 0.1, 0.75] }}
-                          transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-                          style={{ backgroundColor: p.tokenColor }}
-                          className="absolute inset-0 rounded-full"
-                        />
-                      )}
-                      {/* Glossy 3D Player Token Disc */}
-                      <span
-                        style={{
-                          backgroundColor: p.tokenColor,
-                          boxShadow: "0 3px 8px rgba(0,0,0,0.45)",
-                        }}
-                        className="relative flex items-center justify-center w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full border-2 border-white"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-white/85" />
-                      </span>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+            {/* Smooth GPU Floating Player Token Dots Layer */}
+            <BusinessTokensLayer
+              players={game.players}
+              lastRoll={game.lastRoll}
+              boardSize={boardSize}
+              gridDim={gridDim}
+              onPieceSound={() => playSoundRef.current("piece")}
+              onDiceSettled={() => setIsRollingDice(false)}
+              onMoveFinished={() => setIsAnimatingMove(false)}
+            />
           </div>
 
           {errorMsg && (
@@ -1417,14 +1472,14 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
             {/* Center Primary Blue Action Cluster */}
             <div className="flex flex-col items-center gap-1.5 shrink-0">
-              {isMyTurn && game.phase === "ROLL" && !isAnimatingMove && (
+              {isMyTurn && game.phase === "ROLL" && !effectiveAnimatingMove && (
                 <>
                   <button
                     type="button"
                     data-testid="business-roll-btn"
                     disabled={rollSubmitting}
                     onClick={() => dispatch("ROLL")}
-                    className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 disabled:opacity-70 font-extrabold tracking-wide shadow-lg transition ${
+                    className={`min-w-[122px] sm:min-w-[144px] min-h-[52px] px-5 py-3 rounded-xl active:scale-95 disabled:opacity-75 font-extrabold tracking-wide shadow-lg transition ${
                       game.bonusRollPending
                         ? "bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm sm:text-base"
                         : "bg-[#1d9bf0] hover:bg-sky-500 text-white text-base"
@@ -1441,7 +1496,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 </>
               )}
 
-              {isMyTurn && game.phase === "JAIL_DECISION" && !isAnimatingMove && (
+              {isMyTurn && game.phase === "JAIL_DECISION" && !effectiveAnimatingMove && (
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center gap-1.5">
                     <button
@@ -1482,20 +1537,20 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 </div>
               )}
 
-              {isMyTurn && game.phase === "NEGATIVE_CASH" && !isAnimatingMove && (
+              {isMyTurn && game.phase === "NEGATIVE_CASH" && !effectiveAnimatingMove && (
                 <div className="px-3 py-2 rounded-xl bg-rose-600/90 text-white text-xs font-bold text-center max-w-[155px]">
                   Negative cash! Tap owned tiles to sell buildings or mortgage.
                 </div>
               )}
 
-              {(isAnimatingMove ||
+              {(effectiveAnimatingMove ||
                 !isMyTurn ||
                 (game.phase !== "ROLL" &&
                   game.phase !== "POST_ACTION" &&
                   game.phase !== "JAIL_DECISION" &&
                   game.phase !== "NEGATIVE_CASH")) && (
                 <div className="min-w-[122px] min-h-[48px] px-4 py-2 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-bold text-slate-200 text-center">
-                  {isAnimatingMove
+                  {effectiveAnimatingMove
                     ? "Moving…"
                     : isSpectator
                     ? "Spectating"

@@ -98,23 +98,32 @@ export function AnimatedDice({
   const targetA = dice ? dice[0] : value;
   const targetB = dice ? dice[1] : 1;
 
-  const [faceA, setFaceA] = useState(targetA);
-  const [faceB, setFaceB] = useState(targetB);
+  const [faceA, setFaceA] = useState(() =>
+    rolling && rollKey > 0 ? ((targetA + 2) % 6) + 1 : targetA
+  );
+  const [faceB, setFaceB] = useState(() =>
+    rolling && rollKey > 0 ? ((targetB + 4) % 6) + 1 : targetB
+  );
   const activeAnimRollKeyRef = useRef<number>(0);
+  const startedScrambleKeyRef = useRef<number>(0);
 
   // Only trigger fall animation ONCE per distinct server rollKey while rolling is true
   if (rolling && rollKey > 0 && activeAnimRollKeyRef.current !== rollKey) {
     activeAnimRollKeyRef.current = rollKey;
   }
   const shouldAnimateFall = rollKey > 0 && activeAnimRollKeyRef.current === rollKey;
+  const isFirstFrameOfNewRoll =
+    rolling && rollKey > 0 && startedScrambleKeyRef.current !== rollKey;
 
   useEffect(() => {
     if (!rolling || rollKey <= 0) {
+      startedScrambleKeyRef.current = rollKey;
       setFaceA(targetA);
       setFaceB(targetB);
       return;
     }
 
+    startedScrambleKeyRef.current = rollKey;
     const nextFace = (exclude: number) => ((exclude + Math.floor(Math.random() * 4) + 1) % 6) + 1;
     setFaceA(nextFace(targetA));
     setFaceB(nextFace(targetB));
@@ -122,15 +131,15 @@ export function AnimatedDice({
     const t1 = window.setTimeout(() => {
       setFaceA(nextFace(targetA));
       setFaceB(nextFace(targetB));
-    }, 105);
+    }, 90);
     const t2 = window.setTimeout(() => {
       setFaceA(nextFace(targetA));
       setFaceB(nextFace(targetB));
-    }, 215);
+    }, 185);
     const t3 = window.setTimeout(() => {
       setFaceA(targetA);
       setFaceB(targetB);
-    }, 340);
+    }, 285);
 
     return () => {
       window.clearTimeout(t1);
@@ -139,6 +148,8 @@ export function AnimatedDice({
     };
   }, [rolling, rollKey, targetA, targetB]);
 
+  const shownFaceA = isFirstFrameOfNewRoll ? ((targetA + 2) % 6) + 1 : faceA;
+  const shownFaceB = isFirstFrameOfNewRoll ? ((targetB + 4) % 6) + 1 : faceB;
   const highlight = !rolling && (twoDice ? Boolean(isDoubles) : value === 6);
 
   return (
@@ -148,7 +159,7 @@ export function AnimatedDice({
     >
       <div key={rollKey} className="flex items-center gap-3 pt-4">
         <SingleDieCube
-          face={faceA}
+          face={shownFaceA}
           highlight={highlight}
           compact={compact}
           fallClass={shouldAnimateFall ? "ctp-dice-fall-a" : ""}
@@ -156,7 +167,7 @@ export function AnimatedDice({
         />
         {(twoDice || dice) && (
           <SingleDieCube
-            face={faceB}
+            face={shownFaceB}
             highlight={highlight}
             compact={compact}
             fallClass={shouldAnimateFall ? "ctp-dice-fall-b" : ""}
