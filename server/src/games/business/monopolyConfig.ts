@@ -3,7 +3,7 @@ import type { BlockColor, LuckyCardDef, TileDef } from "./types.js";
 export const MONOPOLY_ECONOMY = {
   startingCash: 1500,
   passStartSalary: 200,
-  jailBailCost: 50,
+  jailBailCost: 150,
   jailMaxTurns: 3,
   jailTileIndex: 10,
   freeParkingIndex: 20,

@@ -155,6 +155,20 @@ export interface LastResolvedCardSnapshot {
   resolvedAt: number;
 }
 
+export interface LastRentPaidSnapshot {
+  id: string;
+  payerId: string;
+  payerName: string;
+  payerColor: string;
+  ownerId: string;
+  ownerName: string;
+  ownerColor: string;
+  tileIndex: number;
+  tileName: string;
+  amount: number;
+  at: number;
+}
+
 export interface BusinessFeedEntry {
   id: string;
   text: string;
@@ -196,6 +210,7 @@ export interface BusinessState {
   pendingBuyTile: number | null;
   pendingCard: PendingCardState | null;
   lastResolvedCard: LastResolvedCardSnapshot | null;
+  lastRentPaid: LastRentPaidSnapshot | null;
   auction: AuctionState | null;
   cashAuction: CashAuctionState | null;
   lastRoll: DiceRollSnapshot | null;

@@ -989,6 +989,20 @@ function resolveLandedTile(
     { playerId: player.playerId, tileIndex: tile.index }
   );
 
+  state.lastRentPaid = {
+    id: `rent-${state.nextEventSeq}`,
+    payerId: player.playerId,
+    payerName: player.nickname,
+    payerColor: player.tokenColor,
+    ownerId: owner.playerId,
+    ownerName: owner.nickname,
+    ownerColor: owner.tokenColor,
+    tileIndex: tile.index,
+    tileName: tile.name,
+    amount: rent,
+    at: now,
+  };
+
   enterPostActionOrEnd(state, player, events, now);
 }
 
@@ -1363,6 +1377,7 @@ export function createInitialBusinessState(
     pendingBuyTile: null,
     pendingCard: null,
     lastResolvedCard: null,
+    lastRentPaid: null,
     auction: null,
     cashAuction: null,
     lastRoll: null,

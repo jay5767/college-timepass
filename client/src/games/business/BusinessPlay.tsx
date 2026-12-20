@@ -110,6 +110,19 @@ interface BusinessView {
     outcomeTone: "gain" | "loss" | "move" | "jail" | "neutral";
     resolvedAt: number;
   } | null;
+  lastRentPaid?: {
+    id: string;
+    payerId: string;
+    payerName: string;
+    payerColor: string;
+    ownerId: string;
+    ownerName: string;
+    ownerColor: string;
+    tileIndex: number;
+    tileName: string;
+    amount: number;
+    at: number;
+  } | null;
   auction: AuctionStatePublic | null;
   cashAuction?: {
     tileIndex: number;
@@ -374,7 +387,7 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
     if (steps.length === 0 || steps[steps.length - 1] !== toPos) {
       steps.push(toPos);
     }
-    const stepMs = steps.length > 6 ? 95 : 115;
+    const stepMs = steps.length > 6 ? 175 : 210;
 
     let stepTimer: number | undefined;
     let startHopTimer: number | undefined;
@@ -403,7 +416,7 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
             isAnimatingRef.current = false;
             setHoppingPlayerId(null);
             moveFinishedRef.current();
-          }, 60);
+          }, 140);
         }
       };
       runHop();
@@ -452,7 +465,7 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
               top: `${topPct}%`,
               transform: `translate(-50%, -50%) scale(${isHopping ? 1.24 : 1})`,
               transition:
-                "left 95ms cubic-bezier(0.22, 1, 0.36, 1), top 95ms cubic-bezier(0.22, 1, 0.36, 1), transform 110ms ease-out",
+                "left 170ms cubic-bezier(0.22, 1, 0.36, 1), top 170ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms ease-out",
             }}
             className="absolute will-change-[left,top,transform]"
           >
@@ -515,6 +528,9 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     rewardLabel: string;
     outcomeTone: "gain" | "loss" | "move" | "jail" | "neutral";
   } | null>(null);
+  const [rentPaidBanner, setRentPaidBanner] = useState<NonNullable<BusinessView["lastRentPaid"]> | null>(
+    null
+  );
   const [cashDeltas, setCashDeltas] = useState<Record<string, CashDeltaBadge>>({});
 
   const prevRollAtRef = useRef<number>(game?.lastRoll?.at ?? 0);
@@ -524,6 +540,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   playSoundRef.current = playSound;
   const autoOpenedBuyTileRef = useRef<number | null>(null);
   const lastResolvedCardKeyRef = useRef<string | null>(null);
+  const lastRentPaidIdRef = useRef<string | null>(null);
 
   // Synchronous on-frame detection so Render #1 NEVER flashes settled dice or Buy/Chance modal before rolling!
   const isNewPendingRoll = Boolean(
@@ -633,6 +650,26 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     }, remainMs);
     return () => window.clearTimeout(timer);
   }, [game?.lastResolvedCard?.cardId, game?.lastResolvedCard?.resolvedAt, getServerNow]);
+
+  // Show who paid whom and how much when landing on another player's property (waits for token to land)
+  useEffect(() => {
+    if (effectiveAnimatingMove) return;
+    const rent = game?.lastRentPaid;
+    if (!rent || lastRentPaidIdRef.current === rent.id) return;
+    const ageMs = Math.max(0, getServerNow() - rent.at);
+    if (ageMs > 8500) {
+      lastRentPaidIdRef.current = rent.id;
+      return;
+    }
+    lastRentPaidIdRef.current = rent.id;
+    setRentPaidBanner(rent);
+    playSoundRef.current("notify");
+    const remainMs = Math.max(3000, 7500 - ageMs);
+    const timer = window.setTimeout(() => {
+      setRentPaidBanner((cur) => (cur?.id === rent.id ? null : cur));
+    }, remainMs);
+    return () => window.clearTimeout(timer);
+  }, [game?.lastRentPaid?.id, effectiveAnimatingMove, getServerNow]);
 
   // Auto-open card inspector during BUY_PROMPT after token finishes hopping, and close after Buy/Skip
   useEffect(() => {
@@ -1509,43 +1546,48 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               )}
 
               {isMyTurn && game.phase === "JAIL_DECISION" && !effectiveAnimatingMove && (
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col items-center gap-1.5">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    In Jail · {myPlayer?.jailTurnsLeft ?? 0} skip
+                    {(myPlayer?.jailTurnsLeft ?? 0) === 1 ? "" : "s"} left
+                  </div>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      disabled={(myPlayer?.cash ?? 0) < (game.jailBailCost ?? 50)}
+                      disabled={(myPlayer?.cash ?? 0) < (game.jailBailCost ?? 150)}
                       onClick={() => dispatch("PAY_JAIL")}
-                      className="min-h-[42px] px-3 py-2 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 disabled:opacity-45 text-white text-xs font-bold"
+                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 disabled:opacity-45 text-white text-xs font-bold"
                     >
-                      Pay ${game.jailBailCost ?? 50}
+                      Pay ${game.jailBailCost ?? 150}
                     </button>
                     {(myPlayer?.jailCardsCount ?? 0) > 0 && (
                       <button
                         type="button"
                         onClick={() => dispatch("USE_JAIL_CARD")}
-                        className="min-h-[42px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
                       >
                         Use Card
                       </button>
                     )}
                   </div>
-                  {isMonopoly ? (
-                    <button
-                      type="button"
-                      onClick={() => dispatch("ROLL")}
-                      className="min-h-[34px] px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold"
-                    >
-                      Roll for Doubles
-                    </button>
-                  ) : (
+                  <div className="flex items-center gap-1.5">
+                    {isMonopoly && (
+                      <button
+                        type="button"
+                        onClick={() => dispatch("ROLL")}
+                        className="min-h-[34px] px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold"
+                      >
+                        Roll Doubles
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => dispatch("WAIT_JAIL")}
                       className="min-h-[34px] px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold"
                     >
-                      Skip Turn in Jail
+                      Skip Turn
                     </button>
-                  )}
+                  </div>
                 </div>
               )}
 
@@ -1583,6 +1625,62 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               {rightPlayers.map((p) => renderPlayerSlot(p, true))}
             </div>
           </div>
+
+          {/* Downward-side Rent Paid Banner (clearly shows who paid whom and how much) */}
+          <AnimatePresence>
+            {rentPaidBanner && !effectiveAnimatingMove && (
+              <motion.div
+                key={rentPaidBanner.id}
+                data-testid="rent-paid-banner"
+                initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="relative rounded-xl bg-[#20232a] border border-emerald-400/35 shadow-lg overflow-hidden"
+              >
+                <div className="px-3 py-2.5 flex items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-100">
+                    <span className="inline-flex items-center gap-1 font-extrabold">
+                      <span
+                        style={{ backgroundColor: rentPaidBanner.payerColor }}
+                        className="w-2.5 h-2.5 rounded-full border border-white inline-block"
+                      />
+                      {rentPaidBanner.payerName}
+                    </span>
+                    <span className="text-slate-300">paid</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold font-mono-tabular">
+                      ${rentPaidBanner.amount.toLocaleString()}
+                    </span>
+                    <span className="text-slate-300">rent to</span>
+                    <span className="inline-flex items-center gap-1 font-extrabold">
+                      <span
+                        style={{ backgroundColor: rentPaidBanner.ownerColor }}
+                        className="w-2.5 h-2.5 rounded-full border border-white inline-block"
+                      />
+                      {rentPaidBanner.ownerName}
+                    </span>
+                    <span className="text-slate-300">for</span>
+                    <span className="font-bold text-white">{rentPaidBanner.tileName}</span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Dismiss rent notification"
+                    onClick={() => setRentPaidBanner(null)}
+                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 shrink-0 transition"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <motion.div
+                  initial={{ scaleX: 1 }}
+                  animate={{ scaleX: 0 }}
+                  transition={{ duration: 7.5, ease: "linear" }}
+                  style={{ transformOrigin: "left center" }}
+                  className="h-0.5 w-full bg-emerald-400"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Downward-side Lucky / Chance / Community Chest reward strip (stays 10s without covering board) */}
           <AnimatePresence>

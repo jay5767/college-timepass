@@ -489,7 +489,7 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(getActivePlayerId(s)).toBe("p2");
   });
 
-  it("handles Monopoly Jail escape on doubles vs forced $50 bail on 3rd turn", () => {
+  it("handles Monopoly Jail escape on doubles vs $150 bail / 3-turn skip", () => {
     let s = makeMonopolyState(2);
     s.players.p1!.jailTurnsLeft = 3;
     s.players.p1!.position = 10;
@@ -871,5 +871,30 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
       outcomeTone: "gain",
       resolvedAt: 15_600,
     });
+  });
+
+  it("records lastRentPaid with payer, owner, tile, and exact rent amount", () => {
+    let s = makeMonopolyState(2);
+    // p2 owns Boardwalk (tile 39) with 1 house (rent = $200)
+    s.properties[39]!.ownerId = "p2";
+    s.properties[37]!.ownerId = "p2";
+    s.properties[39]!.level = 1;
+    s.players.p1!.position = 35;
+
+    const roll2_2 = () => 0.2; // 2+2=4 -> lands on tile 39 (Boardwalk)
+    const p1Before = s.players.p1!.cash;
+    const p2Before = s.players.p2!.cash;
+    s = applyAction(s, { type: "ROLL", playerId: "p1" }, 12_000, roll2_2).state;
+
+    expect(s.players.p1!.cash).toBe(p1Before - 200);
+    expect(s.players.p2!.cash).toBe(p2Before + 200);
+    expect(s.lastRentPaid).toMatchObject({
+      payerId: "p1",
+      ownerId: "p2",
+      tileIndex: 39,
+      tileName: "Boardwalk",
+      amount: 200,
+    });
+    expect(s.feed[0]!.text).toContain("paid $200 rent to");
   });
 });
