@@ -286,6 +286,8 @@ export function TicketTradingBox({
               ? auction.proposals.length > 0
                 ? "Select opponent ticket to swap"
                 : "No trades offered"
+              : isInitiator && auction.proposals.length > 0
+              ? "Tap any opponent ticket to accept now"
               : "Choose your property to trade"}
           </div>
         </div>
@@ -324,7 +326,11 @@ export function TicketTradingBox({
                       }
                     }}
                     onClick={() => {
-                      if (isInitiator && phase === "AUCTION_REVIEW" && bidTile) {
+                      if (
+                        isInitiator &&
+                        (phase === "AUCTION_BID" || phase === "AUCTION_REVIEW") &&
+                        bidTile
+                      ) {
                         onSelectTarget(isSelected ? null : op.playerId);
                       }
                     }}
@@ -336,7 +342,13 @@ export function TicketTradingBox({
                         : isSelfSlot && phase === "AUCTION_BID" && !bidTile && !passed
                         ? "border-2 border-dashed border-amber-500 bg-white/95"
                         : "bg-white/95 border border-slate-300/80 shadow-sm"
-                    } ${isInitiator && phase === "AUCTION_REVIEW" && bidTile ? "cursor-pointer hover:scale-105" : ""}`}
+                    } ${
+                      isInitiator &&
+                      (phase === "AUCTION_BID" || phase === "AUCTION_REVIEW") &&
+                      bidTile
+                        ? "cursor-pointer hover:scale-105"
+                        : ""
+                    }`}
                   >
                     {bidTile ? (
                       <>
@@ -461,7 +473,7 @@ export function TicketTradingBox({
             </div>
           )}
 
-          {isInitiator && phase === "AUCTION_REVIEW" ? (
+          {isInitiator && (phase === "AUCTION_BID" || phase === "AUCTION_REVIEW") ? (
             <div className="w-full flex items-center gap-1.5">
               {auction.proposals.length > 0 ? (
                 <button
@@ -478,7 +490,7 @@ export function TicketTradingBox({
                   <Check className="w-3.5 h-3.5" />
                   {auction.selectedBidderId ? "Confirm Trade" : "Select Ticket Above"}
                 </button>
-              ) : (
+              ) : phase === "AUCTION_REVIEW" ? (
                 <button
                   type="button"
                   data-testid="retrieve-empty-trade-btn"
@@ -487,7 +499,7 @@ export function TicketTradingBox({
                 >
                   Retrieve Ticket
                 </button>
-              )}
+              ) : null}
               <button
                 type="button"
                 onClick={onCancel}
