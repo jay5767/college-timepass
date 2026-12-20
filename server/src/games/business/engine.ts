@@ -1800,8 +1800,9 @@ export function applyAction(
         return { state, events, error: "Not in jail decision." };
       }
       const bailCost = getBailCost(state);
+      const sym = isInrMode(state) ? "₹" : "$";
       if (actor.cash < bailCost) {
-        return { state, events, error: `Need $${bailCost} to pay bail.` };
+        return { state, events, error: `Need ${sym}${bailCost} to pay bail.` };
       }
       applyBankDelta(state, actor.playerId, -bailCost);
       actor.jailTurnsLeft = 0;
@@ -1811,7 +1812,7 @@ export function applyAction(
         state,
         events,
         "JAIL_BAIL",
-        `${actor.nickname} paid $${bailCost} bail and is free!`,
+        `${actor.nickname} paid ${sym}${bailCost} bail and is free!`,
         now,
         { playerId: actor.playerId }
       );

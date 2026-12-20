@@ -918,6 +918,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const showActionModalInCenter =
     !effectiveAnimatingMove &&
     (game.phase === "CARD_POPUP" ||
+      (game.phase === "JAIL_DECISION" && isMyTurn) ||
       game.phase === "CASH_AUCTION" ||
       game.phase === "AUCTION_SELECT" ||
       game.phase === "AUCTION_BID" ||
@@ -1642,6 +1643,69 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                             />
                           </p>
                         )}
+                      </div>
+                    </motion.div>
+                  ) : game.phase === "JAIL_DECISION" && isMyTurn ? (
+                    <motion.div
+                      key="jail-decision-modal"
+                      initial={{ scale: 0.9, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.22, ease: "easeOut" }}
+                      data-testid="business-jail-modal"
+                      className="w-full max-w-[272px] rounded-xl bg-white border-2 border-amber-400 shadow-2xl overflow-hidden text-center"
+                    >
+                      <div className="px-3 py-2 bg-slate-900 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wide flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5">
+                          <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+                          In Jail
+                        </span>
+                        <span className="text-[10px] font-bold text-amber-300">
+                          {myPlayer?.jailTurnsLeft ?? 0} skip{(myPlayer?.jailTurnsLeft ?? 0) === 1 ? "" : "s"} left
+                        </span>
+                      </div>
+                      <div className="p-3.5 space-y-2.5 text-slate-800">
+                        <p className="text-xs font-semibold leading-snug">
+                          Pay{" "}
+                          <span className="font-extrabold text-sky-700">
+                            {cur}{game.jailBailCost ?? (isMonopoly ? 50 : 150)}
+                          </span>{" "}
+                          to get out and roll now, or skip your turn (3 skips max).
+                        </p>
+                        <div className="flex flex-col gap-1.5">
+                          <button
+                            type="button"
+                            disabled={(myPlayer?.cash ?? 0) < (game.jailBailCost ?? (isMonopoly ? 50 : 150))}
+                            onClick={() => dispatch("PAY_JAIL")}
+                            className="w-full min-h-[38px] px-3 py-1.5 rounded-lg bg-[#1d9bf0] hover:bg-sky-500 disabled:opacity-45 text-white text-xs font-extrabold shadow-sm transition"
+                          >
+                            Pay {cur}{game.jailBailCost ?? (isMonopoly ? 50 : 150)} &amp; Roll
+                          </button>
+                          {(myPlayer?.jailCardsCount ?? 0) > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => dispatch("USE_JAIL_CARD")}
+                              className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition"
+                            >
+                              Use Get Out of Jail Free Card
+                            </button>
+                          )}
+                          {isMonopoly && (
+                            <button
+                              type="button"
+                              onClick={() => dispatch("ROLL")}
+                              className="w-full min-h-[34px] px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition"
+                            >
+                              Roll for Doubles
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => dispatch("WAIT_JAIL")}
+                            className="w-full min-h-[34px] px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition"
+                          >
+                            Skip Turn ({myPlayer?.jailTurnsLeft ?? 0} left)
+                          </button>
+                        </div>
                       </div>
                     </motion.div>
                   ) : (game.phase === "AUCTION_SELECT" ||
