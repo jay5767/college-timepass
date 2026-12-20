@@ -61,6 +61,8 @@ interface BusinessView {
   rulesMode?: "monopoly" | "bankroll";
   boardSize?: 28 | 40;
   jailBailCost?: number;
+  housesRemaining?: number;
+  hotelsRemaining?: number;
   phase:
     | "JAIL_DECISION"
     | "ROLL"
@@ -276,9 +278,11 @@ function PhaseSecondsSpan({
 
 function PortfolioMiniTicket({
   tile,
+  cur = "$",
   onClick,
 }: {
   tile: BusinessTilePublic;
+  cur?: string;
   onClick: () => void;
 }) {
   const bgHex = tile.color
@@ -299,7 +303,7 @@ function PortfolioMiniTicket({
       className="relative rounded-lg p-1.5 min-h-[58px] text-white border border-white/75 shadow-sm hover:brightness-110 active:scale-95 transition flex flex-col items-center justify-between text-center overflow-hidden"
     >
       <span className="px-1.5 py-[1px] rounded bg-black/30 border border-white/45 text-[9px] font-extrabold font-mono-tabular leading-tight">
-        {tile.mortgaged ? "MORT" : `$${tile.currentRent}`}
+        {tile.mortgaged ? "MORT" : `${cur}${tile.currentRent}`}
       </span>
       <span className="text-[9px] font-extrabold uppercase tracking-tight leading-tight line-clamp-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
         {tile.name}
@@ -645,10 +649,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
     if (fromPos + value >= boardSize && toPos !== jailIdx) {
       const label = boardSize === 40 ? "GO" : "Start";
+      const sym = boardSize === 40 ? "₹" : "$";
       setPassingStartBanner(
         toPos === 0
-          ? `${roller?.nickname ?? "Player"} landed on ${label} +$250 (+$50 bonus)!`
-          : `${roller?.nickname ?? "Player"} passed ${label} +$200!`
+          ? `${roller?.nickname ?? "Player"} landed on ${label} +${sym}250 (+${sym}50 bonus)!`
+          : `${roller?.nickname ?? "Player"} passed ${label} +${sym}200!`
       );
       window.setTimeout(() => setPassingStartBanner(null), 2000);
     }
@@ -790,7 +795,9 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   : "bg-rose-500 text-white"
               }`}
             >
-              {delta.amount >= 0 ? `+$${delta.amount}` : `-$${Math.abs(delta.amount)}`}
+              {delta.amount >= 0
+                ? `+${cur}${delta.amount}`
+                : `-${cur}${Math.abs(delta.amount)}`}
             </motion.span>
           )}
         </AnimatePresence>
@@ -854,14 +861,20 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
           </span>
         </div>
 
-        {/* Cash in white + Net worth in green brackets */}
+        {/* Cash + Net worth in green brackets */}
         <div className="text-xs sm:text-sm font-bold font-mono-tabular leading-tight">
           {p.bankrupt ? (
             <span className="text-rose-400">Bankrupt</span>
           ) : (
             <>
-              <span className="text-white">${p.cash.toLocaleString()}</span>{" "}
-              <span className="text-[#6ee755]">(${p.netWorth.toLocaleString()})</span>
+              <span className="text-white">
+                {cur}
+                {p.cash.toLocaleString()}
+              </span>{" "}
+              <span className="text-[#6ee755]">
+                ({cur}
+                {p.netWorth.toLocaleString()})
+              </span>
             </>
           )}
         </div>
@@ -874,6 +887,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
 
   const isMonopoly =
     game.rulesMode === "monopoly" || (game.boardSize ?? game.tiles.length) === 40;
+  const cur = isMonopoly ? "₹" : "$";
   const boardSize = isMonopoly ? 40 : 28;
   const gridDim = isMonopoly ? 11 : 8;
 
@@ -909,7 +923,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               {game.netWorthGoal > 0 ? (
                 <>
                   <span className="text-[#6ee755] font-bold font-mono-tabular">
-                    ${game.netWorthGoal.toLocaleString()}
+                    {cur}{game.netWorthGoal.toLocaleString()}
                   </span>{" "}
                   <span className="text-slate-100">net worth to win. </span>
                 </>
@@ -1116,11 +1130,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                               style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
                               className="px-1 rounded-[2px] text-[5.5px] sm:text-[7.5px] font-extrabold font-mono-tabular text-white leading-tight shadow-sm"
                             >
-                              ${tile.currentRent}
+                              {cur}{tile.currentRent}
                             </span>
                           ) : (
                             <span className="text-[5.5px] sm:text-[7.5px] font-bold font-mono-tabular text-slate-700 leading-none">
-                              ${tile.price}
+                              {cur}{tile.price}
                             </span>
                           )}
                         </div>
@@ -1217,11 +1231,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                             style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
                             className="px-1 py-[1px] rounded text-[5.5px] sm:text-[7.8px] font-extrabold font-mono-tabular text-white leading-none"
                           >
-                            {tile.publicKind === "utility" ? "UTIL" : `$${tile.currentRent}`}
+                            {tile.publicKind === "utility" ? "UTIL" : `${cur}${tile.currentRent}`}
                           </span>
                         ) : (
                           <span className="text-[5.5px] sm:text-[7.8px] font-bold font-mono-tabular text-slate-600 leading-none">
-                            ${tile.price}
+                            {cur}{tile.price}
                           </span>
                         )}
                       </div>
@@ -1232,7 +1246,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                         }`}
                       >
                         <span className="text-[5.5px] sm:text-[8px] font-black text-emerald-700">
-                          +$200
+                          +{cur}200
                         </span>
                         <span
                           className={`${
@@ -1386,7 +1400,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                             </span>
                             <span className="text-slate-300">paid</span>
                             <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold font-mono-tabular">
-                              ${rentPaidBanner.amount.toLocaleString()}
+                              {cur}{rentPaidBanner.amount.toLocaleString()}
                             </span>
                             <span className="text-slate-300">to</span>
                             <span className="inline-flex items-center gap-1 font-extrabold">
@@ -1527,7 +1541,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       const hasPassed = auc.passedIds.includes(room.selfId);
                       const isHighBidder = auc.highestBidderId === room.selfId;
                       const highBidder = game.players.find((p) => p.playerId === auc.highestBidderId);
-                      const minBid = Math.max(10, auc.highestBid + 10);
+                      const minBid = auc.highestBid === 0 ? 10 : auc.highestBid + 1;
                       const myCash = myPlayer?.cash ?? 0;
 
                       return (
@@ -1551,12 +1565,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                           </div>
                           <div className="p-3 space-y-2.5">
                             <div className="text-[11px] text-slate-500">
-                              Bank Auction (List ${aucTile.price})
+                              Bank Auction (List {cur}{aucTile.price})
                             </div>
                             <div className="py-1.5 px-2 rounded-lg bg-slate-100 font-mono-tabular">
                               <div className="text-xs text-slate-500">Highest Bid</div>
                               <div className="text-lg font-black text-emerald-700">
-                                {auc.highestBid > 0 ? `$${auc.highestBid}` : "No Bids Yet"}
+                                {auc.highestBid > 0 ? `${cur}${auc.highestBid}` : "No Bids Yet"}
                               </div>
                               {highBidder && (
                                 <div className="text-[11px] font-sans font-semibold text-slate-700">
@@ -1573,7 +1587,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                               ) : (
                                 <div className="space-y-1.5">
                                   <div className="grid grid-cols-3 gap-1.5">
-                                    {[minBid, minBid + 20, minBid + 50].map((amt) => (
+                                    {[minBid, minBid + 5, minBid + 20].map((amt) => (
                                       <button
                                         key={amt}
                                         type="button"
@@ -1581,7 +1595,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                                         onClick={() => dispatch("CASH_BID", { amount: amt })}
                                         className="min-h-[34px] rounded-md bg-[#1d9bf0] hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-extrabold font-mono-tabular"
                                       >
-                                        ${amt}
+                                        {cur}{amt}
                                       </button>
                                     ))}
                                   </div>
@@ -1717,11 +1731,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      disabled={(myPlayer?.cash ?? 0) < (game.jailBailCost ?? 150)}
+                      disabled={(myPlayer?.cash ?? 0) < (game.jailBailCost ?? (isMonopoly ? 50 : 150))}
                       onClick={() => dispatch("PAY_JAIL")}
                       className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#1d9bf0] hover:bg-sky-500 disabled:opacity-45 text-white text-xs font-bold"
                     >
-                      Pay ${game.jailBailCost ?? 150}
+                      Pay {cur}{game.jailBailCost ?? (isMonopoly ? 50 : 150)}
                     </button>
                     {(myPlayer?.jailCardsCount ?? 0) > 0 && (
                       <button
@@ -1869,6 +1883,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                     <PortfolioMiniTicket
                       key={t.index}
                       tile={t}
+                      cur={cur}
                       onClick={() => setSelectedTileIdx(t.index)}
                     />
                   ))}
@@ -1901,9 +1916,19 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                 <Sparkles className="w-3.5 h-3.5 text-[#6ee755]" /> Your Portfolio
               </span>
               <span>
-                {myPlayer ? `$${myPlayer.cash.toLocaleString()}` : "Spectator"}
+                {myPlayer ? `${cur}${myPlayer.cash.toLocaleString()}` : "Spectator"}
               </span>
             </div>
+            {isMonopoly &&
+              game.housesRemaining !== undefined &&
+              game.hotelsRemaining !== undefined && (
+                <div className="flex items-center justify-between text-[10px] font-mono-tabular text-slate-400 bg-white/5 rounded-lg px-2.5 py-1">
+                  <span>Bank Supply</span>
+                  <span>
+                    {game.housesRemaining} Houses · {game.hotelsRemaining} Hotels
+                  </span>
+                </div>
+              )}
             <div className="max-h-56 overflow-y-auto">
               {game.tiles.filter((t) => t.ownerId === room.selfId).length === 0 ? (
                 <p className="text-xs text-slate-400">
@@ -1917,6 +1942,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       <PortfolioMiniTicket
                         key={t.index}
                         tile={t}
+                        cur={cur}
                         onClick={() => setSelectedTileIdx(t.index)}
                       />
                     ))}

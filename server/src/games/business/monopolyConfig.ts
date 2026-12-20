@@ -3,16 +3,18 @@ import type { BlockColor, LuckyCardDef, TileDef } from "./types.js";
 export const MONOPOLY_ECONOMY = {
   startingCash: 1500,
   passStartSalary: 200,
-  jailBailCost: 150,
+  jailBailCost: 50,
   jailMaxTurns: 3,
   jailTileIndex: 10,
   freeParkingIndex: 20,
   goToJailIndex: 30,
   stationBaseRent: 25, // 25 * 2^(count-1) -> 25, 50, 100, 200
   utilityMultipliers: [4, 10] as const, // 4x dice for 1 utility, 10x dice for 2
-  sellBuildingRefundRate: 0.5, // Classic Monopoly: sell houses/hotels at 50%
+  sellBuildingRefundRate: 0.5, // 50% of building cost
   mortgageValueRate: 0.5, // Mortgage gives 50% of property price
   unmortgageInterestRate: 0.1, // Unmortgage costs mortgageValue * 1.1
+  totalHousesSupply: 32,
+  totalHotelsSupply: 12,
   cashAuctionWindowMs: 12000,
   minBankruptCash: 0, // Classic Monopoly: owe more cash than liquidatable assets -> bankrupt (or negative cash sell flow down to -$500 / forced liquidation)
   maxNegativeCashFloor: -500,
@@ -21,7 +23,7 @@ export const MONOPOLY_ECONOMY = {
 
 export const MONOPOLY_TILES: TileDef[] = [
   // Bottom row: right (0 GO) -> left (10 JAIL)
-  { index: 0, name: "GO", kind: "start", price: 0, baseRent: 0, housePrice: 0, subtitle: "COLLECT $200" },
+  { index: 0, name: "GO", kind: "start", price: 0, baseRent: 0, housePrice: 0, subtitle: "COLLECT ₹200" },
   {
     index: 1,
     name: "Gwalior",
@@ -59,7 +61,7 @@ export const MONOPOLY_TILES: TileDef[] = [
     price: 0,
     baseRent: 0,
     housePrice: 0,
-    subtitle: "PAY $200",
+    subtitle: "PAY ₹200",
   },
   {
     index: 5,
@@ -391,7 +393,7 @@ export const MONOPOLY_TILES: TileDef[] = [
     price: 0,
     baseRent: 0,
     housePrice: 0,
-    subtitle: "PAY $100",
+    subtitle: "PAY ₹100",
   },
   {
     index: 39,
@@ -420,39 +422,39 @@ export const MONOPOLY_STATION_INDICES = [5, 15, 25, 35];
 export const MONOPOLY_UTILITY_INDICES = [12, 28];
 
 export const MONOPOLY_CHANCE_CARDS: LuckyCardDef[] = [
-  { id: "mc_ch_1", deck: "Chance", text: "Advance to GO (Collect $200).", effect: { kind: "move_to", tileIndex: 0, allowSalary: true } },
-  { id: "mc_ch_2", deck: "Chance", text: "Advance to Hyderabad. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 24, allowSalary: true } },
-  { id: "mc_ch_3", deck: "Chance", text: "Advance to Jaipur. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 11, allowSalary: true } },
+  { id: "mc_ch_1", deck: "Chance", text: "Advance to GO (Collect ₹200).", effect: { kind: "move_to", tileIndex: 0, allowSalary: true } },
+  { id: "mc_ch_2", deck: "Chance", text: "Advance to Hyderabad. If you pass GO, collect ₹200.", effect: { kind: "move_to", tileIndex: 24, allowSalary: true } },
+  { id: "mc_ch_3", deck: "Chance", text: "Advance to Jaipur. If you pass GO, collect ₹200.", effect: { kind: "move_to", tileIndex: 11, allowSalary: true } },
   { id: "mc_ch_4", deck: "Chance", text: "Advance token to nearest Utility (Electricity Board / Jal Board). If unowned, buy it; if owned, pay 10x dice.", effect: { kind: "move_nearest", targets: [12, 28], multiplier: 1, utilityDiceMultiplier: 10 } },
   { id: "mc_ch_5", deck: "Chance", text: "Advance to the nearest Railway Station. If owned, pay owner 2x rental.", effect: { kind: "move_nearest", targets: [5, 15, 25, 35], multiplier: 2 } },
   { id: "mc_ch_6", deck: "Chance", text: "Advance to the nearest Railway Station. If owned, pay owner 2x rental.", effect: { kind: "move_nearest", targets: [5, 15, 25, 35], multiplier: 2 } },
-  { id: "mc_ch_7", deck: "Chance", text: "Bank pays you dividend of $50.", effect: { kind: "cash", delta: 50 } },
+  { id: "mc_ch_7", deck: "Chance", text: "Bank pays you dividend of ₹50.", effect: { kind: "cash", delta: 50 } },
   { id: "mc_ch_8", deck: "Chance", text: "Get Out of Jail Free.", effect: { kind: "get_out_of_jail" } },
   { id: "mc_ch_9", deck: "Chance", text: "Go Back 3 Spaces.", effect: { kind: "move_back", steps: 3 } },
-  { id: "mc_ch_10", deck: "Chance", text: "Go to Jail. Do not pass GO, do not collect $200.", effect: { kind: "go_to_jail" } },
-  { id: "mc_ch_11", deck: "Chance", text: "Make general repairs on all your property: $25 per house, $100 per hotel.", effect: { kind: "repairs", perHouse: 25, perHotel: 100 } },
-  { id: "mc_ch_12", deck: "Chance", text: "Speeding fine $15.", effect: { kind: "cash", delta: -15 } },
-  { id: "mc_ch_13", deck: "Chance", text: "Take a trip to New Delhi Railway Station. If you pass GO, collect $200.", effect: { kind: "move_to", tileIndex: 5, allowSalary: true } },
+  { id: "mc_ch_10", deck: "Chance", text: "Go to Jail. Do not pass GO, do not collect ₹200.", effect: { kind: "go_to_jail" } },
+  { id: "mc_ch_11", deck: "Chance", text: "Make general repairs on all your property: ₹25 per house, ₹100 per hotel.", effect: { kind: "repairs", perHouse: 25, perHotel: 100 } },
+  { id: "mc_ch_12", deck: "Chance", text: "Speeding fine ₹15.", effect: { kind: "cash", delta: -15 } },
+  { id: "mc_ch_13", deck: "Chance", text: "Take a trip to New Delhi Railway Station. If you pass GO, collect ₹200.", effect: { kind: "move_to", tileIndex: 5, allowSalary: true } },
   { id: "mc_ch_14", deck: "Chance", text: "Take a walk through Delhi. Advance token to Delhi.", effect: { kind: "move_to", tileIndex: 39, allowSalary: true } },
-  { id: "mc_ch_15", deck: "Chance", text: "You have been elected Chairman of the Board. Pay each player $50.", effect: { kind: "pay_each_player", amount: 50 } },
-  { id: "mc_ch_16", deck: "Chance", text: "Your building loan matures. Collect $150.", effect: { kind: "cash", delta: 150 } },
+  { id: "mc_ch_15", deck: "Chance", text: "You have been elected Chairman of the Board. Pay each player ₹50.", effect: { kind: "pay_each_player", amount: 50 } },
+  { id: "mc_ch_16", deck: "Chance", text: "Your building loan matures. Collect ₹150.", effect: { kind: "cash", delta: 150 } },
 ];
 
 export const MONOPOLY_CHEST_CARDS: LuckyCardDef[] = [
-  { id: "mc_cc_1", deck: "Community Chest", text: "Advance to GO (Collect $200).", effect: { kind: "move_to", tileIndex: 0, allowSalary: true } },
-  { id: "mc_cc_2", deck: "Community Chest", text: "Bank error in your favor. Collect $200.", effect: { kind: "cash", delta: 200 } },
-  { id: "mc_cc_3", deck: "Community Chest", text: "Doctor's fee. Pay $50.", effect: { kind: "cash", delta: -50 } },
-  { id: "mc_cc_4", deck: "Community Chest", text: "From sale of stock you get $50.", effect: { kind: "cash", delta: 50 } },
+  { id: "mc_cc_1", deck: "Community Chest", text: "Advance to GO (Collect ₹200).", effect: { kind: "move_to", tileIndex: 0, allowSalary: true } },
+  { id: "mc_cc_2", deck: "Community Chest", text: "Bank error in your favor. Collect ₹200.", effect: { kind: "cash", delta: 200 } },
+  { id: "mc_cc_3", deck: "Community Chest", text: "Doctor's fee. Pay ₹50.", effect: { kind: "cash", delta: -50 } },
+  { id: "mc_cc_4", deck: "Community Chest", text: "From sale of stock you get ₹50.", effect: { kind: "cash", delta: 50 } },
   { id: "mc_cc_5", deck: "Community Chest", text: "Get Out of Jail Free.", effect: { kind: "get_out_of_jail" } },
-  { id: "mc_cc_6", deck: "Community Chest", text: "Go to Jail. Do not pass GO, do not collect $200.", effect: { kind: "go_to_jail" } },
-  { id: "mc_cc_7", deck: "Community Chest", text: "Holiday fund matures. Receive $100.", effect: { kind: "cash", delta: 100 } },
-  { id: "mc_cc_8", deck: "Community Chest", text: "Income tax refund. Collect $20.", effect: { kind: "cash", delta: 20 } },
-  { id: "mc_cc_9", deck: "Community Chest", text: "It is your birthday. Collect $10 from every player.", effect: { kind: "collect_each_player", amount: 10 } },
-  { id: "mc_cc_10", deck: "Community Chest", text: "Life insurance matures. Collect $100.", effect: { kind: "cash", delta: 100 } },
-  { id: "mc_cc_11", deck: "Community Chest", text: "Pay hospital fees of $100.", effect: { kind: "cash", delta: -100 } },
-  { id: "mc_cc_12", deck: "Community Chest", text: "Pay school fees of $50.", effect: { kind: "cash", delta: -50 } },
-  { id: "mc_cc_13", deck: "Community Chest", text: "Receive $25 consultancy fee.", effect: { kind: "cash", delta: 25 } },
-  { id: "mc_cc_14", deck: "Community Chest", text: "You are assessed for street repairs: $40 per house, $115 per hotel.", effect: { kind: "repairs", perHouse: 40, perHotel: 115 } },
-  { id: "mc_cc_15", deck: "Community Chest", text: "You have won second prize in a beauty contest. Collect $10.", effect: { kind: "cash", delta: 10 } },
-  { id: "mc_cc_16", deck: "Community Chest", text: "You inherit $100.", effect: { kind: "cash", delta: 100 } },
+  { id: "mc_cc_6", deck: "Community Chest", text: "Go to Jail. Do not pass GO, do not collect ₹200.", effect: { kind: "go_to_jail" } },
+  { id: "mc_cc_7", deck: "Community Chest", text: "Holiday fund matures. Receive ₹100.", effect: { kind: "cash", delta: 100 } },
+  { id: "mc_cc_8", deck: "Community Chest", text: "Income tax refund. Collect ₹20.", effect: { kind: "cash", delta: 20 } },
+  { id: "mc_cc_9", deck: "Community Chest", text: "It is your birthday. Collect ₹10 from every player.", effect: { kind: "collect_each_player", amount: 10 } },
+  { id: "mc_cc_10", deck: "Community Chest", text: "Life insurance matures. Collect ₹100.", effect: { kind: "cash", delta: 100 } },
+  { id: "mc_cc_11", deck: "Community Chest", text: "Pay hospital fees of ₹100.", effect: { kind: "cash", delta: -100 } },
+  { id: "mc_cc_12", deck: "Community Chest", text: "Pay school fees of ₹50.", effect: { kind: "cash", delta: -50 } },
+  { id: "mc_cc_13", deck: "Community Chest", text: "Receive ₹25 consultancy fee.", effect: { kind: "cash", delta: 25 } },
+  { id: "mc_cc_14", deck: "Community Chest", text: "You are assessed for street repairs: ₹40 per house, ₹115 per hotel.", effect: { kind: "repairs", perHouse: 40, perHotel: 115 } },
+  { id: "mc_cc_15", deck: "Community Chest", text: "You have won second prize in a beauty contest. Collect ₹10.", effect: { kind: "cash", delta: 10 } },
+  { id: "mc_cc_16", deck: "Community Chest", text: "You inherit ₹100.", effect: { kind: "cash", delta: 100 } },
 ];

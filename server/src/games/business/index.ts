@@ -68,8 +68,8 @@ export const BUSINESS_META: GameMeta = {
     summary:
       "Bankrupt all opponents (or hit the configured Net Worth Goal) by collecting rent, building houses & hotels, and winning auctions.",
     steps: [
-      "Business Game 🇮🇳: roll 2 dice (doubles roll again; 3 consecutive doubles send you to Jail!). Pass GO for +$200 salary.",
-      "Declining a property starts a live Cash Auction among all players. Own a full color group to build houses evenly up to a Hotel.",
+      "Business Game 🇮🇳: roll 2 dice (doubles roll again; 3 consecutive doubles send you to Jail!). Pass GO for +₹200 salary.",
+      "Declining a property starts a live Cash Auction (starts at ₹10, min +₹1 bid). Own a full color group to build houses evenly up to a Hotel (32 houses · 12 hotels in bank).",
       "Need cash? Tap your owned properties to Mortgage (+50% value) or switch Rules Mode in Lobby to Quick Bankroll (28 tiles · 1 die).",
     ],
   },
@@ -636,6 +636,8 @@ export const businessServerModule: ServerGameModule<
       boardSize: eng.boardSize,
       jailBailCost:
         eng.rulesMode === "monopoly" ? MONOPOLY_ECONOMY.jailBailCost : 150,
+      housesRemaining: eng.housesRemaining,
+      hotelsRemaining: eng.hotelsRemaining,
       phase: eng.phase,
       hostId: eng.hostId,
       netWorthGoal: eng.settings.netWorthGoal,

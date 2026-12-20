@@ -207,6 +207,8 @@ export interface BusinessState {
   chestDeck?: string[];
   chestDiscard?: string[];
   heldJailCards: Record<string, string>; // cardId -> ownerId
+  housesRemaining?: number;
+  hotelsRemaining?: number;
   pendingBuyTile: number | null;
   pendingCard: PendingCardState | null;
   lastResolvedCard: LastResolvedCardSnapshot | null;

@@ -92,6 +92,7 @@ export function TileCardPanel({
   onClose,
 }: TileCardPanelProps) {
   const isOwner = tile.ownerId === selfId;
+  const cur = rulesMode === "monopoly" ? "₹" : "$";
   const headerHex = tile.color
     ? BLOCK_HEX_UI[tile.color] ?? "#475569"
     : tile.publicKind === "utility"
@@ -153,7 +154,7 @@ export function TileCardPanel({
           <div>
             <div className="text-[10px] text-slate-500 font-medium">Price</div>
             <div className="text-xs sm:text-sm font-extrabold font-mono-tabular text-slate-900">
-              ${tile.price}
+              {cur}{tile.price}
             </div>
           </div>
           <div>
@@ -161,7 +162,7 @@ export function TileCardPanel({
             <div className="text-xs sm:text-sm font-extrabold font-mono-tabular text-slate-900">
               {tile.kind === "public" && tile.publicKind === "utility" && !tile.ownerId
                 ? "4× / 10×"
-                : `$${displayRent}`}
+                : `${cur}${displayRent}`}
             </div>
           </div>
           <div>
@@ -169,18 +170,18 @@ export function TileCardPanel({
               {rulesMode === "monopoly" ? "Mortgage" : "Sell Price"}
             </div>
             <div className="text-xs sm:text-sm font-extrabold font-mono-tabular text-slate-900">
-              ${sellPrice}
+              {cur}{sellPrice}
             </div>
           </div>
         </div>
 
-        {/* Classic Monopoly Full Title Deed Rent Table OR Bankroll Summary */}
+        {/* Business Game Full Title Deed Rent Table OR Bankroll Summary */}
         {tile.kind === "city" && tile.rents ? (
           <div className="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-[10px] sm:text-[11px] space-y-0.5 font-mono-tabular">
             <div className="flex justify-between text-slate-600">
-              <span>Rent (Base / Color Set)</span>
+              <span>Rent (Base / Full Set)</span>
               <span className="font-bold text-slate-900">
-                ${tile.rents[0]} / ${tile.rents[0] * 2}
+                {cur}{tile.rents[0]} / {cur}{tile.rents[0] * 2}
               </span>
             </div>
             {["1 House", "2 Houses", "3 Houses", "4 Houses", "HOTEL"].map((label, idx) => {
@@ -194,13 +195,13 @@ export function TileCardPanel({
                   }`}
                 >
                   <span>{label}</span>
-                  <span>${tile.rents![lvl]}</span>
+                  <span>{cur}{tile.rents![lvl]}</span>
                 </div>
               );
             })}
             <div className="border-t border-slate-200 pt-1 mt-1 flex justify-between text-slate-700 font-sans font-semibold">
               <span>House Cost</span>
-              <span className="font-mono-tabular">${tile.housePrice} each</span>
+              <span className="font-mono-tabular">{cur}{tile.housePrice} each</span>
             </div>
           </div>
         ) : tile.kind === "city" ? (
@@ -265,7 +266,7 @@ export function TileCardPanel({
                 }
               >
                 <div>{idx + 1} RR</div>
-                <div className="font-mono-tabular">${rentVal}</div>
+                <div className="font-mono-tabular">{cur}{rentVal}</div>
               </div>
             ))}
           </div>
@@ -341,7 +342,7 @@ export function TileCardPanel({
                     onClick={onUnmortgage}
                     className="min-h-[34px] px-2 rounded-md bg-amber-600 hover:bg-amber-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-extrabold uppercase tracking-wide transition"
                   >
-                    REDEEM -${tile.unmortgageCost ?? Math.ceil(sellPrice * 1.1)}
+                    REDEEM -{cur}{tile.unmortgageCost ?? Math.ceil(sellPrice * 1.1)}
                   </button>
                 ) : (
                   <button
@@ -351,7 +352,7 @@ export function TileCardPanel({
                     onClick={onMortgage}
                     className="min-h-[34px] px-2 rounded-md bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[10px] font-extrabold uppercase tracking-wide transition"
                   >
-                    MORTGAGE +${sellPrice}
+                    MORTGAGE +{cur}{sellPrice}
                   </button>
                 )
               ) : (
@@ -377,8 +378,8 @@ export function TileCardPanel({
                   {tile.level >= 5
                     ? "MAXED"
                     : tile.level === 4
-                    ? `HOTEL $${tile.housePrice}`
-                    : `BUILD $${tile.housePrice}`}
+                    ? `HOTEL ${cur}${tile.housePrice}`
+                    : `BUILD ${cur}${tile.housePrice}`}
                 </button>
               ) : (
                 <div className="min-h-[34px] rounded-md bg-slate-100 text-slate-400 text-[10px] font-semibold flex items-center justify-center">
@@ -395,7 +396,7 @@ export function TileCardPanel({
                 onClick={onSellBuilding}
                 className="w-full min-h-[28px] rounded-md bg-amber-100 hover:bg-amber-200 disabled:opacity-50 text-amber-900 text-[11px] font-bold transition"
               >
-                Sell {tile.level === 5 ? "Hotel" : "1 House"} (+${sellBuildingRefund})
+                Sell {tile.level === 5 ? "Hotel" : "1 House"} (+{cur}{sellBuildingRefund})
               </button>
             )}
 

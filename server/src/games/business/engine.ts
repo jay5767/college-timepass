@@ -268,8 +268,17 @@ export function canBuildOnTile(
   if (prop.level > minLevel) {
     return { ok: false, reason: "Must build evenly across the color block." };
   }
+  if (state.rulesMode === "monopoly") {
+    if (prop.level < 4 && (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) < 1) {
+      return { ok: false, reason: "No houses left in the bank (32 max)." };
+    }
+    if (prop.level === 4 && (state.hotelsRemaining ?? MONOPOLY_ECONOMY.totalHotelsSupply) < 1) {
+      return { ok: false, reason: "No hotels left in the bank (12 max)." };
+    }
+  }
+  const sym = state.rulesMode === "monopoly" ? "₹" : "$";
   if (p.cash < def.housePrice) {
-    return { ok: false, reason: `Need $${def.housePrice} to build.` };
+    return { ok: false, reason: `Need ${sym}${def.housePrice} to build.` };
   }
   return { ok: true };
 }
@@ -302,6 +311,13 @@ export function canSellBuildingOnTile(
   const maxLevel = Math.max(...blockLevels);
   if (prop.level < maxLevel) {
     return { ok: false, reason: "Must sell buildings evenly (highest level first)." };
+  }
+  if (
+    state.rulesMode === "monopoly" &&
+    prop.level === 5 &&
+    (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) < 4
+  ) {
+    return { ok: false, reason: "Bank needs 4 houses available to downgrade a hotel." };
   }
   return { ok: true };
 }
@@ -476,6 +492,15 @@ function forfeitOrBankruptPlayer(
   p.bankrupt = true;
   for (const prop of Object.values(state.properties)) {
     if (prop.ownerId === playerId) {
+      if (state.rulesMode === "monopoly" && prop.level > 0) {
+        if (prop.level === 5) {
+          state.hotelsRemaining =
+            (state.hotelsRemaining ?? MONOPOLY_ECONOMY.totalHotelsSupply) + 1;
+        } else {
+          state.housesRemaining =
+            (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) + prop.level;
+        }
+      }
       prop.ownerId = null;
       prop.level = 0;
       prop.mortgaged = false;
@@ -713,7 +738,7 @@ function pruneUnfundedCashAuctionBidders(
 ): boolean {
   const auc = state.cashAuction;
   if (!auc) return false;
-  const minBid = Math.max(10, auc.highestBid + 10);
+  const minBid = auc.highestBid === 0 ? 10 : auc.highestBid + 1;
   for (const id of auc.eligibleIds) {
     if (id === auc.highestBidderId || auc.passedIds.includes(id)) continue;
     const p = state.players[id];
@@ -1384,6 +1409,10 @@ export function createInitialBusinessState(
         : undefined,
     chestDiscard: rulesMode === "monopoly" ? [] : undefined,
     heldJailCards: {},
+    housesRemaining:
+      rulesMode === "monopoly" ? MONOPOLY_ECONOMY.totalHousesSupply : undefined,
+    hotelsRemaining:
+      rulesMode === "monopoly" ? MONOPOLY_ECONOMY.totalHotelsSupply : undefined,
     pendingBuyTile: null,
     pendingCard: null,
     lastResolvedCard: null,
@@ -1526,12 +1555,13 @@ export function applyAction(
     if (!auc.eligibleIds.includes(actor.playerId) || auc.passedIds.includes(actor.playerId)) {
       return { state, events, error: "You have already passed this auction." };
     }
-    const minBid = Math.max(10, auc.highestBid + 10);
+    const minBid = auc.highestBid === 0 ? 10 : auc.highestBid + 1;
+    const sym = state.rulesMode === "monopoly" ? "₹" : "$";
     if (!Number.isFinite(action.amount) || action.amount < minBid) {
-      return { state, events, error: `Bid must be at least $${minBid}.` };
+      return { state, events, error: `Bid must be at least ${sym}${minBid}.` };
     }
     if (actor.cash < action.amount) {
-      return { state, events, error: `You only have $${actor.cash}.` };
+      return { state, events, error: `You only have ${sym}${actor.cash}.` };
     }
     auc.highestBid = Math.floor(action.amount);
     auc.highestBidderId = actor.playerId;
@@ -2053,12 +2083,28 @@ export function applyAction(
       const prop = state.properties[action.tileIndex]!;
       applyBankDelta(state, actor.playerId, -tile.housePrice);
       prop.level += 1;
+      if (state.rulesMode === "monopoly") {
+        if (prop.level === 5) {
+          state.hotelsRemaining = Math.max(
+            0,
+            (state.hotelsRemaining ?? MONOPOLY_ECONOMY.totalHotelsSupply) - 1
+          );
+          state.housesRemaining =
+            (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) + 4;
+        } else {
+          state.housesRemaining = Math.max(
+            0,
+            (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) - 1
+          );
+        }
+      }
+      const sym = state.rulesMode === "monopoly" ? "₹" : "$";
       const builtLabel = prop.level === 5 ? "a Hotel" : `House #${prop.level}`;
       addFeed(
         state,
         events,
         "BUILT",
-        `${actor.nickname} built ${builtLabel} on ${tile.name} (-$${tile.housePrice}).`,
+        `${actor.nickname} built ${builtLabel} on ${tile.name} (-${sym}${tile.housePrice}).`,
         now,
         { playerId: actor.playerId, tileIndex: tile.index }
       );
@@ -2074,12 +2120,26 @@ export function applyAction(
       const refund = Math.round(tile.housePrice * getBuildingSellRefundRatio(state));
       const wasHotel = prop.level === 5;
       prop.level -= 1;
+      if (state.rulesMode === "monopoly") {
+        if (wasHotel) {
+          state.hotelsRemaining =
+            (state.hotelsRemaining ?? MONOPOLY_ECONOMY.totalHotelsSupply) + 1;
+          state.housesRemaining = Math.max(
+            0,
+            (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) - 4
+          );
+        } else {
+          state.housesRemaining =
+            (state.housesRemaining ?? MONOPOLY_ECONOMY.totalHousesSupply) + 1;
+        }
+      }
+      const sym = state.rulesMode === "monopoly" ? "₹" : "$";
       applyBankDelta(state, actor.playerId, refund);
       addFeed(
         state,
         events,
         "SOLD_BUILDING",
-        `${actor.nickname} sold ${wasHotel ? "Hotel" : "House"} on ${tile.name} (+$${refund}).`,
+        `${actor.nickname} sold ${wasHotel ? "Hotel" : "House"} on ${tile.name} (+${sym}${refund}).`,
         now,
         { playerId: actor.playerId, tileIndex: tile.index }
       );

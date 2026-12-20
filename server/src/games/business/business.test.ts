@@ -908,4 +908,36 @@ describe("Classic Monopoly Mode (40 tiles, 2 dice)", () => {
     expect(s.players.p1!.cash).toBe(before + 250);
     expect(s.feed[0]!.text).toContain("+$50 extra bonus");
   });
+
+  it("enforces 32 houses & 12 hotels bank supply and ₹10 start / +₹1 min auction bid increment", () => {
+    let s = makeMonopolyState(2);
+    expect(s.housesRemaining).toBe(32);
+    expect(s.hotelsRemaining).toBe(12);
+
+    // Exhaust houses down to 0 and verify building is blocked
+    s.properties[1]!.ownerId = "p1";
+    s.properties[3]!.ownerId = "p1";
+    s.housesRemaining = 0;
+    expect(canBuildOnTile(s, "p1", 1).ok).toBe(false);
+
+    // Restore 4 houses and test hotel upgrade returns 4 houses & takes 1 hotel
+    s.housesRemaining = 1;
+    s.properties[1]!.level = 4;
+    s.properties[3]!.level = 4;
+    s = applyAction(s, { type: "BUILD", playerId: "p1", tileIndex: 1 }, 10_000).state;
+    expect(s.properties[1]!.level).toBe(5);
+    expect(s.hotelsRemaining).toBe(11);
+    expect(s.housesRemaining).toBe(5);
+
+    // Cash auction starts at ₹10 and accepts +₹1 increment (₹11)
+    s.players.p1!.position = 5;
+    s.phase = "BUY_PROMPT";
+    s.pendingBuyTile = 6;
+    s = applyAction(s, { type: "SKIP_BUY", playerId: "p1" }, 11_000).state;
+    expect(s.phase).toBe("CASH_AUCTION");
+    s = applyAction(s, { type: "CASH_BID", playerId: "p1", amount: 10 }, 11_100).state;
+    const bid11 = applyAction(s, { type: "CASH_BID", playerId: "p2", amount: 11 }, 11_200);
+    expect(bid11.error).toBeUndefined();
+    expect(bid11.state.cashAuction?.highestBid).toBe(11);
+  });
 });
