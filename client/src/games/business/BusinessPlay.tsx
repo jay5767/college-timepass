@@ -558,6 +558,16 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
   const autoOpenedBuyTileRef = useRef<number | null>(null);
   const lastResolvedCardKeyRef = useRef<string | null>(null);
   const lastRentPaidIdRef = useRef<string | null>(null);
+  const transientTimersRef = useRef<Set<number>>(new Set());
+
+  // Clean up all transient UI timers only on unmount so state updates never cancel an active fade-out
+  useEffect(() => {
+    const timers = transientTimersRef.current;
+    return () => {
+      for (const id of timers) window.clearTimeout(id);
+      timers.clear();
+    };
+  }, []);
 
   // Synchronous on-frame detection so Render #1 NEVER flashes settled dice or Buy/Chance modal before rolling!
   const isNewPendingRoll = Boolean(
@@ -592,6 +602,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     if (hasChange) {
       setCashDeltas((cur) => ({ ...cur, ...changes }));
       const timer = window.setTimeout(() => {
+        transientTimersRef.current.delete(timer);
         setCashDeltas((cur) => {
           const next = { ...cur };
           for (const pid of Object.keys(changes)) {
@@ -599,8 +610,8 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
           }
           return next;
         });
-      }, 1500);
-      return () => window.clearTimeout(timer);
+      }, 1600);
+      transientTimersRef.current.add(timer);
     }
   }, [game]);
 
@@ -666,29 +677,31 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     playSoundRef.current("notify");
     const remainMs = Math.max(3000, 10_000 - ageMs);
     const timer = window.setTimeout(() => {
+      transientTimersRef.current.delete(timer);
       setResolvedCardBanner((cur) => (cur?.id === key ? null : cur));
     }, remainMs);
-    return () => window.clearTimeout(timer);
+    transientTimersRef.current.add(timer);
   }, [game?.lastResolvedCard?.cardId, game?.lastResolvedCard?.resolvedAt, getServerNow]);
 
-  // Show who paid whom and how much when landing on another player's property (waits for token to land)
+  // Show who paid whom and how much on the central screen when landing on another player's property
   useEffect(() => {
     if (effectiveAnimatingMove) return;
     const rent = game?.lastRentPaid;
     if (!rent || lastRentPaidIdRef.current === rent.id) return;
     const ageMs = Math.max(0, getServerNow() - rent.at);
-    if (ageMs > 8500) {
+    if (ageMs > 7000) {
       lastRentPaidIdRef.current = rent.id;
       return;
     }
     lastRentPaidIdRef.current = rent.id;
     setRentPaidBanner(rent);
     playSoundRef.current("notify");
-    const remainMs = Math.max(3000, 7500 - ageMs);
+    const remainMs = Math.max(3000, 5500 - ageMs);
     const timer = window.setTimeout(() => {
+      transientTimersRef.current.delete(timer);
       setRentPaidBanner((cur) => (cur?.id === rent.id ? null : cur));
     }, remainMs);
-    return () => window.clearTimeout(timer);
+    transientTimersRef.current.add(timer);
   }, [game?.lastRentPaid?.id, effectiveAnimatingMove, getServerNow]);
 
   // Auto-open card inspector during BUY_PROMPT after token finishes hopping, and close after Buy/Skip
@@ -1331,6 +1344,60 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                       </span>
                     </motion.div>
                   )}
+                  {rentPaidBanner && !effectiveAnimatingMove && (
+                    <motion.div
+                      key={rentPaidBanner.id}
+                      data-testid="rent-paid-banner"
+                      initial={{ opacity: 0, y: -12, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="absolute top-2.5 inset-x-2 flex justify-center z-30 pointer-events-auto"
+                    >
+                      <div className="max-w-[300px] rounded-xl bg-slate-950/92 backdrop-blur-sm border-2 border-emerald-400/80 text-white shadow-2xl overflow-hidden">
+                        <div className="px-2.5 py-2 flex items-center gap-2 text-[11px] leading-snug">
+                          <div className="flex flex-wrap items-center justify-center gap-1 text-center">
+                            <span className="inline-flex items-center gap-1 font-extrabold">
+                              <span
+                                style={{ backgroundColor: rentPaidBanner.payerColor }}
+                                className="w-2.5 h-2.5 rounded-full border border-white inline-block"
+                              />
+                              {rentPaidBanner.payerName}
+                            </span>
+                            <span className="text-slate-300">paid</span>
+                            <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold font-mono-tabular">
+                              ${rentPaidBanner.amount.toLocaleString()}
+                            </span>
+                            <span className="text-slate-300">to</span>
+                            <span className="inline-flex items-center gap-1 font-extrabold">
+                              <span
+                                style={{ backgroundColor: rentPaidBanner.ownerColor }}
+                                className="w-2.5 h-2.5 rounded-full border border-white inline-block"
+                              />
+                              {rentPaidBanner.ownerName}
+                            </span>
+                            <span className="text-slate-300">for</span>
+                            <span className="font-bold text-amber-300">{rentPaidBanner.tileName}</span>
+                          </div>
+                          <button
+                            type="button"
+                            aria-label="Dismiss rent notification"
+                            onClick={() => setRentPaidBanner(null)}
+                            className="p-0.5 rounded text-slate-400 hover:text-white shrink-0"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                        <motion.div
+                          initial={{ scaleX: 1 }}
+                          animate={{ scaleX: 0 }}
+                          transition={{ duration: 5.5, ease: "linear" }}
+                          style={{ transformOrigin: "left center" }}
+                          className="h-0.5 w-full bg-emerald-400"
+                        />
+                      </div>
+                    </motion.div>
+                  )}
                 </AnimatePresence>
 
                 {showActionModalInCenter ? (
@@ -1701,62 +1768,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               {rightPlayers.map((p) => renderPlayerSlot(p, true))}
             </div>
           </div>
-
-          {/* Downward-side Rent Paid Banner (clearly shows who paid whom and how much) */}
-          <AnimatePresence>
-            {rentPaidBanner && !effectiveAnimatingMove && (
-              <motion.div
-                key={rentPaidBanner.id}
-                data-testid="rent-paid-banner"
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="relative rounded-xl bg-[#20232a] border border-emerald-400/35 shadow-lg overflow-hidden"
-              >
-                <div className="px-3 py-2.5 flex items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-100">
-                    <span className="inline-flex items-center gap-1 font-extrabold">
-                      <span
-                        style={{ backgroundColor: rentPaidBanner.payerColor }}
-                        className="w-2.5 h-2.5 rounded-full border border-white inline-block"
-                      />
-                      {rentPaidBanner.payerName}
-                    </span>
-                    <span className="text-slate-300">paid</span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold font-mono-tabular">
-                      ${rentPaidBanner.amount.toLocaleString()}
-                    </span>
-                    <span className="text-slate-300">rent to</span>
-                    <span className="inline-flex items-center gap-1 font-extrabold">
-                      <span
-                        style={{ backgroundColor: rentPaidBanner.ownerColor }}
-                        className="w-2.5 h-2.5 rounded-full border border-white inline-block"
-                      />
-                      {rentPaidBanner.ownerName}
-                    </span>
-                    <span className="text-slate-300">for</span>
-                    <span className="font-bold text-white">{rentPaidBanner.tileName}</span>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Dismiss rent notification"
-                    onClick={() => setRentPaidBanner(null)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 shrink-0 transition"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-                <motion.div
-                  initial={{ scaleX: 1 }}
-                  animate={{ scaleX: 0 }}
-                  transition={{ duration: 7.5, ease: "linear" }}
-                  style={{ transformOrigin: "left center" }}
-                  className="h-0.5 w-full bg-emerald-400"
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Downward-side Lucky / Chance / Community Chest reward strip (stays 10s without covering board) */}
           <AnimatePresence>
