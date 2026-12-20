@@ -1185,8 +1185,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                                 backgroundImage:
                                   "repeating-linear-gradient(-45deg, rgba(225,29,72,0.16), rgba(225,29,72,0.16) 4px, transparent 4px, transparent 8px)",
                               }
-                            : tile.ownerColor
-                            ? { boxShadow: `inset 0 0 0 1.5px ${tile.ownerColor}` }
                             : undefined
                         }
                         className={`relative w-full h-full flex flex-col justify-between bg-[#e3f1e5] ${
@@ -1216,14 +1214,6 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                           ) : null}
                         </div>
 
-                        {/* Owner corner indicator dot */}
-                        {tile.ownerColor && !tile.mortgaged && (
-                          <span
-                            style={{ backgroundColor: tile.ownerColor }}
-                            className="absolute top-[28%] right-0.5 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-white shadow-sm"
-                          />
-                        )}
-
                         <div className="flex-1 flex flex-col items-center justify-between px-[1px] py-[1px] sm:py-0.5">
                           <span className="text-[4.8px] sm:text-[6.8px] font-bold uppercase tracking-tighter text-slate-900 leading-[1.05] line-clamp-2">
                             {tile.name}
@@ -1245,6 +1235,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                             </span>
                           )}
                         </div>
+                        {tile.ownerColor && (
+                          <div
+                            style={{ backgroundColor: tile.ownerColor }}
+                            className="h-[4px] sm:h-[5px] w-full shrink-0 border-t border-black/20"
+                          />
+                        )}
                       </div>
                     ) : tile.kind === "city" && tile.color ? (
                       <div
@@ -1255,15 +1251,15 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                                 backgroundImage:
                                   "repeating-linear-gradient(-45deg, rgba(15,23,42,0.28), rgba(15,23,42,0.28) 4px, transparent 4px, transparent 8px)",
                               }
-                            : tile.ownerColor
-                            ? { boxShadow: `inset 0 0 0 2px ${tile.ownerColor}` }
                             : {}),
                         }}
-                        className={`relative w-full h-full flex flex-col items-center justify-between px-0.5 py-1 text-white ${
+                        className={`relative w-full h-full flex flex-col items-center justify-between text-white ${
+                          tile.ownerColor ? "pt-1 pb-0" : "py-1"
+                        } ${
                           tile.mortgaged ? "opacity-75 ring-1 ring-inset ring-rose-400" : ""
                         }`}
                       >
-                        <div className="w-full flex items-center justify-center">
+                        <div className="w-full px-0.5 flex items-center justify-center">
                           {tile.mortgaged ? (
                             <span className="px-1 py-[1px] rounded bg-rose-600 text-white text-[7px] sm:text-[8.5px] font-black uppercase leading-none">
                               MORT
@@ -1273,19 +1269,19 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                               style={{ backgroundColor: tile.ownerColor ?? "#1e293b" }}
                               className="px-1 py-[1px] rounded text-[7.5px] sm:text-[9px] font-extrabold font-mono-tabular text-white shadow-sm leading-none"
                             >
-                              ${tile.currentRent}
+                              {cur}{tile.currentRent}
                             </span>
                           ) : (
                             <span className="text-[8px] sm:text-[10px] font-bold font-mono-tabular text-white/95 leading-none">
-                              ${tile.price}
+                              {cur}{tile.price}
                             </span>
                           )}
                         </div>
-                        <span className="text-[6.8px] sm:text-[8.8px] font-extrabold uppercase tracking-tight leading-tight line-clamp-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
+                        <span className="px-0.5 text-[6.8px] sm:text-[8.8px] font-extrabold uppercase tracking-tight leading-tight line-clamp-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
                           {tile.name}
                         </span>
                         {tile.level > 0 ? (
-                          <div className="flex items-center justify-center gap-[1.5px]">
+                          <div className="flex items-center justify-center gap-[1.5px] pb-0.5">
                             {tile.level === 5 ? (
                               <span className="px-1 rounded-[2px] bg-red-600 text-white text-[6px] sm:text-[7.5px] font-black leading-none flex items-center">
                                 <Building2 className="w-2 h-2" />
@@ -1299,8 +1295,14 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                               ))
                             )}
                           </div>
-                        ) : (
+                        ) : !tile.ownerColor ? (
                           <span className="h-[3px]" />
+                        ) : null}
+                        {tile.ownerColor && (
+                          <div
+                            style={{ backgroundColor: tile.ownerColor }}
+                            className="h-[5px] sm:h-[6px] w-full shrink-0 border-t border-black/25"
+                          />
                         )}
                       </div>
                     ) : tile.kind === "public" ? (
@@ -1311,16 +1313,16 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                                 backgroundImage:
                                   "repeating-linear-gradient(-45deg, rgba(225,29,72,0.16), rgba(225,29,72,0.16) 4px, transparent 4px, transparent 8px)",
                               }
-                            : tile.ownerColor
-                            ? { boxShadow: `inset 0 0 0 1.5px ${tile.ownerColor}` }
                             : undefined
                         }
-                        className={`relative w-full h-full flex flex-col items-center justify-between px-[1px] py-[2px] sm:py-1 ${
+                        className={`relative w-full h-full flex flex-col items-center justify-between ${
+                          tile.ownerColor ? "pt-[2px] sm:pt-1 pb-0" : "py-[2px] sm:py-1"
+                        } ${
                           tile.mortgaged ? "ring-1 ring-inset ring-rose-500/80 opacity-80" : ""
                         }`}
                       >
                         <span
-                          className={`${
+                          className={`px-[1px] ${
                             isMonopoly
                               ? "text-[4.6px] sm:text-[6.5px]"
                               : "text-[5.5px] sm:text-[7.5px]"
@@ -1344,6 +1346,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                           <span className="text-[5.5px] sm:text-[7.8px] font-bold font-mono-tabular text-slate-600 leading-none">
                             {cur}{tile.price}
                           </span>
+                        )}
+                        {tile.ownerColor && (
+                          <div
+                            style={{ backgroundColor: tile.ownerColor }}
+                            className="h-[4px] sm:h-[5px] w-full shrink-0 border-t border-black/20"
+                          />
                         )}
                       </div>
                     ) : tile.kind === "start" ? (
