@@ -1,6 +1,4 @@
-import { Building2 } from "lucide-react";
-
-/** User-provided campus centerpiece photo with centered BUSINESS board emblem. */
+/** User-provided campus centerpiece photo with horizontal BUSINESS GAME logo at bottom. */
 export function CenterCampusPhoto() {
   return (
     <div className="absolute inset-0 overflow-hidden select-none pointer-events-none">
@@ -9,24 +7,18 @@ export function CenterCampusPhoto() {
         alt="LNCT Campus"
         className="w-full h-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
 
-      {/* Classic angled BUSINESS board logo badge */}
+      {/* Horizontal BUSINESS GAME banner placed at the bottom of the centerpiece */}
       <div
         data-testid="business-center-logo"
-        className="absolute inset-x-0 top-[10%] sm:top-[13%] flex justify-center px-3"
+        className="absolute inset-x-0 bottom-1.5 sm:bottom-3 flex justify-center px-3"
       >
-        <div className="-rotate-[7deg] inline-flex flex-col items-center px-3 py-1 sm:px-5 sm:py-1.5 rounded-lg bg-gradient-to-b from-[#ef2323] via-[#d71919] to-[#a80d0d] border-2 border-white shadow-[0_8px_20px_rgba(0,0,0,0.48)] ring-2 ring-amber-300/80">
-          <div className="flex items-center gap-1 sm:gap-1.5">
-            <Building2 className="w-3 h-3 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
-            <span className="text-xs sm:text-xl font-black tracking-[0.22em] text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)] leading-none">
-              BUSINESS
-            </span>
-          </div>
-          <span className="mt-0.5 text-[6px] sm:text-[8px] font-extrabold tracking-[0.18em] uppercase text-amber-200 leading-none">
-            Property Trading Game
-          </span>
-        </div>
+        <img
+          src="/business/business-logo.png"
+          alt="Business Game"
+          className="w-[122px] sm:w-[196px] h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.55)]"
+        />
       </div>
     </div>
   );
