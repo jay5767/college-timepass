@@ -52,6 +52,7 @@ interface SocketContextValue {
 const SocketContext = createContext<SocketContextValue | null>(null);
 
 const SESSION_PREFIX = "ctp-session-";
+export const LAST_ROOM_CODE_KEY = "ctp-last-room-code";
 export const LAST_NICKNAME_KEY = "ctp-last-nickname";
 export const LAST_AVATAR_KEY = "ctp-last-avatar";
 
@@ -59,12 +60,29 @@ export function getSavedSessionToken(code: string): string | null {
   return localStorage.getItem(`${SESSION_PREFIX}${normalizeRoomCode(code)}`);
 }
 
+export function getLastActiveRoomCode(): string | null {
+  const code = localStorage.getItem(LAST_ROOM_CODE_KEY);
+  if (!code) return null;
+  const normalized = normalizeRoomCode(code);
+  return getSavedSessionToken(normalized) ? normalized : null;
+}
+
+export function clearSavedRoomSession(code: string): void {
+  const normalized = normalizeRoomCode(code);
+  localStorage.removeItem(`${SESSION_PREFIX}${normalized}`);
+  if (localStorage.getItem(LAST_ROOM_CODE_KEY) === normalized) {
+    localStorage.removeItem(LAST_ROOM_CODE_KEY);
+  }
+}
+
 function saveSessionToken(code: string, token: string): void {
-  localStorage.setItem(`${SESSION_PREFIX}${normalizeRoomCode(code)}`, token);
+  const normalized = normalizeRoomCode(code);
+  localStorage.setItem(`${SESSION_PREFIX}${normalized}`, token);
+  localStorage.setItem(LAST_ROOM_CODE_KEY, normalized);
 }
 
 function removeSessionToken(code: string): void {
-  localStorage.removeItem(`${SESSION_PREFIX}${normalizeRoomCode(code)}`);
+  clearSavedRoomSession(code);
 }
 
 export function SocketProvider({ children }: { children: ReactNode }) {

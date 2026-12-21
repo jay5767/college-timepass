@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Moon, Sun, Gamepad2 } from "lucide-react";
+import { Moon, Sun, Gamepad2, RotateCcw } from "lucide-react";
 import { SITE_CONFIG } from "@ctp/shared";
 import { useTheme } from "../context/ThemeContext";
+import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
 import { SoundToggle } from "./SoundToggle";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
+  const { room } = useSocket();
   const location = useLocation();
   const [logoFailed, setLogoFailed] = useState(false);
+
+  const rejoinCode = room?.code ?? getLastActiveRoomCode();
+  const isAlreadyInRoomRoute = rejoinCode
+    ? location.pathname.toUpperCase() === `/R/${rejoinCode}`
+    : false;
 
   return (
     <header className="border-b border-[var(--border)] bg-[var(--bg)]">
@@ -33,6 +40,16 @@ export function Header() {
         </Link>
 
         <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {rejoinCode && !isAlreadyInRoomRoute && (
+            <Link
+              to={`/r/${rejoinCode}`}
+              data-testid="header-rejoin-btn"
+              className="min-h-[40px] px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white inline-flex items-center gap-1.5 shadow-sm transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Rejoin {rejoinCode}</span>
+            </Link>
+          )}
           <Link
             to="/about"
             className={`min-h-[44px] px-3 rounded-xl text-sm font-medium border inline-flex items-center transition-colors ${

@@ -91,25 +91,48 @@ export function JoinRoomPage() {
     };
   }, [normalizedRouteCode, room, roomInfo]);
 
+  const [reconnecting, setReconnecting] = useState(() =>
+    Boolean(
+      normalizedRouteCode &&
+        getSavedSessionToken(normalizedRouteCode) &&
+        (!room || room.code !== normalizedRouteCode)
+    )
+  );
+
   // Attempt session token reconnect once socket connects (if token exists)
   useEffect(() => {
     if (!normalizedRouteCode || !connected) return;
-    if (room && room.code === normalizedRouteCode) return;
+    if (room && room.code === normalizedRouteCode) {
+      setReconnecting(false);
+      return;
+    }
     const token = getSavedSessionToken(normalizedRouteCode);
-    if (!token) return;
-    void reconnectRoom(normalizedRouteCode);
+    if (!token) {
+      setReconnecting(false);
+      return;
+    }
+    let active = true;
+    setReconnecting(true);
+    void reconnectRoom(normalizedRouteCode).finally(() => {
+      if (active) setReconnecting(false);
+    });
+    return () => {
+      active = false;
+    };
   }, [normalizedRouteCode, connected, room, reconnectRoom]);
 
   if (room && (!normalizedRouteCode || room.code === normalizedRouteCode)) {
     return <RoomWorkspace room={room} />;
   }
 
-  if (checking) {
+  if (checking || reconnecting) {
     return (
       <div className="ctp-container py-16">
         <div className="max-w-md mx-auto ctp-card text-center py-10">
           <p className="text-sm font-mono-tabular text-[var(--muted)]">
-            Checking room {normalizedRouteCode}...
+            {reconnecting
+              ? `Rejoining room ${normalizedRouteCode}...`
+              : `Checking room ${normalizedRouteCode}...`}
           </p>
         </div>
       </div>
@@ -140,6 +163,7 @@ export function JoinRoomPage() {
   }
 
   if (roomInfo.isFull) {
+    const hasSavedToken = Boolean(getSavedSessionToken(normalizedRouteCode));
     return (
       <div className="ctp-container py-16">
         <div className="max-w-md mx-auto ctp-card p-6 space-y-5 text-center">
@@ -153,7 +177,16 @@ export function JoinRoomPage() {
               already has {roomInfo.playerCount}/{roomInfo.maxPlayers} players.
             </p>
           </div>
-          <button type="button" onClick={() => navigate("/")} className="ctp-btn-primary w-full">
+          {hasSavedToken && (
+            <button
+              type="button"
+              onClick={() => void reconnectRoom(normalizedRouteCode)}
+              className="ctp-btn-primary w-full"
+            >
+              <span>Rejoin Room</span>
+            </button>
+          )}
+          <button type="button" onClick={() => navigate("/")} className="ctp-btn-secondary w-full">
             <ArrowLeft className="w-4 h-4" />
             <span>Go Home</span>
           </button>

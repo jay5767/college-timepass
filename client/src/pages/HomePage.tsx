@@ -11,6 +11,7 @@ import {
   Grid3x3,
   Link2,
   Plus,
+  RotateCcw,
   ScanSearch,
   Search,
   Share2,
@@ -41,6 +42,11 @@ import {
   WordChainCardArt,
 } from "../components/GameArtwork";
 import { apiUrl } from "../utils/api";
+import {
+  clearSavedRoomSession,
+  getLastActiveRoomCode,
+  useSocket,
+} from "../context/SocketContext";
 
 const DEFAULT_ENABLED_GAMES = PLANNED_GAME_CATALOG.filter((g) =>
   FEATURE_FLAGS.enabledGameIds.includes(g.id)
@@ -142,6 +148,7 @@ interface PublicRoomSummary {
 
 export function HomePage() {
   const navigate = useNavigate();
+  const { room } = useSocket();
 
   const [games, setGames] = useState<GameMeta[]>(DEFAULT_ENABLED_GAMES);
   const [publicRooms, setPublicRooms] = useState<PublicRoomSummary[]>([]);
@@ -149,6 +156,37 @@ export function HomePage() {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<HomeFilterTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [verifiedRejoinCode, setVerifiedRejoinCode] = useState<string | null>(
+    () => room?.code ?? getLastActiveRoomCode()
+  );
+
+  useEffect(() => {
+    const candidate = room?.code ?? getLastActiveRoomCode();
+    if (!candidate) {
+      setVerifiedRejoinCode(null);
+      return;
+    }
+    if (room?.code === candidate) {
+      setVerifiedRejoinCode(candidate);
+      return;
+    }
+    let active = true;
+    fetch(apiUrl(`/api/rooms/${candidate}`))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { exists?: boolean } | null) => {
+        if (!active) return;
+        if (data?.exists) {
+          setVerifiedRejoinCode(candidate);
+        } else {
+          clearSavedRoomSession(candidate);
+          setVerifiedRejoinCode(null);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [room?.code]);
 
   useEffect(() => {
     let active = true;
@@ -214,6 +252,44 @@ export function HomePage() {
 
   return (
     <div className="ctp-container py-6 sm:py-10 space-y-10">
+      {verifiedRejoinCode && (
+        <div
+          data-testid="home-rejoin-banner"
+          className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2.5 text-sm">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span>
+              You have an active session in room{" "}
+              <strong className="font-mono-tabular">{verifiedRejoinCode}</strong>
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              data-testid="home-rejoin-btn"
+              onClick={() => navigate(`/r/${verifiedRejoinCode}`)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Rejoin Game</span>
+            </button>
+            {!room && (
+              <button
+                type="button"
+                onClick={() => {
+                  clearSavedRoomSession(verifiedRejoinCode);
+                  setVerifiedRejoinCode(null);
+                }}
+                className="px-3 py-2 rounded-xl border border-[var(--border)] text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] transition"
+              >
+                Dismiss
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Engaging Interactive Arcade Hero */}
       <section className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8">
         {/* Lightweight subtle radial ambiance */}
