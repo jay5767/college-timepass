@@ -909,8 +909,19 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     );
   }
 
-  const leftPlayers = game.players.filter((_, idx) => idx % 2 === 0);
-  const rightPlayers = game.players.filter((_, idx) => idx % 2 === 1);
+  const useCornerLayout = game.players.length >= 3;
+  const topLeftPlayer = useCornerLayout ? game.players[0] : null;
+  const topRightPlayer = useCornerLayout ? game.players[1] : null;
+  const bottomLeftPlayers = useCornerLayout
+    ? game.players[2]
+      ? [game.players[2]]
+      : []
+    : game.players.filter((_, idx) => idx % 2 === 0);
+  const bottomRightPlayers = useCornerLayout
+    ? game.players[3]
+      ? [game.players[3]]
+      : []
+    : game.players.filter((_, idx) => idx % 2 === 1);
 
   const isMonopoly =
     game.rulesMode === "monopoly" || (game.boardSize ?? game.tiles.length) === 40;
@@ -1046,6 +1057,18 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               )}
             </div>
           </div>
+
+          {/* Top-corner player tags when 3 or 4 players are playing */}
+          {useCornerLayout && (
+            <div className="flex items-end justify-between gap-2 px-1">
+              <div className="min-w-0">
+                {topLeftPlayer && renderPlayerSlot(topLeftPlayer, false)}
+              </div>
+              <div className="min-w-0">
+                {topRightPlayer && renderPlayerSlot(topRightPlayer, true)}
+              </div>
+            </div>
+          )}
 
           {/* Square Game Board (11x11 Classic Monopoly OR 8x8 Bankroll) */}
           <div
@@ -1897,10 +1920,10 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
             </div>
           )}
 
-          {/* Bottom Area: Screenshot-matched Player Panels + Big Blue Action Button */}
+          {/* Bottom Area: Corner Player Panels + Big Blue Action Button */}
           <div className="pt-1 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex flex-col gap-3 min-w-0">
-              {leftPlayers.map((p) => renderPlayerSlot(p, false))}
+              {bottomLeftPlayers.map((p) => renderPlayerSlot(p, false))}
             </div>
 
             {/* Center Primary Blue Action Cluster */}
@@ -2006,7 +2029,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
             </div>
 
             <div className="flex flex-col gap-3 min-w-0">
-              {rightPlayers.map((p) => renderPlayerSlot(p, true))}
+              {bottomRightPlayers.map((p) => renderPlayerSlot(p, true))}
             </div>
           </div>
 
