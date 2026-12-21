@@ -10,37 +10,27 @@
 :root,
 [data-theme="light"] {
   --bg: #ffffff;
-  --surface: #f4f4f5;
-  --border: #e4e4e7;
-  --border-hover: #a1a1aa;
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text: var(--text-primary);
-  --muted: var(--text-secondary);
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-fg: #ffffff;
+  --surface: #f5f5f5;
+  --border: #e5e5e5;
+  --border-hover: #a3a3a3;
+  --text: #111111;
+  --muted: #666666;
 }
 
 [data-theme="dark"] {
   --bg: #0a0a0a;
-  --surface: #141415;
-  --border: #27272a;
-  --border-hover: #52525b;
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text: var(--text-primary);
-  --muted: var(--text-secondary);
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-fg: #ffffff;
+  --surface: #141414;
+  --border: #262626;
+  --border-hover: #525252;
+  --text: #fafafa;
+  --muted: #999999;
 }
 
 @layer base {
   html,
   body {
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--text);
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     font-size: 16px;
     line-height: 1.5;
@@ -49,7 +39,7 @@
   }
 
   .font-mono-tabular {
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
   }
 
@@ -58,7 +48,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--text);
     outline-offset: 2px;
   }
 }
@@ -88,28 +78,28 @@
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 24px;
-    transition: border-color 180ms ease-out, transform 180ms ease-out;
+    padding: 20px;
+    transition: border-color 180ms ease-out;
   }
 
   .ctp-card-solid {
     background-color: var(--bg);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 24px;
-    transition: border-color 180ms ease-out, transform 180ms ease-out;
+    padding: 20px;
+    transition: border-color 180ms ease-out;
   }
 
   .ctp-card-interactive:hover {
-    border-color: var(--border-hover);
+    border-color: var(--text);
   }
 
   .ctp-btn-primary {
     min-height: 44px;
     padding: 10px 18px;
-    background-color: var(--accent);
-    color: var(--accent-fg);
-    border: 1px solid var(--accent);
+    background-color: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
     border-radius: 12px;
     font-size: 14px;
     font-weight: 600;
@@ -118,17 +108,16 @@
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    transition: background-color 180ms ease-out, border-color 180ms ease-out;
+    transition: opacity 180ms ease-out;
   }
 
   .ctp-btn-primary:hover:not(:disabled) {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
+    opacity: 0.85;
   }
 
   .ctp-btn-primary:disabled {
     background-color: var(--surface);
-    color: var(--text-secondary);
+    color: var(--muted);
     border-color: var(--border);
     cursor: not-allowed;
   }
@@ -137,21 +126,21 @@
     min-height: 44px;
     padding: 10px 16px;
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 12px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    transition: border-color 180ms ease-out, background-color 180ms ease-out;
+    transition: border-color 180ms ease-out;
   }
 
   .ctp-btn-secondary:hover:not(:disabled) {
-    border-color: var(--border-hover);
+    border-color: var(--text);
     background-color: var(--surface);
   }
 
@@ -161,10 +150,10 @@
   }
 
   .ctp-input {
-    min-height: 48px;
+    height: 48px;
     padding: 0 16px;
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 12px;
     font-size: 16px;
@@ -176,12 +165,12 @@
   }
 
   .ctp-input:focus {
-    border-color: var(--accent);
+    border-color: var(--text);
     outline: none;
   }
 
   .ctp-input::placeholder {
-    color: var(--text-secondary);
+    color: var(--muted);
   }
 }
 
