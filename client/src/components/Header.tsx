@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Moon, Sun, Gamepad2, RotateCcw } from "lucide-react";
+import { Moon, Sun, Gamepad2, RotateCcw, Download } from "lucide-react";
 import { SITE_CONFIG } from "@ctp/shared";
 import { useTheme } from "../context/ThemeContext";
 import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
@@ -50,6 +50,13 @@ export function Header() {
               <span>Rejoin {rejoinCode}</span>
             </Link>
           )}
+          <Link
+            to="/about#get-app"
+            className="min-h-[40px] px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold border border-sky-500/40 bg-sky-500/10 text-sky-500 hover:bg-sky-500/20 inline-flex items-center gap-1.5 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Get App</span>
+          </Link>
           <Link
             to="/about"
             className={`min-h-[44px] px-3 rounded-xl text-sm font-medium border inline-flex items-center transition-colors ${
