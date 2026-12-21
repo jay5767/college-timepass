@@ -166,6 +166,144 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return target.isContentEditable;
 }
 
+function useDgoTurnSec(
+  active: boolean,
+  clientRunning: boolean,
+  clientStartPerfRef: React.MutableRefObject<number | null>,
+  dontGoOverActiveStartedAt: number | null,
+  getServerNow: () => number
+): number {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    if (!active) {
+      setSec(0);
+      return;
+    }
+    let rafId = 0;
+    const tick = () => {
+      if (clientRunning && clientStartPerfRef.current !== null) {
+        setSec(Math.max(0, (performance.now() - clientStartPerfRef.current) / 1000));
+        rafId = window.requestAnimationFrame(tick);
+      } else if (dontGoOverActiveStartedAt !== null) {
+        setSec(Math.max(0, (getServerNow() - dontGoOverActiveStartedAt) / 1000));
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setSec(0);
+      }
+    };
+    tick();
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [active, clientRunning, clientStartPerfRef, dontGoOverActiveStartedAt, getServerNow]);
+  return sec;
+}
+
+function DgoLiveDigits({
+  active,
+  clientRunning,
+  clientStartPerfRef,
+  dontGoOverActiveStartedAt,
+  getServerNow,
+  prefix = "",
+  suffix = "s",
+}: {
+  active: boolean;
+  clientRunning: boolean;
+  clientStartPerfRef: React.MutableRefObject<number | null>;
+  dontGoOverActiveStartedAt: number | null;
+  getServerNow: () => number;
+  prefix?: string;
+  suffix?: string;
+}) {
+  const sec = useDgoTurnSec(
+    active,
+    clientRunning,
+    clientStartPerfRef,
+    dontGoOverActiveStartedAt,
+    getServerNow
+  );
+  return (
+    <>
+      {prefix}
+      {sec.toFixed(2)}
+      {suffix}
+    </>
+  );
+}
+
+function DgoMinClearBadge({
+  active,
+  clientRunning,
+  clientStartPerfRef,
+  dontGoOverActiveStartedAt,
+  getServerNow,
+}: {
+  active: boolean;
+  clientRunning: boolean;
+  clientStartPerfRef: React.MutableRefObject<number | null>;
+  dontGoOverActiveStartedAt: number | null;
+  getServerNow: () => number;
+}) {
+  const sec = useDgoTurnSec(
+    active,
+    clientRunning,
+    clientStartPerfRef,
+    dontGoOverActiveStartedAt,
+    getServerNow
+  );
+  return (
+    <span
+      className={`text-[11px] font-mono-tabular font-bold px-2.5 py-0.5 rounded-full ${
+        sec >= 0.2
+          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+          : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+      }`}
+    >
+      {sec >= 0.2 ? "Min 0.20s cleared ✓" : "Hold past 0.20s…"}
+    </span>
+  );
+}
+
+function FreeFormLiveDigits({
+  active,
+  hidden,
+  running,
+  startedAt,
+  accumulatedMs,
+  getServerNow,
+}: {
+  active: boolean;
+  hidden: boolean;
+  running: boolean;
+  startedAt: number | null;
+  accumulatedMs: number | null;
+  getServerNow: () => number;
+}) {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    if (!active || hidden || accumulatedMs === null) {
+      setSec(0);
+      return;
+    }
+    let rafId = 0;
+    const tick = () => {
+      const liveDelta =
+        running && startedAt !== null ? Math.max(0, getServerNow() - startedAt) : 0;
+      setSec((accumulatedMs + liveDelta) / 1000);
+      if (running) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    tick();
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [active, hidden, running, startedAt, accumulatedMs, getServerNow]);
+
+  return <>{hidden ? "••.••" : `${sec.toFixed(2)}s`}</>;
+}
+
 export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
   const { leaveRoom, getServerNow } = useSocket();
   const { playSound } = useSound();
@@ -182,14 +320,13 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
 
   // High-precision client stopwatch measurement via performance.now()
   const [clientRunning, setClientRunning] = useState(false);
+  const [localStopped, setLocalStopped] = useState(false);
   const clientStartPerfRef = useRef<number | null>(null);
 
   // Guess the Time input
   const [guessInput, setGuessInput] = useState("");
 
-  // Live Free-form display seconds & Don't Go Over active turn seconds
-  const [freeFormSec, setFreeFormSec] = useState(0);
-  const [dgoTurnSec, setDgoTurnSec] = useState(0);
+  // Don't Go Over last added turn seconds
   const [myLastDgoSec, setMyLastDgoSec] = useState<number | null>(null);
 
   // Solo Personal Best stored in localStorage
@@ -217,7 +354,7 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
   useEffect(() => {
     clientStartPerfRef.current = null;
     setClientRunning(false);
-    setDgoTurnSec(0);
+    setLocalStopped(false);
     setGuessInput("");
     setErrorMsg(null);
   }, [view?.round, view?.phase, view?.activePlayerId]);
@@ -227,29 +364,6 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
       setMyLastDgoSec(null);
     }
   }, [view?.round, view?.phase]);
-
-  // Live current-turn timer for Don't Go Over (cumulative shared total stays hidden!)
-  useEffect(() => {
-    if (!view || view.mode !== "dont_go_over" || view.phase !== "ATTEMPT") {
-      setDgoTurnSec(0);
-      return;
-    }
-    const updateDgo = () => {
-      if (clientRunning && clientStartPerfRef.current !== null) {
-        setDgoTurnSec(Math.max(0, (performance.now() - clientStartPerfRef.current) / 1000));
-        return;
-      }
-      if (view.dontGoOverActiveStartedAt !== null) {
-        setDgoTurnSec(Math.max(0, (getServerNow() - view.dontGoOverActiveStartedAt) / 1000));
-        return;
-      }
-      setDgoTurnSec(0);
-    };
-    updateDgo();
-    if (!clientRunning && view.dontGoOverActiveStartedAt === null) return;
-    const id = window.setInterval(updateDgo, 30);
-    return () => window.clearInterval(id);
-  }, [clientRunning, getServerNow, view?.mode, view?.phase, view?.dontGoOverActiveStartedAt]);
 
   // Record Solo Personal Best on round reveal
   useEffect(() => {
@@ -276,34 +390,6 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
     });
   }, [isSolo, pbStorageKey, room.selfId, view]);
 
-  // Live Free-Form shared counter ticker
-  useEffect(() => {
-    if (!view || view.phase !== "FREE_FORM") return;
-    if (view.freeFormHidden || view.freeFormAccumulatedMs === null) {
-      setFreeFormSec(0);
-      return;
-    }
-    const updateClock = () => {
-      const base = view.freeFormAccumulatedMs ?? 0;
-      const liveDelta =
-        view.freeFormRunning && view.freeFormStartedAt !== null
-          ? Math.max(0, getServerNow() - view.freeFormStartedAt)
-          : 0;
-      setFreeFormSec((base + liveDelta) / 1000);
-    };
-    updateClock();
-    if (!view.freeFormRunning) return;
-    const id = window.setInterval(updateClock, 35);
-    return () => window.clearInterval(id);
-  }, [
-    getServerNow,
-    view?.phase,
-    view?.freeFormHidden,
-    view?.freeFormRunning,
-    view?.freeFormStartedAt,
-    view?.freeFormAccumulatedMs,
-  ]);
-
   // Derived flags
   const isHost = room.players.some((p) => p.id === room.selfId && p.isHost);
   const isEliminated = view ? !view.aliveIds.includes(room.selfId) && view.mode === "knockout" : false;
@@ -312,8 +398,8 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
       ? view.activePlayerId === room.selfId
       : !isEliminated
     : false;
-  const alreadySubmitted = view ? view.submittedIds.includes(room.selfId) : false;
-  const isClockActive = clientRunning || (view?.isMyClockRunning ?? false);
+  const alreadySubmitted = (view ? view.submittedIds.includes(room.selfId) : false) || localStopped;
+  const isClockActive = !localStopped && (clientRunning || (view?.isMyClockRunning ?? false));
   const canAttempt = Boolean(
     view &&
       view.phase === "ATTEMPT" &&
@@ -327,6 +413,7 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
     setErrorMsg(null);
     const startPerf = performance.now();
     clientStartPerfRef.current = startPerf;
+    setLocalStopped(false);
     setClientRunning(true);
     playSound("tick");
     const res = await sendAction("start_clock");
@@ -344,17 +431,19 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
       startPerf !== null ? Math.max(10, Math.round(performance.now() - startPerf)) : 200;
     clientStartPerfRef.current = null;
     setClientRunning(false);
+    setLocalStopped(true);
     setSubmitting(true);
     setErrorMsg(null);
     playSound("tap");
     const res = await sendAction("stop_clock", { elapsedMs });
     setSubmitting(false);
     if (!res.ok) {
+      setLocalStopped(false);
       setErrorMsg(res.error ?? "Could not stop stopwatch.");
     } else if (view?.mode === "dont_go_over") {
       setMyLastDgoSec(Math.round(elapsedMs / 10) / 100);
     }
-  }, [isClockActive, playSound, sendAction, submitting]);
+  }, [isClockActive, playSound, sendAction, submitting, view?.mode]);
 
   const handleFreeFormToggle = useCallback(async () => {
     if (submitting) return;
@@ -834,19 +923,27 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
                           : "text-[var(--text)]"
                     }`}
                   >
-                    {view.mode === "dont_go_over" ? `${dgoTurnSec.toFixed(2)}s` : "••.••"}
+                    {view.mode === "dont_go_over" ? (
+                      <DgoLiveDigits
+                        active={view.mode === "dont_go_over" && view.phase === "ATTEMPT"}
+                        clientRunning={clientRunning}
+                        clientStartPerfRef={clientStartPerfRef}
+                        dontGoOverActiveStartedAt={view.dontGoOverActiveStartedAt}
+                        getServerNow={getServerNow}
+                      />
+                    ) : (
+                      "••.••"
+                    )}
                   </div>
 
                   {view.mode === "dont_go_over" && isClockActive && (
-                    <span
-                      className={`text-[11px] font-mono-tabular font-bold px-2.5 py-0.5 rounded-full ${
-                        dgoTurnSec >= 0.2
-                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                          : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                      }`}
-                    >
-                      {dgoTurnSec >= 0.2 ? "Min 0.20s cleared ✓" : "Hold past 0.20s…"}
-                    </span>
+                    <DgoMinClearBadge
+                      active={view.mode === "dont_go_over" && view.phase === "ATTEMPT"}
+                      clientRunning={clientRunning}
+                      clientStartPerfRef={clientStartPerfRef}
+                      dontGoOverActiveStartedAt={view.dontGoOverActiveStartedAt}
+                      getServerNow={getServerNow}
+                    />
                   )}
 
                   {/* Decorative kinetic waveform while ticking blindly */}
@@ -1007,9 +1104,19 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
                             className="inline-flex items-center gap-1.5 text-amber-500 font-bold text-sm font-mono-tabular"
                           >
                             <Radio className="w-4 h-4" />{" "}
-                            {view.mode === "dont_go_over"
-                              ? `+${dgoTurnSec.toFixed(2)}s adding…`
-                              : "Running blindly…"}
+                            {view.mode === "dont_go_over" ? (
+                              <DgoLiveDigits
+                                active={view.mode === "dont_go_over" && view.phase === "ATTEMPT"}
+                                clientRunning={clientRunning}
+                                clientStartPerfRef={clientStartPerfRef}
+                                dontGoOverActiveStartedAt={view.dontGoOverActiveStartedAt}
+                                getServerNow={getServerNow}
+                                prefix="+"
+                                suffix="s adding…"
+                              />
+                            ) : (
+                              "Running blindly…"
+                            )}
                           </motion.span>
                         ) : (
                           <span className="text-xs font-semibold text-[var(--muted)]">
@@ -1216,7 +1323,14 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
                     view.freeFormRunning ? "border-amber-500 text-amber-500" : "border-[var(--border)]"
                   }`}
                 >
-                  {view.freeFormHidden ? "••.••" : `${freeFormSec.toFixed(2)}s`}
+                  <FreeFormLiveDigits
+                    active={view.phase === "FREE_FORM"}
+                    hidden={view.freeFormHidden}
+                    running={view.freeFormRunning}
+                    startedAt={view.freeFormStartedAt}
+                    accumulatedMs={view.freeFormAccumulatedMs}
+                    getServerNow={getServerNow}
+                  />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-3">
