@@ -13,6 +13,18 @@ export type HapticKind =
 
 const HAPTICS_KEY = "ctp-haptics";
 
+export function isStandaloneApp(): boolean {
+  if (typeof window === "undefined") return false;
+  if (Capacitor.isNativePlatform()) return true;
+  if (typeof navigator !== "undefined" && navigator.userAgent.includes("CollegeTimePassDesktop")) {
+    return true;
+  }
+  if (window.matchMedia?.("(display-mode: standalone)").matches) {
+    return true;
+  }
+  return false;
+}
+
 export function isHapticsEnabled(): boolean {
   if (typeof window === "undefined") return false;
   return localStorage.getItem(HAPTICS_KEY) !== "off";

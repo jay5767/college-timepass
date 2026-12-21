@@ -28,6 +28,7 @@ import { useToast } from "../components/Toast";
 import { useSound } from "../context/SoundContext";
 import { copyToClipboard } from "../utils/clipboard";
 import { apiUrl } from "../utils/api";
+import { isStandaloneApp } from "../utils/haptics";
 
 function isPopulated(value?: string): value is string {
   if (!value) return false;
@@ -313,9 +314,10 @@ export function AboutPage() {
           )}
         </motion.section>
 
-        {/* Download Apps (Windows & Android) + Haptics */}
-        <motion.section
-          id="get-app"
+        {/* Download Apps (Windows & Android) — hidden when already running inside the installed app */}
+        {!isStandaloneApp() ? (
+          <motion.section
+            id="get-app"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.05 }}
@@ -408,7 +410,26 @@ export function AboutPage() {
               <span>Install Web App (PWA)</span>
             </button>
           </div>
-        </motion.section>
+          </motion.section>
+        ) : (
+          <section className="ctp-card-solid px-5 py-3.5 flex items-center justify-between gap-3">
+            <span className="text-xs sm:text-sm font-semibold text-[var(--muted)]">
+              Running in App Mode · Zero-lag local assets
+            </span>
+            <button
+              type="button"
+              onClick={toggleHaptics}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
+                hapticsOn
+                  ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-400"
+                  : "bg-white/5 border-[var(--border)] text-[var(--muted)]"
+              }`}
+            >
+              <Vibrate className="w-3.5 h-3.5" />
+              <span>Haptics: {hapticsOn ? "ON" : "OFF"}</span>
+            </button>
+          </section>
+        )}
 
         {/* Animated Quick Stats Strip */}
         <motion.section

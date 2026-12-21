@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { SITE_CONFIG } from "@ctp/shared";
@@ -10,17 +10,10 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
 import { HomePage } from "./pages/HomePage";
+import { CreateRoomPage } from "./pages/CreateRoomPage";
+import { JoinRoomPage } from "./pages/JoinRoomPage";
+import { AboutPage } from "./pages/AboutPage";
 import { registerAllClientGames } from "./registry";
-
-const CreateRoomPage = lazy(() =>
-  import("./pages/CreateRoomPage").then((m) => ({ default: m.CreateRoomPage }))
-);
-const JoinRoomPage = lazy(() =>
-  import("./pages/JoinRoomPage").then((m) => ({ default: m.JoinRoomPage }))
-);
-const AboutPage = lazy(() =>
-  import("./pages/AboutPage").then((m) => ({ default: m.AboutPage }))
-);
 
 registerAllClientGames();
 

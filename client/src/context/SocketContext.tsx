@@ -107,8 +107,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
         const estimatedOffset = res.serverNow - (res.clientSentAt + rtt / 2);
         samples.push(estimatedOffset);
         completed++;
-        if (completed < 5) {
-          window.setTimeout(pingOnce, 80);
+        if (completed < 3) {
+          window.setTimeout(pingOnce, 20);
         } else {
           const sorted = [...samples].sort((a, b) => a - b);
           setClockOffsetMs(sorted[Math.floor(sorted.length / 2)] ?? 0);
@@ -120,6 +120,9 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (SERVER_URL) {
+      fetch(`${SERVER_URL}/api/health`).catch(() => {});
+    }
     const sock: AppSocket = io(SERVER_URL || undefined, {
       transports: ["websocket", "polling"],
       autoConnect: true,

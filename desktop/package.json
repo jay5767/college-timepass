@@ -6,23 +6,34 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win portable --x64"
+    "dist:win": "electron-builder --win nsis --x64"
   },
   "build": {
     "appId": "com.collegetimepass.desktop",
     "productName": "College TimePass",
     "files": [
       "main.cjs",
+      "icon.ico",
+      "icon.png",
       "web/**/*"
     ],
     "win": {
+      "icon": "icon.ico",
       "target": [
         {
-          "target": "portable",
+          "target": "nsis",
           "arch": ["x64"]
         }
       ],
       "artifactName": "CollegeTimePass-Windows.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
     }
   },
   "devDependencies": {

@@ -53,12 +53,13 @@ app.whenReady().then(async () => {
   const { server, port } = await startStaticServer();
   staticServer = server;
 
-  const iconPath = path.join(WEB_DIR, "logo.jpg");
+  const iconPath = path.join(__dirname, "icon.png");
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 860,
     minWidth: 390,
     minHeight: 700,
+    show: false,
     autoHideMenuBar: true,
     backgroundColor: "#0f172a",
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
@@ -66,6 +67,14 @@ app.whenReady().then(async () => {
       contextIsolation: true,
       nodeIntegration: false,
     },
+  });
+
+  mainWindow.webContents.setUserAgent(
+    `${mainWindow.webContents.getUserAgent()} CollegeTimePassDesktop`
+  );
+
+  mainWindow.once("ready-to-show", () => {
+    mainWindow?.show();
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {

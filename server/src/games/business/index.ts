@@ -502,9 +502,9 @@ export const businessServerModule: ServerGameModule<
     let changed = false;
 
     // 1. Auto-step computer bot with natural pacing (wait for dice + visible token hops before acting)
-    const minRollSettleMs = eng.phase === "CARD_POPUP" ? 6500 : 4200;
+    const minRollSettleMs = eng.phase === "CARD_POPUP" ? 4800 : 2800;
     const waitingForRollSettle = Boolean(eng.lastRoll && now - eng.lastRoll.at < minRollSettleMs);
-    if (!waitingForRollSettle && now - container.lastBotActedAt >= 1600) {
+    if (!waitingForRollSettle && now - container.lastBotActedAt >= 1000) {
       const botStepped = stepComputerBots(eng, now);
       if (botStepped) {
         eng = botStepped;
