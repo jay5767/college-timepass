@@ -416,7 +416,11 @@ const BusinessTokensLayer = memo(function BusinessTokensLayer({
           stepTimer = window.setTimeout(runHop, stepMs);
         } else {
           finishTimer = window.setTimeout(() => {
-            setAnimatedPos((prev) => ({ ...prev, [rolledById]: toPos }));
+            setAnimatedPos((prev) => {
+              const next = { ...prev };
+              delete next[rolledById];
+              return next;
+            });
             hoppingIdRef.current = null;
             isAnimatingRef.current = false;
             setHoppingPlayerId(null);
@@ -681,18 +685,16 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     }
   }, [game?.lastRoll?.at]);
 
-  // Keep Lucky / Chance / Community Chest card & exact reward visible in the downward tray for 10s
+  // Keep Lucky / Chance / Community Chest card & exact reward visible in center-top strip for 10s
   useEffect(() => {
     const resolved = game?.lastResolvedCard;
     if (!resolved) return;
     const key = `${resolved.cardId}-${resolved.resolvedAt}`;
     if (lastResolvedCardKeyRef.current === key) return;
-    const ageMs = Math.max(0, getServerNow() - resolved.resolvedAt);
-    if (ageMs > 10_000) {
-      lastResolvedCardKeyRef.current = key;
-      return;
-    }
     lastResolvedCardKeyRef.current = key;
+    const ageMs = Math.max(0, getServerNow() - resolved.resolvedAt);
+    if (ageMs > 30_000) return;
+
     setResolvedCardBanner({
       id: key,
       deck: resolved.deck,
@@ -702,13 +704,12 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
       outcomeTone: resolved.outcomeTone,
     });
     playSoundRef.current("notify");
-    const remainMs = Math.max(3000, 10_000 - ageMs);
     const timer = window.setTimeout(() => {
       transientTimersRef.current.delete(timer);
       setResolvedCardBanner((cur) => (cur?.id === key ? null : cur));
-    }, remainMs);
+    }, 10_000);
     transientTimersRef.current.add(timer);
-  }, [game?.lastResolvedCard?.cardId, game?.lastResolvedCard?.resolvedAt, getServerNow]);
+  }, [game?.lastResolvedCard?.cardId, game?.lastResolvedCard?.resolvedAt]);
 
   // Show who paid whom and how much on the central screen when landing on another player's property
   useEffect(() => {
@@ -1408,7 +1409,7 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
               >
                 <CenterCampusPhoto mode={isMonopoly ? "monopoly" : isIndianBankroll ? "bankroll_in" : "bankroll"} />
                 {/* Center-top announcements in the space above the centerpiece photo and below top tickets */}
-                <div className="absolute top-1.5 inset-x-1.5 flex flex-col items-center gap-1 z-30 pointer-events-none">
+                <div className="absolute top-1.5 inset-x-1.5 flex flex-col items-center gap-1 z-40 pointer-events-none">
                   <AnimatePresence>
                     {passingStartBanner && (
                       <motion.div
@@ -1575,11 +1576,11 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
                   game.phase === "CARD_POPUP" && game.pendingCard ? (
                     <motion.div
                       key={game.pendingCard.cardId}
-                      initial={{ scale: 0.88, opacity: 0, rotateX: 16 }}
-                      animate={{ scale: 1, opacity: 1, rotateX: 0 }}
-                      transition={{ duration: 0.28, ease: "easeOut" }}
+                      initial={{ scale: 0.92, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.22, ease: "easeOut" }}
                       data-testid="business-card-popup"
-                      className="w-full max-w-[278px] rounded-xl bg-white border-2 border-slate-300 shadow-2xl overflow-hidden text-center"
+                      className="w-full max-w-[278px] rounded-xl bg-white border-2 border-slate-300 shadow-2xl overflow-hidden text-center z-30"
                     >
                       <div
                         className={`px-3 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white flex items-center justify-between ${

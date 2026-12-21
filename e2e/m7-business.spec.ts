@@ -52,11 +52,14 @@ test("Business E2E: 2 players, 40-tile Classic Monopoly board, 2 dice & tokens, 
   await expect(activePage.getByText("Moving…")).toBeHidden({ timeout: 6_500 });
 
   // Handle Buy prompt / Lucky Card if landed on one (handles doubles if rolled too)
+  await activePage.waitForTimeout(250);
+  if (await activePage.getByTestId("business-ack-card-btn").isVisible()) {
+    await activePage.getByTestId("business-ack-card-btn").click();
+    await activePage.waitForTimeout(250);
+  }
   if (await activePage.getByTestId("business-buy-btn").isVisible()) {
     await activePage.getByTestId("business-buy-btn").click();
     await expect(activePage.getByTestId("business-end-turn-btn")).toHaveCount(0);
-  } else if (await activePage.getByTestId("business-ack-card-btn").isVisible()) {
-    await activePage.getByTestId("business-ack-card-btn").click();
   }
 
   // Inspect Delhi (tile 39) in compact center card on mobile
