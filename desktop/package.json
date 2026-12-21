@@ -1,0 +1,32 @@
+{
+  "name": "college-timepass-desktop",
+  "version": "1.0.0",
+  "description": "College TimePass Windows Desktop App",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.collegetimepass.desktop",
+    "productName": "College TimePass",
+    "files": [
+      "main.cjs",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "CollegeTimePass-Windows.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  }
+}

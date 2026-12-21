@@ -1,0 +1,120 @@
+name: Build Windows & Android Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - "shared/**"
+      - "desktop/**"
+      - ".github/workflows/build-apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build shared & client for Render backend
+        env:
+          VITE_SERVER_URL: https://college-timepass.onrender.com
+        run: |
+          npm run build -w @ctp/shared
+          npm run build -w @ctp/client
+
+      - name: Add and sync Capacitor Android
+        working-directory: client
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Android APK
+        working-directory: client/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../CollegeTimePass-Android.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CollegeTimePass-Android
+          path: CollegeTimePass-Android.apk
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build shared & client for Render backend
+        env:
+          VITE_SERVER_URL: https://college-timepass.onrender.com
+        run: |
+          npm run build -w @ctp/shared
+          npm run build -w @ctp/client
+
+      - name: Copy built web assets into desktop/web
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path desktop/web | Out-Null
+          Copy-Item -Recurse -Force client/dist/* desktop/web/
+
+      - name: Install desktop dependencies & build Windows .exe
+        working-directory: desktop
+        run: |
+          npm install
+          npm run dist:win
+
+      - name: Upload Windows .exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CollegeTimePass-Windows
+          path: desktop/dist/CollegeTimePass-Windows.exe
+
+  publish-release:
+    needs: [build-android, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - name: Publish latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: College TimePass App (Windows & Android)
+          body: |
+            Download the latest **College TimePass** app:
+            - **Windows**: `CollegeTimePass-Windows.exe` (portable, zero-install)
+            - **Android**: `CollegeTimePass-Android.apk` (with native haptics!)
+          files: |
+            CollegeTimePass-Android.apk
+            CollegeTimePass-Windows.exe

@@ -7,12 +7,19 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import {
+  isHapticsEnabled,
+  setHapticsEnabled,
+  triggerHaptic,
+} from "../utils/haptics";
 
 type SoundKind = "tap" | "success" | "error" | "tick" | "notify" | "dice" | "piece";
 
 interface SoundContextValue {
   soundOn: boolean;
   toggleSound: () => void;
+  hapticsOn: boolean;
+  toggleHaptics: () => void;
   unlockAudio: () => void;
   playSound: (kind: SoundKind) => void;
 }
@@ -30,6 +37,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return false;
     return localStorage.getItem(SOUND_KEY) !== "off";
   });
+  const [hapticsOn, setHapticsOn] = useState<boolean>(() => isHapticsEnabled());
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const bufferCacheRef = useRef<Map<SoundKind, AudioBuffer>>(new Map());
@@ -93,8 +101,20 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const toggleHaptics = useCallback(() => {
+    setHapticsOn((prev) => {
+      const next = !prev;
+      setHapticsEnabled(next);
+      if (next) triggerHaptic("tap");
+      return next;
+    });
+  }, []);
+
   const playSound = useCallback(
     (kind: SoundKind) => {
+      if (hapticsOn) {
+        triggerHaptic(kind);
+      }
       if (!soundOn || typeof window === "undefined") return;
       try {
         const ctx = ensureContext();
@@ -166,11 +186,11 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         // Ignore audio context blocks
       }
     },
-    [soundOn, ensureContext, preloadSample]
+    [soundOn, hapticsOn, ensureContext, preloadSample]
   );
 
   return (
-    <SoundContext.Provider value={{ soundOn, toggleSound, unlockAudio, playSound }}>
+    <SoundContext.Provider value={{ soundOn, toggleSound, hapticsOn, toggleHaptics, unlockAudio, playSound }}>
       {children}
     </SoundContext.Provider>
   );
