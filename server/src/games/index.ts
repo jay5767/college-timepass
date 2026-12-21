@@ -10,6 +10,7 @@ import { spotServerModule } from "./spot/index.js";
 import { higherLowerServerModule } from "./higherlower/index.js";
 import { businessServerModule } from "./business/index.js";
 import { dotsBoxesServerModule } from "./dotsboxes/index.js";
+import { footballServerModule } from "./football/index.js";
 
 /** Registers all server-side game modules. */
 export function registerAllServerGames(registry: GameRegistry): void {
@@ -24,4 +25,5 @@ export function registerAllServerGames(registry: GameRegistry): void {
   registry.register(higherLowerServerModule);
   registry.register(businessServerModule);
   registry.register(dotsBoxesServerModule);
+  registry.register(footballServerModule);
 }

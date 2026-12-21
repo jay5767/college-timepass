@@ -28,6 +28,7 @@ export const FEATURE_FLAGS = {
     "higher-or-lower",
     "business-cities",
     "dots-and-boxes",
+    "football",
   ] as readonly string[],
 } as const;
 

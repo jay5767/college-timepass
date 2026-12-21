@@ -379,6 +379,26 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
     defaultSettings: {},
     implemented: true,
   },
+  {
+    id: "football",
+    name: "Football",
+    description: "Top-down 2v2 or 4-way arena football with physics, bots, and power-ups.",
+    minPlayers: 1,
+    maxPlayers: 4,
+    soloAllowed: true,
+    howToPlay: {
+      summary:
+        "Kick the ball into opponent nets! Play 2v2 team matches or 1v1v1v1 free-for-all across 4-side or corner arenas.",
+      steps: [
+        "Move with WASD (or the on-screen touch joystick on mobile). Hold Space (or Kick) to charge shot power and release to shoot.",
+        "Press Shift or Q (or tap Power) to activate collected power-ups: Powerful Strike, Speed Boost, Magnet Foot, Freeze Blast, or Wall Breaker.",
+        "Score the most goals before time runs out or hit the goal target first to win!",
+      ],
+    },
+    settingsSchema: [],
+    defaultSettings: {},
+    implemented: true,
+  },
 ];
 
 export const GameSettingsSchemaValidator = z.record(z.unknown());

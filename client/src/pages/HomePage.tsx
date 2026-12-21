@@ -136,6 +136,11 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: str
     badge: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
     tag: "Strategy",
   },
+  football: {
+    borderHover: "hover:border-blue-600 hover:shadow-[0_10px_28px_rgba(37,99,235,0.14)]",
+    badge: "border-blue-600/30 bg-blue-600/10 text-blue-600 dark:text-blue-400",
+    tag: "Arena",
+  },
 };
 
 interface PublicRoomSummary {
@@ -524,6 +529,19 @@ export function HomePage() {
                       <BusinessCitiesCardArt />
                     ) : game.id === "dots-and-boxes" ? (
                       <DotsBoxesCardArt />
+                    ) : game.id === "football" ? (
+                      <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center p-3">
+                        <svg viewBox="0 0 220 100" className="w-full h-full" aria-hidden="true">
+                          <rect x="10" y="10" width="200" height="80" rx="6" fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
+                          <line x1="110" y1="10" x2="110" y2="90" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+                          <circle cx="110" cy="50" r="16" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+                          <rect x="2" y="32" width="8" height="36" fill="none" stroke="#2563eb" strokeWidth="2" />
+                          <rect x="210" y="32" width="8" height="36" fill="none" stroke="currentColor" strokeOpacity="0.5" strokeWidth="2" />
+                          <circle cx="72" cy="48" r="9" fill="#2563eb" />
+                          <circle cx="148" cy="52" r="9" fill="currentColor" fillOpacity="0.35" />
+                          <circle cx="110" cy="50" r="6" fill="#2563eb" stroke="#ffffff" strokeWidth="1.5" />
+                        </svg>
+                      </div>
                     ) : (
                       <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
                         <Gamepad2 className="w-8 h-8 text-[var(--muted)]" />

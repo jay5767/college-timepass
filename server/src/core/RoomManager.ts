@@ -700,7 +700,11 @@ export class RoomManager {
         }
       }
 
-      if (room.status === "PLAYING" && room.gameState !== null) {
+      if (
+        room.status === "PLAYING" &&
+        room.gameState !== null &&
+        room.selectedGameId !== "football"
+      ) {
         const mod = this.registry.get(room.selectedGameId);
         if (mod?.onTick) {
           const res = mod.onTick(room.gameState, now);
@@ -732,5 +736,34 @@ export class RoomManager {
     }
 
     return { updatedRooms, expiredCodes };
+  }
+
+  /** High-frequency tick for real-time games like Football. */
+  tickGame(gameId: string, now = Date.now()): RoomRecord[] {
+    const updatedRooms: RoomRecord[] = [];
+    const mod = this.registry.get(gameId);
+    if (!mod?.onTick) return updatedRooms;
+
+    for (const room of this.store.all()) {
+      if (
+        room.status !== "PLAYING" ||
+        room.gameState === null ||
+        room.selectedGameId !== gameId
+      ) {
+        continue;
+      }
+
+      const res = mod.onTick(room.gameState, now);
+      if (res.changed || res.finished) {
+        room.gameState = res.state;
+        room.lastActivityAt = now;
+        if (res.finished) {
+          this.applyFinishedGame(room, res.finished);
+        }
+        updatedRooms.push(room);
+      }
+    }
+
+    return updatedRooms;
   }
 }

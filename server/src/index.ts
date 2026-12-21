@@ -478,6 +478,13 @@ export function createAppServer() {
     }
   }, 250);
 
+  const footballTickTimer = setInterval(() => {
+    const updated = roomManager.tickGame("football", Date.now());
+    for (const room of updated) {
+      broadcastRoom(room);
+    }
+  }, 40);
+
   return {
     app,
     httpServer,
@@ -487,6 +494,7 @@ export function createAppServer() {
     roomManager,
     close: () => {
       clearInterval(tickTimer);
+      clearInterval(footballTickTimer);
       io.close();
       httpServer.close();
     },
