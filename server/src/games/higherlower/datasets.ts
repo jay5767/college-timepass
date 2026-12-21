@@ -129,32 +129,7 @@ export function pickNextPair(options: {
   seed: number;
 } {
   const datasets = loadHLDatasets();
-  const currentDs = datasets.get(options.activeSetId);
-  let s = options.seed;
-
-  if (currentDs) {
-    const unusedValid = currentDs.items.filter(
-      (cand) =>
-        !options.usedItemIds.includes(cand.id) &&
-        isValidPair(options.currentB, cand, options.difficulty)
-    );
-
-    if (unusedValid.length > 0) {
-      let r = 0;
-      [s, r] = nextRand(s);
-      const nextB = unusedValid[Math.floor(r * unusedValid.length)]!;
-      return {
-        setId: currentDs.id,
-        setName: currentDs.name,
-        itemA: options.currentB,
-        itemB: nextB,
-        resetUsed: false,
-        seed: s,
-      };
-    }
-  }
-
-  // Switch to another set (or fresh deck in same set if single-set mode)
+  // Always pick a fresh random same-category pair (switching to a different category when multiple sets are enabled)
   const others = options.allowedSetIds.filter(
     (id) => id !== options.activeSetId && datasets.has(id)
   );
@@ -165,7 +140,7 @@ export function pickNextPair(options: {
   const picked = pickInitialPair({
     setIds: targetPool,
     difficulty: options.difficulty,
-    seed: s,
+    seed: options.seed,
   });
 
   return {

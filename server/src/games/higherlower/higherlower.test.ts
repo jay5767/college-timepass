@@ -39,7 +39,7 @@ describe("Higher or Lower", () => {
     expect(isValidPair(base, { ...base, id: "dup" }, "hard")).toBe(false);
   });
 
-  it("never leaks itemB value in viewFor during GUESS and chains B -> A", () => {
+  it("never leaks itemB value in viewFor during GUESS and resolves survival elimination", () => {
     const now = 100_000;
     let state = higherLowerServerModule.initGame(
       makePlayers(2),
@@ -104,13 +104,13 @@ describe("Higher or Lower", () => {
     expect(finishRes.finished!.awards.some((a) => a.title === "Streak Master")).toBe(true);
   });
 
-  it("applies Score Attack streak multipliers (1x -> 1.5x -> 2x) and chains B -> A cleanly", () => {
+  it("applies Score Attack streak multipliers (1x -> 1.5x -> 2x) and picks fresh pairs across categories", () => {
     const now = 200_000;
     let state = higherLowerServerModule.initGame(
       makePlayers(1),
       {
         mode: "score_attack",
-        sets: ["india_ipl"],
+        sets: ["india_ipl", "mountain_height", "country_pop"],
         timerSec: 10,
         questionCount: 5,
         difficulty: "normal",
@@ -119,7 +119,9 @@ describe("Higher or Lower", () => {
     );
 
     const stepPoints: number[] = [];
+    const seenSets = new Set<string>([state.activeSetId]);
     for (let step = 1; step <= 5; step++) {
+      const prevSet = state.activeSetId;
       const prevB = state.itemB;
       const right = state.itemB.value > state.itemA.value ? "higher" : "lower";
       // Submit near end of timer so speed bonus is 0 and multiplier progression is crystal clear
@@ -143,7 +145,9 @@ describe("Higher or Lower", () => {
       );
       if (step < 5) {
         state = nextRes.state;
-        expect(state.itemA.id).toBe(prevB.id);
+        expect(state.itemA.id).not.toBe(prevB.id);
+        expect(state.activeSetId).not.toBe(prevSet);
+        seenSets.add(state.activeSetId);
       } else {
         expect(nextRes.finished).toBeDefined();
         expect(nextRes.finished!.rankings[0]!.score).toBe(
@@ -152,6 +156,7 @@ describe("Higher or Lower", () => {
       }
     }
 
+    expect(seenSets.size).toBeGreaterThanOrEqual(2);
     // Streaks 1..2 -> 100x1, Streaks 3..4 -> 100x1.5 = 150, Streak 5 -> 100x2 = 200
     expect(stepPoints[0]).toBeGreaterThanOrEqual(100);
     expect(stepPoints[2]).toBeGreaterThanOrEqual(150);
