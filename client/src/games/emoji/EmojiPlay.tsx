@@ -10,7 +10,6 @@ import {
   Smile,
   Sparkles,
   Tag,
-  Type,
 } from "lucide-react";
 import { PLANNED_GAME_CATALOG } from "@ctp/shared";
 import type { GamePlayProps } from "../../registry/GameRegistry";
@@ -21,7 +20,7 @@ import { PlayerAvatar } from "../../components/PlayerAvatar";
 import { HowToPlayModal } from "../../components/HowToPlayModal";
 import { TwemojiText } from "../../components/TwemojiText";
 
-type EmojiHintKind = "first_letters" | "emoji_meaning";
+type EmojiHintKind = "emoji_meaning";
 
 interface EmojiRevealData {
   puzzleId: string;
@@ -47,12 +46,15 @@ interface EmojiView {
   totalRounds: number;
   phaseDeadline: number | null;
   phaseTotalSec: number;
+  answerMode?: "type" | "options";
   hintsEnabled: boolean;
   category: string;
   difficulty: 1 | 2 | 3;
   emojis: string | null;
   wordCount: number;
   blanks: string | null;
+  options?: string[] | null;
+  myPickedOption?: number | null;
   solvedPlayerIds: string[];
   mySolve: {
     elapsedMs: number;
@@ -152,6 +154,24 @@ export function EmojiPlay({ room, sendAction }: GamePlayProps) {
     const res = await sendAction("use_hint", { kind });
     if (!res.ok) {
       setErrorMsg(res.error ?? "Hint unavailable.");
+    } else {
+      playSound("tap");
+    }
+  };
+
+  const handlePickOption = async (optionIndex: number) => {
+    if (
+      game.phase !== "SOLVE" ||
+      isSpectator ||
+      game.mySolve ||
+      (game.myPickedOption !== null && game.myPickedOption !== undefined)
+    ) {
+      return;
+    }
+    setErrorMsg(null);
+    const res = await sendAction("submit_option", { optionIndex });
+    if (!res.ok) {
+      setErrorMsg(res.error ?? "Option failed.");
     } else {
       playSound("tap");
     }
@@ -285,16 +305,6 @@ export function EmojiPlay({ room, sendAction }: GamePlayProps) {
                   <div className="flex flex-wrap items-center justify-center gap-2">
                     <button
                       type="button"
-                      data-testid="emoji-hint-letters"
-                      disabled={game.myUsedHints.includes("first_letters")}
-                      onClick={() => void handleHint("first_letters")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs font-semibold hover:border-fuchsia-500/50 disabled:opacity-40 transition-colors"
-                    >
-                      <Type className="w-3.5 h-3.5 text-fuchsia-500" />
-                      <span>First Letters (-30%)</span>
-                    </button>
-                    <button
-                      type="button"
                       data-testid="emoji-hint-meaning"
                       disabled={game.myUsedHints.includes("emoji_meaning")}
                       onClick={() => void handleHint("emoji_meaning")}
@@ -324,8 +334,60 @@ export function EmojiPlay({ room, sendAction }: GamePlayProps) {
                 )}
               </div>
 
-              {/* Guess Input Form */}
-              {game.phase === "SOLVE" && !isSpectator && !game.mySolve && (
+              {/* 4-Choice Options Mode */}
+              {game.phase === "SOLVE" &&
+                game.answerMode === "options" &&
+                game.options &&
+                !isSpectator && (
+                  <div className="ctp-card space-y-3">
+                    <div className="flex items-center justify-between text-xs font-mono-tabular text-[var(--muted)]">
+                      <span>Pick the matching answer</span>
+                      <span>
+                        Solved: {game.solvedPlayerIds.length}/{sortedStandings.length}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {game.options.map((opt, idx) => {
+                        const picked = game.myPickedOption === idx;
+                        const locked =
+                          Boolean(game.mySolve) ||
+                          (game.myPickedOption !== null && game.myPickedOption !== undefined);
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            data-testid={`emoji-option-${idx}`}
+                            disabled={locked}
+                            onClick={() => void handlePickOption(idx)}
+                            className={`flex items-center gap-3 p-3.5 rounded-xl border text-left font-semibold transition-all ${
+                              picked && game.mySolve
+                                ? "border-emerald-500 bg-emerald-500/15 text-emerald-500"
+                                : picked
+                                  ? "border-rose-500 bg-rose-500/15 text-rose-500"
+                                  : "border-[var(--border)] bg-[var(--bg)] hover:border-fuchsia-500/60 hover:bg-fuchsia-500/5 disabled:opacity-50"
+                            }`}
+                          >
+                            <span className="w-7 h-7 rounded-lg border border-[var(--border)] flex items-center justify-center text-xs font-mono-tabular font-bold shrink-0">
+                              {["A", "B", "C", "D"][idx]}
+                            </span>
+                            <span className="text-sm sm:text-base leading-snug">{opt}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {errorMsg && (
+                      <p className="text-sm font-medium text-rose-500" role="alert">
+                        {errorMsg}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+              {/* Guess Input Form (Typed Mode) */}
+              {game.phase === "SOLVE" &&
+                game.answerMode !== "options" &&
+                !isSpectator &&
+                !game.mySolve && (
                 <motion.form
                   key={shakeKey}
                   animate={shakeKey > 0 ? { x: [0, -8, 8, -5, 5, 0] } : undefined}

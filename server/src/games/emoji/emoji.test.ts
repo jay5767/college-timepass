@@ -92,12 +92,11 @@ describe("Emoji Decoder server engine", () => {
     expect(state.scores.p1).toBe(125);
     expect(state.phase).toBe("SOLVE");
 
-    // p2 buys both hints (-30% -20% = 50% penalty) and solves at midpoint (elapsed = 15s -> timeFactor 0.75)
-    state = emojiServerModule.handleEvent(state, "p2", "use_hint", { kind: "first_letters" }, 10000).state;
+    // p2 buys emoji_meaning hint (-20% = 0.80 factor) and solves at midpoint (elapsed = 15s -> timeFactor 0.75)
     state = emojiServerModule.handleEvent(state, "p2", "use_hint", { kind: "emoji_meaning" }, 12000).state;
     state = emojiServerModule.handleEvent(state, "p2", "submit_guess", { text: answer0 }, 18000).state;
-    // round(100 * 0.75 * 0.50) = round(37.5) = 38
-    expect(state.scores.p2).toBe(38);
+    // round(100 * 0.75 * 0.80) = 60
+    expect(state.scores.p2).toBe(60);
     expect(state.phase).toBe("REVEAL");
 
     // Finish remaining rounds via skip
@@ -112,5 +111,45 @@ describe("Emoji Decoder server engine", () => {
     expect(endRes.finished!.awards.some((a) => a.title === "Mind Reader" && a.playerId === "p1")).toBe(
       true
     );
+  });
+
+  it("supports 4-choice Options Mode (answerMode: 'options')", () => {
+    let state = emojiServerModule.initGame(
+      makePlayers(2),
+      {
+        rounds: 5,
+        timePerPuzzle: 30,
+        categories: ["Movies"],
+        difficulty: "easy",
+        answerMode: "options",
+        hintsEnabled: true,
+      },
+      1000
+    );
+    state = emojiServerModule.onTick!(state, 3000).state;
+    const view1 = emojiServerModule.viewFor(state, "p1") as {
+      answerMode: string;
+      options: string[] | null;
+      blanks: string | null;
+    };
+    expect(view1.answerMode).toBe("options");
+    expect(view1.blanks).toBeNull();
+    expect(view1.options).toHaveLength(4);
+    expect(new Set(view1.options).size).toBe(4);
+
+    const correctIdx = view1.options!.findIndex(
+      (opt) => opt.toLowerCase() === state.deck[0].answer.toLowerCase()
+    );
+    const wrongIdx = view1.options!.findIndex((_, i) => i !== correctIdx);
+    expect(correctIdx).toBeGreaterThanOrEqual(0);
+
+    // p1 picks correct option -> +125 pts, p2 picks wrong option -> 0 pts & REVEAL
+    state = emojiServerModule.handleEvent(state, "p1", "submit_option", { optionIndex: correctIdx }, 3000).state;
+    expect(state.scores.p1).toBe(125);
+    expect(state.phase).toBe("SOLVE");
+
+    state = emojiServerModule.handleEvent(state, "p2", "submit_option", { optionIndex: wrongIdx }, 4000).state;
+    expect(state.scores.p2).toBe(0);
+    expect(state.phase).toBe("REVEAL");
   });
 });

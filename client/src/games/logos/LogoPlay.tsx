@@ -5,7 +5,6 @@ import {
   Eye,
   FastForward,
   HelpCircle,
-  KeyRound,
   LogOut,
   Search,
   SkipForward,
@@ -24,7 +23,7 @@ import { PlayerAvatar } from "../../components/PlayerAvatar";
 import { HowToPlayModal } from "../../components/HowToPlayModal";
 import { ObscuredLogoCanvas, type ConcreteObscuringStyle } from "./ObscuredLogoCanvas";
 
-type LogoHintKind = "category" | "pattern" | "first_letter" | "clear_step";
+type LogoHintKind = "category" | "pattern" | "clear_step";
 
 interface LogoRevealData {
   brandId: string;
@@ -72,7 +71,6 @@ interface LogoView {
   myHints: {
     category: string | null;
     pattern: string | null;
-    firstLetter: string | null;
   };
   scores: Record<string, number>;
   correctCount: Record<string, number>;
@@ -391,7 +389,7 @@ export function LogoPlay({ room, sendAction }: GamePlayProps) {
                 )}
 
                 {/* Personal Hint Chips */}
-                {(game.myHints.category || game.myHints.pattern || game.myHints.firstLetter) && (
+                {(game.myHints.category || game.myHints.pattern) && (
                   <div data-testid="logo-hint-chips" className="flex flex-wrap items-center justify-center gap-2">
                     {game.myHints.category && (
                       <span
@@ -407,14 +405,6 @@ export function LogoPlay({ room, sendAction }: GamePlayProps) {
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border border-violet-500/35 bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-mono-tabular font-bold tracking-wider"
                       >
                         <Type className="w-3.5 h-3.5" /> {game.myHints.pattern}
-                      </span>
-                    )}
-                    {game.myHints.firstLetter && (
-                      <span
-                        data-testid="logo-hint-letter-chip"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono-tabular font-bold"
-                      >
-                        <KeyRound className="w-3.5 h-3.5" /> Starts with &ldquo;{game.myHints.firstLetter}&rdquo;
                       </span>
                     )}
                   </div>
@@ -442,16 +432,6 @@ export function LogoPlay({ room, sendAction }: GamePlayProps) {
                     >
                       <Type className="w-3.5 h-3.5 text-violet-500" />
                       <span>Pattern (-15)</span>
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="logo-hint-letter"
-                      disabled={game.myUsedHints.includes("first_letter")}
-                      onClick={() => void handleHint("first_letter")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs font-semibold hover:border-amber-500/50 disabled:opacity-40 transition-colors"
-                    >
-                      <KeyRound className="w-3.5 h-3.5 text-emerald-500" />
-                      <span>First Letter (-25)</span>
                     </button>
                     {game.obscuring !== "none" && (
                       <button

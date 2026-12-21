@@ -10,11 +10,13 @@ import {
   EMOJI_CATEGORIES,
   buildEmojiBlanks,
   evaluateEmojiGuess,
+  loadEmojiPuzzles,
   selectEmojiDeck,
 } from "./puzzles.js";
 import type {
   EmojiGameState,
   EmojiHintKind,
+  EmojiPuzzle,
   EmojiRoundReveal,
   EmojiSettings,
   EmojiSolverEntry,
@@ -33,6 +35,7 @@ export const emojiSettingsSchema = z.object({
   timePerPuzzle: z.coerce.number().int().min(15).max(60),
   categories: z.array(z.string()),
   difficulty: z.enum(["easy", "medium", "hard", "ramp"]),
+  answerMode: z.enum(["type", "options"]).default("type"),
   hintsEnabled: z.boolean(),
 });
 
@@ -41,6 +44,7 @@ const DEFAULT_EMOJI_SETTINGS: EmojiSettings = {
   timePerPuzzle: 30,
   categories: [...EMOJI_CATEGORIES],
   difficulty: "ramp",
+  answerMode: "type",
   hintsEnabled: true,
 };
 
@@ -54,15 +58,24 @@ export const EMOJI_META: GameMeta = {
   implemented: true,
   howToPlay: {
     summary:
-      "Crack the emoji sequence before time runs out! You have unlimited guesses, and solving faster earns higher points plus a +25 first-solver bonus.",
+      "Crack the emoji sequence before time runs out! Play in Typed mode or 4-Choice Options mode; solving faster earns higher points plus a +25 first-solver bonus.",
     steps: [
-      "Look at the large emoji clue, the category badge, and the blank word pattern (e.g. _ _ _ · _ _ _ _).",
-      "Type your guess anytime — close guesses flash 'So close!' without revealing the answer.",
-      "Optional hints: Show First Letters of each word (-30%) or Reveal an Emoji Meaning (-20%). First solver each round gets +25 bonus points!",
+      "Look at the large emoji clue and the category badge.",
+      "In Typed mode, type your guess anytime; in Options mode, pick one of the 4 choices.",
+      "Optional hint: Reveal an Emoji Meaning (-20%). First solver each round gets +25 bonus points!",
     ],
   },
   defaultSettings: { ...DEFAULT_EMOJI_SETTINGS },
   settingsSchema: [
+    {
+      key: "answerMode",
+      label: "Answer Mode",
+      type: "select",
+      options: [
+        { value: "type", label: "Type the Answer" },
+        { value: "options", label: "Options Mode (4 Choices)" },
+      ],
+    },
     {
       key: "categories",
       label: "Categories",
@@ -105,10 +118,44 @@ export const EMOJI_META: GameMeta = {
       key: "hintsEnabled",
       label: "Allow Hints",
       type: "boolean",
-      description: "Players can reveal first letters (-30%) or an emoji meaning (-20%).",
+      description: "Players can reveal an emoji meaning (-20%).",
     },
   ],
 };
+
+function buildEmojiOptions(puzzle: EmojiPuzzle): string[] {
+  const all = loadEmojiPuzzles();
+  const sameCat = all.filter((p) => p.id !== puzzle.id && p.category === puzzle.category);
+  const others = all.filter((p) => p.id !== puzzle.id && p.category !== puzzle.category);
+  const shuffle = <T,>(arr: T[]): T[] => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  const distractors: string[] = [];
+  const seen = new Set<string>([puzzle.answer.toLowerCase()]);
+  for (const candidate of [...shuffle(sameCat), ...shuffle(others)]) {
+    if (distractors.length >= 3) break;
+    const key = candidate.answer.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      distractors.push(candidate.answer);
+    }
+  }
+  return shuffle([puzzle.answer, ...distractors]);
+}
+
+function allActiveFinished(state: EmojiGameState): boolean {
+  const active = state.players.filter((p) => p.connected);
+  if (active.length === 0) return false;
+  return active.every(
+    (p) => Boolean(state.solvers[p.id]) || state.optionPicks[p.id] !== undefined
+  );
+}
 
 function allActiveSolved(state: EmojiGameState): boolean {
   const active = state.players.filter((p) => p.connected);
@@ -130,15 +177,14 @@ function computeSolvePoints(
   const timeFactor = 1 - 0.5 * clampedRatio;
 
   const hints = state.hintsUsedByPlayer[playerId] ?? [];
-  const penalty =
-    (hints.includes("first_letters") ? 0.3 : 0) +
-    (hints.includes("emoji_meaning") ? 0.2 : 0);
+  const penalty = hints.includes("emoji_meaning") ? 0.2 : 0;
   const hintMultiplier = Math.max(0.5, 1 - penalty);
 
   return Math.round(base * timeFactor * hintMultiplier) + (isFirst ? 25 : 0);
 }
 
 function resetPuzzleState(state: EmojiGameState, nextIdx: number, now: number): EmojiGameState {
+  const nextPuzzle = state.deck[nextIdx];
   return {
     ...state,
     roundIdx: nextIdx,
@@ -148,6 +194,9 @@ function resetPuzzleState(state: EmojiGameState, nextIdx: number, now: number): 
     phaseTotalSec: INTRO_DURATION_MS / 1000,
     solvers: {},
     solveOrder: [],
+    currentOptions:
+      state.settings.answerMode === "options" && nextPuzzle ? buildEmojiOptions(nextPuzzle) : null,
+    optionPicks: {},
     hintsUsedByPlayer: {},
     guessFeedbackByPlayer: {},
     lastReveal: null,
@@ -280,6 +329,9 @@ export const emojiServerModule: ServerGameModule<EmojiGameState, EmojiSettings> 
       phaseTotalSec: INTRO_DURATION_MS / 1000,
       solvers: {},
       solveOrder: [],
+      currentOptions:
+        settings.answerMode === "options" && deck[0] ? buildEmojiOptions(deck[0]) : null,
+      optionPicks: {},
       hintsUsedByPlayer: {},
       guessFeedbackByPlayer: {},
       scores: { ...zeroMap },
@@ -333,7 +385,7 @@ export const emojiServerModule: ServerGameModule<EmojiGameState, EmojiSettings> 
       if (state.solvers[playerId]) return { state, changed: false };
 
       const parsed = z
-        .object({ kind: z.enum(["first_letters", "emoji_meaning"]) })
+        .object({ kind: z.enum(["emoji_meaning"]) })
         .safeParse(payload);
       if (!parsed.success) return { state, changed: false, error: "Invalid hint." };
 
@@ -352,6 +404,84 @@ export const emojiServerModule: ServerGameModule<EmojiGameState, EmojiSettings> 
         },
         changed: true,
       };
+    }
+
+    if (eventType === "submit_option") {
+      if (state.phase !== "SOLVE") return { state, changed: false };
+      if (state.settings.answerMode !== "options" || !state.currentOptions) {
+        return { state, changed: false, error: "Options mode is not active." };
+      }
+      if (state.solvers[playerId] || state.optionPicks[playerId] !== undefined) {
+        return { state, changed: false };
+      }
+
+      const parsed = z
+        .object({ optionIndex: z.number().int().min(0).max(3) })
+        .safeParse(payload);
+      if (!parsed.success) return { state, changed: false, error: "Invalid option." };
+
+      const pickedIdx = parsed.data.optionIndex;
+      const chosenText = state.currentOptions[pickedIdx];
+      const nextPicks = { ...state.optionPicks, [playerId]: pickedIdx };
+
+      if (chosenText && chosenText.toLowerCase() === puzzle.answer.toLowerCase()) {
+        const totalMs = state.settings.timePerPuzzle * 1000;
+        const elapsedMs = Math.max(0, Math.min(totalMs, now - state.phaseStartedAt));
+        const isFirst = state.solveOrder.length === 0;
+        const points = computeSolvePoints(state, playerId, elapsedMs, isFirst);
+
+        const entry: EmojiSolverEntry = {
+          playerId,
+          solvedAtMs: now,
+          elapsedMs,
+          isFirst,
+          points,
+        };
+        const nextFeedback = { ...state.guessFeedbackByPlayer };
+        delete nextFeedback[playerId];
+
+        const updated: EmojiGameState = {
+          ...state,
+          solvers: { ...state.solvers, [playerId]: entry },
+          solveOrder: [...state.solveOrder, playerId],
+          optionPicks: nextPicks,
+          guessFeedbackByPlayer: nextFeedback,
+          scores: {
+            ...state.scores,
+            [playerId]: (state.scores[playerId] ?? 0) + points,
+          },
+          solvedCount: {
+            ...state.solvedCount,
+            [playerId]: (state.solvedCount[playerId] ?? 0) + 1,
+          },
+          firstSolveCount: {
+            ...state.firstSolveCount,
+            [playerId]: (state.firstSolveCount[playerId] ?? 0) + (isFirst ? 1 : 0),
+          },
+          totalSolveMs: {
+            ...state.totalSolveMs,
+            [playerId]: (state.totalSolveMs[playerId] ?? 0) + elapsedMs,
+          },
+        };
+
+        if (allActiveFinished(updated)) {
+          return { state: resolveEmojiReveal(updated), changed: true };
+        }
+        return { state: updated, changed: true };
+      }
+
+      const updated: EmojiGameState = {
+        ...state,
+        optionPicks: nextPicks,
+        guessFeedbackByPlayer: {
+          ...state.guessFeedbackByPlayer,
+          [playerId]: { status: "wrong", message: "Wrong option!", at: now },
+        },
+      };
+      if (allActiveFinished(updated)) {
+        return { state: resolveEmojiReveal(updated), changed: true };
+      }
+      return { state: updated, changed: true };
     }
 
     if (eventType === "submit_guess") {
@@ -454,7 +584,7 @@ export const emojiServerModule: ServerGameModule<EmojiGameState, EmojiSettings> 
       p.id === playerId ? { ...p, connected: false } : p
     );
     const updated = { ...state, players };
-    if (updated.phase === "SOLVE" && allActiveSolved(updated)) {
+    if (updated.phase === "SOLVE" && allActiveFinished(updated)) {
       return { state: resolveEmojiReveal(updated), changed: true };
     }
     return { state: updated, changed: true };
@@ -472,7 +602,6 @@ export const emojiServerModule: ServerGameModule<EmojiGameState, EmojiSettings> 
     const isIntro = state.phase === "INTRO";
     const isReveal = state.phase === "REVEAL";
     const usedHints = state.hintsUsedByPlayer[playerId] ?? [];
-    const showFirstLetters = usedHints.includes("first_letters");
     const mySolve = state.solvers[playerId] ?? null;
 
     return {
@@ -481,13 +610,20 @@ export const emojiServerModule: ServerGameModule<EmojiGameState, EmojiSettings> 
       totalRounds: state.deck.length,
       phaseDeadline: state.phaseDeadline,
       phaseTotalSec: state.phaseTotalSec,
+      answerMode: state.settings.answerMode,
       hintsEnabled: state.settings.hintsEnabled,
 
       category: puzzle.category,
       difficulty: puzzle.difficulty,
       emojis: isIntro ? null : puzzle.emojis,
       wordCount: puzzle.answer.trim().split(/\s+/).length,
-      blanks: isIntro ? null : buildEmojiBlanks(puzzle.answer, showFirstLetters),
+      blanks:
+        isIntro || state.settings.answerMode === "options"
+          ? null
+          : buildEmojiBlanks(puzzle.answer, false),
+      options:
+        isIntro || state.settings.answerMode !== "options" ? null : state.currentOptions,
+      myPickedOption: state.optionPicks[playerId] ?? null,
 
       solvedPlayerIds: state.solveOrder,
       mySolve: mySolve

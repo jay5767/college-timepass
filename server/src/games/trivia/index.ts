@@ -140,7 +140,7 @@ export function buildSafeHint(q: PreparedQuestion): string {
     }
   }
 
-  const shapeClue = `Starts with "${firstChar}" (${words.length} word${words.length > 1 ? "s" : ""})`;
+  const shapeClue = `${words.length} word${words.length > 1 ? "s" : ""}`;
   if (!maskedExp || maskedExp === "_____." || maskedExp === "_____") {
     return `${shapeClue} · Look closely at the key term in ${q.category}!`;
   }

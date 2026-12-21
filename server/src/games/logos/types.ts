@@ -27,7 +27,7 @@ export type ConcreteObscuringStyle =
   | "zoom_out"
   | "partial_reveal";
 export type LogoDifficultySetting = "easy" | "medium" | "hard" | "mixed_ramp";
-export type LogoHintKind = "category" | "pattern" | "first_letter" | "clear_step";
+export type LogoHintKind = "category" | "pattern" | "clear_step";
 
 export interface LogoBrandRecord {
   id: string;

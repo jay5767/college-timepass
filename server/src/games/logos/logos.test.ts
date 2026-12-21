@@ -103,8 +103,8 @@ describe("Guess the Logo server engine", () => {
     );
     state = logoServerModule.onTick!(state, 3000).state;
 
-    // p1 buys all 4 hints (-15 -15 -25 -25 = -80 -> floor 20)
-    for (const kind of ["category", "pattern", "first_letter", "clear_step"] as const) {
+    // p1 buys all 3 hints (-15 -15 -25 = -55 -> base 45)
+    for (const kind of ["category", "pattern", "clear_step"] as const) {
       const hRes = logoServerModule.handleEvent(state, "p1", "use_hint", { kind }, 3500);
       state = hRes.state;
     }
@@ -120,8 +120,8 @@ describe("Guess the Logo server engine", () => {
     state = p1Guess.state;
 
     // p1 clarity = (1000 / 20000) + 0.25 = 0.30 -> speedBonus = round(50 * 0.70) = 35
-    // base = max(20, 100 - 80) = 20 -> total 55
-    expect(state.scores.p1).toBe(55);
+    // base = max(20, 100 - 55) = 45 -> total 80
+    expect(state.scores.p1).toBe(80);
 
     // p2 answers right without hints at t=5000 (clarity = 0.10 -> speedBonus = 45 -> total 145)
     const p2Guess = logoServerModule.handleEvent(

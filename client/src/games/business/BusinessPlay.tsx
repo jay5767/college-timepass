@@ -732,10 +732,14 @@ export function BusinessPlay({ room, sendAction }: GamePlayProps) {
     transientTimersRef.current.add(timer);
   }, [game?.lastRentPaid?.id, effectiveAnimatingMove, getServerNow]);
 
-  // Auto-open card inspector during BUY_PROMPT after token finishes hopping, and close after Buy/Skip
+  // Auto-open card inspector during BUY_PROMPT for the active buyer only, and close after Buy/Skip
   useEffect(() => {
     if (!game || effectiveAnimatingMove) return;
-    if (game.phase === "BUY_PROMPT" && game.pendingBuyTile !== null) {
+    if (
+      game.phase === "BUY_PROMPT" &&
+      game.pendingBuyTile !== null &&
+      game.activePlayerId === room.selfId
+    ) {
       if (autoOpenedBuyTileRef.current !== game.pendingBuyTile) {
         autoOpenedBuyTileRef.current = game.pendingBuyTile;
         setSelectedTileIdx(game.pendingBuyTile);

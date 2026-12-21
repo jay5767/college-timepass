@@ -10,7 +10,6 @@ import type { ServerGameModule } from "../../core/GameRegistry.js";
 import {
   LOGO_CATEGORIES,
   buildBrandPattern,
-  extractFirstLetter,
   isBrandGuessCorrect,
   selectLogoDeck,
 } from "./brands.js";
@@ -28,7 +27,6 @@ const MAX_TYPED_ATTEMPTS = 3;
 const HINT_COSTS: Record<LogoHintKind, number> = {
   category: 15,
   pattern: 15,
-  first_letter: 25,
   clear_step: 25,
 };
 
@@ -66,7 +64,7 @@ export const LOGO_META: GameMeta = {
     steps: [
       "Logos appear blurred, pixelated, zoomed in, or masked through a shrinking spotlight and gradually sharpen across the timer.",
       "In Multiple Choice mode, tap one of the 4 same-category brand options (or press 1–4). In Typed mode, type the brand name with up to 3 attempts (typos on longer names and common aliases count).",
-      "Need help? Buy optional hints: Category (-15), Word Pattern (-15), First Letter (-25), or Clear 1 Step (-25). Correct score = max(20, 100 - hints) + up to +50 obscurity speed bonus.",
+      "Need help? Buy optional hints: Category (-15), Word Pattern (-15), or Clear 1 Step (-25). Correct score = max(20, 100 - hints) + up to +50 obscurity speed bonus.",
     ],
   },
   defaultSettings: { ...DEFAULT_LOGO_SETTINGS },
@@ -136,7 +134,7 @@ export const LOGO_META: GameMeta = {
       key: "allowHints",
       label: "Allow Hints",
       type: "boolean",
-      description: "Players can spend points for Category, Pattern, First Letter, or Clear Step.",
+      description: "Players can spend points for Category, Pattern, or Clear Step.",
     },
   ],
 };
@@ -374,7 +372,7 @@ export const logoServerModule: ServerGameModule<LogoGameState, LogoSettings> = {
       if (state.submissions[playerId]) return { state, changed: false };
 
       const parsed = z
-        .object({ kind: z.enum(["category", "pattern", "first_letter", "clear_step"]) })
+        .object({ kind: z.enum(["category", "pattern", "clear_step"]) })
         .safeParse(payload);
       if (!parsed.success) return { state, changed: false, error: "Invalid hint." };
 
@@ -679,9 +677,6 @@ export const logoServerModule: ServerGameModule<LogoGameState, LogoSettings> = {
       myHints: {
         category: usedHints.includes("category") ? current.brand.category : null,
         pattern: usedHints.includes("pattern") ? buildBrandPattern(current.brand.name) : null,
-        firstLetter: usedHints.includes("first_letter")
-          ? extractFirstLetter(current.brand.name)
-          : null,
       },
 
       scores: state.scores,

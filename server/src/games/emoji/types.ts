@@ -11,7 +11,8 @@ export type EmojiCategory =
   | "Food";
 
 export type EmojiDifficultySetting = "easy" | "medium" | "hard" | "ramp";
-export type EmojiHintKind = "first_letters" | "emoji_meaning";
+export type EmojiAnswerMode = "type" | "options";
+export type EmojiHintKind = "emoji_meaning";
 
 export interface EmojiPuzzle {
   id: string;
@@ -29,6 +30,7 @@ export interface EmojiSettings {
   timePerPuzzle: number;
   categories: string[];
   difficulty: EmojiDifficultySetting;
+  answerMode?: EmojiAnswerMode;
   hintsEnabled: boolean;
 }
 
@@ -70,6 +72,8 @@ export interface EmojiGameState {
 
   solvers: Record<string, EmojiSolverEntry>;
   solveOrder: string[];
+  currentOptions: string[] | null;
+  optionPicks: Record<string, number>;
   hintsUsedByPlayer: Record<string, EmojiHintKind[]>;
   guessFeedbackByPlayer: Record<
     string,
