@@ -25,9 +25,9 @@ const DEFAULT_CARROM_SETTINGS: CarromSettings = {
 export const CARROM_META: GameMeta = {
   id: "carrom",
   name: "Carrom",
-  description: "Delhi Lounge Carrom board with slingshot aiming, Queen bonus, and AI opponent.",
+  description: "Realistic 1–4 player Carrom board with carved wooden pieces, authentic acoustics, and AI.",
   minPlayers: 1,
-  maxPlayers: 2,
+  maxPlayers: 4,
   soloAllowed: true,
   implemented: true,
   howToPlay: {
