@@ -165,7 +165,7 @@ const WORD_CHAIN_META: GameMeta = {
     mode: "classic",
     letterRule: "last_letter",
     turnTimerSec: 30,
-    timerDecayEnabled: false,
+    timerDecayEnabled: true,
     timerDecayAfterRounds: 3,
     timerDecayAmountSec: 5,
     lives: 1,
