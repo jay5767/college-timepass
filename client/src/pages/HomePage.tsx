@@ -10,6 +10,7 @@ import {
   Gamepad2,
   Grid3x3,
   Link2,
+  Lock,
   Plus,
   RotateCcw,
   ScanSearch,
@@ -18,6 +19,7 @@ import {
   Smile,
   Sparkles,
   Timer,
+  Unlock,
   Users,
   Zap,
 } from "lucide-react";
@@ -153,6 +155,8 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: str
   },
 };
 
+const LOCKED_GAME_IDS = new Set(["football", "tennis"]);
+
 interface PublicRoomSummary {
   code: string;
   gameId: string;
@@ -171,6 +175,10 @@ export function HomePage() {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<HomeFilterTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [hiddenUnlocked, setHiddenUnlocked] = useState(false);
+  const [unlockOpen, setUnlockOpen] = useState(false);
+  const [unlockPassword, setUnlockPassword] = useState("");
+  const [unlockError, setUnlockError] = useState<string | null>(null);
   const [verifiedRejoinCode, setVerifiedRejoinCode] = useState<string | null>(
     () => room?.code ?? getLastActiveRoomCode()
   );
@@ -226,9 +234,14 @@ export function HomePage() {
     };
   }, []);
 
+  const visibleGames = useMemo(
+    () => (hiddenUnlocked ? games : games.filter((g) => !LOCKED_GAME_IDS.has(g.id))),
+    [games, hiddenUnlocked]
+  );
+
   const filteredGames = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return games.filter((g) => {
+    return visibleGames.filter((g) => {
       if (!matchesFilter(g, activeTab)) return false;
       if (!q) return true;
       return (
@@ -236,7 +249,7 @@ export function HomePage() {
         g.description.toLowerCase().includes(q)
       );
     });
-  }, [games, activeTab, searchQuery]);
+  }, [visibleGames, activeTab, searchQuery]);
 
   const handleJoinSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -260,9 +273,21 @@ export function HomePage() {
   };
 
   const handleSurpriseMe = () => {
-    if (games.length === 0) return;
-    const pick = games[Math.floor(Math.random() * games.length)]!;
+    if (visibleGames.length === 0) return;
+    const pick = visibleGames[Math.floor(Math.random() * visibleGames.length)]!;
     navigate(`/create?game=${encodeURIComponent(pick.id)}`);
+  };
+
+  const handleUnlockSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (unlockPassword.trim().toUpperCase() === "ASHUTOSH") {
+      setHiddenUnlocked(true);
+      setUnlockOpen(false);
+      setUnlockPassword("");
+      setUnlockError(null);
+    } else {
+      setUnlockError("Incorrect password");
+    }
   };
 
   return (
@@ -481,9 +506,64 @@ export function HomePage() {
                   </button>
                 );
               })}
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (hiddenUnlocked) {
+                    setHiddenUnlocked(false);
+                  } else {
+                    setUnlockError(null);
+                    setUnlockPassword("");
+                    setUnlockOpen(true);
+                  }
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
+                title={hiddenUnlocked ? "Lock hidden games" : "Unlock hidden games"}
+              >
+                {hiddenUnlocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+                <span>{hiddenUnlocked ? "Unlocked" : "Secret"}</span>
+              </button>
             </div>
           </div>
         </div>
+
+        {unlockOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+            <form
+              onSubmit={handleUnlockSubmit}
+              className="w-full max-w-xs rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold flex items-center gap-2">
+                  <Lock className="w-4 h-4" /> Enter Password
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setUnlockOpen(false)}
+                  className="text-xs text-[var(--muted)] hover:text-[var(--text)]"
+                >
+                  Close
+                </button>
+              </div>
+              <input
+                type="password"
+                value={unlockPassword}
+                onChange={(e) => {
+                  setUnlockError(null);
+                  setUnlockPassword(e.target.value);
+                }}
+                placeholder="Password"
+                autoFocus
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm focus:border-[var(--text)] focus:outline-none"
+              />
+              {unlockError && <p className="text-xs text-rose-500">{unlockError}</p>}
+              <button type="submit" className="ctp-btn-primary w-full py-2 text-sm font-semibold">
+                Unlock Games
+              </button>
+            </form>
+          </div>
+        )}
 
         {filteredGames.length === 0 ? (
           <div className="ctp-card text-center py-10 space-y-3">
