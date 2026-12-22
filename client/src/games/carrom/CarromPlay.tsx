@@ -816,6 +816,7 @@ export function CarromPlay({ room }: GamePlayProps) {
     const computeAimPreview = (sx: number, sy: number, dx: number, dy: number) => {
       let closestT = 1600;
       let hitWall: "x" | "y" | null = null;
+      let hitPiece: Piece | null = null;
       const r = STRIKER_RADIUS;
       if (dx < -0.001) { const t = (r - sx) / dx; if (t > 0 && t < closestT) { closestT = t; hitWall = "x"; } }
       else if (dx > 0.001) { const t = (1000 - r - sx) / dx; if (t > 0 && t < closestT) { closestT = t; hitWall = "x"; } }
@@ -829,16 +830,22 @@ export function CarromPlay({ room }: GamePlayProps) {
         const disc = b * b - c;
         if (disc >= 0) {
           const t = -b - Math.sqrt(disc);
-          if (t > 0 && t < closestT) { closestT = t; hitWall = null; }
+          if (t > 0 && t < closestT) { closestT = t; hitWall = null; hitPiece = p; }
         }
       }
       const hx = sx + dx * closestT;
       const hy = sy + dy * closestT;
       const pts = [{ x: sx, y: sy }, { x: hx, y: hy }];
+      let coinDir: { x: number; y: number } | null = null;
       if (hitWall) {
-        pts.push({ x: hx + (hitWall === "x" ? -dx : dx) * 220, y: hy + (hitWall === "y" ? -dy : dy) * 220 });
+        pts.push({ x: hx + (hitWall === "x" ? -dx : dx) * 200, y: hy + (hitWall === "y" ? -dy : dy) * 200 });
+      } else if (hitPiece) {
+        const cdx = hitPiece.x - hx;
+        const cdy = hitPiece.y - hy;
+        const clen = Math.hypot(cdx, cdy) || 1;
+        coinDir = { x: hitPiece.x + (cdx / clen) * 140, y: hitPiece.y + (cdy / clen) * 140 };
       }
-      return pts;
+      return { pts, hitPiece, hx, hy, coinDir };
     };
 
     const render = () => {
@@ -1052,19 +1059,108 @@ export function CarromPlay({ room }: GamePlayProps) {
       const aim = getAimData();
       const striker = getStriker();
       if (aim && striker && aim.power >= 0.08) {
-        const col = aim.power < 0.4 ? "#4cd964" : aim.power < 0.75 ? "#ffd60a" : "#ff3b30";
-        const pts = computeAimPreview(striker.x, striker.y, aim.dirX, aim.dirY);
+        const preview = computeAimPreview(striker.x, striker.y, aim.dirX, aim.dirY);
+        const arrowLen = Math.max(48, aim.power * MAX_PULL);
+        const ax = striker.x + aim.dirX * arrowLen;
+        const ay = striker.y + aim.dirY * arrowLen;
+        const pullDist = Math.min(MAX_PULL, Math.hypot(inputRef.current.currX - inputRef.current.startX, inputRef.current.currY - inputRef.current.startY));
+        const pxHandle = striker.x - aim.dirX * pullDist;
+        const pyHandle = striker.y - aim.dirY * pullDist;
+
         ctx.save();
-        ctx.strokeStyle = col; ctx.lineWidth = 4 + aim.power * 3; ctx.setLineDash([14, 10]);
-        ctx.beginPath(); ctx.moveTo(pts[0]!.x, pts[0]!.y);
-        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i]!.x, pts[i]!.y);
-        ctx.stroke(); ctx.setLineDash([]);
-        ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(inputRef.current.currX, inputRef.current.currY); ctx.lineTo(striker.x, striker.y); ctx.stroke();
-        ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.fillRect(830, 935, 130, 18);
-        ctx.fillStyle = col; ctx.fillRect(833, 938, 124 * aim.power, 12);
-        ctx.fillStyle = "#fff"; ctx.font = "700 18px Oswald, sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("POWER", 895, 974);
+
+        // 1. Translucent power-zone circle around striker
+        ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+        ctx.beginPath();
+        ctx.arc(striker.x, striker.y, MAX_PULL, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // 2. Pull-back black dotted line + handle dot
+        ctx.strokeStyle = "rgba(15, 15, 15, 0.85)";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.setLineDash([2, 11]);
+        ctx.beginPath();
+        ctx.moveTo(striker.x, striker.y);
+        ctx.lineTo(pxHandle, pyHandle);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#94a3b8";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(pxHandle, pyHandle, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 3. White dotted trajectory line ahead of arrow
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.lineWidth = 5;
+        ctx.setLineDash([2, 13]);
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        for (let i = 1; i < preview.pts.length; i++) ctx.lineTo(preview.pts[i]!.x, preview.pts[i]!.y);
+        ctx.stroke();
+
+        // Ghost striker ring & post-impact coin trajectory
+        if (preview.hitPiece) {
+          ctx.setLineDash([]);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(preview.hx, preview.hy, STRIKER_RADIUS, 0, Math.PI * 2);
+          ctx.stroke();
+          if (preview.coinDir) {
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+            ctx.lineWidth = 4;
+            ctx.setLineDash([2, 11]);
+            ctx.beginPath();
+            ctx.moveTo(preview.hitPiece.x, preview.hitPiece.y);
+            ctx.lineTo(preview.coinDir.x, preview.coinDir.y);
+            ctx.stroke();
+          }
+        }
+        ctx.setLineDash([]);
+
+        // 4. Gradient-filled power arrow (yellow -> orange -> red) with red arrowhead
+        const ang = Math.atan2(aim.dirY, aim.dirX);
+        const shaftEndX = striker.x + aim.dirX * Math.max(16, arrowLen - 20);
+        const shaftEndY = striker.y + aim.dirY * Math.max(16, arrowLen - 20);
+        const grad = ctx.createLinearGradient(striker.x, striker.y, ax, ay);
+        grad.addColorStop(0, "#fde047");
+        grad.addColorStop(0.55, "#fb923c");
+        grad.addColorStop(1, "#ef4444");
+
+        // Dark red outline + gradient fill shaft
+        ctx.strokeStyle = "#7f1d1d";
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(striker.x, striker.y);
+        ctx.lineTo(shaftEndX, shaftEndY);
+        ctx.stroke();
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(striker.x, striker.y);
+        ctx.lineTo(shaftEndX, shaftEndY);
+        ctx.stroke();
+
+        // Sharp red arrowhead
+        ctx.fillStyle = "#ef4444";
+        ctx.strokeStyle = "#7f1d1d";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ax + Math.cos(ang) * 6, ay + Math.sin(ang) * 6);
+        ctx.lineTo(shaftEndX + Math.cos(ang + Math.PI / 2) * 16, shaftEndY + Math.sin(ang + Math.PI / 2) * 16);
+        ctx.lineTo(shaftEndX + Math.cos(ang - Math.PI / 2) * 16, shaftEndY + Math.sin(ang - Math.PI / 2) * 16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
         ctx.restore();
       }
 
