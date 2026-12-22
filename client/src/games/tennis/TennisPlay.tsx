@@ -70,11 +70,13 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
   const hiddenVideoRef = useRef<HTMLVideoElement | null>(null);
   const hiddenCamCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const pauseDiagRef = useRef<HTMLCanvasElement | null>(null);
+  const camStatusSpanRef = useRef<HTMLSpanElement | null>(null);
+  const centroidSpanRef = useRef<HTMLSpanElement | null>(null);
 
   const [keyboardOnly, setKeyboardOnly] = useState(false);
   const [shotType, setShotType] = useState<"flat" | "topspin">("flat");
+  const [trackMode, setTrackMode] = useState<"hand" | "blue" | "custom">("hand");
   const [camStatus, setCamStatus] = useState("INITIALIZING");
-  const [centroidText, setCentroidText] = useState("0, 0");
   const [collapsed, setCollapsed] = useState(false);
   const [showMask, setShowMask] = useState(false);
   const [showSliders, setShowSliders] = useState(false);
@@ -95,6 +97,7 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     trailPoints: new Float32Array(15 * 3),
     tracker: {
       active: false,
+      mode: "hand" as "hand" | "blue" | "custom",
       showMask: false,
       collapsed: false,
       hMin: 200,
@@ -106,13 +109,13 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
       currentX: 0,
       targetX: 0,
       lastSeenAt: 0,
-      sampleStep: 2,
-      avgMs: 0,
+      lastProcessAt: 0,
       bbox: null as { x: number; y: number; w: number; h: number } | null,
     },
   });
 
   stateRef.current.view = view;
+  stateRef.current.tracker.mode = trackMode;
   stateRef.current.tracker.showMask = showMask;
   stateRef.current.tracker.collapsed = collapsed;
   stateRef.current.tracker.hMin = hsv.hMin;
@@ -179,10 +182,9 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
       PLAYER_SPEED: 4,
     };
 
-    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x14181f);
@@ -191,10 +193,9 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     camera.position.set(0, 3.5, 14);
     camera.lookAt(0, 0.5, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
     dirLight.position.set(6, 14, 8);
-    dirLight.castShadow = true;
     scene.add(dirLight);
 
     const ground = new THREE.Mesh(
@@ -387,32 +388,41 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     window.addEventListener("keyup", onKeyUp);
     glCanvas.addEventListener("pointerdown", onPointerDown);
 
+    // Pre-allocated 160x120 tracking buffers (zero per-frame GC)
+    const TW = 160;
+    const TH = 120;
+    const mask = new Uint8Array(TW * TH);
+    const visited = new Uint8Array(TW * TH);
+    const queue = new Int32Array(TW * TH);
+
     const processCamera = (dt: number) => {
       const tr = stateRef.current.tracker;
       const vid = hiddenVideoRef.current;
       const hidCanvas = hiddenCamCanvasRef.current;
       const camCanvas = camCanvasRef.current;
       if (!tr.active || !vid || !hidCanvas || vid.readyState < 2) return;
+      const now = performance.now();
+      if (now - tr.lastProcessAt < 50) return; // 20 Hz tracking keeps 60fps silky smooth
+      tr.lastProcessAt = now;
+
       const hctx = hidCanvas.getContext("2d", { willReadFrequently: true });
       if (!hctx) return;
 
-      const t0 = performance.now();
-      hctx.drawImage(vid, 0, 0, 640, 480);
-      const data = hctx.getImageData(0, 0, 640, 480).data;
-      const step = tr.sampleStep;
-      const gw = Math.floor(640 / step);
-      const gh = Math.floor(480 / step);
-      const mask = new Uint8Array(gw * gh);
-      const visited = new Uint8Array(gw * gh);
+      hctx.drawImage(vid, 0, 0, TW, TH);
+      const data = hctx.getImageData(0, 0, TW, TH).data;
+      mask.fill(0);
+      visited.fill(0);
 
-      for (let gy = 0; gy < gh; gy++) {
-        const py = gy * step;
-        for (let gx = 0; gx < gw; gx++) {
-          const px = gx * step;
-          const idx = (py * 640 + px) * 4;
-          const [h, s, v] = rgbToHsv(data[idx]!, data[idx + 1]!, data[idx + 2]!);
+      for (let i = 0; i < TW * TH; i++) {
+        const idx = i * 4;
+        const [h, s, v] = rgbToHsv(data[idx]!, data[idx + 1]!, data[idx + 2]!);
+        if (tr.mode === "hand") {
+          if ((h <= 50 || h >= 330) && s >= 0.14 && s <= 0.82 && v >= 0.22) {
+            mask[i] = 1;
+          }
+        } else {
           if (h >= tr.hMin && h <= tr.hMax && s >= tr.sMin && s <= tr.sMax && v >= tr.vMin && v <= tr.vMax) {
-            mask[gy * gw + gx] = 1;
+            mask[i] = 1;
           }
         }
       }
@@ -421,8 +431,7 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
       let bestSumX = 0;
       let bestSumY = 0;
       let bestBox: { x: number; y: number; w: number; h: number } | null = null;
-      const queue = new Int32Array(gw * gh);
-      for (let i = 0; i < gw * gh; i++) {
+      for (let i = 0; i < TW * TH; i++) {
         if (!mask[i] || visited[i]) continue;
         let head = 0;
         let tail = 0;
@@ -431,14 +440,14 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
         let cnt = 0;
         let sx = 0;
         let sy = 0;
-        let minX = gw;
+        let minX = TW;
         let maxX = 0;
-        let minY = gh;
+        let minY = TH;
         let maxY = 0;
         while (head < tail) {
           const cur = queue[head++]!;
-          const cx = cur % gw;
-          const cy = (cur - cx) / gw;
+          const cx = cur % TW;
+          const cy = (cur - cx) / TW;
           cnt++;
           sx += cx;
           sy += cy;
@@ -447,35 +456,34 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
           if (cy < minY) minY = cy;
           if (cy > maxY) maxY = cy;
           if (cx > 0 && mask[cur - 1] && !visited[cur - 1]) { visited[cur - 1] = 1; queue[tail++] = cur - 1; }
-          if (cx < gw - 1 && mask[cur + 1] && !visited[cur + 1]) { visited[cur + 1] = 1; queue[tail++] = cur + 1; }
-          if (cy > 0 && mask[cur - gw] && !visited[cur - gw]) { visited[cur - gw] = 1; queue[tail++] = cur - gw; }
-          if (cy < gh - 1 && mask[cur + gw] && !visited[cur + gw]) { visited[cur + gw] = 1; queue[tail++] = cur + gw; }
+          if (cx < TW - 1 && mask[cur + 1] && !visited[cur + 1]) { visited[cur + 1] = 1; queue[tail++] = cur + 1; }
+          if (cy > 0 && mask[cur - TW] && !visited[cur - TW]) { visited[cur - TW] = 1; queue[tail++] = cur - TW; }
+          if (cy < TH - 1 && mask[cur + TW] && !visited[cur + TW]) { visited[cur + TW] = 1; queue[tail++] = cur + TW; }
         }
         if (cnt > bestCount) {
           bestCount = cnt;
           bestSumX = sx;
           bestSumY = sy;
-          bestBox = { x: minX * step, y: minY * step, w: (maxX - minX) * step, h: (maxY - minY) * step };
+          bestBox = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
         }
       }
 
-      const now = performance.now();
-      if (bestCount >= 40 && bestBox) {
-        const cx = (bestSumX / bestCount) * step;
-        const cy = (bestSumY / bestCount) * step;
+      if (bestCount >= 22 && bestBox) {
+        const cx = bestSumX / bestCount;
+        const cy = bestSumY / bestCount;
         tr.bbox = bestBox;
         tr.lastSeenAt = now;
-        const n = 1 - cx / 640;
+        const n = 1 - cx / TW;
         const maxX = cfg.HALF_WIDTH - 1;
         const rawTarget = -maxX + 2 * maxX * n;
         if (Math.abs(rawTarget - tr.targetX) > cfg.HALF_WIDTH * 0.02) tr.targetX = rawTarget;
-        tr.currentX += (tr.targetX - tr.currentX) * (1 - Math.exp(-12 * dt));
+        tr.currentX += (tr.targetX - tr.currentX) * (1 - Math.exp(-14 * dt));
         stateRef.current.localX = tr.currentX;
-        setCamStatus("TRACKING");
-        setCentroidText(`${Math.round(cx)}, ${Math.round(cy)}`);
+        if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "TRACKING";
+        if (centroidSpanRef.current) centroidSpanRef.current.textContent = `${Math.round(cx * 4)}, ${Math.round(cy * 4)}`;
       } else if (now - tr.lastSeenAt > 300) {
         tr.bbox = null;
-        setCamStatus("NO TRACKING");
+        if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "NO TRACKING";
       }
 
       if (!tr.collapsed && camCanvas) {
@@ -485,11 +493,11 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
             cctx.fillStyle = "#000";
             cctx.fillRect(0, 0, 186, 140);
             cctx.fillStyle = "#fff";
-            const sx = 186 / gw;
-            const sy = 140 / gh;
-            for (let gy = 0; gy < gh; gy++) {
-              for (let gx = 0; gx < gw; gx++) {
-                if (mask[gy * gw + gx]) cctx.fillRect(186 - (gx + 1) * sx, gy * sy, sx + 0.5, sy + 0.5);
+            const sx = 186 / TW;
+            const sy = 140 / TH;
+            for (let gy = 0; gy < TH; gy++) {
+              for (let gx = 0; gx < TW; gx++) {
+                if (mask[gy * TW + gx]) cctx.fillRect(186 - (gx + 1) * sx, gy * sy, sx + 0.5, sy + 0.5);
               }
             }
           } else {
@@ -500,16 +508,12 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
             if (tr.bbox) {
               cctx.strokeStyle = "#22c55e";
               cctx.lineWidth = 2;
-              cctx.strokeRect((tr.bbox.x / 640) * 186, (tr.bbox.y / 480) * 140, (tr.bbox.w / 640) * 186, (tr.bbox.h / 480) * 140);
+              cctx.strokeRect((tr.bbox.x / TW) * 186, (tr.bbox.y / TH) * 140, (tr.bbox.w / TW) * 186, (tr.bbox.h / TH) * 140);
             }
             cctx.restore();
           }
         }
       }
-
-      const procMs = performance.now() - t0;
-      tr.avgMs = tr.avgMs * 0.9 + procMs * 0.1;
-      if (tr.avgMs > 12 && tr.sampleStep === 2) tr.sampleStep = 4;
     };
 
     let lastFrame = performance.now();
@@ -645,22 +649,23 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     if (!stateRef.current.tracker.active || !hid) return;
     const ctx = hid.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
-    const img = ctx.getImageData(300, 220, 40, 40).data;
+    const img = ctx.getImageData(60, 40, 40, 40).data;
     let sumH = 0;
     let cnt = 0;
     for (let i = 0; i < img.length; i += 4) {
       const [h, s] = rgbToHsv(img[i]!, img[i + 1]!, img[i + 2]!);
-      if (s > 0.15) {
+      if (s > 0.12) {
         sumH += h;
         cnt++;
       }
     }
     if (cnt > 0) {
       const avg = sumH / cnt;
+      setTrackMode("custom");
       setHsv((prev) => ({
         ...prev,
-        hMin: Math.max(0, Math.round(avg - 15)),
-        hMax: Math.min(360, Math.round(avg + 15)),
+        hMin: Math.max(0, Math.round(avg - 18)),
+        hMax: Math.min(360, Math.round(avg + 18)),
       }));
     }
   };
@@ -675,7 +680,7 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#14181f] text-white select-none">
       <canvas ref={glCanvasRef} className="block h-full w-full touch-none" />
       <video ref={hiddenVideoRef} playsInline muted className="hidden" />
-      <canvas ref={hiddenCamCanvasRef} width={640} height={480} className="hidden" />
+      <canvas ref={hiddenCamCanvasRef} width={160} height={120} className="hidden" />
 
       {/* Top-Left Scoreboard */}
       <div className="absolute top-3 left-3 z-10 min-w-[180px] rounded-xl border border-white/15 bg-[#0f141c]/80 px-3 py-2 text-xs">
@@ -705,7 +710,7 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
       {/* Top-Right Camera Tracker Panel */}
       <div className="absolute top-3 right-3 z-10 w-[204px] rounded-xl border border-white/15 bg-[#0f141c]/85 p-2 text-xs">
         <div className="mb-1 flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-blue-300">{camStatus}</span>
+          <span ref={camStatusSpanRef} className="text-[11px] font-semibold text-blue-300">{camStatus}</span>
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
@@ -718,7 +723,7 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
           <div>
             <canvas ref={camCanvasRef} width={186} height={140} className="block h-[140px] w-[186px] rounded bg-black" />
             <div className="mt-1 flex items-center justify-between text-[11px] text-slate-300">
-              <span>{centroidText}</span>
+              <span ref={centroidSpanRef}>0, 0</span>
               <label className="flex items-center gap-1 cursor-pointer">
                 <input
                   type="checkbox"
@@ -727,6 +732,22 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
                 />
                 KB Only
               </label>
+            </div>
+            <div className="mt-1 flex gap-1">
+              <button
+                type="button"
+                onClick={() => setTrackMode("hand")}
+                className={`flex-1 rounded border py-1 text-[11px] ${trackMode === "hand" ? "border-blue-400 bg-blue-600" : "border-slate-600 bg-slate-800"}`}
+              >
+                Hand
+              </button>
+              <button
+                type="button"
+                onClick={() => setTrackMode("blue")}
+                className={`flex-1 rounded border py-1 text-[11px] ${trackMode === "blue" ? "border-blue-400 bg-blue-600" : "border-slate-600 bg-slate-800"}`}
+              >
+                Blue
+              </button>
             </div>
             <div className="mt-1 flex gap-1">
               <button
