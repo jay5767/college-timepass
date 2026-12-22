@@ -1332,8 +1332,10 @@ export const stopwatchServerModule: ServerGameModule<StopwatchState, StopwatchSe
                 : null;
             })()
           : null,
-      dontGoOverTotalSec: isReveal ? state.dontGoOverTotalSec : null,
-      dontGoOverTurns: isReveal ? state.dontGoOverTurns : [],
+      dontGoOverTotalSec:
+        state.settings.mode === "dont_go_over" ? state.dontGoOverTotalSec : null,
+      dontGoOverTurns:
+        state.settings.mode === "dont_go_over" ? state.dontGoOverTurns : [],
       dontGoOverOutcomeText: isReveal ? state.dontGoOverOutcomeText : null,
 
       freeFormRunning: state.freeFormRunning,

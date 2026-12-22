@@ -220,7 +220,7 @@ describe("Stopwatch Challenge server module", () => {
       dontGoOverTotalSec: number | null;
     };
     expect(dgoViewRunning.dontGoOverActiveStartedAt).toBe(2000);
-    expect(dgoViewRunning.dontGoOverTotalSec).toBeNull();
+    expect(dgoViewRunning.dontGoOverTotalSec).toBe(0);
     const tooFast = stopwatchServerModule.handleEvent(dgo, "p1", "stop_clock", { elapsedMs: 120 }, 2120);
     expect(tooFast.error).toMatch(/0\.20s/);
 

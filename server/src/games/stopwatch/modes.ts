@@ -37,7 +37,7 @@ export function toCentisec(ms: number): number {
   return Math.round(ms / 10) / 100;
 }
 
-/** Clamps and validates a client-reported elapsed time against the server clock window (+200ms tolerance). */
+/** Clamps and validates a client-reported elapsed time against the server clock window (+800ms tolerance for network RTT). */
 export function clampElapsedMs(
   claimedMs: number,
   serverWindowMs: number
@@ -46,7 +46,7 @@ export function clampElapsedMs(
     return { ok: false, error: "Invalid elapsed time." };
   }
   const safeWindow = Math.max(0, serverWindowMs);
-  if (claimedMs > safeWindow + 200) {
+  if (claimedMs > safeWindow + 800) {
     return { ok: true, ms: safeWindow };
   }
   return { ok: true, ms: claimedMs };

@@ -837,34 +837,40 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
               )}
 
               {view.mode === "dont_go_over" && (
-                <div className="relative z-10 rounded-xl border border-amber-500/35 bg-amber-500/[0.07] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <Shield className="w-5 h-5 text-amber-500" />
-                    <div className="text-xs">
-                      <p className="font-bold">
-                        Shared Total: ••.•• (Hidden)
-                        {myLastDgoSec !== null ? ` • Your last add: +${myLastDgoSec.toFixed(2)}s` : ""}
-                      </p>
-                      <p className="text-[var(--muted)]">
-                        Hit within ±0.01s of {view.dontGoOverLimitSec.toFixed(2)}s to sweep +3 pts! Going over busts.
-                      </p>
+                <div className="relative z-10 rounded-xl border border-amber-500/35 bg-amber-500/[0.07] px-4 py-3 flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <Shield className="w-5 h-5 text-amber-500 shrink-0" />
+                      <div className="text-xs">
+                        <p className="font-bold font-mono-tabular">
+                          Total: {(view.dontGoOverTotalSec ?? 0).toFixed(2)}s / {view.dontGoOverLimitSec.toFixed(2)}s
+                          {" · "}
+                          <span className="text-emerald-600 dark:text-emerald-400">
+                            {Math.max(0, view.dontGoOverLimitSec - (view.dontGoOverTotalSec ?? 0)).toFixed(2)}s left under limit
+                          </span>
+                        </p>
+                        <p className="text-[var(--muted)]">
+                          Hit within ±0.01s of {view.dontGoOverLimitSec.toFixed(2)}s to sweep +3 pts! Going over busts.
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    {Array.from({ length: Math.max(1, view.dontGoOverTurnCount) }).map((_, i) => (
-                      <span
-                        key={i}
-                        className={`h-2.5 w-6 rounded-full ${
-                          i < view.dontGoOverTurnCount
-                            ? "bg-amber-500"
-                            : "border border-dashed border-[var(--border)]"
-                        }`}
-                      />
-                    ))}
-                    <span className="ml-1 text-xs font-mono-tabular font-bold">
+                    <span className="text-xs font-mono-tabular font-bold">
                       {view.dontGoOverTurnCount} added
                     </span>
                   </div>
+                  {view.dontGoOverTurns.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-amber-500/20">
+                      {view.dontGoOverTurns.map((t, i) => (
+                        <span
+                          key={i}
+                          className="rounded-md border border-amber-500/30 bg-[var(--surface)] px-2 py-0.5 text-[11px] font-mono-tabular"
+                        >
+                          {t.nickname}: <strong>+{t.addedSec.toFixed(2)}s</strong>{" "}
+                          <span className="text-[var(--muted)]">(={t.cumulativeSec.toFixed(2)}s)</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 
