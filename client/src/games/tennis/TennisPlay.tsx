@@ -435,6 +435,10 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     const visited = new Uint8Array(TW * TH);
     const queue = new Int32Array(TW * TH);
 
+    let prevPalmX = 0.5;
+    let prevPalmY = 0.5;
+    let prevPalmAt = 0;
+
     const processCamera = (dt: number) => {
       const tr = stateRef.current.tracker;
       const vid = hiddenVideoRef.current;
@@ -453,7 +457,13 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
         if (hand && hand.length >= 21) {
           const palmX = (hand[0]!.x + hand[9]!.x) * 0.5;
           const palmY = (hand[0]!.y + hand[9]!.y) * 0.5;
+          const handDt = Math.max(0.016, (now - prevPalmAt) / 1000);
+          const handSpeed = prevPalmAt > 0 ? Math.hypot(palmX - prevPalmX, palmY - prevPalmY) / handDt : 0;
+          prevPalmX = palmX;
+          prevPalmY = palmY;
+          prevPalmAt = now;
           tr.lastSeenAt = now;
+
           const n = 1 - palmX;
           const maxX = cfg.HALF_WIDTH - 1;
           const rawTarget = -maxX + 2 * maxX * n;
@@ -461,15 +471,37 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
           tr.currentX += (tr.targetX - tr.currentX) * (1 - Math.exp(-16 * dt));
           stateRef.current.localX = tr.currentX;
 
-          // Pinch thumb(4) + index(8) to swing
+          // Hand Y controls aim depth on far court
+          const v = stateRef.current.view;
+          if (v) {
+            const sign = v.selfRole === 2 ? -1 : 1;
+            const depth = 3 + (1 - Math.max(0.15, Math.min(0.85, palmY))) * (cfg.HALF_LENGTH - 4);
+            stateRef.current.aimZ = -sign * depth;
+          }
+
+          // Shoot triggers: Pinch OR Closed Fist OR Quick Hand Wave OR Ball in Reach
           const pinchDist = Math.hypot(hand[4]!.x - hand[8]!.x, hand[4]!.y - hand[8]!.y);
-          if (pinchDist < 0.048 && now - lastPinchAtRef.current > 400) {
+          const isFist = hand[12]!.y > hand[10]!.y && hand[16]!.y > hand[14]!.y;
+          const isWave = handSpeed > 0.85;
+          let ballInReach = false;
+          if (v && v.matchState === "PLAY") {
+            const onSide = v.selfRole === 1 ? v.ball.z > 0 : v.ball.z < 0;
+            const pZ = v.selfRole === 1 ? cfg.P1_Z : cfg.P2_Z;
+            if (onSide && Math.hypot(v.ball.x - tr.currentX, v.ball.z - pZ) <= 2.2) {
+              ballInReach = true;
+            }
+          }
+
+          const shouldSwing = pinchDist < 0.068 || isFist || isWave || ballInReach;
+          if (shouldSwing && now - lastPinchAtRef.current > 300) {
             lastPinchAtRef.current = now;
             stateRef.current.localSwingUntil = now + 250;
             void sendAction("hit");
+            if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "SWING!";
+          } else if (now - lastPinchAtRef.current > 250) {
+            if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "HAND TRACKED";
           }
 
-          if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "HAND TRACKED";
           if (centroidSpanRef.current) {
             centroidSpanRef.current.textContent = `${Math.round(palmX * 640)}, ${Math.round(palmY * 480)}`;
           }
