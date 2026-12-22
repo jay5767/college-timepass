@@ -9,23 +9,26 @@ import { useSocket } from "../../context/SocketContext";
 const CONFIG = {
   PITCH_WIDTH: 1120,
   PITCH_HEIGHT: 660,
-  MARGIN_X: 68,
-  MARGIN_Y: 64,
-  GOAL_WIDTH: 136,
-  GOAL_DEPTH: 38,
-  PLAYER_RADIUS: 13,
-  BALL_RADIUS: 7.5,
-  PLAYER_SPEED: 205,
+  MARGIN_X: 74,
+  MARGIN_Y: 66,
+  PERSPECTIVE_INSET: 42, // 3/4 perspective narrowing at top edge
+  GOAL_WIDTH: 140,
+  GOAL_DEPTH: 40,
+  PLAYER_RADIUS: 14,
+  BALL_RADIUS: 8,
+  PLAYER_SPEED: 225,
   SPRINT_MULTIPLIER: 1.42,
-  BALL_FRICTION: 0.985,
-  BOUNCE_RESTITUTION: 0.72,
-  DRIBBLE_DISTANCE: 22,
-  MAX_AIM_LENGTH: 190,
-  MIN_SHOT_POWER: 260,
-  MAX_SHOT_POWER: 860,
-  MATCH_DURATION_SEC: 600, // 10:00
+  BALL_FRICTION: 0.986,
+  BOUNCE_RESTITUTION: 0.74,
+  DRIBBLE_DISTANCE: 24,
+  STEAL_COOLDOWN: 0.45,
+  MAX_AIM_LENGTH: 195,
+  MIN_SHOT_POWER: 290,
+  MAX_SHOT_POWER: 900,
+  MATCH_DURATION_SEC: 600, // 10:00 match clock
+  CLOCK_RATE: 2.5, // 2.5x match clock speed (~4 real minutes for 10:00)
   HALFTIME_SEC: 300, // 5:00
-  GOAL_CELEBRATION_MS: 2200,
+  GOAL_CELEBRATION_MS: 2000,
   BANNER_MESSAGES: [
     "Preserve Rainforests",
     "Safeguard the North",
@@ -91,6 +94,7 @@ type ScreenPhase = "SELECT" | "PLAYING" | "HALFTIME" | "FULLTIME";
 
 interface PitchPlayer {
   id: string;
+  number: number;
   side: "home" | "away";
   role: "gk" | "def" | "mid" | "fwd";
   x: number;
@@ -101,7 +105,7 @@ interface PitchPlayer {
   homeY: number;
   facing: number;
   stride: number;
-  diveTimer: number;
+  dashTimer: number;
 }
 
 interface BallState {
@@ -112,6 +116,8 @@ interface BallState {
   ownerId: string | null;
   lastTouchSide: "home" | "away" | null;
   spinAngle: number;
+  stealCooldown: number;
+  pickupCooldown: number;
 }
 
 interface AimState {
@@ -122,9 +128,9 @@ interface AimState {
 }
 
 interface TournamentBracket {
-  round: 0 | 1 | 2; // 0 = QF (4 matches), 1 = SF (2 matches), 2 = Final (1 match)
+  round: 0 | 1 | 2;
   quarterFinals: [string, string][];
-  semiFinals: ([string | null, string | null])[];
+  semiFinals: [string | null, string | null][];
   finalMatch: [string | null, string | null];
   champion: string | null;
   userEliminated: boolean;
@@ -136,6 +142,7 @@ interface SimState {
   controlledId: string;
   aim: AimState;
   keys: Set<string>;
+  touchMove: { x: number; y: number };
   homeScore: number;
   awayScore: number;
   timeRemaining: number;
@@ -155,7 +162,9 @@ function createAudioEffects() {
   let ctx: AudioContext | null = null;
   const ensureCtx = () => {
     if (!ctx && typeof window !== "undefined") {
-      const AudioCtor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (AudioCtor) ctx = new AudioCtor();
     }
     if (ctx && ctx.state === "suspended") {
@@ -173,8 +182,8 @@ function createAudioEffects() {
       const osc = c.createOscillator();
       const gain = c.createGain();
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+      osc.frequency.setValueAtTime(165, now);
+      osc.frequency.exponentialRampToValueAtTime(44, now + 0.11);
       gain.gain.setValueAtTime(0.32, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
       osc.connect(gain).connect(c.destination);
@@ -224,33 +233,60 @@ function createAudioEffects() {
 }
 
 // ============================================================================
-// 4. GAME STATE HELPERS (FORMATION & RESET)
+// 4. PERSPECTIVE & FORMATION HELPERS
 // ============================================================================
+function projectPoint(x: number, y: number): { x: number; y: number } {
+  const minY = CONFIG.MARGIN_Y;
+  const maxY = CONFIG.PITCH_HEIGHT - CONFIG.MARGIN_Y;
+  const t = Math.max(0, Math.min(1, (y - minY) / (maxY - minY)));
+  const inset = (1 - t) * CONFIG.PERSPECTIVE_INSET;
+  const cx = CONFIG.PITCH_WIDTH / 2;
+  const scaleX = (CONFIG.PITCH_WIDTH - CONFIG.MARGIN_X * 2 - inset * 2) / (CONFIG.PITCH_WIDTH - CONFIG.MARGIN_X * 2);
+  return {
+    x: cx + (x - cx) * scaleX,
+    y,
+  };
+}
+
+function unprojectPoint(px: number, py: number): { x: number; y: number } {
+  const minY = CONFIG.MARGIN_Y;
+  const maxY = CONFIG.PITCH_HEIGHT - CONFIG.MARGIN_Y;
+  const t = Math.max(0, Math.min(1, (py - minY) / (maxY - minY)));
+  const inset = (1 - t) * CONFIG.PERSPECTIVE_INSET;
+  const cx = CONFIG.PITCH_WIDTH / 2;
+  const scaleX = (CONFIG.PITCH_WIDTH - CONFIG.MARGIN_X * 2 - inset * 2) / (CONFIG.PITCH_WIDTH - CONFIG.MARGIN_X * 2);
+  return {
+    x: cx + (px - cx) / Math.max(0.4, scaleX),
+    y: py,
+  };
+}
+
 function createFormationPlayers(): PitchPlayer[] {
   const cx = CONFIG.PITCH_WIDTH / 2;
   const cy = CONFIG.PITCH_HEIGHT / 2;
   const leftX = CONFIG.MARGIN_X;
   const rightX = CONFIG.PITCH_WIDTH - CONFIG.MARGIN_X;
 
-  const homeSpecs: Array<{ role: PitchPlayer["role"]; x: number; y: number }> = [
-    { role: "gk", x: leftX + 26, y: cy },
-    { role: "def", x: leftX + 190, y: cy - 115 },
-    { role: "def", x: leftX + 190, y: cy + 115 },
-    { role: "mid", x: cx - 140, y: cy - 55 },
-    { role: "fwd", x: cx - 55, y: cy + 25 },
+  const homeSpecs: Array<{ number: number; role: PitchPlayer["role"]; x: number; y: number }> = [
+    { number: 1, role: "gk", x: leftX + 26, y: cy },
+    { number: 4, role: "def", x: leftX + 185, y: cy - 115 },
+    { number: 5, role: "def", x: leftX + 185, y: cy + 115 },
+    { number: 8, role: "mid", x: cx - 135, y: cy - 55 },
+    { number: 10, role: "fwd", x: cx - 50, y: cy + 20 },
   ];
-  const awaySpecs: Array<{ role: PitchPlayer["role"]; x: number; y: number }> = [
-    { role: "gk", x: rightX - 26, y: cy },
-    { role: "def", x: rightX - 190, y: cy - 115 },
-    { role: "def", x: rightX - 190, y: cy + 115 },
-    { role: "mid", x: cx + 140, y: cy + 55 },
-    { role: "fwd", x: cx + 55, y: cy - 25 },
+  const awaySpecs: Array<{ number: number; role: PitchPlayer["role"]; x: number; y: number }> = [
+    { number: 1, role: "gk", x: rightX - 26, y: cy },
+    { number: 4, role: "def", x: rightX - 185, y: cy - 115 },
+    { number: 5, role: "def", x: rightX - 185, y: cy + 115 },
+    { number: 8, role: "mid", x: cx + 135, y: cy + 55 },
+    { number: 9, role: "fwd", x: cx + 50, y: cy - 20 },
   ];
 
   const list: PitchPlayer[] = [];
   homeSpecs.forEach((s, i) => {
     list.push({
       id: `h${i}`,
+      number: s.number,
       side: "home",
       role: s.role,
       x: s.x,
@@ -261,12 +297,13 @@ function createFormationPlayers(): PitchPlayer[] {
       homeY: s.y,
       facing: 0,
       stride: 0,
-      diveTimer: 0,
+      dashTimer: 0,
     });
   });
   awaySpecs.forEach((s, i) => {
     list.push({
       id: `a${i}`,
+      number: s.number,
       side: "away",
       role: s.role,
       x: s.x,
@@ -277,15 +314,14 @@ function createFormationPlayers(): PitchPlayer[] {
       homeY: s.y,
       facing: Math.PI,
       stride: 0,
-      diveTimer: 0,
+      dashTimer: 0,
     });
   });
   return list;
 }
 
 function resetKickoff(sim: SimState) {
-  const fresh = createFormationPlayers();
-  sim.players = fresh;
+  sim.players = createFormationPlayers();
   sim.ball = {
     x: CONFIG.PITCH_WIDTH / 2,
     y: CONFIG.PITCH_HEIGHT / 2,
@@ -294,15 +330,16 @@ function resetKickoff(sim: SimState) {
     ownerId: "h4",
     lastTouchSide: "home",
     spinAngle: 0,
+    stealCooldown: 0.4,
+    pickupCooldown: 0,
   };
   sim.controlledId = "h4";
   sim.aim = { active: false, playerId: null, targetX: 0, targetY: 0 };
 }
 
 function createInitialSim(): SimState {
-  const players = createFormationPlayers();
   return {
-    players,
+    players: createFormationPlayers(),
     ball: {
       x: CONFIG.PITCH_WIDTH / 2,
       y: CONFIG.PITCH_HEIGHT / 2,
@@ -311,10 +348,13 @@ function createInitialSim(): SimState {
       ownerId: "h4",
       lastTouchSide: "home",
       spinAngle: 0,
+      stealCooldown: 0.4,
+      pickupCooldown: 0,
     },
     controlledId: "h4",
     aim: { active: false, playerId: null, targetX: 0, targetY: 0 },
     keys: new Set(),
+    touchMove: { x: 0, y: 0 },
     homeScore: 0,
     awayScore: 0,
     timeRemaining: CONFIG.MATCH_DURATION_SEC,
@@ -346,6 +386,7 @@ function shootBall(
     CONFIG.MIN_SHOT_POWER +
     Math.max(0.08, Math.min(1, powerNorm)) * (CONFIG.MAX_SHOT_POWER - CONFIG.MIN_SHOT_POWER);
   sim.ball.ownerId = null;
+  sim.ball.pickupCooldown = 0.16;
   sim.ball.vx = (dx / dist) * speed;
   sim.ball.vy = (dy / dist) * speed;
   sim.ball.x = fromPlayer.x + (dx / dist) * (CONFIG.PLAYER_RADIUS + CONFIG.BALL_RADIUS + 4);
@@ -363,10 +404,10 @@ function stepAI(
 ) {
   const diffCfg =
     difficulty === "hard"
-      ? { speedMult: 1.05, pressDist: 280, thinkInterval: 0.14, shotError: 18 }
+      ? { speedMult: 1.04, pressDist: 300, thinkInterval: 0.14, shotError: 18 }
       : difficulty === "medium"
-        ? { speedMult: 0.9, pressDist: 210, thinkInterval: 0.24, shotError: 42 }
-        : { speedMult: 0.74, pressDist: 150, thinkInterval: 0.4, shotError: 72 };
+        ? { speedMult: 0.88, pressDist: 220, thinkInterval: 0.24, shotError: 42 }
+        : { speedMult: 0.72, pressDist: 160, thinkInterval: 0.4, shotError: 72 };
 
   const cy = CONFIG.PITCH_HEIGHT / 2;
   const leftGoalX = CONFIG.MARGIN_X;
@@ -376,7 +417,6 @@ function stepAI(
   const canThink = sim.aiThinkCooldown <= 0;
   if (canThink) sim.aiThinkCooldown = diffCfg.thinkInterval;
 
-  // Find closest away chaser
   const awayOutfield = sim.players.filter((p) => p.side === "away" && p.role !== "gk");
   let primaryChaserId = awayOutfield[0]?.id ?? "";
   let bestDist = Infinity;
@@ -393,16 +433,16 @@ function stepAI(
 
     // Goalkeeper AI
     if (p.role === "gk") {
-      const goalX = p.side === "home" ? leftGoalX + 20 : rightGoalX - 20;
+      const goalX = p.side === "home" ? leftGoalX + 22 : rightGoalX - 22;
       const clampedY = Math.max(
-        cy - CONFIG.GOAL_WIDTH / 2 + 12,
-        Math.min(cy + CONFIG.GOAL_WIDTH / 2 - 12, sim.ball.y)
+        cy - CONFIG.GOAL_WIDTH / 2 + 14,
+        Math.min(cy + CONFIG.GOAL_WIDTH / 2 - 14, sim.ball.y)
       );
       const dx = goalX - p.x;
       const dy = clampedY - p.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 3) {
-        const spd = CONFIG.PLAYER_SPEED * 0.95 * diffCfg.speedMult;
+        const spd = CONFIG.PLAYER_SPEED * 0.96 * diffCfg.speedMult;
         p.vx = (dx / dist) * spd;
         p.vy = (dy / dist) * spd;
       } else {
@@ -411,9 +451,11 @@ function stepAI(
       }
 
       if (sim.ball.ownerId === p.id && canThink) {
-        const targetX = p.side === "home" ? rightGoalX - 160 : leftGoalX + 160;
-        const targetY = cy + (Math.random() - 0.5) * 160;
-        shootBall(sim, p, targetX, targetY, 0.78, onKick);
+        const mates = sim.players.filter((m) => m.side === p.side && m.id !== p.id);
+        const mate = mates[Math.floor(Math.random() * mates.length)];
+        const targetX = mate ? mate.x : p.side === "home" ? rightGoalX - 180 : leftGoalX + 180;
+        const targetY = mate ? mate.y : cy + (Math.random() - 0.5) * 140;
+        shootBall(sim, p, targetX, targetY, 0.75, onKick);
       }
       continue;
     }
@@ -425,18 +467,17 @@ function stepAI(
       const dx = attackGoalX - p.x;
       const dy = cy - p.y;
       const d = Math.hypot(dx, dy) || 1;
-      const spd = CONFIG.PLAYER_SPEED * 0.92 * diffCfg.speedMult;
+      const spd = CONFIG.PLAYER_SPEED * 0.9 * diffCfg.speedMult;
       p.vx = (dx / d) * spd;
       p.vy = (dy / d) * spd;
 
       if (canThink) {
-        if (distToGoal < 250) {
-          const aimY = cy + (Math.random() - 0.5) * (CONFIG.GOAL_WIDTH * 0.7 + diffCfg.shotError);
-          shootBall(sim, p, attackGoalX, aimY, 0.85, onKick);
+        if (distToGoal < 265) {
+          const aimY = cy + (Math.random() - 0.5) * (CONFIG.GOAL_WIDTH * 0.68 + diffCfg.shotError);
+          shootBall(sim, p, attackGoalX, aimY, 0.86, onKick);
         } else {
-          // Pass to open teammate further forward if pressured
           const pressured = sim.players.some(
-            (other) => other.side !== p.side && Math.hypot(other.x - p.x, other.y - p.y) < 72
+            (other) => other.side !== p.side && Math.hypot(other.x - p.x, other.y - p.y) < 75
           );
           if (pressured) {
             const mates = sim.players.filter(
@@ -446,7 +487,14 @@ function stepAI(
               p.side === "home" ? b.x - a.x : a.x - b.x
             )[0];
             if (forwardMate) {
-              shootBall(sim, p, forwardMate.x + (p.side === "home" ? 28 : -28), forwardMate.y, 0.58, onKick);
+              shootBall(
+                sim,
+                p,
+                forwardMate.x + (p.side === "home" ? 24 : -24),
+                forwardMate.y,
+                0.56,
+                onKick
+              );
               if (p.side === "home") sim.controlledId = forwardMate.id;
             }
           }
@@ -460,14 +508,14 @@ function stepAI(
       const ballOwner = sim.players.find((x) => x.id === sim.ball.ownerId);
       const homeHasBall = ballOwner?.side === "home";
       const targetX = homeHasBall
-        ? Math.min(rightGoalX - 90, p.homeX + 165)
-        : p.homeX + (sim.ball.x - CONFIG.PITCH_WIDTH / 2) * 0.25;
-      const targetY = p.homeY + (sim.ball.y - cy) * 0.22;
+        ? Math.min(rightGoalX - 85, p.homeX + 170)
+        : p.homeX + (sim.ball.x - CONFIG.PITCH_WIDTH / 2) * 0.28;
+      const targetY = p.homeY + (sim.ball.y - cy) * 0.25;
       const dx = targetX - p.x;
       const dy = targetY - p.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 14) {
-        const spd = CONFIG.PLAYER_SPEED * 0.78;
+        const spd = CONFIG.PLAYER_SPEED * 0.82;
         p.vx = (dx / dist) * spd;
         p.vy = (dy / dist) * spd;
       } else {
@@ -477,7 +525,7 @@ function stepAI(
       continue;
     }
 
-    // Away AI outfield: chase ball if primary chaser or within pressDist
+    // Away AI outfield
     const distToBall = Math.hypot(sim.ball.x - p.x, sim.ball.y - p.y);
     if (p.id === primaryChaserId || distToBall < diffCfg.pressDist) {
       const dx = sim.ball.x - p.x;
@@ -487,13 +535,13 @@ function stepAI(
       p.vx = (dx / d) * spd;
       p.vy = (dy / d) * spd;
     } else {
-      const targetX = p.homeX + (sim.ball.x - CONFIG.PITCH_WIDTH / 2) * 0.28;
-      const targetY = p.homeY + (sim.ball.y - cy) * 0.28;
+      const targetX = p.homeX + (sim.ball.x - CONFIG.PITCH_WIDTH / 2) * 0.3;
+      const targetY = p.homeY + (sim.ball.y - cy) * 0.3;
       const dx = targetX - p.x;
       const dy = targetY - p.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 14) {
-        const spd = CONFIG.PLAYER_SPEED * 0.75 * diffCfg.speedMult;
+        const spd = CONFIG.PLAYER_SPEED * 0.78 * diffCfg.speedMult;
         p.vx = (dx / dist) * spd;
         p.vy = (dy / dist) * spd;
       } else {
@@ -518,9 +566,17 @@ function stepPhysics(
     sim.bannerIndex = (sim.bannerIndex + 1) % CONFIG.BANNER_MESSAGES.length;
   }
 
+  sim.ball.stealCooldown = Math.max(0, sim.ball.stealCooldown - dt);
+  sim.ball.pickupCooldown = Math.max(0, sim.ball.pickupCooldown - dt);
+
   if (sim.goalBannerTimer > 0) {
     sim.goalBannerTimer -= dt * 1000;
     sim.crowdPulse += dt * 8;
+    // Let ball settle in the back of the net during celebration
+    sim.ball.x += sim.ball.vx * dt * 0.5;
+    sim.ball.y += sim.ball.vy * dt * 0.5;
+    sim.ball.vx *= 0.88;
+    sim.ball.vy *= 0.88;
     if (sim.goalBannerTimer <= 0) {
       sim.goalBannerTimer = 0;
       sim.goalScorerSide = null;
@@ -530,8 +586,8 @@ function stepPhysics(
     return;
   }
 
-  // Countdown timer
-  sim.timeRemaining = Math.max(0, sim.timeRemaining - dt);
+  // Countdown timer (scaled by CLOCK_RATE)
+  sim.timeRemaining = Math.max(0, sim.timeRemaining - dt * CONFIG.CLOCK_RATE);
   if (!sim.halfTimeTriggered && sim.timeRemaining <= CONFIG.HALFTIME_SEC) {
     sim.halfTimeTriggered = true;
     sfx.whistle();
@@ -544,24 +600,27 @@ function stepPhysics(
     return;
   }
 
-  // Controlled player WASD / Arrow movement (when not aiming)
+  // Controlled player movement (WASD / Arrows + Touch Joystick)
   const controlled = sim.players.find((p) => p.id === sim.controlledId);
   if (controlled) {
-    if (sim.aim.active && sim.aim.playerId === controlled.id) {
+    if (controlled.dashTimer > 0) {
+      controlled.dashTimer = Math.max(0, controlled.dashTimer - dt);
+    } else if (sim.aim.active && sim.aim.playerId === controlled.id) {
       controlled.vx *= 0.6;
       controlled.vy *= 0.6;
     } else {
-      let mx = 0;
-      let my = 0;
+      let mx = sim.touchMove.x;
+      let my = sim.touchMove.y;
       if (sim.keys.has("KeyA") || sim.keys.has("ArrowLeft")) mx -= 1;
       if (sim.keys.has("KeyD") || sim.keys.has("ArrowRight")) mx += 1;
       if (sim.keys.has("KeyW") || sim.keys.has("ArrowUp")) my -= 1;
       if (sim.keys.has("KeyS") || sim.keys.has("ArrowDown")) my += 1;
-      if (mx !== 0 || my !== 0) {
-        const len = Math.hypot(mx, my);
-        const sprint = sim.keys.has("ShiftLeft") || sim.keys.has("ShiftRight") ? CONFIG.SPRINT_MULTIPLIER : 1;
-        controlled.vx = (mx / len) * CONFIG.PLAYER_SPEED * sprint;
-        controlled.vy = (my / len) * CONFIG.PLAYER_SPEED * sprint;
+      const len = Math.hypot(mx, my);
+      if (len > 0.05) {
+        const sprint =
+          sim.keys.has("ShiftLeft") || sim.keys.has("ShiftRight") ? CONFIG.SPRINT_MULTIPLIER : 1;
+        controlled.vx = (mx / Math.max(1, len)) * CONFIG.PLAYER_SPEED * sprint;
+        controlled.vy = (my / Math.max(1, len)) * CONFIG.PLAYER_SPEED * sprint;
       } else {
         controlled.vx *= 0.72;
         controlled.vy *= 0.72;
@@ -576,18 +635,17 @@ function stepPhysics(
   const minY = CONFIG.MARGIN_Y;
   const maxY = CONFIG.PITCH_HEIGHT - CONFIG.MARGIN_Y;
 
-  // Integrate players & stride animation
   for (const p of sim.players) {
     p.x = Math.max(minX + 6, Math.min(maxX - 6, p.x + p.vx * dt));
     p.y = Math.max(minY + 6, Math.min(maxY - 6, p.y + p.vy * dt));
     const speed = Math.hypot(p.vx, p.vy);
     if (speed > 18) {
       p.facing = Math.atan2(p.vy, p.vx);
-      p.stride += dt * (speed / 22);
+      p.stride += dt * (speed / 20);
     }
   }
 
-  // Player-to-player separation
+  // Player-to-player collision separation
   for (let i = 0; i < sim.players.length; i++) {
     for (let j = i + 1; j < sim.players.length; j++) {
       const a = sim.players[i]!;
@@ -595,7 +653,7 @@ function stepPhysics(
       const dx = b.x - a.x;
       const dy = b.y - a.y;
       const dist = Math.hypot(dx, dy);
-      const minDist = CONFIG.PLAYER_RADIUS * 1.9;
+      const minDist = CONFIG.PLAYER_RADIUS * 1.95;
       if (dist > 0.01 && dist < minDist) {
         const push = (minDist - dist) * 0.5;
         const nx = dx / dist;
@@ -608,59 +666,88 @@ function stepPhysics(
     }
   }
 
-  // Ball ownership / dribble / steal
+  // Ball ownership / dribble / steal with cooldown
   const owner = sim.players.find((p) => p.id === sim.ball.ownerId);
   if (owner) {
-    sim.ball.x = owner.x + Math.cos(owner.facing) * (CONFIG.PLAYER_RADIUS + CONFIG.BALL_RADIUS + 1);
-    sim.ball.y = owner.y + Math.sin(owner.facing) * (CONFIG.PLAYER_RADIUS + CONFIG.BALL_RADIUS + 1);
+    sim.ball.x = owner.x + Math.cos(owner.facing) * (CONFIG.PLAYER_RADIUS + CONFIG.BALL_RADIUS + 2);
+    sim.ball.y = owner.y + Math.sin(owner.facing) * (CONFIG.PLAYER_RADIUS + CONFIG.BALL_RADIUS + 2);
     sim.ball.vx = owner.vx;
     sim.ball.vy = owner.vy;
-    sim.ball.spinAngle += Math.hypot(owner.vx, owner.vy) * dt * 0.12;
+    sim.ball.spinAngle += Math.hypot(owner.vx, owner.vy) * dt * 0.14;
 
-    // Tackle / steal check
-    for (const challenger of sim.players) {
-      if (challenger.side === owner.side) continue;
-      if (Math.hypot(challenger.x - sim.ball.x, challenger.y - sim.ball.y) < CONFIG.PLAYER_RADIUS + 5) {
-        sim.ball.ownerId = challenger.id;
-        sim.ball.lastTouchSide = challenger.side;
-        if (challenger.side === "home") sim.controlledId = challenger.id;
-        sfx.kick();
-        break;
+    if (sim.ball.stealCooldown <= 0) {
+      for (const challenger of sim.players) {
+        if (challenger.side === owner.side) continue;
+        if (Math.hypot(challenger.x - sim.ball.x, challenger.y - sim.ball.y) < CONFIG.PLAYER_RADIUS + 6) {
+          sim.ball.ownerId = challenger.id;
+          sim.ball.lastTouchSide = challenger.side;
+          sim.ball.stealCooldown = CONFIG.STEAL_COOLDOWN;
+          if (challenger.side === "home") sim.controlledId = challenger.id;
+          sfx.kick();
+          break;
+        }
       }
     }
   } else {
-    // Free ball physics + friction
     sim.ball.x += sim.ball.vx * dt;
     sim.ball.y += sim.ball.vy * dt;
     const damp = Math.pow(CONFIG.BALL_FRICTION, dt * 60);
     sim.ball.vx *= damp;
     sim.ball.vy *= damp;
-    sim.ball.spinAngle += Math.hypot(sim.ball.vx, sim.ball.vy) * dt * 0.12;
+    sim.ball.spinAngle += Math.hypot(sim.ball.vx, sim.ball.vy) * dt * 0.14;
 
-    // Loose ball pickup
-    const ballSpeed = Math.hypot(sim.ball.vx, sim.ball.vy);
-    for (const p of sim.players) {
-      const dist = Math.hypot(p.x - sim.ball.x, p.y - sim.ball.y);
-      if (dist < CONFIG.DRIBBLE_DISTANCE) {
-        if (p.role === "gk" && ballSpeed > 260) {
-          // Keeper deflection save
-          sim.ball.vx = (p.side === "home" ? 1 : -1) * Math.abs(sim.ball.vx) * 0.55;
-          sim.ball.vy += (Math.random() - 0.5) * 180;
-          sfx.kick();
-        } else if (ballSpeed < 560) {
-          sim.ball.ownerId = p.id;
-          sim.ball.lastTouchSide = p.side;
-          if (p.side === "home") sim.controlledId = p.id;
+    // Auto-switch controlled home player to closest home outfielder when ball is loose
+    if (sim.ball.pickupCooldown <= 0) {
+      const ballSpeed = Math.hypot(sim.ball.vx, sim.ball.vy);
+      for (const p of sim.players) {
+        const dist = Math.hypot(p.x - sim.ball.x, p.y - sim.ball.y);
+        if (dist < CONFIG.DRIBBLE_DISTANCE) {
+          if (p.role === "gk" && ballSpeed > 260) {
+            sim.ball.vx = (p.side === "home" ? 1 : -1) * Math.abs(sim.ball.vx) * 0.58;
+            sim.ball.vy += (Math.random() - 0.5) * 190;
+            sim.ball.pickupCooldown = 0.15;
+            sfx.kick();
+          } else if (ballSpeed < 640) {
+            sim.ball.ownerId = p.id;
+            sim.ball.lastTouchSide = p.side;
+            sim.ball.stealCooldown = CONFIG.STEAL_COOLDOWN;
+            if (p.side === "home") sim.controlledId = p.id;
+          }
+          break;
         }
-        break;
       }
     }
   }
 
-  // Goal detection & pitch boundary bounces
+  // Goalposts & Goal detection
   const cy = CONFIG.PITCH_HEIGHT / 2;
   const goalTop = cy - CONFIG.GOAL_WIDTH / 2;
   const goalBot = cy + CONFIG.GOAL_WIDTH / 2;
+
+  const posts = [
+    { x: minX, y: goalTop },
+    { x: minX, y: goalBot },
+    { x: maxX, y: goalTop },
+    { x: maxX, y: goalBot },
+  ];
+  for (const post of posts) {
+    const dx = sim.ball.x - post.x;
+    const dy = sim.ball.y - post.y;
+    const dist = Math.hypot(dx, dy);
+    const minDist = CONFIG.BALL_RADIUS + 5;
+    if (dist > 0.01 && dist < minDist) {
+      const nx = dx / dist;
+      const ny = dy / dist;
+      sim.ball.x = post.x + nx * minDist;
+      sim.ball.y = post.y + ny * minDist;
+      const dot = sim.ball.vx * nx + sim.ball.vy * ny;
+      if (dot < 0) {
+        sim.ball.vx = (sim.ball.vx - 2 * dot * nx) * 0.85;
+        sim.ball.vy = (sim.ball.vy - 2 * dot * ny) * 0.85;
+        sfx.kick();
+      }
+    }
+  }
 
   if (sim.ball.y - CONFIG.BALL_RADIUS < minY) {
     sim.ball.y = minY + CONFIG.BALL_RADIUS;
@@ -697,51 +784,8 @@ function stepPhysics(
 }
 
 // ============================================================================
-// 6. RENDERING (3/4 PERSPECTIVE PITCH, ANIMATED SPRITES, AIM LINE, FLAGS)
+// 6. RENDERING (3/4 PERSPECTIVE PITCH, ANIMATED SPRITES, AIM LINE)
 // ============================================================================
-function drawFlagBadge(
-  ctx: CanvasRenderingContext2D,
-  team: TeamDef,
-  cx: number,
-  cy: number,
-  r: number
-) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.clip();
-  const [c1, c2, c3] = team.flagColors;
-  if (team.flagLayout === "h3") {
-    ctx.fillStyle = c1; ctx.fillRect(cx - r, cy - r, r * 2, (r * 2) / 3);
-    ctx.fillStyle = c2; ctx.fillRect(cx - r, cy - r / 3, r * 2, (r * 2) / 3);
-    ctx.fillStyle = c3; ctx.fillRect(cx - r, cy + r / 3, r * 2, (r * 2) / 3);
-  } else if (team.flagLayout === "v3") {
-    ctx.fillStyle = c1; ctx.fillRect(cx - r, cy - r, (r * 2) / 3, r * 2);
-    ctx.fillStyle = c2; ctx.fillRect(cx - r / 3, cy - r, (r * 2) / 3, r * 2);
-    ctx.fillStyle = c3; ctx.fillRect(cx + r / 3, cy - r, (r * 2) / 3, r * 2);
-  } else if (team.flagLayout === "h2") {
-    ctx.fillStyle = c1; ctx.fillRect(cx - r, cy - r, r * 2, r);
-    ctx.fillStyle = c2; ctx.fillRect(cx - r, cy, r * 2, r);
-  } else if (team.flagLayout === "cross") {
-    ctx.fillStyle = c1; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    ctx.fillStyle = c2;
-    ctx.fillRect(cx - r, cy - r * 0.25, r * 2, r * 0.5);
-    ctx.fillRect(cx - r * 0.25, cy - r, r * 0.5, r * 2);
-  } else {
-    ctx.fillStyle = c1; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    ctx.fillStyle = c2;
-    ctx.beginPath(); ctx.arc(cx, cy, r * 0.48, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.restore();
-  ctx.save();
-  ctx.strokeStyle = "rgba(255,255,255,0.65)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
-}
-
 function drawStarburst(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
   ctx.save();
   ctx.fillStyle = color;
@@ -760,34 +804,49 @@ function drawStarburst(ctx: CanvasRenderingContext2D, x: number, y: number, r: n
   ctx.restore();
 }
 
-function drawGoalNet(
+function drawPerspectiveGoalNet(
   ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  isLeft: boolean
+  isLeft: boolean,
+  goalTop: number,
+  goalBot: number
 ) {
+  const edgeX = isLeft ? CONFIG.MARGIN_X : CONFIG.PITCH_WIDTH - CONFIG.MARGIN_X;
+  const backX = isLeft ? edgeX - CONFIG.GOAL_DEPTH : edgeX + CONFIG.GOAL_DEPTH;
+
+  const pTopFront = projectPoint(edgeX, goalTop);
+  const pBotFront = projectPoint(edgeX, goalBot);
+  const pTopBack = projectPoint(backX, goalTop);
+  const pBotBack = projectPoint(backX, goalBot);
+
   ctx.save();
-  ctx.fillStyle = "rgba(255,255,255,0.12)";
-  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = "rgba(255,255,255,0.13)";
+  ctx.beginPath();
+  ctx.moveTo(pTopFront.x, pTopFront.y - 12);
+  ctx.lineTo(pTopBack.x, pTopBack.y - 8);
+  ctx.lineTo(pBotBack.x, pBotBack.y - 4);
+  ctx.lineTo(pBotFront.x, pBotFront.y);
+  ctx.closePath();
+  ctx.fill();
+
   ctx.strokeStyle = "rgba(255,255,255,0.35)";
   ctx.lineWidth = 1;
-  for (let gx = x; gx <= x + w; gx += 8) {
+  for (let i = 0; i <= 8; i++) {
+    const t = i / 8;
     ctx.beginPath();
-    ctx.moveTo(gx, y);
-    ctx.lineTo(gx + (isLeft ? -4 : 4), y + h);
+    ctx.moveTo(pTopFront.x + (pBotFront.x - pTopFront.x) * t, pTopFront.y - 12 + (pBotFront.y - (pTopFront.y - 12)) * t);
+    ctx.lineTo(pTopBack.x + (pBotBack.x - pTopBack.x) * t, pTopBack.y - 8 + (pBotBack.y - 4 - (pTopBack.y - 8)) * t);
     ctx.stroke();
   }
-  for (let gy = y; gy <= y + h; gy += 9) {
-    ctx.beginPath();
-    ctx.moveTo(x, gy);
-    ctx.lineTo(x + w, gy);
-    ctx.stroke();
-  }
+
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 3;
-  ctx.strokeRect(x, y, w, h);
+  ctx.beginPath();
+  ctx.moveTo(pTopFront.x, pTopFront.y);
+  ctx.lineTo(pTopFront.x, pTopFront.y - 12);
+  ctx.lineTo(pTopBack.x, pTopBack.y - 8);
+  ctx.lineTo(pBotBack.x, pBotBack.y - 4);
+  ctx.lineTo(pBotFront.x, pBotFront.y);
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -797,18 +856,19 @@ function drawStylizedPlayer(
   team: TeamDef,
   isControlled: boolean
 ) {
+  const proj = projectPoint(p.x, p.y);
   ctx.save();
-  ctx.translate(p.x, p.y);
+  ctx.translate(proj.x, proj.y);
 
   // Ground shadow
-  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.fillStyle = "rgba(0,0,0,0.32)";
   ctx.beginPath();
   ctx.ellipse(0, 12, 11, 5, 0, 0, Math.PI * 2);
   ctx.fill();
 
   const kit = p.role === "gk" ? team.gk : team.primary;
   const shorts = team.secondary;
-  const swing = Math.sin(p.stride) * 5;
+  const swing = Math.sin(p.stride) * 5.5;
 
   // Running legs
   ctx.strokeStyle = "#f1c27d";
@@ -827,10 +887,10 @@ function drawStylizedPlayer(
 
   // Jersey torso
   ctx.fillStyle = kit;
-  ctx.strokeStyle = "rgba(0,0,0,0.45)";
+  ctx.strokeStyle = "rgba(0,0,0,0.5)";
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.roundRect(-7, -9, 14, 12, 3);
+  ctx.roundRect(-7.5, -9, 15, 12, 3);
   ctx.fill();
   ctx.stroke();
 
@@ -843,9 +903,9 @@ function drawStylizedPlayer(
   // Controlled ring
   if (isControlled) {
     ctx.strokeStyle = "#14b8a6";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.ellipse(0, 12, 14, 6.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 12, 15, 7, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
 
@@ -862,66 +922,107 @@ function renderMatchFrame(
   const H = CONFIG.PITCH_HEIGHT;
   const mx = CONFIG.MARGIN_X;
   const my = CONFIG.MARGIN_Y;
-  const pw = W - mx * 2;
-  const ph = H - my * 2;
+  const maxX = W - mx;
+  const maxY = H - my;
   const cy = H / 2;
 
-  // Background stadium & faint crowd silhouettes
+  // Stadium & crowd dots
   ctx.fillStyle = "#082914";
   ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 65; i++) {
-    const cx = ((i * 97) % W);
+  for (let i = 0; i < 72; i++) {
+    const cx = (i * 97) % W;
     const cyDot = i % 2 === 0 ? 18 + ((i * 13) % 28) : H - 18 - ((i * 11) % 28);
-    ctx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,0.08)" : "rgba(16,185,129,0.12)";
+    ctx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,0.09)" : "rgba(16,185,129,0.14)";
     ctx.beginPath();
     ctx.arc(cx, cyDot + Math.sin(sim.crowdPulse + i) * 1.5, 4, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Slightly angled 3/4 perspective pitch (trapezoid mowing stripes)
+  // 3/4 Perspective striped grass
   const stripeCount = 12;
+  const pw = maxX - mx;
   const stripeW = pw / stripeCount;
   for (let i = 0; i < stripeCount; i++) {
+    const x1 = mx + i * stripeW;
+    const x2 = x1 + stripeW + 1;
+    const tl = projectPoint(x1, my);
+    const tr = projectPoint(x2, my);
+    const br = projectPoint(x2, maxY);
+    const bl = projectPoint(x1, maxY);
     ctx.fillStyle = i % 2 === 0 ? "#246b26" : "#2f7d2f";
-    ctx.fillRect(mx + i * stripeW, my, stripeW + 1, ph);
+    ctx.beginPath();
+    ctx.moveTo(tl.x, tl.y);
+    ctx.lineTo(tr.x, tr.y);
+    ctx.lineTo(br.x, br.y);
+    ctx.lineTo(bl.x, bl.y);
+    ctx.closePath();
+    ctx.fill();
   }
 
-  // Subtle globe watermark inside center circle (like screenshot)
+  // Globe watermark inside center circle
+  const centerP = projectPoint(W / 2, cy);
   ctx.save();
   ctx.fillStyle = "rgba(0,0,0,0.11)";
   ctx.beginPath();
-  ctx.arc(W / 2, cy, 74, 0, Math.PI * 2);
+  ctx.ellipse(centerP.x, centerP.y, 76, 66, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Pitch white lines (slightly skewed 3/4 center line)
-  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  // Perspective white pitch lines
+  const pTL = projectPoint(mx, my);
+  const pTR = projectPoint(maxX, my);
+  const pBR = projectPoint(maxX, maxY);
+  const pBL = projectPoint(mx, maxY);
+  const pMidTop = projectPoint(W / 2, my);
+  const pMidBot = projectPoint(W / 2, maxY);
+
+  ctx.strokeStyle = "rgba(255,255,255,0.88)";
   ctx.lineWidth = 3;
-  ctx.strokeRect(mx, my, pw, ph);
-
   ctx.beginPath();
-  ctx.moveTo(W / 2 + 12, my);
-  ctx.lineTo(W / 2 - 12, my + ph);
+  ctx.moveTo(pTL.x, pTL.y);
+  ctx.lineTo(pTR.x, pTR.y);
+  ctx.lineTo(pBR.x, pBR.y);
+  ctx.lineTo(pBL.x, pBL.y);
+  ctx.closePath();
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.ellipse(W / 2, cy, 86, 76, 0, 0, Math.PI * 2);
+  ctx.moveTo(pMidTop.x, pMidTop.y);
+  ctx.lineTo(pMidBot.x, pMidBot.y);
   ctx.stroke();
 
-  // Penalty boxes
-  ctx.strokeRect(mx, cy - 135, 118, 270);
-  ctx.strokeRect(mx, cy - 68, 44, 136);
-  ctx.strokeRect(W - mx - 118, cy - 135, 118, 270);
-  ctx.strokeRect(W - mx - 44, cy - 68, 44, 136);
+  ctx.beginPath();
+  ctx.ellipse(centerP.x, centerP.y, 86, 74, 0, 0, Math.PI * 2);
+  ctx.stroke();
 
-  // Goal nets
-  drawGoalNet(ctx, mx - CONFIG.GOAL_DEPTH, cy - CONFIG.GOAL_WIDTH / 2, CONFIG.GOAL_DEPTH, CONFIG.GOAL_WIDTH, true);
-  drawGoalNet(ctx, W - mx, cy - CONFIG.GOAL_WIDTH / 2, CONFIG.GOAL_DEPTH, CONFIG.GOAL_WIDTH, false);
+  // Penalty boxes (projected)
+  const drawProjRect = (rx1: number, ry1: number, rx2: number, ry2: number) => {
+    const a = projectPoint(rx1, ry1);
+    const b = projectPoint(rx2, ry1);
+    const c = projectPoint(rx2, ry2);
+    const d = projectPoint(rx1, ry2);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.lineTo(c.x, c.y);
+    ctx.lineTo(d.x, d.y);
+    ctx.closePath();
+    ctx.stroke();
+  };
+  drawProjRect(mx, cy - 135, mx + 118, cy + 135);
+  drawProjRect(mx, cy - 68, mx + 44, cy + 68);
+  drawProjRect(maxX - 118, cy - 135, maxX, cy + 135);
+  drawProjRect(maxX - 44, cy - 68, maxX, cy + 68);
 
-  // Controlled player starburst + Teal aim line + Green directional arrow
+  // Perspective goal nets
+  drawPerspectiveGoalNet(ctx, true, cy - CONFIG.GOAL_WIDTH / 2, cy + CONFIG.GOAL_WIDTH / 2);
+  drawPerspectiveGoalNet(ctx, false, cy - CONFIG.GOAL_WIDTH / 2, cy + CONFIG.GOAL_WIDTH / 2);
+
+  // Starburst + Teal aim line + Green arrow
   const controlled = sim.players.find((p) => p.id === sim.controlledId);
   if (controlled && sim.ball.ownerId === controlled.id) {
-    drawStarburst(ctx, controlled.x, controlled.y + 11, 13, "#14b8a6");
+    const cp = projectPoint(controlled.x, controlled.y);
+    drawStarburst(ctx, cp.x, cp.y + 11, 13, "#14b8a6");
   }
 
   if (sim.aim.active && controlled) {
@@ -932,43 +1033,46 @@ function renderMatchFrame(
     if (rawLen > 4) {
       const ux = dx / rawLen;
       const uy = dy / rawLen;
-      const ex = controlled.x + ux * len;
-      const ey = controlled.y + uy * len;
+      const startP = projectPoint(controlled.x, controlled.y);
+      const endP = projectPoint(controlled.x + ux * len, controlled.y + uy * len);
 
-      // Teal aim line
       ctx.save();
       ctx.strokeStyle = "#14b8a6";
       ctx.lineWidth = 4;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(controlled.x, controlled.y + 8);
-      ctx.lineTo(ex, ey);
+      ctx.moveTo(startP.x, startP.y + 8);
+      ctx.lineTo(endP.x, endP.y);
       ctx.stroke();
 
-      // Bright green directional arrow at the end
-      const angle = Math.atan2(uy, ux);
+      const angle = Math.atan2(endP.y - (startP.y + 8), endP.x - startP.x);
       ctx.strokeStyle = "#22c55e";
-      ctx.fillStyle = "#22c55e";
       ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.moveTo(ex, ey);
-      ctx.lineTo(ex - Math.cos(angle - 0.5) * 18, ey - Math.sin(angle - 0.5) * 18);
-      ctx.moveTo(ex, ey);
-      ctx.lineTo(ex - Math.cos(angle + 0.5) * 18, ey - Math.sin(angle + 0.5) * 18);
+      ctx.moveTo(endP.x, endP.y);
+      ctx.lineTo(endP.x - Math.cos(angle - 0.5) * 18, endP.y - Math.sin(angle - 0.5) * 18);
+      ctx.moveTo(endP.x, endP.y);
+      ctx.lineTo(endP.x - Math.cos(angle + 0.5) * 18, endP.y - Math.sin(angle + 0.5) * 18);
       ctx.stroke();
       ctx.restore();
     }
   }
 
-  // Players sorted by Y for 3/4 depth overlap
+  // Players sorted by Y
   const sortedPlayers = [...sim.players].sort((a, b) => a.y - b.y);
   for (const p of sortedPlayers) {
     drawStylizedPlayer(ctx, p, p.side === "home" ? homeTeam : awayTeam, p.id === sim.controlledId);
   }
 
-  // Soccer ball
+  // Ball (projected)
+  const bp = projectPoint(sim.ball.x, sim.ball.y);
   ctx.save();
-  ctx.translate(sim.ball.x, sim.ball.y);
+  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.beginPath();
+  ctx.ellipse(bp.x, bp.y + 5, 7, 3.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.translate(bp.x, bp.y);
   ctx.rotate(sim.ball.spinAngle);
   ctx.fillStyle = "#ffffff";
   ctx.strokeStyle = "#111827";
@@ -979,7 +1083,7 @@ function renderMatchFrame(
   ctx.stroke();
   ctx.fillStyle = "#111827";
   ctx.beginPath();
-  ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+  ctx.arc(0, 0, 2.6, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
@@ -1020,6 +1124,8 @@ export function FootballPlay(_props: GamePlayProps) {
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
   const [tournament, setTournament] = useState<TournamentBracket | null>(null);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [joystickUI, setJoystickUI] = useState({ active: false, bx: 0, by: 0, kx: 0, ky: 0 });
   const [hud, setHud] = useState({
     homeScore: 0,
     awayScore: 0,
@@ -1039,12 +1145,19 @@ export function FootballPlay(_props: GamePlayProps) {
   phaseRef.current = phase;
   const diffRef = useRef(difficulty);
   diffRef.current = difficulty;
+  const joystickTouchIdRef = useRef<number | null>(null);
+  const joystickOriginRef = useRef({ x: 0, y: 0 });
 
   const homeTeam = TEAMS[homeId] ?? TEAMS.argentina!;
   const awayTeam = TEAMS[awayId] ?? TEAMS.germany!;
 
-  // Load Google Fonts condensed heading face
   useEffect(() => {
+    const coarse =
+      window.matchMedia?.("(pointer: coarse)").matches ||
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0;
+    setIsTouchDevice(coarse);
+
     const id = "ctp-oswald-font";
     if (!document.getElementById(id)) {
       const link = document.createElement("link");
@@ -1100,61 +1213,90 @@ export function FootballPlay(_props: GamePlayProps) {
     startMatch(eight[0]!, eight[1]!, bracket);
   };
 
-  const advanceTournament = useCallback(
-    (winnerSide: "home" | "away") => {
-      setTournament((prev) => {
-        if (!prev) return null;
-        const userWon = winnerSide === "home";
-        const pickRandomWinner = (a: string, b: string) => (Math.random() < 0.5 ? a : b);
+  const advanceTournament = useCallback((winnerSide: "home" | "away") => {
+    setTournament((prev) => {
+      if (!prev) return null;
+      const userWon = winnerSide === "home";
+      const pickRandomWinner = (a: string, b: string) => (Math.random() < 0.5 ? a : b);
 
-        if (prev.round === 0) {
-          const qfWinners = [
-            userWon ? prev.quarterFinals[0][0] : prev.quarterFinals[0][1],
-            pickRandomWinner(prev.quarterFinals[1][0], prev.quarterFinals[1][1]),
-            pickRandomWinner(prev.quarterFinals[2][0], prev.quarterFinals[2][1]),
-            pickRandomWinner(prev.quarterFinals[3][0], prev.quarterFinals[3][1]),
-          ];
-          return {
-            ...prev,
-            round: 1,
-            semiFinals: [
-              [qfWinners[0]!, qfWinners[1]!],
-              [qfWinners[2]!, qfWinners[3]!],
-            ],
-            userEliminated: !userWon,
-          };
-        }
-        if (prev.round === 1) {
-          const sf0 = prev.semiFinals[0]!;
-          const sf1 = prev.semiFinals[1]!;
-          const w0 = userWon ? sf0[0]! : sf0[1]!;
-          const w1 = pickRandomWinner(sf1[0]!, sf1[1]!);
-          return {
-            ...prev,
-            round: 2,
-            finalMatch: [w0, w1],
-            userEliminated: !userWon,
-          };
-        }
-        const f = prev.finalMatch;
+      if (prev.round === 0) {
+        const qfWinners = [
+          userWon ? prev.quarterFinals[0][0] : prev.quarterFinals[0][1],
+          pickRandomWinner(prev.quarterFinals[1][0], prev.quarterFinals[1][1]),
+          pickRandomWinner(prev.quarterFinals[2][0], prev.quarterFinals[2][1]),
+          pickRandomWinner(prev.quarterFinals[3][0], prev.quarterFinals[3][1]),
+        ];
         return {
           ...prev,
-          champion: userWon ? f[0] : f[1],
+          round: 1,
+          semiFinals: [
+            [qfWinners[0]!, qfWinners[1]!],
+            [qfWinners[2]!, qfWinners[3]!],
+          ],
           userEliminated: !userWon,
         };
-      });
-    },
-    []
-  );
+      }
+      if (prev.round === 1) {
+        const sf0 = prev.semiFinals[0]!;
+        const sf1 = prev.semiFinals[1]!;
+        const w0 = userWon ? sf0[0]! : sf0[1]!;
+        const w1 = pickRandomWinner(sf1[0]!, sf1[1]!);
+        return {
+          ...prev,
+          round: 2,
+          finalMatch: [w0, w1],
+          userEliminated: !userWon,
+        };
+      }
+      const f = prev.finalMatch;
+      return {
+        ...prev,
+        champion: userWon ? f[0] : f[1],
+        userEliminated: !userWon,
+      };
+    });
+  }, []);
 
-  // Keyboard bindings (WASD / Arrows + Shift sprint + Esc pause)
+  // Keyboard bindings (WASD / Arrows + Shift sprint + Space quick shoot/dash + Q switch + Esc pause)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code === "Escape" && phaseRef.current === "PLAYING") {
         setPaused((p) => !p);
         return;
       }
+      if (phaseRef.current !== "PLAYING" || pausedRef.current) return;
+
       simRef.current.keys.add(e.code);
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        const sim = simRef.current;
+        const ctrl = sim.players.find((p) => p.id === sim.controlledId);
+        if (!ctrl) return;
+        if (sim.ball.ownerId === ctrl.id) {
+          const tx = ctrl.x + Math.cos(ctrl.facing) * 160;
+          const ty = ctrl.y + Math.sin(ctrl.facing) * 160;
+          shootBall(sim, ctrl, tx, ty, 0.72, () => audioRef.current.kick(mutedRef.current));
+        } else {
+          // Lunge / tackle toward ball
+          const dx = sim.ball.x - ctrl.x;
+          const dy = sim.ball.y - ctrl.y;
+          const d = Math.hypot(dx, dy) || 1;
+          ctrl.vx = (dx / d) * CONFIG.PLAYER_SPEED * 1.9;
+          ctrl.vy = (dy / d) * CONFIG.PLAYER_SPEED * 1.9;
+          ctrl.dashTimer = 0.22;
+        }
+      } else if (e.code === "KeyQ") {
+        const sim = simRef.current;
+        const homeOut = sim.players
+          .filter((p) => p.side === "home" && p.id !== sim.controlledId)
+          .sort(
+            (a, b) =>
+              Math.hypot(a.x - sim.ball.x, a.y - sim.ball.y) -
+              Math.hypot(b.x - sim.ball.x, b.y - sim.ball.y)
+          )[0];
+        if (homeOut) sim.controlledId = homeOut.id;
+      }
     };
     const onKeyUp = (e: KeyboardEvent) => {
       simRef.current.keys.delete(e.code);
@@ -1224,15 +1366,14 @@ export function FootballPlay(_props: GamePlayProps) {
     return () => cancelAnimationFrame(rafId);
   }, [advanceTournament, awayTeam, homeTeam, phase, tournament]);
 
-  // Input Coordinate Mapping & Drag-to-Shoot / Click-to-Switch
+  // Input Coordinate Mapping & Effortless Drag-to-Shoot / Click-to-Switch
   const toPitchCoords = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
-    return {
-      x: ((clientX - rect.left) / rect.width) * CONFIG.PITCH_WIDTH,
-      y: ((clientY - rect.top) / rect.height) * CONFIG.PITCH_HEIGHT,
-    };
+    const px = ((clientX - rect.left) / rect.width) * CONFIG.PITCH_WIDTH;
+    const py = ((clientY - rect.top) / rect.height) * CONFIG.PITCH_HEIGHT;
+    return unprojectPoint(px, py);
   };
 
   const handlePointerDown = (clientX: number, clientY: number) => {
@@ -1241,19 +1382,18 @@ export function FootballPlay(_props: GamePlayProps) {
     const sim = simRef.current;
     const controlled = sim.players.find((p) => p.id === sim.controlledId);
 
-    if (controlled && sim.ball.ownerId === controlled.id) {
-      if (Math.hypot(x - controlled.x, y - controlled.y) < 42) {
-        sim.aim = { active: true, playerId: controlled.id, targetX: x, targetY: y };
-        return;
-      }
+    // Click on another teammate to switch control when off the ball
+    const clickedMate = sim.players.find(
+      (p) => p.side === "home" && p.id !== sim.controlledId && Math.hypot(x - p.x, y - p.y) < 34
+    );
+    if (clickedMate && (!controlled || sim.ball.ownerId !== controlled.id)) {
+      sim.controlledId = clickedMate.id;
+      return;
     }
 
-    // Click on teammate to switch control when not holding the ball
-    const clickedMate = sim.players.find(
-      (p) => p.side === "home" && Math.hypot(x - p.x, y - p.y) < 28
-    );
-    if (clickedMate) {
-      sim.controlledId = clickedMate.id;
+    // If controlled player has the ball, clicking anywhere on the pitch starts aiming
+    if (controlled && sim.ball.ownerId === controlled.id) {
+      sim.aim = { active: true, playerId: controlled.id, targetX: x, targetY: y };
     }
   };
 
@@ -1324,7 +1464,6 @@ export function FootballPlay(_props: GamePlayProps) {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            {/* Home Team Grid */}
             <div className="rounded-xl border border-emerald-800/80 bg-emerald-950/60 p-3">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-sm font-bold uppercase text-teal-300" style={headingFont}>
@@ -1352,7 +1491,6 @@ export function FootballPlay(_props: GamePlayProps) {
               </div>
             </div>
 
-            {/* Away Team Grid */}
             <div className="rounded-xl border border-emerald-800/80 bg-emerald-950/60 p-3">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-sm font-bold uppercase text-yellow-300" style={headingFont}>
@@ -1474,6 +1612,62 @@ export function FootballPlay(_props: GamePlayProps) {
           className="max-h-full max-w-full aspect-[1120/660] cursor-crosshair touch-none rounded-lg shadow-2xl"
         />
 
+        {/* Mobile Touch Joystick (bottom-left) */}
+        {isTouchDevice && (
+          <div
+            onTouchStart={(e) => {
+              const t = e.changedTouches[0];
+              if (!t || joystickTouchIdRef.current !== null) return;
+              joystickTouchIdRef.current = t.identifier;
+              joystickOriginRef.current = { x: t.clientX, y: t.clientY };
+              setJoystickUI({ active: true, bx: t.clientX, by: t.clientY, kx: t.clientX, ky: t.clientY });
+            }}
+            onTouchMove={(e) => {
+              for (let i = 0; i < e.changedTouches.length; i++) {
+                const t = e.changedTouches[i];
+                if (t && t.identifier === joystickTouchIdRef.current) {
+                  const dx = t.clientX - joystickOriginRef.current.x;
+                  const dy = t.clientY - joystickOriginRef.current.y;
+                  const dist = Math.hypot(dx, dy);
+                  const maxR = 40;
+                  const clamp = Math.min(maxR, dist);
+                  const a = Math.atan2(dy, dx);
+                  simRef.current.touchMove =
+                    dist < 5 ? { x: 0, y: 0 } : { x: Math.cos(a) * (clamp / maxR), y: Math.sin(a) * (clamp / maxR) };
+                  setJoystickUI({
+                    active: true,
+                    bx: joystickOriginRef.current.x,
+                    by: joystickOriginRef.current.y,
+                    kx: joystickOriginRef.current.x + Math.cos(a) * clamp,
+                    ky: joystickOriginRef.current.y + Math.sin(a) * clamp,
+                  });
+                }
+              }
+            }}
+            onTouchEnd={() => {
+              joystickTouchIdRef.current = null;
+              simRef.current.touchMove = { x: 0, y: 0 };
+              setJoystickUI((s) => ({ ...s, active: false }));
+            }}
+            className="absolute bottom-3 left-3 h-24 w-24 rounded-full border-2 border-dashed border-white/35 bg-black/25 flex items-center justify-center text-[10px] text-white/70 touch-none"
+          >
+            {joystickUI.active ? (
+              <>
+                <div
+                  className="fixed h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/50 bg-black/30 pointer-events-none"
+                  style={{ left: joystickUI.bx, top: joystickUI.by }}
+                />
+                <div
+                  className="fixed h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-400/90 pointer-events-none"
+                  style={{ left: joystickUI.kx, top: joystickUI.ky }}
+                />
+              </>
+            ) : (
+              "MOVE"
+            )}
+          </div>
+        )}
+
         {/* Sound Toggle in Bottom Right */}
         <button
           type="button"
@@ -1500,7 +1694,7 @@ export function FootballPlay(_props: GamePlayProps) {
         )}
       </div>
 
-      {/* PAUSE & GAME CONTROLS OVERLAY (Matches Reference Screenshot) */}
+      {/* PAUSE & GAME CONTROLS OVERLAY */}
       {paused && (
         <div
           className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 px-6 text-white"
@@ -1516,7 +1710,7 @@ export function FootballPlay(_props: GamePlayProps) {
             <div className="space-y-3 text-xl sm:text-2xl font-bold" style={headingFont}>
               <p>Click and hold mouse down to drag to direct your player...</p>
               <p className="text-sm font-sans font-normal text-emerald-200/80">
-                Move with <strong>WASD</strong> or <strong>Arrow Keys</strong> (hold <strong>Shift</strong> to sprint). Click any teammate when off the ball to switch control.
+                Move with <strong>WASD</strong> / <strong>Arrow Keys</strong> (hold <strong>Shift</strong> to sprint). Press <strong>Space</strong> to quick-shoot or tackle, <strong>Q</strong> or click a teammate to switch.
               </p>
             </div>
 
@@ -1615,9 +1809,7 @@ export function FootballPlay(_props: GamePlayProps) {
                   type="button"
                   onClick={() => {
                     const pair =
-                      tournament.round === 1
-                        ? tournament.semiFinals[0]!
-                        : tournament.finalMatch;
+                      tournament.round === 1 ? tournament.semiFinals[0]! : tournament.finalMatch;
                     if (pair[0] && pair[1]) startMatch(pair[0], pair[1], tournament);
                   }}
                   className="mt-2 rounded-lg bg-teal-400 px-5 py-2 font-bold text-black"
