@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { FilesetResolver, HandLandmarker } from "@mediapipe/tasks-vision";
 import type { GamePlayProps } from "../../registry/GameRegistry";
 import { useSocket } from "../../context/SocketContext";
+
+const HAND_CONNECTIONS: Array<[number, number]> = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [0, 17], [17, 18], [18, 19], [19, 20],
+];
 
 interface TennisView {
   t: number;
@@ -133,25 +142,53 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
     }
   }, [view]);
 
-  // Camera startup
+  const handLandmarkerRef = useRef<HandLandmarker | null>(null);
+  const lastPinchAtRef = useRef<number>(0);
+
+  // Camera + MediaPipe HandLandmarker startup
   useEffect(() => {
     let stream: MediaStream | null = null;
+    let cancelled = false;
     const tr = stateRef.current.tracker;
     if (keyboardOnly || !navigator.mediaDevices?.getUserMedia) {
       tr.active = false;
       setCamStatus(keyboardOnly ? "KEYBOARD ONLY" : "Camera unavailable, using keyboard");
       return;
     }
-    navigator.mediaDevices
-      .getUserMedia({ video: { width: 640, height: 480, facingMode: "user" } })
-      .then((s) => {
+
+    setCamStatus("LOADING HAND AI...");
+    Promise.all([
+      navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" } }),
+      FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/wasm"
+      )
+        .then((vision) =>
+          HandLandmarker.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+              delegate: "GPU",
+            },
+            runningMode: "VIDEO",
+            numHands: 1,
+          })
+        )
+        .catch(() => null),
+    ])
+      .then(([s, landmarker]) => {
+        if (cancelled) {
+          s.getTracks().forEach((t) => t.stop());
+          landmarker?.close();
+          return;
+        }
         stream = s;
+        handLandmarkerRef.current = landmarker;
         const vid = hiddenVideoRef.current;
         if (vid) {
           vid.srcObject = s;
           void vid.play();
           tr.active = true;
-          setCamStatus("TRACKING");
+          setCamStatus(landmarker ? "HAND AI READY" : "HSV TRACKING");
         }
       })
       .catch(() => {
@@ -160,8 +197,11 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
       });
 
     return () => {
+      cancelled = true;
       tr.active = false;
       if (stream) stream.getTracks().forEach((t) => t.stop());
+      handLandmarkerRef.current?.close();
+      handLandmarkerRef.current = null;
     };
   }, [keyboardOnly]);
 
@@ -400,11 +440,76 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
       const vid = hiddenVideoRef.current;
       const hidCanvas = hiddenCamCanvasRef.current;
       const camCanvas = camCanvasRef.current;
-      if (!tr.active || !vid || !hidCanvas || vid.readyState < 2) return;
+      if (!tr.active || !vid || vid.readyState < 2) return;
       const now = performance.now();
-      if (now - tr.lastProcessAt < 50) return; // 20 Hz tracking keeps 60fps silky smooth
+      if (now - tr.lastProcessAt < 38) return; // ~26 Hz tracking keeps 60fps silky smooth
       tr.lastProcessAt = now;
 
+      // 1. MediaPipe HandLandmarker Pipeline (glitch-free 21-point skeleton)
+      const landmarker = handLandmarkerRef.current;
+      if (tr.mode === "hand" && landmarker) {
+        const res = landmarker.detectForVideo(vid, now);
+        const hand = res.landmarks?.[0];
+        if (hand && hand.length >= 21) {
+          const palmX = (hand[0]!.x + hand[9]!.x) * 0.5;
+          const palmY = (hand[0]!.y + hand[9]!.y) * 0.5;
+          tr.lastSeenAt = now;
+          const n = 1 - palmX;
+          const maxX = cfg.HALF_WIDTH - 1;
+          const rawTarget = -maxX + 2 * maxX * n;
+          if (Math.abs(rawTarget - tr.targetX) > cfg.HALF_WIDTH * 0.015) tr.targetX = rawTarget;
+          tr.currentX += (tr.targetX - tr.currentX) * (1 - Math.exp(-16 * dt));
+          stateRef.current.localX = tr.currentX;
+
+          // Pinch thumb(4) + index(8) to swing
+          const pinchDist = Math.hypot(hand[4]!.x - hand[8]!.x, hand[4]!.y - hand[8]!.y);
+          if (pinchDist < 0.048 && now - lastPinchAtRef.current > 400) {
+            lastPinchAtRef.current = now;
+            stateRef.current.localSwingUntil = now + 250;
+            void sendAction("hit");
+          }
+
+          if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "HAND TRACKED";
+          if (centroidSpanRef.current) {
+            centroidSpanRef.current.textContent = `${Math.round(palmX * 640)}, ${Math.round(palmY * 480)}`;
+          }
+        } else if (now - tr.lastSeenAt > 300) {
+          if (camStatusSpanRef.current) camStatusSpanRef.current.textContent = "SHOW HAND";
+        }
+
+        if (!tr.collapsed && camCanvas) {
+          const cctx = camCanvas.getContext("2d");
+          if (cctx) {
+            cctx.save();
+            cctx.translate(186, 0);
+            cctx.scale(-1, 1);
+            cctx.drawImage(vid, 0, 0, 186, 140);
+            if (hand && hand.length >= 21) {
+              cctx.strokeStyle = "#22c55e";
+              cctx.lineWidth = 2;
+              for (const [a, b] of HAND_CONNECTIONS) {
+                const pa = hand[a]!;
+                const pb = hand[b]!;
+                cctx.beginPath();
+                cctx.moveTo(pa.x * 186, pa.y * 140);
+                cctx.lineTo(pb.x * 186, pb.y * 140);
+                cctx.stroke();
+              }
+              cctx.fillStyle = "#fde047";
+              for (const pt of hand) {
+                cctx.beginPath();
+                cctx.arc(pt.x * 186, pt.y * 140, 2.5, 0, Math.PI * 2);
+                cctx.fill();
+              }
+            }
+            cctx.restore();
+          }
+        }
+        return;
+      }
+
+      // 2. Fallback / Blue-Object HSV Tracker
+      if (!hidCanvas) return;
       const hctx = hidCanvas.getContext("2d", { willReadFrequently: true });
       if (!hctx) return;
 
@@ -417,13 +522,9 @@ export function TennisPlay({ room, sendAction }: GamePlayProps) {
         const idx = i * 4;
         const [h, s, v] = rgbToHsv(data[idx]!, data[idx + 1]!, data[idx + 2]!);
         if (tr.mode === "hand") {
-          if ((h <= 50 || h >= 330) && s >= 0.14 && s <= 0.82 && v >= 0.22) {
-            mask[i] = 1;
-          }
-        } else {
-          if (h >= tr.hMin && h <= tr.hMax && s >= tr.sMin && s <= tr.sMax && v >= tr.vMin && v <= tr.vMax) {
-            mask[i] = 1;
-          }
+          if ((h <= 50 || h >= 330) && s >= 0.14 && s <= 0.82 && v >= 0.22) mask[i] = 1;
+        } else if (h >= tr.hMin && h <= tr.hMax && s >= tr.sMin && s <= tr.sMax && v >= tr.vMin && v <= tr.vMax) {
+          mask[i] = 1;
         }
       }
 
