@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Users } from "lucide-react";
 import {
   DEFAULT_AVATAR_ID,
   FEATURE_FLAGS,
@@ -12,6 +12,11 @@ import {
 import { LAST_AVATAR_KEY, LAST_NICKNAME_KEY, useSocket } from "../context/SocketContext";
 import { AvatarPicker } from "../components/AvatarPicker";
 import { PlayerAvatar } from "../components/PlayerAvatar";
+import {
+  LOCKED_GAME_IDS,
+  isSecretGamesUnlocked,
+  unlockSecretGames,
+} from "../utils/secretGames";
 
 const DEFAULT_ENABLED_GAMES = PLANNED_GAME_CATALOG.filter((g) =>
   FEATURE_FLAGS.enabledGameIds.includes(g.id)
@@ -31,6 +36,9 @@ export function CreateRoomPage() {
   );
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [secretUnlocked, setSecretUnlocked] = useState(() => isSecretGamesUnlocked());
+  const [pwInput, setPwInput] = useState("");
+  const [pwError, setPwError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +56,57 @@ export function CreateRoomPage() {
   }, []);
 
   const selectedGame = games.find((g) => g.id === selectedGameId) ?? games[0];
+  const isLockedGame = Boolean(selectedGame && LOCKED_GAME_IDS.has(selectedGame.id) && !secretUnlocked);
+
+  const handleUnlock = (e: FormEvent) => {
+    e.preventDefault();
+    if (unlockSecretGames(pwInput)) {
+      setSecretUnlocked(true);
+      setPwInput("");
+      setPwError(null);
+    } else {
+      setPwError("Incorrect password");
+    }
+  };
+
+  if (isLockedGame) {
+    return (
+      <div className="ctp-container py-12">
+        <div className="max-w-sm mx-auto ctp-card p-6 space-y-4">
+          <h1 className="text-xl font-bold flex items-center gap-2">
+            <Lock className="w-5 h-5" /> Password Required
+          </h1>
+          <p className="text-xs text-[var(--muted)]">
+            Enter the password to access {selectedGame.name}.
+          </p>
+          <form onSubmit={handleUnlock} className="space-y-3">
+            <input
+              type="password"
+              value={pwInput}
+              onChange={(e) => {
+                setPwError(null);
+                setPwInput(e.target.value);
+              }}
+              placeholder="Password"
+              autoFocus
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
+            />
+            {pwError && <p className="text-xs text-rose-500">{pwError}</p>}
+            <button type="submit" className="ctp-btn-primary w-full py-2 text-sm font-semibold">
+              Unlock
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="ctp-btn-secondary w-full py-2 text-sm"
+            >
+              Back to Home
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

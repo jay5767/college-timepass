@@ -43,6 +43,12 @@ import {
   TriviaCardArt,
   WordChainCardArt,
 } from "../components/GameArtwork";
+import {
+  LOCKED_GAME_IDS,
+  isSecretGamesUnlocked,
+  lockSecretGames,
+  unlockSecretGames,
+} from "../utils/secretGames";
 import { apiUrl } from "../utils/api";
 import {
   clearSavedRoomSession,
@@ -155,8 +161,6 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: str
   },
 };
 
-const LOCKED_GAME_IDS = new Set(["football", "tennis"]);
-
 interface PublicRoomSummary {
   code: string;
   gameId: string;
@@ -175,7 +179,7 @@ export function HomePage() {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<HomeFilterTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [hiddenUnlocked, setHiddenUnlocked] = useState(false);
+  const [hiddenUnlocked, setHiddenUnlocked] = useState(() => isSecretGamesUnlocked());
   const [unlockOpen, setUnlockOpen] = useState(false);
   const [unlockPassword, setUnlockPassword] = useState("");
   const [unlockError, setUnlockError] = useState<string | null>(null);
@@ -280,7 +284,7 @@ export function HomePage() {
 
   const handleUnlockSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (unlockPassword.trim().toUpperCase() === "ASHUTOSH") {
+    if (unlockSecretGames(unlockPassword)) {
       setHiddenUnlocked(true);
       setUnlockOpen(false);
       setUnlockPassword("");
@@ -511,6 +515,7 @@ export function HomePage() {
                 type="button"
                 onClick={() => {
                   if (hiddenUnlocked) {
+                    lockSecretGames();
                     setHiddenUnlocked(false);
                   } else {
                     setUnlockError(null);

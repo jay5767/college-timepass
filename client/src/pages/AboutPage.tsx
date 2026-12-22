@@ -24,6 +24,7 @@ import {
   Zap,
 } from "lucide-react";
 import { PLANNED_GAME_CATALOG, SITE_CONFIG, type AboutInfo } from "@ctp/shared";
+import { LOCKED_GAME_IDS, isSecretGamesUnlocked } from "../utils/secretGames";
 import { useToast } from "../components/Toast";
 import { useSound } from "../context/SoundContext";
 import { copyToClipboard } from "../utils/clipboard";
@@ -161,8 +162,12 @@ export function AboutPage() {
     }, 900);
   };
 
+  const visibleCatalog = isSecretGamesUnlocked()
+    ? PLANNED_GAME_CATALOG
+    : PLANNED_GAME_CATALOG.filter((g) => !LOCKED_GAME_IDS.has(g.id));
+
   const selectedGame =
-    PLANNED_GAME_CATALOG.find((g) => g.id === selectedGameId) ?? PLANNED_GAME_CATALOG[0];
+    visibleCatalog.find((g) => g.id === selectedGameId) ?? visibleCatalog[0];
 
   return (
     <div className="ctp-container py-8 sm:py-12 relative overflow-hidden">
@@ -523,7 +528,7 @@ export function AboutPage() {
                 className="space-y-4"
               >
                 <div className="flex flex-wrap gap-2">
-                  {PLANNED_GAME_CATALOG.map((g) => {
+                  {visibleCatalog.map((g) => {
                     const isSel = g.id === selectedGame?.id;
                     return (
                       <motion.button
