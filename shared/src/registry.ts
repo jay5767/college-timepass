@@ -419,6 +419,26 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
     defaultSettings: {},
     implemented: true,
   },
+  {
+    id: "tennis",
+    name: "Blue Ball Tennis",
+    description: "3D WebGL tennis with webcam blue-object tracking, keyboard controls, bot & 1v1 online.",
+    minPlayers: 1,
+    maxPlayers: 2,
+    soloAllowed: true,
+    howToPlay: {
+      summary:
+        "Rally and win a 6-game tennis set! Move with your webcam blue object or A/D keys, aim with W/S or click, and swing with Space or tap.",
+      steps: [
+        "Hold a blue object in front of your webcam (or check Keyboard Only) to position your player along the baseline.",
+        "Aim deeper/shorter with W/S or click/tap directly on the far court; press Q to switch between Flat and Topspin shots.",
+        "Press Space, Enter, or click/tap to serve or return the ball!",
+      ],
+    },
+    settingsSchema: [],
+    defaultSettings: {},
+    implemented: true,
+  },
 ];
 
 export const GameSettingsSchemaValidator = z.record(z.unknown());

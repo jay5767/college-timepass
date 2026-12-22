@@ -12,6 +12,7 @@ import { businessServerModule } from "./business/index.js";
 import { dotsBoxesServerModule } from "./dotsboxes/index.js";
 import { footballServerModule } from "./football/index.js";
 import { carromServerModule } from "./carrom/index.js";
+import { tennisServerModule } from "./tennis/index.js";
 
 /** Registers all server-side game modules. */
 export function registerAllServerGames(registry: GameRegistry): void {
@@ -28,4 +29,5 @@ export function registerAllServerGames(registry: GameRegistry): void {
   registry.register(dotsBoxesServerModule);
   registry.register(footballServerModule);
   registry.register(carromServerModule);
+  registry.register(tennisServerModule);
 }

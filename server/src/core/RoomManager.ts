@@ -703,7 +703,8 @@ export class RoomManager {
       if (
         room.status === "PLAYING" &&
         room.gameState !== null &&
-        room.selectedGameId !== "football"
+        room.selectedGameId !== "football" &&
+        room.selectedGameId !== "tennis"
       ) {
         const mod = this.registry.get(room.selectedGameId);
         if (mod?.onTick) {

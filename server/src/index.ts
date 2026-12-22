@@ -479,8 +479,11 @@ export function createAppServer() {
   }, 250);
 
   const footballTickTimer = setInterval(() => {
-    const updated = roomManager.tickGame("football", Date.now());
-    for (const room of updated) {
+    const now = Date.now();
+    for (const room of roomManager.tickGame("football", now)) {
+      broadcastRoom(room);
+    }
+    for (const room of roomManager.tickGame("tennis", now)) {
       broadcastRoom(room);
     }
   }, 40);

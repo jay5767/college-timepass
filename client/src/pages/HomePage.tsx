@@ -146,6 +146,11 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: str
     badge: "border-amber-600/30 bg-amber-600/10 text-amber-600 dark:text-amber-400",
     tag: "Board",
   },
+  tennis: {
+    borderHover: "hover:border-sky-500 hover:shadow-[0_10px_28px_rgba(14,165,233,0.14)]",
+    badge: "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    tag: "3D Sport",
+  },
 };
 
 interface PublicRoomSummary {
@@ -560,6 +565,15 @@ export function HomePage() {
                           <circle cx="51" cy="56" r="4" fill="#f4efe0" />
                           <circle cx="69" cy="56" r="4" fill="#202428" />
                           <circle cx="60" cy="92" r="5" fill="#f0d47a" stroke="#5a3a12" strokeWidth="1.5" />
+                        </svg>
+                      </div>
+                    ) : game.id === "tennis" ? (
+                      <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[#14181f] flex items-center justify-center p-3">
+                        <svg viewBox="0 0 220 100" className="w-full h-full" aria-hidden="true">
+                          <polygon points="55,15 165,15 200,88 20,88" fill="#2277c2" stroke="#ffffff" strokeWidth="2" />
+                          <line x1="36" y1="52" x2="184" y2="52" stroke="#e2e8f0" strokeWidth="3" />
+                          <line x1="110" y1="15" x2="110" y2="88" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.5" />
+                          <circle cx="132" cy="40" r="5.5" fill="#ccff00" />
                         </svg>
                       </div>
                     ) : (

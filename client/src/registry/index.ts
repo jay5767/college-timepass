@@ -11,6 +11,7 @@ import { businessClientModule } from "../games/business";
 import { dotsBoxesClientModule } from "../games/dotsboxes";
 import { footballClientModule } from "../games/football";
 import { carromClientModule } from "../games/carrom";
+import { tennisClientModule } from "../games/tennis";
 import { registerClientGame } from "./GameRegistry";
 
 /** Registers all enabled lazy-loaded client game modules. */
@@ -28,6 +29,7 @@ export function registerAllClientGames(): void {
   registerClientGame(dotsBoxesClientModule);
   registerClientGame(footballClientModule);
   registerClientGame(carromClientModule);
+  registerClientGame(tennisClientModule);
 }
 
 export * from "./GameRegistry";
