@@ -141,6 +141,11 @@ const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: str
     badge: "border-blue-600/30 bg-blue-600/10 text-blue-600 dark:text-blue-400",
     tag: "Arena",
   },
+  carrom: {
+    borderHover: "hover:border-amber-600 hover:shadow-[0_10px_28px_rgba(217,119,6,0.14)]",
+    badge: "border-amber-600/30 bg-amber-600/10 text-amber-600 dark:text-amber-400",
+    tag: "Board",
+  },
 };
 
 interface PublicRoomSummary {
@@ -540,6 +545,21 @@ export function HomePage() {
                           <circle cx="72" cy="48" r="9" fill="#2563eb" />
                           <circle cx="148" cy="52" r="9" fill="currentColor" fillOpacity="0.35" />
                           <circle cx="110" cy="50" r="6" fill="#2563eb" stroke="#ffffff" strokeWidth="1.5" />
+                        </svg>
+                      </div>
+                    ) : game.id === "carrom" ? (
+                      <div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[#0f3d24] flex items-center justify-center p-3">
+                        <svg viewBox="0 0 120 120" className="h-24 w-24" aria-hidden="true">
+                          <rect x="8" y="8" width="104" height="104" rx="10" fill="#c98f4e" stroke="#4a2a14" strokeWidth="8" />
+                          <circle cx="20" cy="20" r="6" fill="#111" stroke="#1f7a46" strokeWidth="2" />
+                          <circle cx="100" cy="20" r="6" fill="#111" stroke="#1f7a46" strokeWidth="2" />
+                          <circle cx="20" cy="100" r="6" fill="#111" stroke="#1f7a46" strokeWidth="2" />
+                          <circle cx="100" cy="100" r="6" fill="#111" stroke="#1f7a46" strokeWidth="2" />
+                          <circle cx="60" cy="60" r="14" fill="none" stroke="#3a1e0a" strokeOpacity="0.4" strokeWidth="1.5" />
+                          <circle cx="60" cy="60" r="4" fill="#d92b3a" />
+                          <circle cx="51" cy="56" r="4" fill="#f4efe0" />
+                          <circle cx="69" cy="56" r="4" fill="#202428" />
+                          <circle cx="60" cy="92" r="5" fill="#f0d47a" stroke="#5a3a12" strokeWidth="1.5" />
                         </svg>
                       </div>
                     ) : (

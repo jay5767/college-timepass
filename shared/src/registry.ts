@@ -399,6 +399,26 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
     defaultSettings: {},
     implemented: true,
   },
+  {
+    id: "carrom",
+    name: "Carrom",
+    description: "Delhi Lounge Carrom board with slingshot aiming, Queen bonus, and AI opponent.",
+    minPlayers: 1,
+    maxPlayers: 2,
+    soloAllowed: true,
+    howToPlay: {
+      summary:
+        "Slide the striker along the baseline, pull back like a slingshot to aim and set power, and pocket all 9 of your coins plus the Queen!",
+      steps: [
+        "Slide along the bottom baseline to position your striker before each shot.",
+        "Drag back on the striker to aim with the bounce-preview line and release to shoot.",
+        "Pocket your own coins (+1) to keep your turn; pocket the red Queen (+3) on the same shot as an own coin to claim it.",
+      ],
+    },
+    settingsSchema: [],
+    defaultSettings: {},
+    implemented: true,
+  },
 ];
 
 export const GameSettingsSchemaValidator = z.record(z.unknown());
