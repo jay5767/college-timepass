@@ -123,7 +123,7 @@ export interface FootballView {
   fieldHeight: number;
   ballRadius: number;
   playerRadius: number;
-  ball: { x: number; y: number; vx: number; vy: number };
+  ball: { x: number; y: number; vx: number; vy: number; angle: number; spin: number };
   nets: NetDef[];
   players: Array<{
     id: string;

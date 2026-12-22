@@ -233,9 +233,9 @@ export function createPhysicsWorld(
   const playerBodies = new Map<string, Matter.Body>();
   for (const p of participants) {
     const body = Matter.Bodies.circle(p.spawnX, p.spawnY, PLAYER_RADIUS, {
-      restitution: 0.35,
+      restitution: 0.45,
       friction: 0.02,
-      frictionAir: 0.11,
+      frictionAir: 0.085,
       frictionStatic: 0,
       density: 0.0028,
       inertia: Infinity,
@@ -278,43 +278,58 @@ export function resetPositionsToSpawn(state: FootballState): void {
 
 export function stepFootballPhysics(state: FootballState, now: number): void {
   const { world } = state;
-
-  // Apply smooth acceleration from each player's current input
-  for (const p of state.participants) {
-    if (p.eliminated) continue;
-    const body = world.playerBodies.get(p.id);
-    if (!body) continue;
-    if (now < p.frozenUntil) {
-      Matter.Body.setVelocity(body, { x: 0, y: 0 });
-      continue;
-    }
-
-    const len = Math.hypot(p.input.moveX, p.input.moveY);
-    if (len > 0.02) {
-      const nx = p.input.moveX / Math.max(1, len);
-      const ny = p.input.moveY / Math.max(1, len);
-      const speedMult = p.activePowerUp === "speed_boost" && now < p.powerUpUntil ? 1.45 : 1;
-      const accelForce = 0.0029 * speedMult;
-      Matter.Body.applyForce(body, body.position, {
-        x: nx * accelForce,
-        y: ny * accelForce,
-      });
-    }
-
-    // Clamp max player velocity
-    const maxSpeed = p.activePowerUp === "speed_boost" && now < p.powerUpUntil ? 7.2 : 5.0;
-    const speed = Math.hypot(body.velocity.x, body.velocity.y);
-    if (speed > maxSpeed) {
-      Matter.Body.setVelocity(body, {
-        x: (body.velocity.x / speed) * maxSpeed,
-        y: (body.velocity.y / speed) * maxSpeed,
-      });
-    }
-  }
-
-  // Fixed 60Hz sub-stepped Matter.js update so ball never tunnels
   const subDt = FIXED_STEP_MS / SUB_STEPS;
+
+  // Fixed 60Hz sub-stepped Matter.js update so forces, Magnus curve, and collisions stay crisp
   for (let i = 0; i < SUB_STEPS; i++) {
+    for (const p of state.participants) {
+      if (p.eliminated) continue;
+      const body = world.playerBodies.get(p.id);
+      if (!body) continue;
+      if (now < p.frozenUntil) {
+        Matter.Body.setVelocity(body, { x: 0, y: 0 });
+        continue;
+      }
+
+      const len = Math.hypot(p.input.moveX, p.input.moveY);
+      if (len > 0.02) {
+        const nx = p.input.moveX / Math.max(1, len);
+        const ny = p.input.moveY / Math.max(1, len);
+        const speedMult = p.activePowerUp === "speed_boost" && now < p.powerUpUntil ? 1.45 : 1;
+        const accelForce = 0.011 * speedMult;
+        Matter.Body.applyForce(body, body.position, {
+          x: nx * accelForce,
+          y: ny * accelForce,
+        });
+      }
+
+      // Clamp max player velocity
+      const maxSpeed = p.activePowerUp === "speed_boost" && now < p.powerUpUntil ? 10.2 : 7.4;
+      const speed = Math.hypot(body.velocity.x, body.velocity.y);
+      if (speed > maxSpeed) {
+        Matter.Body.setVelocity(body, {
+          x: (body.velocity.x / speed) * maxSpeed,
+          y: (body.velocity.y / speed) * maxSpeed,
+        });
+      }
+    }
+
+    // Magnus curve force from ball spin
+    const spin = world.ball.angularVelocity;
+    const bvx = world.ball.velocity.x;
+    const bvy = world.ball.velocity.y;
+    const ballSpeed = Math.hypot(bvx, bvy);
+    if (Math.abs(spin) > 0.005 && ballSpeed > 1.2) {
+      const curveScale = 0.00018 * spin;
+      Matter.Body.applyForce(world.ball, world.ball.position, {
+        x: -bvy * curveScale,
+        y: bvx * curveScale,
+      });
+    }
+    if (Math.abs(spin) > 0.001) {
+      Matter.Body.setAngularVelocity(world.ball, spin * 0.988);
+    }
+
     Matter.Engine.update(world.engine, subDt);
   }
 
@@ -370,10 +385,25 @@ export function kickBallForPlayer(
     }
   }
 
-  const baseImpulse = (5.8 + clampedPower * 8.2) * strikeMult;
+  const baseImpulse = (7.8 + clampedPower * 10.5) * strikeMult;
+  const rx = dx / dist;
+  const ry = dy / dist;
   Matter.Body.setVelocity(state.world.ball, {
-    x: state.world.ball.velocity.x * 0.35 + (dx / dist) * baseImpulse,
-    y: state.world.ball.velocity.y * 0.35 + (dy / dist) * baseImpulse,
+    x: state.world.ball.velocity.x * 0.35 + body.velocity.x * 0.45 + rx * baseImpulse,
+    y: state.world.ball.velocity.y * 0.35 + body.velocity.y * 0.45 + ry * baseImpulse,
+  });
+
+  // Impart spin from tangential player velocity for realistic curve shots
+  const cross = body.velocity.x * ry - body.velocity.y * rx;
+  Matter.Body.setAngularVelocity(
+    state.world.ball,
+    Math.max(-0.45, Math.min(0.45, cross * 0.055))
+  );
+
+  // Slight physical kick recoil on the player
+  Matter.Body.setVelocity(body, {
+    x: body.velocity.x - rx * 1.1,
+    y: body.velocity.y - ry * 1.1,
   });
 
   player.lastKickAt = now;

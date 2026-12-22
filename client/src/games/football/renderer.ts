@@ -141,24 +141,39 @@ export function interpolateView(
     return currSnap.view;
   }
   const dt = Math.max(16, currSnap.receivedAt - prevSnap.receivedAt);
-  const alpha = Math.min(1.15, Math.max(0, (nowMs - currSnap.receivedAt) / dt + 1) * 0.5 + 0.5);
-  const clamped = Math.min(1, Math.max(0, alpha));
+  const elapsed = Math.max(0, nowMs - currSnap.receivedAt);
+  // Smoothly interpolate up to currSnap, then gently extrapolate by velocity (up to 35ms)
+  const extraSteps = Math.min(35, elapsed) / (1000 / 60);
+  const alpha = Math.min(1, elapsed / dt);
+
+  const clampX = (x: number, r: number) =>
+    Math.max(r, Math.min(currSnap.view.fieldWidth - r, x));
+  const clampY = (y: number, r: number) =>
+    Math.max(r, Math.min(currSnap.view.fieldHeight - r, y));
+
+  const ballBaseX = lerp(prevSnap.view.ball.x, currSnap.view.ball.x, alpha);
+  const ballBaseY = lerp(prevSnap.view.ball.y, currSnap.view.ball.y, alpha);
+  const br = currSnap.view.ballRadius;
+  const pr = currSnap.view.playerRadius;
 
   const prevPlayers = new Map(prevSnap.view.players.map((p) => [p.id, p]));
   return {
     ...currSnap.view,
     ball: {
       ...currSnap.view.ball,
-      x: lerp(prevSnap.view.ball.x, currSnap.view.ball.x, clamped),
-      y: lerp(prevSnap.view.ball.y, currSnap.view.ball.y, clamped),
+      x: clampX(ballBaseX + currSnap.view.ball.vx * extraSteps * 0.45, br),
+      y: clampY(ballBaseY + currSnap.view.ball.vy * extraSteps * 0.45, br),
+      angle: currSnap.view.ball.angle + currSnap.view.ball.spin * extraSteps,
     },
     players: currSnap.view.players.map((p) => {
       const prev = prevPlayers.get(p.id);
       if (!prev) return p;
+      const baseX = lerp(prev.x, p.x, alpha);
+      const baseY = lerp(prev.y, p.y, alpha);
       return {
         ...p,
-        x: lerp(prev.x, p.x, clamped),
-        y: lerp(prev.y, p.y, clamped),
+        x: clampX(baseX + p.vx * extraSteps * 0.4, pr),
+        y: clampY(baseY + p.vy * extraSteps * 0.4, pr),
       };
     }),
   };
@@ -274,21 +289,47 @@ export function renderFootballCanvas(
     drawPlayer(ctx, p, p.id === selfId, selfPlayer?.team ?? null, view.playerRadius, kickCharge, pal);
   }
 
-  // Ball (single accent color for high contrast)
+  // Ball motion trail when moving fast
+  const ballSpeed = Math.hypot(view.ball.vx, view.ball.vy);
+  if (ballSpeed > 3.5) {
+    const nx = view.ball.vx / ballSpeed;
+    const ny = view.ball.vy / ballSpeed;
+    const trailLen = Math.min(36, ballSpeed * 2.4);
+    ctx.save();
+    ctx.strokeStyle = "rgba(37, 99, 235, 0.28)";
+    ctx.lineWidth = view.ballRadius * 1.15;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(view.ball.x, view.ball.y);
+    ctx.lineTo(view.ball.x - nx * trailLen, view.ball.y - ny * trailLen);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Ball (single accent color for high contrast + rotating seams)
   ctx.save();
+  ctx.translate(view.ball.x, view.ball.y);
+  ctx.rotate(view.ball.angle || 0);
   ctx.fillStyle = ACCENT;
   ctx.strokeStyle = theme === "dark" ? "#ffffff" : "#0f172a";
   ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.arc(view.ball.x, view.ball.y, view.ballRadius, 0, Math.PI * 2);
+  ctx.arc(0, 0, view.ballRadius, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
-  // Inner seam highlight
-  ctx.strokeStyle = "rgba(255,255,255,0.45)";
+  // Rotating seam lines so spin & roll are visibly physical
+  ctx.strokeStyle = "rgba(255,255,255,0.6)";
   ctx.lineWidth = 1.5;
+  for (let i = 0; i < 3; i++) {
+    const a = (i * Math.PI * 2) / 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * view.ballRadius * 0.85, Math.sin(a) * view.ballRadius * 0.85);
+    ctx.stroke();
+  }
   ctx.beginPath();
-  ctx.arc(view.ball.x, view.ball.y, view.ballRadius * 0.55, 0.3, Math.PI * 1.1);
+  ctx.arc(0, 0, view.ballRadius * 0.38, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 

@@ -635,6 +635,8 @@ export const footballServerModule: ServerGameModule<FootballState, FootballSetti
         y: Math.round(ballPos.y * 10) / 10,
         vx: Math.round(ballVel.x * 10) / 10,
         vy: Math.round(ballVel.y * 10) / 10,
+        angle: Math.round(world.ball.angle * 100) / 100,
+        spin: Math.round(world.ball.angularVelocity * 1000) / 1000,
       },
       nets: world.nets,
       players: state.participants.map((p) => {
