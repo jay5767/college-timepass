@@ -2,47 +2,47 @@ import { useEffect, useRef, useState } from "react";
 import type { GamePlayProps } from "../../registry/GameRegistry";
 import { useSocket } from "../../context/SocketContext";
 
-type Difficulty = "easy" | "medium" | "hard";
 type CoinColor = "white" | "black";
 type PieceType = "white" | "black" | "queen" | "striker";
-type PlayerMode = 1 | 2 | 3 | 4;
 type SeatSide = "bottom" | "top" | "left" | "right";
+type SoundKind = "launch" | "click" | "wall" | "pocket" | "foul";
 
-interface Piece {
+interface CarromSeatView {
+  playerId: string;
+  nickname: string;
+  isBot: boolean;
+  connected: boolean;
+  side: SeatSide;
+  coinColor: CoinColor;
+  score: number;
+  hasQueen: boolean;
+}
+
+interface CarromPieceView {
   id: number;
   type: PieceType;
   x: number;
   y: number;
-  vx: number;
-  vy: number;
   r: number;
-  mass: number;
-  alive: boolean;
 }
 
-interface PocketingAnim {
-  type: PieceType;
-  x: number;
-  y: number;
-  tx: number;
-  ty: number;
-  r: number;
-  t: number;
+interface CarromView {
+  phase: "AIM" | "SIMULATING" | "AI_THINK" | "AI_SLIDE" | "GAMEOVER";
+  seats: CarromSeatView[];
+  activeSeatIdx: number;
+  pot: number;
+  pieces: CarromPieceView[];
+  bannerText: string;
+  lastSoundEvent: { kind: SoundKind; at: number } | null;
 }
 
 const LOGICAL_SIZE = 1000;
-const COIN_RADIUS = 22;
 const STRIKER_RADIUS = 28;
 const POCKET_RADIUS = 43;
 const BASELINE_MIN = 175;
 const BASELINE_MAX = 825;
 const BASELINE_OFFSET = 158;
 const MAX_PULL = 220;
-const MAX_LAUNCH_SPEED = 2650;
-const LINEAR_FRICTION_COIN = 1.12;
-const LINEAR_FRICTION_STRIKER = 0.88;
-const STOP_SPEED = 6;
-const FIXED_DT = 1 / 120;
 const POCKETS = [
   { x: 56, y: 56 },
   { x: 944, y: 56 },
@@ -50,63 +50,29 @@ const POCKETS = [
   { x: 944, y: 944 },
 ];
 
-const SEAT_SIDES_BY_MODE: Record<PlayerMode, SeatSide[]> = {
-  1: ["bottom", "top"],
-  2: ["bottom", "top"],
-  3: ["bottom", "left", "top"],
-  4: ["bottom", "left", "top", "right"],
-};
-
 export function CarromPlay({ room }: GamePlayProps) {
-  const { leaveRoom } = useSocket();
-  const initialView = (room.gameView ?? {}) as Partial<{
-    difficulty: Difficulty;
-    humanColor: CoinColor;
-  }>;
+  const { leaveRoom, sendGameAction } = useSocket();
+  const gameView = room.gameView as CarromView | undefined;
 
-  const [uiScreen, setUiScreen] = useState<"START" | "PLAYING" | "PAUSED" | "HOW">("START");
-  const [playerMode, setPlayerMode] = useState<PlayerMode>(1);
-  const [difficulty, setDifficulty] = useState<Difficulty>(initialView.difficulty ?? "medium");
-  const [humanColor, setHumanColor] = useState<CoinColor>(initialView.humanColor ?? "white");
-
+  const [paused, setPaused] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const diagramRef = useRef<HTMLCanvasElement | null>(null);
 
-  const stateRef = useRef({
-    screen: "START" as "START" | "PLAYING" | "PAUSED" | "GAMEOVER",
-    playerMode: 1 as PlayerMode,
-    difficulty: (initialView.difficulty ?? "medium") as Difficulty,
-    humanColor: (initialView.humanColor ?? "white") as CoinColor,
-    activeSeatIdx: 0,
-    phase: "AIM" as "AIM" | "SIMULATING" | "AI_THINK" | "AI_SLIDE",
-    pot: 50,
-    scores: [0, 0, 0, 0],
-    queens: [false, false, false, false],
-    pieces: [] as Piece[],
-    pocketing: [] as PocketingAnim[],
-    shotPocketedOwn: 0,
-    shotPocketedOpp: 0,
-    shotPocketedAny: 0,
-    shotPocketedQueen: false,
-    shotStrikerFoul: false,
+  const viewRef = useRef<CarromView | undefined>(gameView);
+  const selfIdRef = useRef<string>(room.selfId);
+  const pausedRef = useRef<boolean>(paused);
+  const displayPiecesRef = useRef<Map<number, CarromPieceView>>(new Map());
+
+  const uiRef = useRef({
+    muted: false,
     firstShotDone: false,
     instructionAlpha: 1,
     handHintVisible: true,
     handTime: 0,
-    bannerText: "",
-    bannerColor: "#ff3b30",
-    bannerTimer: 0,
-    muted: false,
-    aiTimer: 0,
-    aiTargetX: 500,
-    aiShot: { angle: Math.PI / 2, power: 0.6 },
-    pairSoundTime: new Map<string, number>(),
-    lastWallSoundAt: 0,
+    lastSoundAt: 0,
+    lastSlideSentAt: 0,
+    localSlidePos: null as number | null,
   });
-
-  stateRef.current.playerMode = playerMode;
-  stateRef.current.difficulty = difficulty;
-  stateRef.current.humanColor = humanColor;
 
   const layoutRef = useRef({
     width: 390,
@@ -134,9 +100,8 @@ export function CarromPlay({ room }: GamePlayProps) {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const noiseBufferRef = useRef<AudioBuffer | null>(null);
 
-  // Realistic multi-layered wooden strike & clack synthesis
-  const playSound = (kind: "launch" | "click" | "wall" | "pocket" | "foul", intensity = 1) => {
-    if (stateRef.current.muted) return;
+  const playSound = (kind: SoundKind, intensity = 1) => {
+    if (uiRef.current.muted) return;
     if (!audioCtxRef.current && typeof window !== "undefined") {
       const AC =
         window.AudioContext ||
@@ -157,7 +122,6 @@ export function CarromPlay({ room }: GamePlayProps) {
 
     const now = c.currentTime;
     if (kind === "launch") {
-      // Crisp finger-flick snap + woody slide
       const osc = c.createOscillator();
       const g = c.createGain();
       osc.type = "triangle";
@@ -181,7 +145,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       src.connect(bp).connect(ng).connect(c.destination);
       src.start(now);
     } else if (kind === "click") {
-      // Authentic wooden carrom coin clack
       const vol = Math.min(0.45, 0.14 * intensity);
       const osc1 = c.createOscillator();
       const g1 = c.createGain();
@@ -206,7 +169,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       src.connect(bp).connect(ng).connect(c.destination);
       src.start(now);
     } else if (kind === "wall") {
-      // Low walnut rail thud
       const osc = c.createOscillator();
       const g = c.createGain();
       osc.type = "sine";
@@ -242,113 +204,45 @@ export function CarromPlay({ room }: GamePlayProps) {
     }
   };
 
-  function getActiveSide(): SeatSide {
-    const seats = SEAT_SIDES_BY_MODE[stateRef.current.playerMode];
-    return seats[stateRef.current.activeSeatIdx % seats.length] ?? "bottom";
-  }
-
-  function isAiTurn(): boolean {
-    return stateRef.current.playerMode === 1 && stateRef.current.activeSeatIdx === 1;
-  }
-
-  function getSeatColor(seatIdx: number): CoinColor {
-    const s = stateRef.current;
-    if (s.playerMode <= 2) {
-      return seatIdx === 0 ? s.humanColor : s.humanColor === "white" ? "black" : "white";
-    }
-    if (s.playerMode === 4) {
-      // Partners: 0 & 2 (bottom & top) vs 1 & 3 (left & right)
-      const isTeamA = seatIdx === 0 || seatIdx === 2;
-      return isTeamA ? s.humanColor : s.humanColor === "white" ? "black" : "white";
-    }
-    return s.humanColor;
-  }
-
-  function setupPieces(): Piece[] {
-    const pieces: Piece[] = [];
-    let id = 1;
-    // Queen at center
-    pieces.push({ id: id++, type: "queen", x: 500, y: 500, vx: 0, vy: 0, r: COIN_RADIUS, mass: 1, alive: true });
-    // Inner ring of 6
-    const r1 = 46;
-    for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI) / 3 - Math.PI / 2;
-      pieces.push({
-        id: id++,
-        type: i % 2 === 0 ? "white" : "black",
-        x: 500 + Math.cos(a) * r1,
-        y: 500 + Math.sin(a) * r1,
-        vx: 0,
-        vy: 0,
-        r: COIN_RADIUS,
-        mass: 1,
-        alive: true,
-      });
-    }
-    // Outer ring of 12 (classic hexagonal Y-star cluster)
-    const r2 = 91;
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6 - Math.PI / 2;
-      const rad = i % 2 === 0 ? r2 : 80;
-      pieces.push({
-        id: id++,
-        type: i % 2 === 0 ? "black" : "white",
-        x: 500 + Math.cos(a) * rad,
-        y: 500 + Math.sin(a) * rad,
-        vx: 0,
-        vy: 0,
-        r: COIN_RADIUS,
-        mass: 1,
-        alive: true,
-      });
-    }
-    pieces.push({
-      id: 99,
-      type: "striker",
-      x: 500,
-      y: 1000 - BASELINE_OFFSET,
-      vx: 0,
-      vy: 0,
-      r: STRIKER_RADIUS,
-      mass: 2.2,
-      alive: true,
-    });
-    return pieces;
-  }
-
-  function startNewMatch() {
-    const s = stateRef.current;
-    s.activeSeatIdx = 0;
-    s.phase = "AIM";
-    s.pot = 50;
-    s.scores = [0, 0, 0, 0];
-    s.queens = [false, false, false, false];
-    s.pieces = setupPieces();
-    s.pocketing = [];
-    s.shotPocketedOwn = 0;
-    s.shotPocketedOpp = 0;
-    s.shotPocketedAny = 0;
-    s.shotPocketedQueen = false;
-    s.shotStrikerFoul = false;
-    s.firstShotDone = false;
-    s.instructionAlpha = 1;
-    s.handHintVisible = true;
-    s.bannerText = "";
-    s.bannerTimer = 0;
-    s.screen = "PLAYING";
-    setUiScreen("PLAYING");
-  }
+  useEffect(() => {
+    selfIdRef.current = room.selfId;
+  }, [room.selfId]);
 
   useEffect(() => {
-    const id = "ctp-oswald-font";
-    if (!document.getElementById(id)) {
-      const link = document.createElement("link");
-      link.id = id;
-      link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap";
-      document.head.appendChild(link);
+    pausedRef.current = paused;
+  }, [paused]);
+
+  useEffect(() => {
+    viewRef.current = gameView;
+    if (!gameView) return;
+
+    if (gameView.phase === "SIMULATING") {
+      uiRef.current.firstShotDone = true;
+      uiRef.current.localSlidePos = null;
     }
-  }, []);
+
+    if (gameView.lastSoundEvent && gameView.lastSoundEvent.at > uiRef.current.lastSoundAt) {
+      uiRef.current.lastSoundAt = gameView.lastSoundEvent.at;
+      playSound(gameView.lastSoundEvent.kind);
+    }
+
+    const nextIds = new Set(gameView.pieces.map((p) => p.id));
+    for (const id of displayPiecesRef.current.keys()) {
+      if (!nextIds.has(id)) displayPiecesRef.current.delete(id);
+    }
+    for (const p of gameView.pieces) {
+      const cur = displayPiecesRef.current.get(p.id);
+      if (!cur) {
+        displayPiecesRef.current.set(p.id, { ...p });
+      } else {
+        const dist = Math.hypot(p.x - cur.x, p.y - cur.y);
+        if (dist > 280) {
+          cur.x = p.x;
+          cur.y = p.y;
+        }
+      }
+    }
+  }, [gameView]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -430,281 +324,26 @@ export function CarromPlay({ room }: GamePlayProps) {
       };
     };
 
-    const getStriker = () => stateRef.current.pieces.find((p) => p.type === "striker");
-
-    const findNearestFreeSpot = (tx: number, ty: number, radius: number) => {
-      const isFree = (x: number, y: number) => {
-        if (x < radius + 10 || x > 1000 - radius - 10 || y < radius + 10 || y > 1000 - radius - 10)
-          return false;
-        for (const p of stateRef.current.pieces) {
-          if (!p.alive || p.type === "striker") continue;
-          if (Math.hypot(p.x - x, p.y - y) < p.r + radius + 2) return false;
-        }
-        return true;
-      };
-      if (isFree(tx, ty)) return { x: tx, y: ty };
-      for (let rad = 12; rad <= 300; rad += 12) {
-        for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
-          const nx = tx + Math.cos(a) * rad;
-          const ny = ty + Math.sin(a) * rad;
-          if (isFree(nx, ny)) return { x: nx, y: ny };
-        }
-      }
-      return { x: 500, y: 500 };
+    const getActiveSeat = (): CarromSeatView | undefined => {
+      const v = viewRef.current;
+      return v?.seats[v.activeSeatIdx];
     };
 
-    const getBaselineAnchor = (side: SeatSide) => {
-      if (side === "bottom") return { x: 500, y: 1000 - BASELINE_OFFSET };
-      if (side === "top") return { x: 500, y: BASELINE_OFFSET };
-      if (side === "left") return { x: BASELINE_OFFSET, y: 500 };
-      return { x: 1000 - BASELINE_OFFSET, y: 500 };
+    const isMyTurn = (): boolean => {
+      const v = viewRef.current;
+      const active = getActiveSeat();
+      return Boolean(v && active && active.playerId === selfIdRef.current && v.phase === "AIM");
     };
 
-    const resetStrikerForTurn = () => {
-      const side = getActiveSide();
-      const anchor = getBaselineAnchor(side);
-      const pos = findNearestFreeSpot(anchor.x, anchor.y, STRIKER_RADIUS);
-      let sx = pos.x;
-      let sy = pos.y;
-      if (side === "bottom" || side === "top") {
-        sx = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, sx));
-        sy = anchor.y;
-      } else {
-        sx = anchor.x;
-        sy = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, sy));
+    const getDisplayStriker = (): CarromPieceView | undefined => {
+      for (const p of displayPiecesRef.current.values()) {
+        if (p.type === "striker") return p;
       }
-      let striker = getStriker();
-      if (!striker) {
-        striker = { id: 99, type: "striker", x: sx, y: sy, vx: 0, vy: 0, r: STRIKER_RADIUS, mass: 2.2, alive: true };
-        stateRef.current.pieces.push(striker);
-      } else {
-        striker.x = sx;
-        striker.y = sy;
-        striker.vx = 0;
-        striker.vy = 0;
-        striker.alive = true;
-      }
-    };
-
-    const stepPhysicsSubstep = (dt: number) => {
-      const s = stateRef.current;
-      const alive = s.pieces.filter((p) => p.alive);
-      for (const p of alive) {
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        const lin = p.type === "striker" ? LINEAR_FRICTION_STRIKER : LINEAR_FRICTION_COIN;
-        const damp = Math.max(0, 1 - lin * dt);
-        p.vx *= damp;
-        p.vy *= damp;
-        if (Math.hypot(p.vx, p.vy) < STOP_SPEED) {
-          p.vx = 0;
-          p.vy = 0;
-        }
-      }
-      const nowMs = performance.now();
-      for (const p of alive) {
-        let hitWall = false;
-        const spd = Math.hypot(p.vx, p.vy);
-        if (p.x - p.r < 0) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.85; p.vy *= 0.97; hitWall = true; }
-        else if (p.x + p.r > LOGICAL_SIZE) { p.x = LOGICAL_SIZE - p.r; p.vx = -Math.abs(p.vx) * 0.85; p.vy *= 0.97; hitWall = true; }
-        if (p.y - p.r < 0) { p.y = p.r; p.vy = Math.abs(p.vy) * 0.85; p.vx *= 0.97; hitWall = true; }
-        else if (p.y + p.r > LOGICAL_SIZE) { p.y = LOGICAL_SIZE - p.r; p.vy = -Math.abs(p.vy) * 0.85; p.vx *= 0.97; hitWall = true; }
-        if (hitWall && spd > 180 && nowMs - s.lastWallSoundAt > 50) {
-          s.lastWallSoundAt = nowMs;
-          playSound("wall", Math.min(2.2, spd / 800));
-        }
-      }
-      for (let i = 0; i < alive.length; i++) {
-        for (let j = i + 1; j < alive.length; j++) {
-          const p1 = alive[i]!;
-          const p2 = alive[j]!;
-          const dx = p2.x - p1.x;
-          const dy = p2.y - p1.y;
-          const dist = Math.hypot(dx, dy);
-          const minDist = p1.r + p2.r;
-          if (dist < minDist && dist > 0.0001) {
-            const nx = dx / dist;
-            const ny = dy / dist;
-            const overlap = minDist - dist;
-            const inv1 = 1 / p1.mass;
-            const inv2 = 1 / p2.mass;
-            const invSum = inv1 + inv2;
-            p1.x -= nx * overlap * (inv1 / invSum);
-            p1.y -= ny * overlap * (inv1 / invSum);
-            p2.x += nx * overlap * (inv2 / invSum);
-            p2.y += ny * overlap * (inv2 / invSum);
-            const vn = (p2.vx - p1.vx) * nx + (p2.vy - p1.vy) * ny;
-            if (vn < 0) {
-              const jImp = (-(1 + 0.86) * vn) / invSum;
-              p1.vx -= jImp * inv1 * nx;
-              p1.vy -= jImp * inv1 * ny;
-              p2.vx += jImp * inv2 * nx;
-              p2.vy += jImp * inv2 * ny;
-              if (Math.abs(jImp) > 75) {
-                const key = p1.id < p2.id ? `${p1.id}-${p2.id}` : `${p2.id}-${p1.id}`;
-                const last = s.pairSoundTime.get(key) || 0;
-                if (nowMs - last > 55) {
-                  s.pairSoundTime.set(key, nowMs);
-                  playSound("click", Math.min(2.8, Math.abs(jImp) / 420));
-                }
-              }
-            }
-          }
-        }
-      }
-      const activeColor = getSeatColor(s.activeSeatIdx);
-      for (const p of alive) {
-        for (const pkt of POCKETS) {
-          if (Math.hypot(p.x - pkt.x, p.y - pkt.y) <= POCKET_RADIUS) {
-            p.alive = false;
-            p.vx = 0;
-            p.vy = 0;
-            s.pocketing.push({ type: p.type, x: p.x, y: p.y, tx: pkt.x, ty: pkt.y, r: p.r, t: 0 });
-            playSound("pocket");
-            if (p.type === "striker") s.shotStrikerFoul = true;
-            else if (p.type === "queen") s.shotPocketedQueen = true;
-            else {
-              s.shotPocketedAny += 1;
-              if (p.type === activeColor) s.shotPocketedOwn += 1;
-              else s.shotPocketedOpp += 1;
-            }
-            break;
-          }
-        }
-      }
-    };
-
-    const evaluateShotAndAdvanceTurn = () => {
-      const s = stateRef.current;
-      const idx = s.activeSeatIdx;
-      const activeColor = getSeatColor(idx);
-      const isFfa3 = s.playerMode === 3;
-
-      if (isFfa3) {
-        s.scores[idx] += s.shotPocketedAny;
-      } else {
-        s.scores[idx] += s.shotPocketedOwn;
-        if (s.playerMode <= 2) {
-          const oppIdx = idx === 0 ? 1 : 0;
-          s.scores[oppIdx] += s.shotPocketedOpp;
-        }
-      }
-
-      const hasFoul = s.shotStrikerFoul || (!isFfa3 && s.shotPocketedOpp > 0);
-      const validOwn = isFfa3 ? s.shotPocketedAny > 0 : s.shotPocketedOwn > 0;
-
-      if (s.shotPocketedQueen) {
-        if (validOwn && !s.shotStrikerFoul) {
-          s.queens[idx] = true;
-        } else {
-          const spot = findNearestFreeSpot(500, 500, COIN_RADIUS);
-          s.pieces.push({ id: Date.now() + Math.random(), type: "queen", x: spot.x, y: spot.y, vx: 0, vy: 0, r: COIN_RADIUS, mass: 1, alive: true });
-        }
-      }
-
-      if (hasFoul) {
-        playSound("foul");
-        s.bannerText = "FOUL";
-        s.bannerColor = "#ff3b30";
-        s.bannerTimer = 1.2;
-        if (s.scores[idx]! > 0) {
-          s.scores[idx]! -= 1;
-          const spot = findNearestFreeSpot(500, 500, COIN_RADIUS);
-          s.pieces.push({ id: Date.now() + Math.random(), type: activeColor, x: spot.x, y: spot.y, vx: 0, vy: 0, r: COIN_RADIUS, mass: 1, alive: true });
-        }
-      }
-
-      const whiteLeft = s.pieces.some((p) => p.alive && p.type === "white");
-      const blackLeft = s.pieces.some((p) => p.alive && p.type === "black");
-      if (!whiteLeft || !blackLeft) {
-        s.screen = "GAMEOVER";
-        const totals = s.scores.map((sc, i) => sc + (s.queens[i] ? 3 : 0));
-        if (s.playerMode === 4) {
-          const teamA = totals[0]! + totals[2]!;
-          const teamB = totals[1]! + totals[3]!;
-          s.bannerText = teamA >= teamB ? "TEAM 1 WINS" : "TEAM 2 WINS";
-          s.bannerColor = "#ffd60a";
-        } else {
-          const best = Math.max(...totals);
-          const winIdx = totals.indexOf(best);
-          s.bannerText = s.playerMode === 1 ? (winIdx === 0 ? "YOU WIN" : "BOT WINS") : `PLAYER ${winIdx + 1} WINS`;
-          s.bannerColor = winIdx === 0 ? "#ffd60a" : "#ff3b30";
-        }
-        return;
-      }
-
-      if (!(validOwn && !hasFoul)) {
-        const count = SEAT_SIDES_BY_MODE[s.playerMode].length;
-        s.activeSeatIdx = (s.activeSeatIdx + 1) % count;
-      }
-      s.shotPocketedOwn = 0;
-      s.shotPocketedOpp = 0;
-      s.shotPocketedAny = 0;
-      s.shotPocketedQueen = false;
-      s.shotStrikerFoul = false;
-      resetStrikerForTurn();
-
-      if (isAiTurn()) {
-        s.phase = "AI_THINK";
-        s.aiTimer = s.difficulty === "easy" ? 1.0 : s.difficulty === "medium" ? 0.7 : 0.45;
-      } else {
-        s.phase = "AIM";
-      }
-    };
-
-    const rayBlocked = (x1: number, y1: number, x2: number, y2: number, ignoreId: number) => {
-      const dx = x2 - x1; const dy = y2 - y1;
-      const len = Math.hypot(dx, dy);
-      if (len < 1) return false;
-      const ux = dx / len; const uy = dy / len;
-      for (const p of stateRef.current.pieces) {
-        if (!p.alive || p.type === "striker" || p.id === ignoreId) continue;
-        const px = p.x - x1; const py = p.y - y1;
-        const proj = px * ux + py * uy;
-        if (proj <= 0 || proj >= len) continue;
-        if (Math.abs(px * uy - py * ux) < p.r + STRIKER_RADIUS - 4) return true;
-      }
-      return false;
-    };
-
-    const computeAIShot = () => {
-      const s = stateRef.current;
-      const aiColor = getSeatColor(1);
-      const targets = s.pieces.filter((p) => p.alive && (p.type === aiColor || p.type === "queen"));
-      const candidates: Array<{ sx: number; aimX: number; aimY: number; power: number; score: number }> = [];
-      const diffFactor = s.difficulty === "hard" ? 1.35 : s.difficulty === "medium" ? 1.0 : 0.75;
-      for (const coin of targets) {
-        const val = coin.type === "queen" ? 3 : 1;
-        for (const pkt of POCKETS) {
-          const dx = pkt.x - coin.x; const dy = pkt.y - coin.y;
-          const distToPkt = Math.hypot(dx, dy) || 1;
-          const ux = dx / distToPkt; const uy = dy / distToPkt;
-          const gx = coin.x - ux * (COIN_RADIUS + STRIKER_RADIUS);
-          const gy = coin.y - uy * (COIN_RADIUS + STRIKER_RADIUS);
-          if (gy < BASELINE_OFFSET + 20) continue;
-          const sx = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, gx - (gy - BASELINE_OFFSET) * ux * 0.35));
-          const blocked = rayBlocked(sx, BASELINE_OFFSET, gx, gy, coin.id);
-          const pathDist = Math.hypot(gx - sx, gy - BASELINE_OFFSET) + distToPkt;
-          const score = val * diffFactor - pathDist * 0.001 - (blocked ? 2.5 : 0) + 0.2;
-          candidates.push({ sx, aimX: gx, aimY: gy, power: Math.min(0.95, Math.max(0.45, pathDist / 1100)), score });
-        }
-      }
-      candidates.sort((a, b) => b.score - a.score);
-      let chosen = candidates[0];
-      if (!chosen || chosen.score < -0.5) {
-        const cCoin = targets[0] ?? { x: 500, y: 500 };
-        chosen = { sx: 500, aimX: cCoin.x, aimY: cCoin.y, power: 0.6, score: 0 };
-      }
-      const degErr = s.difficulty === "easy" ? 12 : s.difficulty === "medium" ? 5 : 1.5;
-      const pwrErr = s.difficulty === "easy" ? 0.25 : s.difficulty === "medium" ? 0.12 : 0.04;
-      const angle = Math.atan2(chosen.aimY - BASELINE_OFFSET, chosen.aimX - chosen.sx) + ((Math.random() * 2 - 1) * degErr * Math.PI) / 180;
-      const power = Math.max(0.25, Math.min(1, chosen.power * (1 + (Math.random() * 2 - 1) * pwrErr)));
-      s.aiTargetX = chosen.sx;
-      s.aiShot = { angle, power };
+      return undefined;
     };
 
     const getAimData = () => {
-      const striker = getStriker();
+      const striker = getDisplayStriker();
       const inp = inputRef.current;
       if (!striker || inp.mode !== "aim") return null;
       const dx = inp.startX - inp.currX;
@@ -714,8 +353,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (rawDist < 1) return { power: 0, dirX: 0, dirY: -1 };
       let nx = dx / rawDist;
       let ny = dy / rawDist;
-      const side = getActiveSide();
-      // Clamp launch direction away from the active player's own rail
+      const side = getActiveSeat()?.side ?? "bottom";
       if (side === "bottom" && ny > -0.18) { ny = -0.18; nx = Math.sign(nx || 1) * Math.sqrt(1 - ny * ny); }
       else if (side === "top" && ny < 0.18) { ny = 0.18; nx = Math.sign(nx || 1) * Math.sqrt(1 - ny * ny); }
       else if (side === "left" && nx < 0.18) { nx = 0.18; ny = Math.sign(ny || 1) * Math.sqrt(1 - nx * nx); }
@@ -723,18 +361,15 @@ export function CarromPlay({ room }: GamePlayProps) {
       return { power, dirX: nx, dirY: ny };
     };
 
-    // Realistic 3D-lathed carved wooden coin & striker rendering
     const drawRealisticPiece = (c: CanvasRenderingContext2D, x: number, y: number, r: number, type: PieceType, alpha = 1) => {
       c.save();
       c.globalAlpha = alpha;
 
-      // Soft drop shadow
       c.fillStyle = "rgba(0, 0, 0, 0.36)";
       c.beginPath();
       c.arc(x + r * 0.14, y + r * 0.18, r * 1.02, 0, Math.PI * 2);
       c.fill();
 
-      // Base body gradient
       c.beginPath();
       c.arc(x, y, r, 0, Math.PI * 2);
       if (type === "white") {
@@ -747,7 +382,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         c.lineWidth = Math.max(1.5, r * 0.08);
         c.strokeStyle = "#9c8763";
         c.stroke();
-        // Concentric lathe grooves
         for (const scale of [0.76, 0.54, 0.3]) {
           c.beginPath();
           c.arc(x, y, r * scale, 0, Math.PI * 2);
@@ -790,7 +424,6 @@ export function CarromPlay({ room }: GamePlayProps) {
           c.stroke();
         }
       } else {
-        // Tournament acrylic/ivory striker
         const g = c.createRadialGradient(x - r * 0.25, y - r * 0.25, r * 0.1, x, y, r);
         g.addColorStop(0, "#ffffff");
         g.addColorStop(0.68, "#f3d882");
@@ -816,14 +449,14 @@ export function CarromPlay({ room }: GamePlayProps) {
     const computeAimPreview = (sx: number, sy: number, dx: number, dy: number) => {
       let closestT = 1600;
       let hitWall: "x" | "y" | null = null;
-      let hitPiece: Piece | null = null;
+      let hitPiece: CarromPieceView | null = null;
       const r = STRIKER_RADIUS;
       if (dx < -0.001) { const t = (r - sx) / dx; if (t > 0 && t < closestT) { closestT = t; hitWall = "x"; } }
       else if (dx > 0.001) { const t = (1000 - r - sx) / dx; if (t > 0 && t < closestT) { closestT = t; hitWall = "x"; } }
       if (dy < -0.001) { const t = (r - sy) / dy; if (t > 0 && t < closestT) { closestT = t; hitWall = "y"; } }
       else if (dy > 0.001) { const t = (1000 - r - sy) / dy; if (t > 0 && t < closestT) { closestT = t; hitWall = "y"; } }
-      for (const p of stateRef.current.pieces) {
-        if (!p.alive || p.type === "striker") continue;
+      for (const p of displayPiecesRef.current.values()) {
+        if (p.type === "striker") continue;
         const ox = sx - p.x; const oy = sy - p.y;
         const b = ox * dx + oy * dy;
         const c = ox * ox + oy * oy - (r + p.r) ** 2;
@@ -850,7 +483,8 @@ export function CarromPlay({ room }: GamePlayProps) {
 
     const render = () => {
       const L = layoutRef.current;
-      const s = stateRef.current;
+      const v = viewRef.current;
+      const ui = uiRef.current;
       const W = L.width;
       const H = L.height;
       ctx.save();
@@ -894,29 +528,31 @@ export function CarromPlay({ room }: GamePlayProps) {
 
       // Player scoreboard row (1-4 players)
       const panelY = topY + 60;
-      const seats = SEAT_SIDES_BY_MODE[s.playerMode];
-      const boxW = Math.min(92, (W - 24) / seats.length - 6);
-      const startX = (W - seats.length * (boxW + 6)) / 2 + 3;
-      seats.forEach((_side, idx) => {
-        const px = startX + idx * (boxW + 6);
-        const isTurn = idx === s.activeSeatIdx && s.screen === "PLAYING";
-        const label = s.playerMode === 1 ? (idx === 0 ? "YOU" : "BOT") : `P${idx + 1}`;
-        ctx.fillStyle = isTurn ? "rgba(232, 195, 106, 0.2)" : "rgba(0, 0, 0, 0.35)";
-        ctx.strokeStyle = isTurn ? "#ffd60a" : "rgba(255, 255, 255, 0.18)";
-        ctx.lineWidth = isTurn ? 2.5 : 1;
-        ctx.beginPath(); ctx.roundRect(px, panelY, boxW, 92, 12); ctx.fill(); ctx.stroke();
+      const seats = v?.seats ?? [];
+      if (seats.length > 0) {
+        const boxW = Math.min(98, (W - 24) / seats.length - 6);
+        const startX = (W - seats.length * (boxW + 6)) / 2 + 3;
+        seats.forEach((seat, idx) => {
+          const px = startX + idx * (boxW + 6);
+          const isTurn = idx === v?.activeSeatIdx && v?.phase !== "GAMEOVER";
+          const isSelf = seat.playerId === selfIdRef.current;
+          const label = isSelf ? "YOU" : seat.nickname.slice(0, 8).toUpperCase();
+          ctx.fillStyle = isTurn ? "rgba(232, 195, 106, 0.22)" : "rgba(0, 0, 0, 0.35)";
+          ctx.strokeStyle = isTurn ? "#ffd60a" : isSelf ? "rgba(232, 195, 106, 0.55)" : "rgba(255, 255, 255, 0.18)";
+          ctx.lineWidth = isTurn ? 2.5 : 1;
+          ctx.beginPath(); ctx.roundRect(px, panelY, boxW, 92, 12); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = isTurn ? "#ffd60a" : "#d9eadf";
-        ctx.font = "700 13px Oswald, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(label, px + boxW / 2, panelY + 14);
+          ctx.fillStyle = isTurn ? "#ffd60a" : "#d9eadf";
+          ctx.font = "700 13px Oswald, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(label, px + boxW / 2, panelY + 14);
 
-        const coinType = s.playerMode === 3 ? "white" : getSeatColor(idx);
-        drawRealisticPiece(ctx, px + boxW / 2, panelY + 42, 14, coinType);
-        ctx.fillStyle = "#f5e6b8";
-        ctx.font = "700 19px Oswald, sans-serif";
-        ctx.fillText(`${s.scores[idx]}${s.queens[idx] ? " +Q" : ""}`, px + boxW / 2, panelY + 74);
-      });
+          drawRealisticPiece(ctx, px + boxW / 2, panelY + 42, 14, seat.coinColor);
+          ctx.fillStyle = "#f5e6b8";
+          ctx.font = "700 19px Oswald, sans-serif";
+          ctx.fillText(`${seat.score}${seat.hasQueen ? " +Q" : ""}`, px + boxW / 2, panelY + 74);
+        });
+      }
 
       // Realistic Walnut & Rosewood Corner Frame
       const bx0 = L.boardX; const by0 = L.boardY; const bs = L.boardSize; const ft = L.frameThick;
@@ -925,7 +561,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.strokeStyle = "#5c3218"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(bx0 - ft + 2, by0 - ft + 2, bs + ft * 2 - 4, bs + ft * 2 - 4, 20); ctx.stroke();
 
-      // Carved lighter wood corner caps (like reference image)
       const capSize = ft * 1.9;
       ctx.fillStyle = "#c48454";
       ctx.strokeStyle = "#6e3b1c";
@@ -948,7 +583,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.scale(L.scale, L.scale);
       ctx.drawImage(woodCanvas, 0, 0, 1000, 1000);
 
-      // Subtle inner rail shadow
       ctx.strokeStyle = "rgba(30, 12, 2, 0.35)";
       ctx.lineWidth = 16;
       ctx.strokeRect(0, 0, 1000, 1000);
@@ -959,7 +593,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.strokeStyle = "#4d2712";
       ctx.lineWidth = 3;
 
-      // Center circle & 8-point star mandala
       ctx.beginPath(); ctx.arc(500, 500, 112, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.arc(500, 500, 96, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath();
@@ -976,7 +609,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.fill();
       ctx.stroke();
 
-      // 4 Baselines with terracotta end circles (matching reference image)
       const drawBaseline = (x1: number, y1: number, x2: number, y2: number, horiz: boolean) => {
         const off = 22;
         ctx.beginPath();
@@ -999,7 +631,6 @@ export function CarromPlay({ room }: GamePlayProps) {
       drawBaseline(BASELINE_OFFSET, 175, BASELINE_OFFSET, 825, false);
       drawBaseline(1000 - BASELINE_OFFSET, 175, 1000 - BASELINE_OFFSET, 825, false);
 
-      // 4 Diagonal arrows with split-circle barbs
       for (const [sx, sy, ex, ey] of [
         [315, 315, 125, 125],
         [685, 315, 875, 125],
@@ -1017,10 +648,10 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.restore();
 
       // Active baseline glow
-      if (!isAiTurn() && s.phase === "AIM") {
-        const side = getActiveSide();
+      if (isMyTurn()) {
+        const side = getActiveSeat()?.side ?? "bottom";
         ctx.save();
-        ctx.strokeStyle = "rgba(255, 214, 10, 0.38)";
+        ctx.strokeStyle = "rgba(255, 214, 10, 0.42)";
         ctx.lineWidth = 10;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -1051,14 +682,9 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.strokeStyle = "#261207"; ctx.lineWidth = 7; ctx.stroke();
       }
 
-      for (const pk of s.pocketing) {
-        const t = Math.min(1, pk.t / 0.3);
-        drawRealisticPiece(ctx, pk.x + (pk.tx - pk.x) * t, pk.y + (pk.ty - pk.y) * t, pk.r * (1 - t), pk.type, 1 - t);
-      }
-
       const aim = getAimData();
-      const striker = getStriker();
-      if (aim && striker && aim.power >= 0.08) {
+      const striker = getDisplayStriker();
+      if (aim && striker && aim.power >= 0.08 && isMyTurn()) {
         const preview = computeAimPreview(striker.x, striker.y, aim.dirX, aim.dirY);
         const arrowLen = Math.max(48, aim.power * MAX_PULL);
         const ax = striker.x + aim.dirX * arrowLen;
@@ -1105,7 +731,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         for (let i = 1; i < preview.pts.length; i++) ctx.lineTo(preview.pts[i]!.x, preview.pts[i]!.y);
         ctx.stroke();
 
-        // Ghost striker ring & post-impact coin trajectory
         if (preview.hitPiece) {
           ctx.setLineDash([]);
           ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
@@ -1134,7 +759,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         grad.addColorStop(0.55, "#fb923c");
         grad.addColorStop(1, "#ef4444");
 
-        // Dark red outline + gradient fill shaft
         ctx.strokeStyle = "#7f1d1d";
         ctx.lineWidth = 14;
         ctx.beginPath();
@@ -1149,7 +773,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.lineTo(shaftEndX, shaftEndY);
         ctx.stroke();
 
-        // Sharp red arrowhead
         ctx.fillStyle = "#ef4444";
         ctx.strokeStyle = "#7f1d1d";
         ctx.lineWidth = 2.5;
@@ -1164,12 +787,12 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.restore();
       }
 
-      for (const p of s.pieces) {
-        if (p.alive) drawRealisticPiece(ctx, p.x, p.y, p.r, p.type);
+      for (const p of displayPiecesRef.current.values()) {
+        drawRealisticPiece(ctx, p.x, p.y, p.r, p.type);
       }
 
-      if (s.handHintVisible && striker && s.activeSeatIdx === 0 && s.phase === "AIM") {
-        const bob = Math.sin(s.handTime * Math.PI * 2) * 8;
+      if (ui.handHintVisible && striker && isMyTurn()) {
+        const bob = Math.sin(ui.handTime * Math.PI * 2) * 8;
         const hx = striker.x + 12; const hy = striker.y + 42 + bob;
         ctx.save();
         ctx.fillStyle = "#e8b48a"; ctx.strokeStyle = "#4a2a14"; ctx.lineWidth = 3;
@@ -1178,9 +801,9 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.restore();
       }
 
-      if (s.instructionAlpha > 0.01 && s.screen === "PLAYING") {
+      if (ui.instructionAlpha > 0.01 && isMyTurn()) {
         ctx.save();
-        ctx.globalAlpha = s.instructionAlpha; ctx.fillStyle = "#fff";
+        ctx.globalAlpha = ui.instructionAlpha; ctx.fillStyle = "#fff";
         ctx.shadowColor = "rgba(0,0,0,0.8)"; ctx.shadowBlur = 10;
         ctx.font = "700 32px Oswald, sans-serif"; ctx.textAlign = "center";
         ctx.fillText("DRAG THE STRIKER TO AIM AND", 500, 225);
@@ -1188,16 +811,13 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.restore();
       }
 
-      if (s.bannerTimer > 0 || s.screen === "GAMEOVER") {
+      if (v && (v.bannerText || v.phase === "GAMEOVER")) {
         ctx.save();
         ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.beginPath(); ctx.roundRect(210, 420, 580, 140, 24); ctx.fill();
-        ctx.fillStyle = s.bannerColor; ctx.font = "700 68px Oswald, sans-serif";
+        ctx.fillStyle = v.bannerText === "FOUL" ? "#ff3b30" : "#ffd60a";
+        ctx.font = "700 62px Oswald, sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(s.bannerText, 500, 475);
-        if (s.screen === "GAMEOVER") {
-          ctx.fillStyle = "#e8f2ec"; ctx.font = "600 24px Oswald, sans-serif";
-          ctx.fillText("Tap Pause / Restart to play again", 500, 532);
-        }
+        ctx.fillText(v.bannerText || "GAME OVER", 500, 490);
         ctx.restore();
       }
       ctx.restore();
@@ -1206,8 +826,15 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.fillStyle = "#165c36"; ctx.strokeStyle = "#4a2a14"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(tr.x, tr.y, tr.w, tr.h, 18); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#0b301c"; ctx.beginPath(); ctx.roundRect(tr.x + 12, tr.y + 10, tr.w - 24, tr.h - 20, 12); ctx.fill();
-      if (s.phase === "AIM" && !isAiTurn()) {
-        drawRealisticPiece(ctx, tr.x + tr.w / 2, tr.y + tr.h / 2, 16, "striker", 0.65);
+      if (isMyTurn()) {
+        drawRealisticPiece(ctx, tr.x + tr.w / 2, tr.y + tr.h / 2, 16, "striker", 0.72);
+      } else if (v && v.phase !== "GAMEOVER") {
+        const active = getActiveSeat();
+        ctx.fillStyle = "#d9eadf";
+        ctx.font = "600 14px Oswald, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${active?.nickname ?? "OPPONENT"}'S TURN`, tr.x + tr.w / 2, tr.y + tr.h / 2);
       }
 
       const sb = L.soundBtn;
@@ -1218,7 +845,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.moveTo(sb.x - 8, sb.y - 3); ctx.lineTo(sb.x - 3, sb.y - 3);
       ctx.lineTo(sb.x + 3, sb.y - 8); ctx.lineTo(sb.x + 3, sb.y + 8);
       ctx.lineTo(sb.x - 3, sb.y + 3); ctx.lineTo(sb.x - 8, sb.y + 3); ctx.closePath(); ctx.fill();
-      if (s.muted) {
+      if (ui.muted) {
         ctx.strokeStyle = "#ff3b30";
         ctx.beginPath(); ctx.moveTo(sb.x + 6, sb.y - 5); ctx.lineTo(sb.x + 12, sb.y + 5);
         ctx.moveTo(sb.x + 12, sb.y - 5); ctx.lineTo(sb.x + 6, sb.y + 5); ctx.stroke();
@@ -1236,21 +863,31 @@ export function CarromPlay({ room }: GamePlayProps) {
       return { x: (px - L.boardX) / L.scale, y: (py - L.boardY) / L.scale, px, py };
     };
 
-    const slideStrikerTo = (ptX: number, ptY: number) => {
-      const striker = getStriker();
-      if (!striker) return;
-      const side = getActiveSide();
-      if (side === "bottom" || side === "top") {
-        striker.x = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, ptX));
-      } else {
-        striker.y = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, ptY));
+    const computeSlidePos = (ptX: number, ptY: number) => {
+      const side = getActiveSeat()?.side ?? "bottom";
+      const raw = side === "bottom" || side === "top" ? ptX : ptY;
+      return Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, raw));
+    };
+
+    const applyLocalSlide = (pos: number, forceSend = false) => {
+      uiRef.current.localSlidePos = pos;
+      const striker = getDisplayStriker();
+      const side = getActiveSeat()?.side ?? "bottom";
+      if (striker) {
+        if (side === "bottom" || side === "top") striker.x = pos;
+        else striker.y = pos;
+      }
+      const now = performance.now();
+      if (forceSend || now - uiRef.current.lastSlideSentAt >= 45) {
+        uiRef.current.lastSlideSentAt = now;
+        void sendGameAction("slide", { pos });
       }
     };
 
-    const isNearActiveBaseline = (ptX: number, ptY: number, ptPx: number, ptPy: number) => {
+    const isNearActiveBaseline = (ptX: number, ptY: number, ptPy: number) => {
       const L = layoutRef.current;
       if (ptPy >= L.trayRect.y && ptPy <= L.trayRect.y + L.trayRect.h) return true;
-      const side = getActiveSide();
+      const side = getActiveSeat()?.side ?? "bottom";
       if (side === "bottom") return ptY >= 770 && ptY <= 920 && ptX >= 120 && ptX <= 880;
       if (side === "top") return ptY >= 80 && ptY <= 230 && ptX >= 120 && ptX <= 880;
       if (side === "left") return ptX >= 80 && ptX <= 230 && ptY >= 120 && ptY <= 880;
@@ -1262,24 +899,21 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (inp.activePointerId !== null) return;
       const pt = screenToBoard(e.clientX, e.clientY);
       const L = layoutRef.current;
-      const s = stateRef.current;
 
       if (Math.hypot(pt.px - L.soundBtn.x, pt.py - L.soundBtn.y) <= L.soundBtn.r + 6) {
-        s.muted = !s.muted;
+        uiRef.current.muted = !uiRef.current.muted;
         return;
       }
       if (
-        s.screen === "PLAYING" &&
         pt.px >= L.pauseBtn.x && pt.px <= L.pauseBtn.x + L.pauseBtn.w &&
         pt.py >= L.pauseBtn.y && pt.py <= L.pauseBtn.y + L.pauseBtn.h
       ) {
-        s.screen = "PAUSED";
-        setUiScreen("PAUSED");
+        setPaused(true);
         return;
       }
-      if (s.screen !== "PLAYING" || isAiTurn() || s.phase !== "AIM") return;
-      const striker = getStriker();
-      if (!striker || !striker.alive) return;
+      if (pausedRef.current || !isMyTurn()) return;
+      const striker = getDisplayStriker();
+      if (!striker) return;
 
       inp.activePointerId = e.pointerId;
       canvas.setPointerCapture(e.pointerId);
@@ -1287,10 +921,10 @@ export function CarromPlay({ room }: GamePlayProps) {
         inp.mode = "aim";
         inp.startX = pt.x; inp.startY = pt.y;
         inp.currX = pt.x; inp.currY = pt.y;
-        s.handHintVisible = false;
-      } else if (isNearActiveBaseline(pt.x, pt.y, pt.px, pt.py)) {
+        uiRef.current.handHintVisible = false;
+      } else if (isNearActiveBaseline(pt.x, pt.y, pt.py)) {
         inp.mode = "slide";
-        slideStrikerTo(pt.x, pt.y);
+        applyLocalSlide(computeSlidePos(pt.x, pt.y), true);
       } else {
         inp.activePointerId = null;
       }
@@ -1303,7 +937,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (inp.mode === "aim") {
         inp.currX = pt.x; inp.currY = pt.y;
       } else if (inp.mode === "slide") {
-        slideStrikerTo(pt.x, pt.y);
+        applyLocalSlide(computeSlidePos(pt.x, pt.y), false);
       }
     };
 
@@ -1312,14 +946,15 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (e.pointerId !== inp.activePointerId) return;
       if (inp.mode === "aim") {
         const aim = getAimData();
-        const striker = getStriker();
-        if (aim && striker && aim.power >= 0.08) {
-          striker.vx = aim.dirX * aim.power * MAX_LAUNCH_SPEED;
-          striker.vy = aim.dirY * aim.power * MAX_LAUNCH_SPEED;
-          playSound("launch");
-          stateRef.current.phase = "SIMULATING";
-          stateRef.current.firstShotDone = true;
+        if (aim && aim.power >= 0.08 && isMyTurn()) {
+          uiRef.current.firstShotDone = true;
+          uiRef.current.localSlidePos = null;
+          void sendGameAction("shoot", { dirX: aim.dirX, dirY: aim.dirY, power: aim.power });
         }
+      } else if (inp.mode === "slide") {
+        const pt = screenToBoard(e.clientX, e.clientY);
+        applyLocalSlide(computeSlidePos(pt.x, pt.y), true);
+        uiRef.current.localSlidePos = null;
       }
       inp.activePointerId = null;
       inp.mode = null;
@@ -1333,52 +968,35 @@ export function CarromPlay({ room }: GamePlayProps) {
     window.addEventListener("orientationchange", computeLayout);
 
     computeLayout();
-    stateRef.current.pieces = setupPieces();
 
     let lastTime = performance.now();
-    let acc = 0;
     let rafId = 0;
     const loop = (now: number) => {
       const rawDt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-      const s = stateRef.current;
+      const ui = uiRef.current;
+      const v = viewRef.current;
 
-      if (s.screen === "PLAYING") {
-        s.handTime += rawDt;
-        if (s.firstShotDone && s.instructionAlpha > 0) s.instructionAlpha = Math.max(0, s.instructionAlpha - rawDt / 0.4);
-        if (s.bannerTimer > 0) s.bannerTimer = Math.max(0, s.bannerTimer - rawDt);
-        for (let i = s.pocketing.length - 1; i >= 0; i--) {
-          s.pocketing[i]!.t += rawDt;
-          if (s.pocketing[i]!.t >= 0.3) s.pocketing.splice(i, 1);
-        }
-        if (s.phase === "AI_THINK") {
-          s.aiTimer -= rawDt;
-          if (s.aiTimer <= 0) { computeAIShot(); s.phase = "AI_SLIDE"; }
-        } else if (s.phase === "AI_SLIDE") {
-          const striker = getStriker();
-          if (striker) {
-            const diffX = s.aiTargetX - striker.x;
-            if (Math.abs(diffX) > 4) {
-              striker.x += Math.sign(diffX) * Math.min(Math.abs(diffX), 420 * rawDt);
-            } else {
-              striker.x = s.aiTargetX;
-              const spd = s.aiShot.power * MAX_LAUNCH_SPEED;
-              striker.vx = Math.cos(s.aiShot.angle) * spd;
-              striker.vy = Math.sin(s.aiShot.angle) * spd;
-              playSound("launch");
-              s.phase = "SIMULATING";
-            }
+      ui.handTime += rawDt;
+      if (ui.firstShotDone && ui.instructionAlpha > 0) {
+        ui.instructionAlpha = Math.max(0, ui.instructionAlpha - rawDt / 0.4);
+      }
+
+      if (v) {
+        const lerpAlpha = Math.min(1, rawDt * 24);
+        const side = getActiveSeat()?.side ?? "bottom";
+        for (const serverPiece of v.pieces) {
+          const cur = displayPiecesRef.current.get(serverPiece.id);
+          if (!cur) continue;
+          if (serverPiece.type === "striker" && inputRef.current.mode === "slide" && ui.localSlidePos !== null) {
+            if (side === "bottom" || side === "top") cur.x = ui.localSlidePos;
+            else cur.y = ui.localSlidePos;
+            cur.y = serverPiece.type === "striker" && (side === "bottom" || side === "top") ? serverPiece.y : cur.y;
+            cur.x = serverPiece.type === "striker" && (side === "left" || side === "right") ? serverPiece.x : cur.x;
+          } else {
+            cur.x += (serverPiece.x - cur.x) * lerpAlpha;
+            cur.y += (serverPiece.y - cur.y) * lerpAlpha;
           }
-        } else if (s.phase === "SIMULATING") {
-          acc += rawDt;
-          while (acc >= FIXED_DT) {
-            acc -= FIXED_DT;
-            const striker = getStriker();
-            const substeps = striker && Math.hypot(striker.vx, striker.vy) > 1500 ? 4 : 1;
-            for (let sub = 0; sub < substeps; sub++) stepPhysicsSubstep(FIXED_DT / substeps);
-          }
-          const moving = s.pieces.some((p) => p.alive && (Math.abs(p.vx) > 0 || Math.abs(p.vy) > 0));
-          if (!moving && s.pocketing.length === 0) evaluateShotAndAdvanceTurn();
         }
       }
 
@@ -1396,10 +1014,10 @@ export function CarromPlay({ room }: GamePlayProps) {
       window.removeEventListener("resize", computeLayout);
       window.removeEventListener("orientationchange", computeLayout);
     };
-  }, []);
+  }, [sendGameAction]);
 
   useEffect(() => {
-    if (uiScreen !== "PAUSED") return;
+    if (!paused) return;
     const dc = diagramRef.current;
     if (!dc) return;
     const dctx = dc.getContext("2d");
@@ -1434,7 +1052,7 @@ export function CarromPlay({ room }: GamePlayProps) {
     dctx.arc(90, 132, 14, 0, Math.PI * 2);
     dctx.fill();
     dctx.stroke();
-  }, [uiScreen]);
+  }, [paused]);
 
   const oswaldFont = { fontFamily: "'Oswald', 'Arial Narrow', sans-serif" };
 
@@ -1442,111 +1060,7 @@ export function CarromPlay({ room }: GamePlayProps) {
     <div className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#071f12] text-white select-none">
       <canvas ref={canvasRef} className="block max-h-full max-w-full touch-none" />
 
-      {uiScreen === "START" && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#061c10]/90 p-5 backdrop-blur-md">
-          <div className="w-full max-w-[390px] rounded-[20px] border-2 border-[#e8c36a] bg-gradient-to-b from-[#103e25] to-[#092415] p-5 text-center shadow-2xl">
-            <h1 className="text-5xl font-bold tracking-widest text-[#f5e6b8]" style={oswaldFont}>
-              CARROM
-            </h1>
-            <div
-              className="mx-auto mt-2 mb-4 inline-flex items-center gap-2 rounded-t-2xl rounded-b-lg border-2 border-[#e8c36a] bg-gradient-to-b from-[#1b4d31] to-[#0d2b1a] px-4 py-1 text-base font-bold tracking-wider text-[#f5e6b8]"
-              style={oswaldFont}
-            >
-              <span>DELHI LOUNGE</span>
-              <svg width="20" height="16" viewBox="0 0 24 18" fill="none" stroke="#e8c36a" strokeWidth="1.6">
-                <path d="M3 16V8M3 8L4.5 5L6 8M21 16V8M21 8L19.5 5L18 8M7 16V10C7 6.5 17 6.5 17 10V16M12 6.5V3.5M1 16H23" strokeLinecap="round" />
-              </svg>
-            </div>
-
-            <div className="mb-1.5 text-xs tracking-wider text-[#b7d7c2] uppercase">Players</div>
-            <div className="mb-3 grid grid-cols-4 gap-1.5">
-              {([1, 2, 3, 4] as PlayerMode[]).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setPlayerMode(m)}
-                  className={`rounded-lg border py-2 text-sm font-semibold ${
-                    playerMode === m
-                      ? "border-[#fff3c4] bg-[#e8c36a] text-[#162312]"
-                      : "border-[#e8c36a]/35 bg-black/30 text-[#d7e8dc]"
-                  }`}
-                  style={oswaldFont}
-                >
-                  {m === 1 ? "1P Bot" : `${m}P`}
-                </button>
-              ))}
-            </div>
-
-            {playerMode === 1 && (
-              <>
-                <div className="mb-1.5 text-xs tracking-wider text-[#b7d7c2] uppercase">Bot Difficulty</div>
-                <div className="mb-3 grid grid-cols-3 gap-1.5">
-                  {(["easy", "medium", "hard"] as Difficulty[]).map((d) => (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => setDifficulty(d)}
-                      className={`rounded-lg border py-2 text-sm font-semibold capitalize ${
-                        difficulty === d
-                          ? "border-[#fff3c4] bg-[#e8c36a] text-[#162312]"
-                          : "border-[#e8c36a]/35 bg-black/30 text-[#d7e8dc]"
-                      }`}
-                      style={oswaldFont}
-                    >
-                      {d}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-
-            <div className="mb-1.5 text-xs tracking-wider text-[#b7d7c2] uppercase">P1 Coins</div>
-            <div className="mb-3 grid grid-cols-2 gap-1.5">
-              {(["white", "black"] as CoinColor[]).map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setHumanColor(c)}
-                  className={`rounded-lg border py-2 text-sm font-semibold ${
-                    humanColor === c
-                      ? "border-[#fff3c4] bg-[#e8c36a] text-[#162312]"
-                      : "border-[#e8c36a]/35 bg-black/30 text-[#d7e8dc]"
-                  }`}
-                  style={oswaldFont}
-                >
-                  {c === "white" ? "Play White" : "Play Black"}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={startNewMatch}
-              className="mt-2 w-full rounded-xl border-2 border-[#4cd964] bg-gradient-to-r from-[#a8e044] via-[#ffd60a] to-[#ffea61] py-3 text-xl font-bold text-[#14220f] shadow-lg"
-              style={oswaldFont}
-            >
-              {playerMode === 1 ? "Play vs Computer" : `Start ${playerMode}-Player Match`}
-            </button>
-            <button
-              type="button"
-              onClick={() => setUiScreen("HOW")}
-              className="mt-2 w-full rounded-xl border border-[#e8c36a]/50 bg-black/30 py-2.5 text-base font-semibold text-[#f5e6b8]"
-              style={oswaldFont}
-            >
-              How to Play
-            </button>
-            <button
-              type="button"
-              onClick={() => void leaveRoom()}
-              className="mt-2 w-full rounded-xl border border-white/20 bg-black/20 py-2 text-sm text-[#b7d7c2]"
-            >
-              Back to Lobby
-            </button>
-          </div>
-        </div>
-      )}
-
-      {uiScreen === "PAUSED" && (
+      {paused && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#061c10]/90 p-5 backdrop-blur-md">
           <div className="w-full max-w-[390px] rounded-[20px] border-2 border-[#e8c36a] bg-gradient-to-b from-[#103e25] to-[#092415] p-5 text-center shadow-2xl">
             <h2 className="text-4xl font-bold text-[#f5e6b8]" style={oswaldFont}>
@@ -1563,10 +1077,7 @@ export function CarromPlay({ room }: GamePlayProps) {
             </p>
             <button
               type="button"
-              onClick={() => {
-                stateRef.current.screen = "PLAYING";
-                setUiScreen("PLAYING");
-              }}
+              onClick={() => setPaused(false)}
               className="w-full rounded-xl border-2 border-[#4cd964] bg-gradient-to-r from-[#a8e044] via-[#ffd60a] to-[#ffea61] py-3 text-xl font-bold text-[#14220f]"
               style={oswaldFont}
             >
@@ -1574,46 +1085,11 @@ export function CarromPlay({ room }: GamePlayProps) {
             </button>
             <button
               type="button"
-              onClick={startNewMatch}
+              onClick={() => void leaveRoom()}
               className="mt-2 w-full rounded-xl border border-[#e8c36a]/50 bg-black/30 py-2.5 text-base font-semibold text-[#f5e6b8]"
               style={oswaldFont}
             >
-              Restart Match
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                stateRef.current.screen = "START";
-                setUiScreen("START");
-              }}
-              className="mt-2 w-full rounded-xl border border-[#e8c36a]/50 bg-black/30 py-2.5 text-base font-semibold text-[#f5e6b8]"
-              style={oswaldFont}
-            >
-              Main Menu
-            </button>
-          </div>
-        </div>
-      )}
-
-      {uiScreen === "HOW" && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#061c10]/90 p-5 backdrop-blur-md">
-          <div className="w-full max-w-[390px] rounded-[20px] border-2 border-[#e8c36a] bg-gradient-to-b from-[#103e25] to-[#092415] p-5 text-center shadow-2xl">
-            <h2 className="text-3xl font-bold text-[#f5e6b8]" style={oswaldFont}>
-              How to Play
-            </h2>
-            <ul className="my-3 list-disc space-y-1.5 pl-5 text-left text-xs leading-relaxed text-[#d8ebdf]">
-              <li><strong>1–4 Players:</strong> Play 1P vs Computer, 2P/3P Free-for-All, or 4P (2v2 opposite partners).</li>
-              <li><strong>Position:</strong> Slide along your active baseline to place the striker.</li>
-              <li><strong>Aim &amp; Strike:</strong> Pull back on the striker like a slingshot and release to shoot.</li>
-              <li><strong>Queen (+3):</strong> Pocket the red Queen and cover it with a valid coin on the same shot.</li>
-            </ul>
-            <button
-              type="button"
-              onClick={() => setUiScreen("START")}
-              className="w-full rounded-xl border-2 border-[#4cd964] bg-gradient-to-r from-[#a8e044] via-[#ffd60a] to-[#ffea61] py-3 text-xl font-bold text-[#14220f]"
-              style={oswaldFont}
-            >
-              GOT IT
+              Leave Match
             </button>
           </div>
         </div>
