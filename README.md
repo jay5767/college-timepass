@@ -1,6 +1,6 @@
-# College TimePass
+# RAGNAROK — The Realm of Rivals
 
-Instant multiplayer party games — zero sign-up, pure fun. Share a 5-character room code or `/r/CODE` invite link and play live across laptops and phones worldwide.
+The Realm of Rivals — Instant multiplayer party games, zero sign-up. Share a 5-character room code or `/r/CODE` invite link and play live across laptops and phones worldwide.
 
 ## Games Included
 
@@ -86,10 +86,10 @@ Because multiplayer rooms use persistent WebSockets (`Socket.IO`), deploying as 
 
 Vercel cannot host long-lived `Socket.IO` WebSocket rooms in serverless functions, so pair **Vercel (static frontend)** with **Render or Railway (backend server)**:
 
-1. **Deploy the backend** on Render or Railway using `render.yaml` (`npm install && npm run build`, `npm start`) and note its HTTPS URL (e.g. `https://college-timepass.onrender.com`).
+1. **Deploy the backend** on Render or Railway using `render.yaml` (`npm install && npm run build`, `npm start`) and note its HTTPS URL (e.g. `https://ragnarok-the-realm-of-rivals.onrender.com`).
 2. **Import this GitHub repo in Vercel** (root `vercel.json` is already configured with `outputDirectory: "client/dist"` and SPA route rewrites).
 3. In Vercel **Project Settings → Environment Variables**, add:
-   - `VITE_SERVER_URL=https://college-timepass.onrender.com` (your backend URL, no trailing slash)
+   - `VITE_SERVER_URL=https://ragnarok-the-realm-of-rivals.onrender.com` (your backend URL, no trailing slash)
 4. Redeploy on Vercel and share your `https://<your-app>.vercel.app` link with friends in any country.
 
 ## Adding a New Game

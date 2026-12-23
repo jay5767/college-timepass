@@ -1,7 +1,7 @@
 {
-  "name": "college-timepass-desktop",
+  "name": "ragnarok-desktop",
   "version": "1.0.0",
-  "description": "College TimePass Windows Desktop App",
+  "description": "RAGNAROK — The Realm of Rivals Windows Desktop App",
   "main": "main.cjs",
   "private": true,
   "scripts": {
@@ -9,8 +9,8 @@
     "dist:win": "electron-builder --win nsis --x64"
   },
   "build": {
-    "appId": "com.collegetimepass.desktop",
-    "productName": "College TimePass",
+    "appId": "com.ragnarok.desktop",
+    "productName": "RAGNAROK",
     "files": [
       "main.cjs",
       "icon.ico",
@@ -25,7 +25,7 @@
           "arch": ["x64"]
         }
       ],
-      "artifactName": "CollegeTimePass-Windows.exe"
+      "artifactName": "Ragnarok-Windows.exe"
     },
     "nsis": {
       "oneClick": true,

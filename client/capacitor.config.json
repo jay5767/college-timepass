@@ -1,6 +1,6 @@
 {
-  "appId": "com.collegetimepass.app",
-  "appName": "College TimePass",
+  "appId": "com.ragnarok.realmofrivals",
+  "appName": "RAGNAROK",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
-  name: "College TimePass",
-  tagline: "Instant multiplayer party games — zero sign-up, pure fun.",
+  name: "RAGNAROK",
+  tagline: "The Realm of Rivals — Instant multiplayer party games, zero sign-up.",
   footerCredit: "Built by Ashutosh Pandey",
   maxPlayersPerRoom: 12,
   roomTtlMs: 60 * 60 * 1000, // 1 hour idle TTL

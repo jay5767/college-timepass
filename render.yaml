@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: college-timepass
+    name: ragnarok-the-realm-of-rivals
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build

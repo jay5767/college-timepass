@@ -67,9 +67,9 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const WINDOWS_DOWNLOAD_URL =
-  "https://github.com/jay5767/college-timepass/releases/latest/download/CollegeTimePass-Windows.exe";
+  "https://github.com/jay5767/ragnarok-the-realm-of-rivals/releases/latest/download/Ragnarok-Windows.exe";
 const ANDROID_DOWNLOAD_URL =
-  "https://github.com/jay5767/college-timepass/releases/latest/download/CollegeTimePass-Android.apk";
+  "https://github.com/jay5767/ragnarok-the-realm-of-rivals/releases/latest/download/Ragnarok-Android.apk";
 
 export function AboutPage() {
   const { showToast } = useToast();
@@ -125,7 +125,7 @@ export function AboutPage() {
       await installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       if (choice.outcome === "accepted") {
-        showToast("Installing College TimePass app...", "success");
+        showToast("Installing RAGNAROK app...", "success");
       }
       setInstallPrompt(null);
       return;
