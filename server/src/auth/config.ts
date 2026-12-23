@@ -28,12 +28,12 @@ export function getAuthConfig(): AuthConfig {
     sessionSecret: process.env.SESSION_SECRET?.trim() || EPHEMERAL_SECRET,
     adminPasswordHash: process.env.ADMIN_PASSWORD_HASH?.trim() || "",
     adminPath: (process.env.ADMIN_PATH?.trim() || EPHEMERAL_ADMIN_PATH).replace(/^\/+/, ""),
-    resendApiKey: process.env.RESEND_API_KEY?.trim() || "",
+    resendApiKey: (process.env.RESEND_API_KEY || "").replace(/\s+/g, ""),
     resendFrom: process.env.RESEND_FROM?.trim() || "Ragnarok <onboarding@resend.dev>",
-    googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || "",
-    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET?.trim() || "",
-    githubClientId: process.env.GITHUB_CLIENT_ID?.trim() || "",
-    githubClientSecret: process.env.GITHUB_CLIENT_SECRET?.trim() || "",
+    googleClientId: (process.env.GOOGLE_CLIENT_ID || "").replace(/\s+/g, ""),
+    googleClientSecret: (process.env.GOOGLE_CLIENT_SECRET || "").replace(/\s+/g, ""),
+    githubClientId: (process.env.GITHUB_CLIENT_ID || "").replace(/\s+/g, ""),
+    githubClientSecret: (process.env.GITHUB_CLIENT_SECRET || "").replace(/\s+/g, ""),
     allowedOrigins: allowedRaw
       .split(",")
       .map((s) => s.trim())
