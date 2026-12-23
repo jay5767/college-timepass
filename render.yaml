@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ragnarok-the-realm-of-rivals
+    name: ragnarok-jay
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build

@@ -34,7 +34,7 @@ jobs:
 
       - name: Build shared & client for Render backend
         env:
-          VITE_SERVER_URL: https://ragnarok-the-realm-of-rivals.onrender.com
+          VITE_SERVER_URL: https://ragnarok-jay.onrender.com
         run: |
           npm run build -w @ctp/shared
           npm run build -w @ctp/client
@@ -73,7 +73,7 @@ jobs:
 
       - name: Build shared & client for Render backend
         env:
-          VITE_SERVER_URL: https://ragnarok-the-realm-of-rivals.onrender.com
+          VITE_SERVER_URL: https://ragnarok-jay.onrender.com
         run: |
           npm run build -w @ctp/shared
           npm run build -w @ctp/client
