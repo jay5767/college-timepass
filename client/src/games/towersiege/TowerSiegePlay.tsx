@@ -186,8 +186,8 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
   const trailsRef = useRef<Map<number, Array<{ x: number; y: number }>>>(new Map());
   const interpBlocksRef = useRef<Map<number, { x: number; y: number; a: number }>>(new Map());
   const interpCharsRef = useRef<[{ x: number; y: number }, { x: number; y: number }]>([
-    { x: 200, y: 652 },
-    { x: 1400, y: 652 },
+    { x: 200, y: 628 },
+    { x: 1400, y: 628 },
   ]);
 
   const mySeatIdx: 0 | 1 = view && view.seats[1]?.playerId === room.selfId ? 1 : 0;
@@ -440,22 +440,27 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
       ctx.drawImage(atlas.backdrop, 0, 0);
 
       if (v?.phase === "BUILD") {
-        const zone = t.mySeatIdx === 0 ? { x: 64, w: 576 } : { x: 960, w: 576 };
-        ctx.save();
-        ctx.fillStyle = t.mySeatIdx === 0 ? "rgba(220,38,38,0.08)" : "rgba(37,99,235,0.08)";
-        ctx.fillRect(zone.x, 140, zone.w, GROUND_Y - 140);
-        ctx.strokeStyle = "rgba(255,255,255,0.14)";
-        ctx.lineWidth = 1;
-        for (let gx = zone.x; gx <= zone.x + zone.w; gx += 32) {
-          ctx.beginPath(); ctx.moveTo(gx, 140); ctx.lineTo(gx, GROUND_Y); ctx.stroke();
+        // Draw BOTH Player 1 (Red) and Player 2 (Blue) matching build-zone grids
+        for (const [zi, zone] of [
+          [0, { x: 64, w: 576 }],
+          [1, { x: 960, w: 576 }],
+        ] as const) {
+          ctx.save();
+          ctx.fillStyle = zi === 0 ? "rgba(220,38,38,0.08)" : "rgba(37,99,235,0.08)";
+          ctx.fillRect(zone.x, 140, zone.w, GROUND_Y - 140);
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.lineWidth = 1;
+          for (let gx = zone.x; gx <= zone.x + zone.w; gx += 32) {
+            ctx.beginPath(); ctx.moveTo(gx, 140); ctx.lineTo(gx, GROUND_Y); ctx.stroke();
+          }
+          for (let gy = 140; gy <= GROUND_Y; gy += 32) {
+            ctx.beginPath(); ctx.moveTo(zone.x, gy); ctx.lineTo(zone.x + zone.w, gy); ctx.stroke();
+          }
+          ctx.strokeStyle = zi === 0 ? "#ef4444" : "#3b82f6";
+          ctx.lineWidth = zi === t.mySeatIdx ? 3 : 2;
+          ctx.strokeRect(zone.x, 140, zone.w, GROUND_Y - 140);
+          ctx.restore();
         }
-        for (let gy = 140; gy <= GROUND_Y; gy += 32) {
-          ctx.beginPath(); ctx.moveTo(zone.x, gy); ctx.lineTo(zone.x + zone.w, gy); ctx.stroke();
-        }
-        ctx.strokeStyle = t.mySeatIdx === 0 ? "#ef4444" : "#3b82f6";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(zone.x, 140, zone.w, GROUND_Y - 140);
-        ctx.restore();
 
         if (t.hoverActive && !v.seats[t.mySeatIdx]?.finishedBuild && !t.removeMode && !t.selectedDeco) {
           const meta = BLOCK_CATALOG.find((m) => m.id === t.selectedAsset)!;
@@ -548,7 +553,7 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
             const sx = Math.floor(band.sx * charImg.naturalWidth);
             const sw = Math.floor(band.sw * charImg.naturalWidth);
             const sh = charImg.naturalHeight;
-            const bobY = anim === "walk1" ? -3 : anim === "walk2" ? 2 : 0;
+            const bobY = anim === "walk1" ? -4 : anim === "walk2" ? 3 : 0;
 
             ctx.save();
             ctx.translate(Math.round(ic.x), Math.round(ic.y + bobY));
@@ -557,12 +562,16 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
             } else if (i === 1) {
               ctx.scale(-1, 1);
             }
-            // Team aura ring behind character
-            ctx.fillStyle = seat.hit ? "rgba(255,255,255,0.7)" : i === 0 ? "rgba(239,68,68,0.28)" : "rgba(59,130,246,0.28)";
+            // Team aura ring behind 2.5-block-tall character (64x108)
+            ctx.fillStyle = seat.hit ? "rgba(255,255,255,0.85)" : i === 0 ? "rgba(239,68,68,0.32)" : "rgba(59,130,246,0.32)";
             ctx.beginPath();
-            ctx.ellipse(0, 2, 26, 32, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 4, 34, 52, 0, 0, Math.PI * 2);
             ctx.fill();
-            ctx.drawImage(charImg, sx, 0, sw, sh, -28, -36, 56, 68);
+            ctx.drawImage(charImg, sx, 0, sw, sh, -32, -54, 64, 108);
+            if (seat.hit) {
+              ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+              ctx.fillRect(-32, -54, 64, 108);
+            }
             ctx.restore();
           } else {
             const rect = atlas.rects.get(`char:${i}:${anim}`);
@@ -573,20 +582,23 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
                 rect.sy,
                 rect.sw,
                 rect.sh,
-                Math.round(ic.x - 28),
-                Math.round(ic.y - 34),
-                56,
-                64
+                Math.round(ic.x - 32),
+                Math.round(ic.y - 54),
+                64,
+                108
               );
             }
           }
 
-          // Overhead HP bar
+          // Overhead HP bar matching character width (64px) with dark border
           const hpPct = Math.max(0, Math.min(1, seat.hp / seat.maxHp));
           ctx.fillStyle = "#0f172a";
-          ctx.fillRect(Math.round(ic.x - 24), Math.round(ic.y - 48), 48, 8);
+          ctx.fillRect(Math.round(ic.x - 32), Math.round(ic.y - 68), 64, 10);
+          ctx.strokeStyle = "#020617";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(Math.round(ic.x - 32), Math.round(ic.y - 68), 64, 10);
           ctx.fillStyle = i === 0 ? "#ef4444" : "#3b82f6";
-          ctx.fillRect(Math.round(ic.x - 22), Math.round(ic.y - 46), Math.round(44 * hpPct), 4);
+          ctx.fillRect(Math.round(ic.x - 30), Math.round(ic.y - 66), Math.round(60 * hpPct), 6);
         }
 
         // Projectiles & trails (capped by performance tier)

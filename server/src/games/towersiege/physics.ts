@@ -102,12 +102,12 @@ export function createSiegeWorld(): SiegePhysicsWorld {
     label: "wall",
   });
 
-  const p1Char = Bodies.circle(WORLD.p1CharX, WORLD.charY, WORLD.charRadius, {
+  const p1Char = Bodies.rectangle(WORLD.p1CharX, WORLD.charY, WORLD.charW, WORLD.charH, {
     isStatic: true,
     label: "char:0",
     collisionFilter: { category: 0x0002, mask: 0x0001 | 0x0004 },
   });
-  const p2Char = Bodies.circle(WORLD.p2CharX, WORLD.charY, WORLD.charRadius, {
+  const p2Char = Bodies.rectangle(WORLD.p2CharX, WORLD.charY, WORLD.charW, WORLD.charH, {
     isStatic: true,
     label: "char:1",
     collisionFilter: { category: 0x0002, mask: 0x0001 | 0x0004 },
@@ -402,15 +402,16 @@ function damageBlock(sim: SiegePhysicsWorld, block: BlockEntity, rawDmg: number,
   }
 }
 
-function damageChar(sim: SiegePhysicsWorld, charIdx: 0 | 1, dmg: number, now: number) {
+function damageChar(sim: SiegePhysicsWorld, charIdx: 0 | 1, dmg: number, attacker: string, now: number) {
   if (dmg <= 0 || sim.charHp[charIdx]! <= 0) return;
   sim.charHp[charIdx] = Math.max(0, sim.charHp[charIdx]! - dmg);
   sim.chars[charIdx]!.hitAt = now;
   const cb = sim.charBodies[charIdx]!;
+  console.log(`[HIT] attacker=${attacker} target=player${charIdx + 1} damage=${dmg} hp_after=${sim.charHp[charIdx]}`);
   sim.pendingEvents.push({ kind: "charHit", x: cb.position.x, y: cb.position.y, at: now });
 }
 
-function explodeAt(sim: SiegePhysicsWorld, x: number, y: number, weapon: WeaponId, now: number) {
+function explodeAt(sim: SiegePhysicsWorld, x: number, y: number, weapon: WeaponId, now: number, skipCharIdx: number = -1) {
   const cfg = WEAPONS[weapon];
   sim.pendingEvents.push({ kind: "explode", x, y, weapon, radius: cfg.blastRadius, at: now });
 
@@ -431,11 +432,12 @@ function explodeAt(sim: SiegePhysicsWorld, x: number, y: number, weapon: WeaponI
   }
 
   for (const i of [0, 1] as const) {
+    if (i === skipCharIdx) continue;
     const cb = sim.charBodies[i]!;
     const dist = Math.hypot(cb.position.x - x, cb.position.y - y);
-    if (dist < cfg.blastRadius + WORLD.charRadius) {
-      const falloff = Math.max(0.25, 1 - dist / (cfg.blastRadius + WORLD.charRadius));
-      damageChar(sim, i, Math.round(cfg.damage * falloff * 0.65), now);
+    if (dist < cfg.blastRadius + WORLD.charW / 2) {
+      const falloff = Math.max(0.25, 1 - dist / (cfg.blastRadius + WORLD.charW / 2));
+      damageChar(sim, i, Math.max(1, Math.round(cfg.charDamage * falloff)), weapon, now);
     }
   }
 }
@@ -474,8 +476,13 @@ function handleCollisionPair(sim: SiegePhysicsWorld, bodyA: Matter.Body, bodyB: 
       }
     } else if (otherLabel.startsWith("char:")) {
       const charIdx = Number(otherLabel.split(":")[1]) as 0 | 1;
-      damageChar(sim, charIdx, Math.round(cfg.damage * 0.9), now);
-      explodeAt(sim, projBody.position.x, projBody.position.y, proj.weapon, now);
+      damageChar(sim, charIdx, cfg.charDamage, proj.weapon, now);
+      if (proj.bouncesLeft > 0) {
+        proj.bouncesLeft -= 1;
+        sim.pendingEvents.push({ kind: "bounce", x: projBody.position.x, y: projBody.position.y, at: now });
+        return;
+      }
+      explodeAt(sim, projBody.position.x, projBody.position.y, proj.weapon, now, charIdx);
       removeProjectile(sim, proj.id);
       return;
     }
@@ -499,8 +506,8 @@ function handleCollisionPair(sim: SiegePhysicsWorld, bodyA: Matter.Body, bodyB: 
     const blockBody = isCharA ? bodyB : bodyA;
     const block = sim.blocks.get(Number(blockBody.label.split(":")[1]));
     const spd = Math.hypot(blockBody.velocity.x, blockBody.velocity.y);
-    if (block && spd > 3.2) {
-      damageChar(sim, charIdx, Math.round((spd - 2.5) * block.weight * 1.4), now);
+    if (block && spd > 2.5) {
+      damageChar(sim, charIdx, Math.max(2, Math.round((spd - 2.0) * block.weight * 1.4)), "falling_block", now);
     }
     return;
   }
@@ -542,6 +549,33 @@ export function stepSiegePhysics(sim: SiegePhysicsWorld, dtMs: number, now: numb
   }
 
   Engine.update(sim.engine, dtMs);
+
+  // Explicit rectangular hitbox overlap check so fast projectiles never tunnel past characters
+  for (const proj of Array.from(sim.projectiles.values())) {
+    const cfg = WEAPONS[proj.weapon];
+    for (const charIdx of [0, 1] as const) {
+      if (proj.ownerIdx === charIdx && now - proj.spawnedAt < 250) continue;
+      if (sim.charHp[charIdx]! <= 0) continue;
+      const ch = sim.chars[charIdx]!;
+      const nearestX = Math.max(ch.x - WORLD.charW / 2, Math.min(proj.body.position.x, ch.x + WORLD.charW / 2));
+      const nearestY = Math.max(ch.y - WORLD.charH / 2, Math.min(proj.body.position.y, ch.y + WORLD.charH / 2));
+      if (Math.hypot(proj.body.position.x - nearestX, proj.body.position.y - nearestY) <= cfg.radius) {
+        damageChar(sim, charIdx, cfg.charDamage, proj.weapon, now);
+        if (proj.bouncesLeft > 0) {
+          proj.bouncesLeft -= 1;
+          Body.setVelocity(proj.body, {
+            x: -proj.body.velocity.x * 0.85,
+            y: -Math.abs(proj.body.velocity.y) - 4,
+          });
+          sim.pendingEvents.push({ kind: "bounce", x: proj.body.position.x, y: proj.body.position.y, at: now });
+        } else {
+          explodeAt(sim, proj.body.position.x, proj.body.position.y, proj.weapon, now, charIdx);
+          removeProjectile(sim, proj.id);
+        }
+        break;
+      }
+    }
+  }
 
   for (const [id, b] of sim.blocks.entries()) {
     if (b.hp <= 0 || b.body.position.y > WORLD.height + 120) {

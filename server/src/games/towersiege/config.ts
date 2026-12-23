@@ -55,11 +55,13 @@ export const WORLD = {
   height: 760,
   groundY: 680,
   gridSize: 32,
-  charRadius: 22,
+  charW: 48,
+  charH: 104,
+  charRadius: 24,
   charMaxHp: 100,
   p1CharX: 200,
   p2CharX: 1400,
-  charY: 680 - 28,
+  charY: 680 - 52,
   p1Zone: { minX: 64, maxX: 640, minY: 140, maxY: 680 },
   p2Zone: { minX: 960, maxX: 1536, minY: 140, maxY: 680 },
 } as const;
@@ -412,6 +414,7 @@ export interface WeaponConfig {
   radius: number;
   mass: number;
   damage: number;
+  charDamage: number;
   blastRadius: number;
   knockback: number;
   cooldownMs: number;
@@ -424,12 +427,12 @@ export interface WeaponConfig {
 }
 
 export const WEAPONS: Record<WeaponId, WeaponConfig> = {
-  basic: { id: "basic", label: "Basic", speed: 22, radius: 9, mass: 3.5, damage: 42, blastRadius: 68, knockback: 0.032, cooldownMs: 1150, projectiles: 1, spreadRad: 0, gravityScale: 1, bounces: 0, pierce: 0, disruptMs: 0 },
-  heavy: { id: "heavy", label: "Cannon", speed: 17.5, radius: 14, mass: 8.5, damage: 88, blastRadius: 125, knockback: 0.085, cooldownMs: 2500, projectiles: 1, spreadRad: 0, gravityScale: 1.15, bounces: 0, pierce: 0, disruptMs: 0 },
-  triple: { id: "triple", label: "Triple", speed: 21, radius: 7, mass: 2.2, damage: 24, blastRadius: 52, knockback: 0.022, cooldownMs: 1850, projectiles: 3, spreadRad: 0.14, gravityScale: 1, bounces: 0, pierce: 0, disruptMs: 0 },
-  blaster: { id: "blaster", label: "Blaster", speed: 31, radius: 8, mass: 1.8, damage: 52, blastRadius: 42, knockback: 0.012, cooldownMs: 2050, projectiles: 1, spreadRad: 0, gravityScale: 0.18, bounces: 0, pierce: 2, disruptMs: 0 },
-  bouncer: { id: "bouncer", label: "Bouncer", speed: 21, radius: 9, mass: 3.0, damage: 46, blastRadius: 74, knockback: 0.036, cooldownMs: 1750, projectiles: 1, spreadRad: 0, gravityScale: 0.95, bounces: 3, pierce: 0, disruptMs: 0 },
-  disruptor: { id: "disruptor", label: "Disruptor", speed: 23, radius: 10, mass: 2.5, damage: 22, blastRadius: 115, knockback: 0.028, cooldownMs: 2150, projectiles: 1, spreadRad: 0, gravityScale: 0.7, bounces: 0, pierce: 0, disruptMs: 5500 },
+  basic: { id: "basic", label: "Basic", speed: 22, radius: 9, mass: 3.5, damage: 42, charDamage: 15, blastRadius: 68, knockback: 0.032, cooldownMs: 1150, projectiles: 1, spreadRad: 0, gravityScale: 1, bounces: 0, pierce: 0, disruptMs: 0 },
+  heavy: { id: "heavy", label: "Cannon", speed: 17.5, radius: 14, mass: 8.5, damage: 88, charDamage: 40, blastRadius: 125, knockback: 0.085, cooldownMs: 2500, projectiles: 1, spreadRad: 0, gravityScale: 1.15, bounces: 0, pierce: 0, disruptMs: 0 },
+  triple: { id: "triple", label: "Triple", speed: 21, radius: 7, mass: 2.2, damage: 24, charDamage: 10, blastRadius: 52, knockback: 0.022, cooldownMs: 1850, projectiles: 3, spreadRad: 0.14, gravityScale: 1, bounces: 0, pierce: 0, disruptMs: 0 },
+  blaster: { id: "blaster", label: "Blaster", speed: 31, radius: 8, mass: 1.8, damage: 52, charDamage: 20, blastRadius: 42, knockback: 0.012, cooldownMs: 2050, projectiles: 1, spreadRad: 0, gravityScale: 0.18, bounces: 0, pierce: 2, disruptMs: 0 },
+  bouncer: { id: "bouncer", label: "Bouncer", speed: 21, radius: 9, mass: 3.0, damage: 46, charDamage: 12, blastRadius: 74, knockback: 0.036, cooldownMs: 1750, projectiles: 1, spreadRad: 0, gravityScale: 0.95, bounces: 3, pierce: 0, disruptMs: 0 },
+  disruptor: { id: "disruptor", label: "Disruptor", speed: 23, radius: 10, mass: 2.5, damage: 22, charDamage: 5, blastRadius: 115, knockback: 0.028, cooldownMs: 2150, projectiles: 1, spreadRad: 0, gravityScale: 0.7, bounces: 0, pierce: 0, disruptMs: 5500 },
 };
 
 export const WEAPON_LIST: WeaponId[] = ["basic", "heavy", "triple", "blaster", "bouncer", "disruptor"];
