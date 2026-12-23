@@ -31,6 +31,7 @@ export const FEATURE_FLAGS = {
     "football",
     "carrom",
     "tennis",
+    "tower-siege",
   ] as readonly string[],
 } as const;
 

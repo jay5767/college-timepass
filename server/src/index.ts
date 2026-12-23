@@ -489,6 +489,9 @@ export function createAppServer() {
     for (const room of roomManager.tickGame("carrom", now)) {
       broadcastRoom(room);
     }
+    for (const room of roomManager.tickGame("tower-siege", now)) {
+      broadcastRoom(room);
+    }
   }, 40);
 
   return {
