@@ -349,11 +349,16 @@ export function HomePage() {
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
           {/* Left Hero Story & Quick Actions */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-[var(--bg)] text-xs font-semibold">
+            <a
+              href="https://t.me/Jay151209"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-[var(--bg)] text-xs font-semibold hover:border-indigo-400 hover:text-indigo-400 transition-colors"
+            >
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>{games.length} Party Games · Live Multiplayer · Zero Sign-Up</span>
-            </div>
+              <span>Developed by Ashutosh Pandey</span>
+            </a>
 
             <div className="space-y-2.5">
               <h1 className="text-[36px] sm:text-[48px] font-extrabold tracking-tight leading-[1.06]">

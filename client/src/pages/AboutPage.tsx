@@ -16,6 +16,7 @@ import {
   Mail,
   Monitor,
   Play,
+  Send,
   Share2,
   Smartphone,
   Sparkles,
@@ -260,8 +261,29 @@ export function AboutPage() {
           </div>
 
           {/* Contact & Social Actions */}
-          {(hasGithub || hasLinkedin || hasEmail) && (
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-4 border-t border-[var(--border)]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-4 border-t border-[var(--border)]">
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              href="https://t.me/Jay151209"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ctp-btn-secondary"
+            >
+              <Send className="w-4 h-4 text-sky-400" />
+              <span>Telegram (@Jay151209)</span>
+            </motion.a>
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              href="https://t.me/GaminggClips"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ctp-btn-secondary"
+            >
+              <Send className="w-4 h-4 text-indigo-400" />
+              <span>Telegram Channel</span>
+            </motion.a>
               {hasGithub && (
                 <motion.a
                   whileHover={{ y: -2 }}
@@ -316,7 +338,6 @@ export function AboutPage() {
                 </div>
               )}
             </div>
-          )}
         </motion.section>
 
         {/* Download Apps (Windows & Android) — hidden when already running inside the installed app */}
