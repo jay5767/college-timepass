@@ -265,17 +265,6 @@ export function AboutPage() {
             <motion.a
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
-              href="https://t.me/Jay151209"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ctp-btn-secondary"
-            >
-              <Send className="w-4 h-4 text-sky-400" />
-              <span>Telegram (@Jay151209)</span>
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
               href="https://t.me/GaminggClips"
               target="_blank"
               rel="noopener noreferrer"

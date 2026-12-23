@@ -350,7 +350,7 @@ export function HomePage() {
           {/* Left Hero Story & Quick Actions */}
           <div className="lg:col-span-7 space-y-5">
             <a
-              href="https://t.me/Jay151209"
+              href="https://t.me/GaminggClips"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-[var(--bg)] text-xs font-semibold hover:border-indigo-400 hover:text-indigo-400 transition-colors"
