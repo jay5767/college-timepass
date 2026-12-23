@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { SITE_CONFIG } from "@ctp/shared";
@@ -6,6 +6,8 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { SoundProvider } from "./context/SoundContext";
 import { ToastProvider } from "./components/Toast";
 import { SocketProvider } from "./context/SocketContext";
+import { AuthProvider } from "./auth/AuthContext";
+import { LoginModal } from "./auth/LoginModal";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
@@ -14,6 +16,30 @@ import { CreateRoomPage } from "./pages/CreateRoomPage";
 import { JoinRoomPage } from "./pages/JoinRoomPage";
 import { AboutPage } from "./pages/AboutPage";
 import { registerAllClientGames } from "./registry";
+import { apiUrl } from "./utils/api";
+
+const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));
+const PrivacyPage = lazy(() => import("./auth/PrivacyPage").then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import("./auth/TermsPage").then((m) => ({ default: m.TermsPage })));
+const AdminPage = lazy(() => import("./admin/AdminPage").then((m) => ({ default: m.AdminPage })));
+
+function AdminGate() {
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch(apiUrl("/api/admin/check"), { credentials: "include" })
+      .then((r) => setAllowed(r.ok))
+      .catch(() => setAllowed(false));
+  }, []);
+  if (allowed === null) return null;
+  if (!allowed) {
+    return (
+      <div className="ctp-container py-16 text-center">
+        <h1 className="text-2xl font-bold">404 — Not Found</h1>
+      </div>
+    );
+  }
+  return <AdminPage />;
+}
 
 registerAllClientGames();
 
@@ -27,35 +53,42 @@ export function App() {
       <ThemeProvider>
         <SoundProvider>
           <ToastProvider>
-            <SocketProvider>
-              <BrowserRouter>
-                <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
-                  <Header />
-                  <main className="flex-1">
-                    <Suspense
-                      fallback={
-                        <div className="ctp-container py-16 flex justify-center">
-                          <div className="ctp-card px-6 py-4 text-sm text-[var(--muted)]">
-                            Loading room…
+            <AuthProvider>
+              <SocketProvider>
+                <BrowserRouter>
+                  <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+                    <Header />
+                    <main className="flex-1">
+                      <Suspense
+                        fallback={
+                          <div className="ctp-container py-16 flex justify-center">
+                            <div className="ctp-card px-6 py-4 text-sm text-[var(--muted)]">
+                              Loading room…
+                            </div>
                           </div>
-                        </div>
-                      }
-                    >
-                      <Routes>
-                        <Route path="/" element={<HomePage />} />
-                        <Route path="/create" element={<CreateRoomPage />} />
-                        <Route path="/join" element={<JoinRoomPage />} />
-                        <Route path="/r/:code" element={<JoinRoomPage />} />
-                        <Route path="/about" element={<AboutPage />} />
-                        <Route path="*" element={<Navigate to="/" replace />} />
-                      </Routes>
-                    </Suspense>
-                  </main>
-                  <Footer />
-                  <ReactionStageOverlay />
-                </div>
-              </BrowserRouter>
-            </SocketProvider>
+                        }
+                      >
+                        <Routes>
+                          <Route path="/" element={<HomePage />} />
+                          <Route path="/create" element={<CreateRoomPage />} />
+                          <Route path="/join" element={<JoinRoomPage />} />
+                          <Route path="/r/:code" element={<JoinRoomPage />} />
+                          <Route path="/about" element={<AboutPage />} />
+                          <Route path="/profile" element={<ProfilePage />} />
+                          <Route path="/privacy" element={<PrivacyPage />} />
+                          <Route path="/terms" element={<TermsPage />} />
+                          <Route path="/:adminSlug" element={<AdminGate />} />
+                          <Route path="*" element={<Navigate to="/" replace />} />
+                        </Routes>
+                      </Suspense>
+                    </main>
+                    <Footer />
+                    <ReactionStageOverlay />
+                    <LoginModal />
+                  </div>
+                </BrowserRouter>
+              </SocketProvider>
+            </AuthProvider>
           </ToastProvider>
         </SoundProvider>
       </ThemeProvider>

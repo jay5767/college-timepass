@@ -1,0 +1,376 @@
+import { randomUUID } from "node:crypto";
+import type {
+  AdminAuditRecord,
+  AdminDashboardStats,
+  FeedbackRecord,
+  FeedbackStatus,
+  IDataStore,
+  JoinEventRecord,
+  LoginCodeRecord,
+  LoginEventRecord,
+  MatchRecord,
+  SessionRecord,
+  UserRecord,
+  UserRecordStat,
+} from "./types.js";
+
+const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
+
+export class MemoryDataStore implements IDataStore {
+  private users = new Map<string, UserRecord>();
+  private sessions = new Map<string, SessionRecord>();
+  private loginCodes = new Map<string, LoginCodeRecord>();
+  private loginEvents: LoginEventRecord[] = [];
+  private rateLimits = new Map<string, { count: number; windowStart: number }>();
+  private matches: MatchRecord[] = [];
+  private records = new Map<string, UserRecordStat>();
+  private joinEvents: JoinEventRecord[] = [];
+  private feedback = new Map<string, FeedbackRecord>();
+  private adminAudit: AdminAuditRecord[] = [];
+
+  async init(): Promise<void> {}
+
+  async pruneOldLogs(nowMs = Date.now()): Promise<void> {
+    const cutoff = nowMs - NINETY_DAYS_MS;
+    this.loginEvents = this.loginEvents.filter((e) => Date.parse(e.createdAt) >= cutoff);
+    this.joinEvents = this.joinEvents.filter((e) => Date.parse(e.joinedAt) >= cutoff);
+  }
+
+  async checkAndIncrementRateLimit(
+    key: string,
+    limit: number,
+    windowMs: number,
+    nowMs = Date.now()
+  ): Promise<{ allowed: boolean; count: number }> {
+    const cur = this.rateLimits.get(key);
+    if (!cur || nowMs - cur.windowStart >= windowMs) {
+      this.rateLimits.set(key, { count: 1, windowStart: nowMs });
+      return { allowed: true, count: 1 };
+    }
+    if (cur.count >= limit) {
+      return { allowed: false, count: cur.count };
+    }
+    cur.count += 1;
+    return { allowed: true, count: cur.count };
+  }
+
+  async getUserById(id: string): Promise<UserRecord | null> {
+    return this.users.get(id) ?? null;
+  }
+
+  async getUserByEmail(email: string): Promise<UserRecord | null> {
+    const lower = email.toLowerCase();
+    for (const u of this.users.values()) {
+      if (u.email === lower) return u;
+    }
+    return null;
+  }
+
+  async getUserByGoogleSub(sub: string): Promise<UserRecord | null> {
+    for (const u of this.users.values()) {
+      if (u.googleSub === sub) return u;
+    }
+    return null;
+  }
+
+  async getUserByGithubId(githubId: string): Promise<UserRecord | null> {
+    for (const u of this.users.values()) {
+      if (u.githubId === githubId) return u;
+    }
+    return null;
+  }
+
+  async createUser(input: {
+    email: string | null;
+    displayName: string;
+    avatarKey?: string;
+    googleSub?: string | null;
+    githubId?: string | null;
+  }): Promise<UserRecord> {
+    const now = new Date().toISOString();
+    const user: UserRecord = {
+      id: randomUUID(),
+      email: input.email ? input.email.toLowerCase() : null,
+      displayName: input.displayName,
+      avatarKey: input.avatarKey ?? "pixel-1",
+      googleSub: input.googleSub ?? null,
+      githubId: input.githubId ?? null,
+      isDisabled: false,
+      createdAt: now,
+      lastSeenAt: now,
+    };
+    this.users.set(user.id, user);
+    return user;
+  }
+
+  async updateUser(
+    id: string,
+    patch: Partial<Pick<UserRecord, "email" | "displayName" | "avatarKey" | "googleSub" | "githubId" | "isDisabled" | "lastSeenAt">>
+  ): Promise<UserRecord | null> {
+    const u = this.users.get(id);
+    if (!u) return null;
+    Object.assign(u, patch);
+    return u;
+  }
+
+  async deleteUserAccount(id: string): Promise<void> {
+    this.users.delete(id);
+    for (const [sid, s] of this.sessions.entries()) {
+      if (s.userId === id) this.sessions.delete(sid);
+    }
+    for (const m of this.matches) {
+      m.players = m.players.filter((p) => p.userId !== id);
+    }
+    for (const k of this.records.keys()) {
+      if (k.startsWith(`${id}:`)) this.records.delete(k);
+    }
+    this.joinEvents = this.joinEvents.filter((j) => j.userId !== id);
+    for (const fb of this.feedback.values()) {
+      if (fb.userId === id) {
+        fb.userId = null;
+        fb.contactEmail = null;
+      }
+    }
+  }
+
+  async createSession(userId: string, tokenHash: string, expiresAt: string): Promise<SessionRecord> {
+    const s: SessionRecord = {
+      id: randomUUID(),
+      userId,
+      tokenHash,
+      expiresAt,
+      createdAt: new Date().toISOString(),
+    };
+    this.sessions.set(s.id, s);
+    return s;
+  }
+
+  async getSessionByTokenHash(tokenHash: string): Promise<SessionRecord | null> {
+    const now = Date.now();
+    for (const s of this.sessions.values()) {
+      if (s.tokenHash === tokenHash) {
+        if (Date.parse(s.expiresAt) <= now) {
+          this.sessions.delete(s.id);
+          return null;
+        }
+        return s;
+      }
+    }
+    return null;
+  }
+
+  async deleteSessionByTokenHash(tokenHash: string): Promise<void> {
+    for (const [id, s] of this.sessions.entries()) {
+      if (s.tokenHash === tokenHash) this.sessions.delete(id);
+    }
+  }
+
+  async deleteAllUserSessions(userId: string): Promise<void> {
+    for (const [id, s] of this.sessions.entries()) {
+      if (s.userId === userId) this.sessions.delete(id);
+    }
+  }
+
+  async createLoginCode(email: string, codeHash: string, expiresAt: string): Promise<LoginCodeRecord> {
+    const rec: LoginCodeRecord = {
+      id: randomUUID(),
+      email: email.toLowerCase(),
+      codeHash,
+      expiresAt,
+      attempts: 0,
+      usedAt: null,
+    };
+    this.loginCodes.set(rec.id, rec);
+    return rec;
+  }
+
+  async getLatestActiveLoginCode(email: string): Promise<LoginCodeRecord | null> {
+    const lower = email.toLowerCase();
+    const list = Array.from(this.loginCodes.values())
+      .filter((c) => c.email === lower && c.usedAt === null)
+      .reverse();
+    return list[0] ?? null;
+  }
+
+  async incrementLoginCodeAttempts(id: string): Promise<number> {
+    const rec = this.loginCodes.get(id);
+    if (!rec) return 0;
+    rec.attempts += 1;
+    return rec.attempts;
+  }
+
+  async markLoginCodeUsed(id: string): Promise<void> {
+    const rec = this.loginCodes.get(id);
+    if (rec) rec.usedAt = new Date().toISOString();
+  }
+
+  async recordLoginEvent(ev: Omit<LoginEventRecord, "id" | "createdAt">): Promise<LoginEventRecord> {
+    const rec: LoginEventRecord = {
+      id: randomUUID(),
+      ...ev,
+      createdAt: new Date().toISOString(),
+    };
+    this.loginEvents.unshift(rec);
+    return rec;
+  }
+
+  async listLoginEvents(filters?: { method?: string; result?: string; date?: string }): Promise<LoginEventRecord[]> {
+    return this.loginEvents.filter((e) => {
+      if (filters?.method && e.method !== filters.method) return false;
+      if (filters?.result && e.result !== filters.result) return false;
+      if (filters?.date && !e.createdAt.startsWith(filters.date)) return false;
+      return true;
+    });
+  }
+
+  async recordJoinEvent(ev: Omit<JoinEventRecord, "id" | "joinedAt">): Promise<JoinEventRecord> {
+    const rec: JoinEventRecord = {
+      id: randomUUID(),
+      ...ev,
+      joinedAt: new Date().toISOString(),
+    };
+    this.joinEvents.unshift(rec);
+    return rec;
+  }
+
+  async listRecentJoinEvents(limit = 200): Promise<JoinEventRecord[]> {
+    return this.joinEvents.slice(0, limit);
+  }
+
+  async recordMatch(input: {
+    roomId: string | null;
+    gameType: string;
+    startedAt: string;
+    endedAt: string;
+    players: Array<{ userId: string | null; guestName: string; score: number; placement: number; result: string }>;
+  }): Promise<MatchRecord> {
+    const matchId = randomUUID();
+    const rec: MatchRecord = {
+      id: matchId,
+      roomId: input.roomId,
+      gameType: input.gameType,
+      startedAt: input.startedAt,
+      endedAt: input.endedAt,
+      players: input.players.map((p) => ({
+        id: randomUUID(),
+        matchId,
+        ...p,
+      })),
+    };
+    this.matches.unshift(rec);
+    return rec;
+  }
+
+  async listMatches(userId?: string): Promise<MatchRecord[]> {
+    if (!userId) return this.matches;
+    return this.matches.filter((m) => m.players.some((p) => p.userId === userId));
+  }
+
+  async deleteUserMatchEntry(userId: string, matchId: string): Promise<boolean> {
+    const m = this.matches.find((x) => x.id === matchId);
+    if (!m) return false;
+    const before = m.players.length;
+    m.players = m.players.filter((p) => p.userId !== userId);
+    return m.players.length < before;
+  }
+
+  async upsertRecord(userId: string, gameType: string, recordType: string, value: number, mode: "max" | "min"): Promise<void> {
+    const key = `${userId}:${gameType}:${recordType}`;
+    const cur = this.records.get(key);
+    if (!cur || (mode === "max" ? value > cur.value : value < cur.value)) {
+      this.records.set(key, {
+        userId,
+        gameType,
+        recordType,
+        value,
+        achievedAt: new Date().toISOString(),
+      });
+    }
+  }
+
+  async listUserRecords(userId: string): Promise<UserRecordStat[]> {
+    return Array.from(this.records.values()).filter((r) => r.userId === userId);
+  }
+
+  async createFeedback(input: Omit<FeedbackRecord, "id" | "status" | "createdAt">): Promise<FeedbackRecord> {
+    const rec: FeedbackRecord = {
+      id: randomUUID(),
+      ...input,
+      status: "new",
+      createdAt: new Date().toISOString(),
+    };
+    this.feedback.set(rec.id, rec);
+    return rec;
+  }
+
+  async listFeedback(filters?: { status?: string; category?: string }): Promise<FeedbackRecord[]> {
+    return Array.from(this.feedback.values())
+      .filter((f) => {
+        if (filters?.status && f.status !== filters.status) return false;
+        if (filters?.category && f.category !== filters.category) return false;
+        return true;
+      })
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async getFeedbackById(id: string): Promise<FeedbackRecord | null> {
+    return this.feedback.get(id) ?? null;
+  }
+
+  async updateFeedbackStatus(id: string, status: FeedbackStatus): Promise<FeedbackRecord | null> {
+    const fb = this.feedback.get(id);
+    if (!fb) return null;
+    fb.status = status;
+    return fb;
+  }
+
+  async deleteFeedback(id: string): Promise<boolean> {
+    return this.feedback.delete(id);
+  }
+
+  async listUsers(search?: string): Promise<Array<UserRecord & { matchesPlayed: number }>> {
+    const q = search?.trim().toLowerCase() ?? "";
+    const out: Array<UserRecord & { matchesPlayed: number }> = [];
+    for (const u of this.users.values()) {
+      if (q && !u.displayName.toLowerCase().includes(q)) continue;
+      const matchesPlayed = this.matches.filter((m) => m.players.some((p) => p.userId === u.id)).length;
+      out.push({ ...u, matchesPlayed });
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async recordAdminAudit(action: string, target: string, adminIpMasked: string): Promise<AdminAuditRecord> {
+    const rec: AdminAuditRecord = {
+      id: randomUUID(),
+      action,
+      target,
+      adminIpMasked,
+      createdAt: new Date().toISOString(),
+    };
+    this.adminAudit.unshift(rec);
+    return rec;
+  }
+
+  async listAdminAudit(): Promise<AdminAuditRecord[]> {
+    return this.adminAudit;
+  }
+
+  async getDashboardStats(nowMs = Date.now()): Promise<AdminDashboardStats> {
+    const todayPrefix = new Date(nowMs).toISOString().slice(0, 10);
+    const dayAgo = nowMs - 24 * 60 * 60 * 1000;
+    const totalUsers = this.users.size;
+    let newUsersToday = 0;
+    for (const u of this.users.values()) {
+      if (u.createdAt.startsWith(todayPrefix)) newUsersToday++;
+    }
+    const joins24h = this.joinEvents.filter((j) => Date.parse(j.joinedAt) >= dayAgo).length;
+    let feedbackWaiting = 0;
+    for (const f of this.feedback.values()) {
+      if (f.status === "new") feedbackWaiting++;
+    }
+    const loginFailures24h = this.loginEvents.filter(
+      (e) => (e.result === "failed" || e.result === "blocked") && Date.parse(e.createdAt) >= dayAgo
+    ).length;
+    return { totalUsers, newUsersToday, joins24h, feedbackWaiting, loginFailures24h };
+  }
+}

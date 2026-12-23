@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import { Award, Crown, Medal, Sparkles, Trophy } from "lucide-react";
+import { useState } from "react";
+import { Award, Crown, Medal, Sparkles, Trophy, X } from "lucide-react";
 import type { GameResultSummary, RoomPlayer } from "@ctp/shared";
+import { useAuth } from "../auth/AuthContext";
 import { PlayerAvatar } from "./PlayerAvatar";
 
 interface ResultsPodiumProps {
@@ -37,6 +39,8 @@ const AWARD_ACCENTS = [
 ];
 
 export function ResultsPodium({ result, selfId, players = [] }: ResultsPodiumProps) {
+  const { user, openLoginModal } = useAuth();
+  const [hintDismissed, setHintDismissed] = useState(false);
   const topThree = result.rankings.slice(0, 3);
   const rest = result.rankings.slice(3);
   const playerMap = new Map(players.map((p) => [p.id, p]));
@@ -264,6 +268,25 @@ export function ResultsPodium({ result, selfId, players = [] }: ResultsPodiumPro
               );
             })}
           </div>
+        </div>
+      )}
+
+      {!user && !hintDismissed && (
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-xs">
+          <div className="flex items-center gap-2">
+            <span>Sign in to save your records and profile.</span>
+            <button type="button" onClick={openLoginModal} className="font-bold text-indigo-400 underline">
+              Sign in
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => setHintDismissed(true)}
+            aria-label="Dismiss sign in hint"
+            className="text-[var(--muted)] hover:text-[var(--text)]"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       )}
     </div>

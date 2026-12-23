@@ -11,15 +11,20 @@
   },
   "dependencies": {
     "@ctp/shared": "*",
+    "bcryptjs": "^3.0.3",
     "express": "^4.21.2",
     "flag-icons": "^7.8.0",
+    "jose": "^6.3.1",
     "matter-js": "^0.20.0",
+    "pg": "^8.23.1",
     "simple-icons": "^16.41.0",
     "socket.io": "^4.8.1",
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/express": "^5.0.1",
-    "@types/matter-js": "^0.20.2"
+    "@types/matter-js": "^0.20.2",
+    "@types/pg": "^8.23.1"
   }
 }

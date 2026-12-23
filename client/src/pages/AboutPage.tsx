@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { FeedbackBlock } from "../feedback/FeedbackBlock";
 import {
   ArrowLeft,
   Check,
@@ -729,6 +730,8 @@ export function AboutPage() {
             ))}
           </div>
         </motion.section>
+
+        <FeedbackBlock />
       </div>
     </div>
   );

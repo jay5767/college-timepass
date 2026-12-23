@@ -4,12 +4,15 @@ import { Moon, Sun, Gamepad2, RotateCcw, Download } from "lucide-react";
 import { SITE_CONFIG } from "@ctp/shared";
 import { useTheme } from "../context/ThemeContext";
 import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
+import { useAuth } from "../auth/AuthContext";
+import { PixelAvatarBadge } from "../auth/ProfilePage";
 import { isStandaloneApp } from "../utils/haptics";
 import { SoundToggle } from "./SoundToggle";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const { room } = useSocket();
+  const { user, openLoginModal } = useAuth();
   const location = useLocation();
   const [logoFailed, setLogoFailed] = useState(false);
 
@@ -80,6 +83,23 @@ export function Header() {
           >
             {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
+          {user ? (
+            <Link
+              to="/profile"
+              className="ctp-btn-secondary min-h-[44px] px-2.5 inline-flex items-center gap-2 text-xs font-bold"
+            >
+              <PixelAvatarBadge avatarKey={user.avatarKey} size={24} />
+              <span className="hidden sm:inline max-w-[96px] truncate">{user.displayName}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={openLoginModal}
+              className="ctp-btn-primary min-h-[44px] px-3 text-xs sm:text-sm font-bold"
+            >
+              Sign in
+            </button>
+          )}
         </nav>
       </div>
     </header>

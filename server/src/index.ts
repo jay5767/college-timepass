@@ -30,6 +30,11 @@ import { REPO_ROOT, loadAboutInfo } from "./data/DataLoader.js";
 import { registerAllServerGames } from "./games/index.js";
 import { MemoryRoomStore } from "./store/MemoryRoomStore.js";
 import type { RoomRecord } from "./store/IRoomStore.js";
+import { createDataStore } from "./db/index.js";
+import { getAuthConfig } from "./auth/config.js";
+import { USER_COOKIE_NAME, maskIp, sha256WithSecret } from "./auth/crypto.js";
+import { createAuthRouter, verifyAdminFromRequest } from "./auth/routes.js";
+import { createAdminRouter } from "./admin/routes.js";
 
 export function createAppServer() {
   const app = express();
@@ -44,20 +49,45 @@ export function createAppServer() {
   });
 
   const store = new MemoryRoomStore();
+  const dataStore = createDataStore();
+  void dataStore.init().catch((err) => console.error("DataStore init error:", err));
+  const retentionTimer = setInterval(() => {
+    void dataStore.pruneOldLogs().catch(() => {});
+  }, 12 * 3600 * 1000);
+
   const registry = new GameRegistry();
   registerAllServerGames(registry);
   const roomManager = new RoomManager(store, registry);
   const rateLimiter = new RateLimiter();
+  const recordedMatchIds = new Set<string>();
 
-  app.use(express.json());
+  app.set("trust proxy", 1);
+  app.use(express.json({ limit: "2mb" }));
   app.use((req, res, next) => {
+    const cfg = getAuthConfig();
+    if (cfg.isProd && req.headers["x-forwarded-proto"] === "http") {
+      res.redirect(301, `https://${req.get("host")}${req.originalUrl}`);
+      return;
+    }
+
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' ws: wss: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
+    );
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+
     const origin = req.headers.origin;
     if (origin) {
-      res.setHeader("Access-Control-Allow-Origin", origin);
-      res.setHeader("Vary", "Origin");
-      res.setHeader("Access-Control-Allow-Credentials", "true");
-      res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+      const allowed = cfg.allowedOrigins.length === 0 || cfg.allowedOrigins.includes(origin);
+      if (allowed) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Vary", "Origin");
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader("Access-Control-Allow-Methods", "GET,POST,PATCH,DELETE,OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type,X-CSRF-Token");
+      }
     }
     if (req.method === "OPTIONS") {
       res.sendStatus(204);
@@ -65,6 +95,9 @@ export function createAppServer() {
     }
     next();
   });
+
+  app.use(createAuthRouter({ store: dataStore, getConfig: getAuthConfig }));
+  app.use(createAdminRouter({ store: dataStore, roomStore: store, getConfig: getAuthConfig }));
 
   const healthPayload = () => ({
     ok: true,
@@ -118,11 +151,39 @@ export function createAppServer() {
       if (req.path.startsWith("/api") || req.path.startsWith("/socket.io")) {
         return next();
       }
+      const cfg = getAuthConfig();
+      if (req.path === `/${cfg.adminPath}` || req.path.startsWith(`/${cfg.adminPath}/`)) {
+        if (!verifyAdminFromRequest(req, cfg)) {
+          res.status(404).send("Not found");
+          return;
+        }
+        res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      }
       res.sendFile(clientIndexHtml);
     });
   }
 
   function broadcastRoom(room: RoomRecord) {
+    if (room.status === "RESULTS" && room.lastResult) {
+      const matchKey = `${room.code}:${room.lastResult.gameId}:${room.lastActivityAt}`;
+      if (!recordedMatchIds.has(matchKey)) {
+        recordedMatchIds.add(matchKey);
+        const nowIso = new Date().toISOString();
+        void dataStore.recordMatch({
+          roomId: room.code,
+          gameType: room.lastResult.gameId,
+          startedAt: new Date(room.lastActivityAt).toISOString(),
+          endedAt: nowIso,
+          players: room.lastResult.rankings.map((r) => ({
+            userId: null,
+            guestName: r.nickname,
+            score: r.score,
+            placement: r.rank,
+            result: r.isWinner ? "win" : "loss",
+          })),
+        });
+      }
+    }
     for (const player of room.players) {
       if (!player.socketId || !player.connected) continue;
       const targetSocket = io.sockets.sockets.get(player.socketId);
@@ -164,6 +225,23 @@ export function createAppServer() {
       if (!res.ok) return cb({ ok: false, error: res.error });
 
       socket.join(res.room.code);
+      void (async () => {
+        const cfg = getAuthConfig();
+        const cookieHdr = socket.handshake.headers.cookie || "";
+        const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
+        let userId: string | null = null;
+        if (m?.[1]) {
+          const sess = await dataStore.getSessionByTokenHash(sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret));
+          if (sess) userId = sess.userId;
+        }
+        await dataStore.recordJoinEvent({
+          userId,
+          guestName: res.player.nickname,
+          roomCode: res.room.code,
+          gameType: res.room.selectedGameId,
+          ipMasked: maskIp(socket.handshake.address),
+        });
+      })();
       const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
       cb({
         ok: true,
@@ -190,6 +268,23 @@ export function createAppServer() {
       if (!res.ok) return cb({ ok: false, error: res.error });
 
       socket.join(res.room.code);
+      void (async () => {
+        const cfg = getAuthConfig();
+        const cookieHdr = socket.handshake.headers.cookie || "";
+        const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
+        let userId: string | null = null;
+        if (m?.[1]) {
+          const sess = await dataStore.getSessionByTokenHash(sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret));
+          if (sess) userId = sess.userId;
+        }
+        await dataStore.recordJoinEvent({
+          userId,
+          guestName: res.player.nickname,
+          roomCode: res.room.code,
+          gameType: res.room.selectedGameId,
+          ipMasked: maskIp(socket.handshake.address),
+        });
+      })();
       const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
       cb({
         ok: true,
@@ -214,6 +309,23 @@ export function createAppServer() {
       if (!res.ok) return cb({ ok: false, error: res.error });
 
       socket.join(res.room.code);
+      void (async () => {
+        const cfg = getAuthConfig();
+        const cookieHdr = socket.handshake.headers.cookie || "";
+        const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
+        let userId: string | null = null;
+        if (m?.[1]) {
+          const sess = await dataStore.getSessionByTokenHash(sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret));
+          if (sess) userId = sess.userId;
+        }
+        await dataStore.recordJoinEvent({
+          userId,
+          guestName: res.player.nickname,
+          roomCode: res.room.code,
+          gameType: res.room.selectedGameId,
+          ipMasked: maskIp(socket.handshake.address),
+        });
+      })();
       const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
       cb({
         ok: true,
@@ -496,11 +608,13 @@ export function createAppServer() {
     httpServer,
     io,
     store,
+    dataStore,
     registry,
     roomManager,
     close: () => {
       clearInterval(tickTimer);
       clearInterval(footballTickTimer);
+      clearInterval(retentionTimer);
       io.close();
       httpServer.close();
     },
