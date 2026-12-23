@@ -26,6 +26,13 @@ interface CarromPieceView {
   r: number;
 }
 
+interface LocalSimPiece extends CarromPieceView {
+  vx: number;
+  vy: number;
+  mass: number;
+  alive: boolean;
+}
+
 interface CarromView {
   phase: "AIM" | "SIMULATING" | "AI_THINK" | "AI_SLIDE" | "GAMEOVER";
   seats: CarromSeatView[];
@@ -37,12 +44,18 @@ interface CarromView {
 }
 
 const LOGICAL_SIZE = 1000;
+const COIN_RADIUS = 22;
 const STRIKER_RADIUS = 28;
 const POCKET_RADIUS = 43;
 const BASELINE_MIN = 175;
 const BASELINE_MAX = 825;
 const BASELINE_OFFSET = 158;
 const MAX_PULL = 220;
+const MAX_LAUNCH_SPEED = 2650;
+const LINEAR_FRICTION_COIN = 1.12;
+const LINEAR_FRICTION_STRIKER = 0.88;
+const STOP_SPEED = 6;
+const FIXED_DT = 1 / 120;
 const POCKETS = [
   { x: 56, y: 56 },
   { x: 944, y: 56 },
@@ -61,7 +74,11 @@ export function CarromPlay({ room }: GamePlayProps) {
   const viewRef = useRef<CarromView | undefined>(gameView);
   const selfIdRef = useRef<string>(room.selfId);
   const pausedRef = useRef<boolean>(paused);
-  const displayPiecesRef = useRef<Map<number, CarromPieceView>>(new Map());
+  const sendActionRef = useRef(sendGameAction);
+  sendActionRef.current = sendGameAction;
+
+  const simPiecesRef = useRef<Map<number, LocalSimPiece>>(new Map());
+  const localSimActiveRef = useRef<boolean>(false);
 
   const uiRef = useRef({
     muted: false,
@@ -72,6 +89,7 @@ export function CarromPlay({ room }: GamePlayProps) {
     lastSoundAt: 0,
     lastSlideSentAt: 0,
     localSlidePos: null as number | null,
+    lastPhase: "AIM" as CarromView["phase"],
   });
 
   const layoutRef = useRef({
@@ -216,30 +234,54 @@ export function CarromPlay({ room }: GamePlayProps) {
     viewRef.current = gameView;
     if (!gameView) return;
 
+    const prevPhase = uiRef.current.lastPhase;
+    uiRef.current.lastPhase = gameView.phase;
+
     if (gameView.phase === "SIMULATING") {
       uiRef.current.firstShotDone = true;
       uiRef.current.localSlidePos = null;
+    } else {
+      localSimActiveRef.current = false;
     }
 
     if (gameView.lastSoundEvent && gameView.lastSoundEvent.at > uiRef.current.lastSoundAt) {
       uiRef.current.lastSoundAt = gameView.lastSoundEvent.at;
-      playSound(gameView.lastSoundEvent.kind);
+      // If we are running local predictive sim, avoid double-playing launch sound
+      if (!(localSimActiveRef.current && gameView.lastSoundEvent.kind === "launch" && prevPhase === "SIMULATING")) {
+        playSound(gameView.lastSoundEvent.kind);
+      }
     }
 
     const nextIds = new Set(gameView.pieces.map((p) => p.id));
-    for (const id of displayPiecesRef.current.keys()) {
-      if (!nextIds.has(id)) displayPiecesRef.current.delete(id);
+    for (const id of simPiecesRef.current.keys()) {
+      if (!nextIds.has(id)) simPiecesRef.current.delete(id);
     }
     for (const p of gameView.pieces) {
-      const cur = displayPiecesRef.current.get(p.id);
+      const cur = simPiecesRef.current.get(p.id);
+      const mass = p.type === "striker" ? 2.2 : 1;
       if (!cur) {
-        displayPiecesRef.current.set(p.id, { ...p });
-      } else {
-        const dist = Math.hypot(p.x - cur.x, p.y - cur.y);
-        if (dist > 280) {
-          cur.x = p.x;
-          cur.y = p.y;
+        simPiecesRef.current.set(p.id, { ...p, vx: 0, vy: 0, mass, alive: true });
+      } else if (gameView.phase !== "SIMULATING") {
+        // Authoritative snap/sync when not actively simulating
+        if (p.type === "striker" && inputRef.current.mode === "slide" && uiRef.current.localSlidePos !== null) {
+          continue;
         }
+        cur.x = p.x;
+        cur.y = p.y;
+        cur.vx = 0;
+        cur.vy = 0;
+        cur.alive = true;
+      } else if (localSimActiveRef.current) {
+        // Gentle drift correction during predictive local simulation
+        const drift = Math.hypot(p.x - cur.x, p.y - cur.y);
+        if (drift > 18) {
+          cur.x += (p.x - cur.x) * 0.28;
+          cur.y += (p.y - cur.y) * 0.28;
+        }
+      } else {
+        // Remote player's shot: store target for smooth interpolation
+        cur.vx = p.x;
+        cur.vy = p.y;
       }
     }
   }, [gameView]);
@@ -247,10 +289,121 @@ export function CarromPlay({ room }: GamePlayProps) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    // Felt texture
+    // Pre-render 4 carved 3D wooden piece sprites once for ultra-fast drawImage blitting
+    const createPieceSprite = (type: PieceType, sizePx = 128) => {
+      const c = document.createElement("canvas");
+      c.width = sizePx;
+      c.height = sizePx;
+      const g = c.getContext("2d")!;
+      const x = sizePx / 2;
+      const y = sizePx / 2;
+      const r = sizePx * 0.41;
+
+      g.fillStyle = "rgba(0, 0, 0, 0.36)";
+      g.beginPath();
+      g.arc(x + r * 0.14, y + r * 0.18, r * 1.02, 0, Math.PI * 2);
+      g.fill();
+
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      if (type === "white") {
+        const grad = g.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.1, x, y, r);
+        grad.addColorStop(0, "#fffdf5");
+        grad.addColorStop(0.7, "#efe3c8");
+        grad.addColorStop(1, "#cbb994");
+        g.fillStyle = grad;
+        g.fill();
+        g.lineWidth = Math.max(2, r * 0.08);
+        g.strokeStyle = "#9c8763";
+        g.stroke();
+        for (const s of [0.76, 0.54, 0.3]) {
+          g.beginPath();
+          g.arc(x, y, r * s, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(130, 105, 70, 0.35)";
+          g.lineWidth = Math.max(1.5, r * 0.055);
+          g.stroke();
+        }
+      } else if (type === "black") {
+        const grad = g.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.1, x, y, r);
+        grad.addColorStop(0, "#4a4e54");
+        grad.addColorStop(0.55, "#1f2226");
+        grad.addColorStop(1, "#0d0e10");
+        g.fillStyle = grad;
+        g.fill();
+        g.lineWidth = Math.max(2, r * 0.08);
+        g.strokeStyle = "#08090a";
+        g.stroke();
+        for (const s of [0.76, 0.54, 0.3]) {
+          g.beginPath();
+          g.arc(x, y, r * s, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(255, 255, 255, 0.16)";
+          g.lineWidth = Math.max(1.5, r * 0.055);
+          g.stroke();
+        }
+      } else if (type === "queen") {
+        const grad = g.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.1, x, y, r);
+        grad.addColorStop(0, "#ff5c6c");
+        grad.addColorStop(0.65, "#c91d2e");
+        grad.addColorStop(1, "#7d0b17");
+        g.fillStyle = grad;
+        g.fill();
+        g.lineWidth = Math.max(2, r * 0.08);
+        g.strokeStyle = "#5c0610";
+        g.stroke();
+        for (const s of [0.74, 0.48, 0.25]) {
+          g.beginPath();
+          g.arc(x, y, r * s, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(255, 215, 160, 0.4)";
+          g.lineWidth = Math.max(1.5, r * 0.055);
+          g.stroke();
+        }
+      } else {
+        const grad = g.createRadialGradient(x - r * 0.25, y - r * 0.25, r * 0.1, x, y, r);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.68, "#f3d882");
+        grad.addColorStop(1, "#b88228");
+        g.fillStyle = grad;
+        g.fill();
+        g.lineWidth = r * 0.09;
+        g.strokeStyle = "#52330f";
+        g.stroke();
+        g.beginPath();
+        g.arc(x, y, r * 0.65, 0, Math.PI * 2);
+        g.strokeStyle = "#b3202a";
+        g.lineWidth = r * 0.08;
+        g.stroke();
+        g.beginPath();
+        g.arc(x, y, r * 0.32, 0, Math.PI * 2);
+        g.fillStyle = "#b3202a";
+        g.fill();
+      }
+      return c;
+    };
+
+    const sprites: Record<PieceType, HTMLCanvasElement> = {
+      white: createPieceSprite("white"),
+      black: createPieceSprite("black"),
+      queen: createPieceSprite("queen"),
+      striker: createPieceSprite("striker"),
+    };
+
+    const drawSpritePiece = (c: CanvasRenderingContext2D, x: number, y: number, r: number, type: PieceType, alpha = 1) => {
+      const sp = sprites[type];
+      const box = r / 0.41;
+      if (alpha < 1) {
+        c.save();
+        c.globalAlpha = alpha;
+        c.drawImage(sp, x - box / 2, y - box / 2, box, box);
+        c.restore();
+      } else {
+        c.drawImage(sp, x - box / 2, y - box / 2, box, box);
+      }
+    };
+
+    // Felt texture + wood texture
     const feltCanvas = document.createElement("canvas");
     feltCanvas.width = 128;
     feltCanvas.height = 128;
@@ -265,7 +418,6 @@ export function CarromPlay({ room }: GamePlayProps) {
     }
     fctx.putImageData(fImg, 0, 0);
 
-    // Realistic warm birch/maple wood playing surface
     const woodCanvas = document.createElement("canvas");
     woodCanvas.width = 512;
     woodCanvas.height = 512;
@@ -284,6 +436,171 @@ export function CarromPlay({ room }: GamePlayProps) {
       wctx.bezierCurveTo(i + 90, 170, i + 210, 340, i + 360, 512);
       wctx.stroke();
     }
+
+    // Offscreen static backdrop+board cache (redrawn ONLY on resize!)
+    const staticCache = document.createElement("canvas");
+    const rebuildStaticCache = () => {
+      const L = layoutRef.current;
+      const W = L.width;
+      const H = L.height;
+      staticCache.width = Math.max(1, Math.floor(W * L.dpr));
+      staticCache.height = Math.max(1, Math.floor(H * L.dpr));
+      const sc = staticCache.getContext("2d")!;
+      sc.scale(L.dpr, L.dpr);
+
+      const pat = sc.createPattern(feltCanvas, "repeat");
+      sc.fillStyle = pat || "#0e3821";
+      sc.fillRect(0, 0, W, H);
+      const vig = sc.createRadialGradient(W / 2, H * 0.45, W * 0.2, W / 2, H * 0.5, H * 0.75);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(0,0,0,0.52)");
+      sc.fillStyle = vig;
+      sc.fillRect(0, 0, W, H);
+
+      // Top bar static elements
+      const topY = L.pauseBtn.y - 10;
+      sc.fillStyle = "rgba(0,0,0,0.42)";
+      sc.beginPath(); sc.roundRect(12, topY + 12, 66, 26, 13); sc.fill();
+      sc.fillStyle = "#e8f2ec"; sc.font = "600 12px system-ui, sans-serif";
+      sc.textAlign = "center"; sc.textBaseline = "middle";
+      sc.fillText("Carrom", 45, topY + 25);
+
+      const bw = 176; const bh = 38; const bx = W / 2 - bw / 2; const by = topY + 10;
+      sc.save();
+      sc.fillStyle = "#143d26"; sc.strokeStyle = "#e8c36a"; sc.lineWidth = 2;
+      sc.beginPath(); sc.roundRect(bx, by, bw, bh, [16, 16, 8, 8]); sc.fill(); sc.stroke();
+      sc.fillStyle = "#f5e6b8"; sc.font = "700 17px Oswald, sans-serif"; sc.textAlign = "left";
+      sc.fillText("DELHI LOUNGE", bx + 14, by + 20);
+      sc.strokeStyle = "#e8c36a"; sc.lineWidth = 1.5;
+      const mx = bx + bw - 34; const my = by + 28;
+      sc.beginPath();
+      sc.moveTo(mx, my); sc.lineTo(mx, my - 11); sc.moveTo(mx + 20, my); sc.lineTo(mx + 20, my - 11);
+      sc.moveTo(mx + 4, my); sc.lineTo(mx + 4, my - 9); sc.arc(mx + 10, my - 9, 6, Math.PI, 0);
+      sc.lineTo(mx + 16, my); sc.moveTo(mx + 10, my - 15); sc.lineTo(mx + 10, my - 19);
+      sc.stroke();
+      sc.restore();
+
+      const pb = L.pauseBtn;
+      sc.fillStyle = "#ff8a1f";
+      sc.beginPath(); sc.roundRect(pb.x + 12, pb.y + 10, 7, 24, 3); sc.roundRect(pb.x + 25, pb.y + 10, 7, 24, 3); sc.fill();
+
+      // Walnut & Rosewood Corner Frame
+      const bx0 = L.boardX; const by0 = L.boardY; const bs = L.boardSize; const ft = L.frameThick;
+      sc.fillStyle = "#3a1d0c";
+      sc.beginPath(); sc.roundRect(bx0 - ft, by0 - ft, bs + ft * 2, bs + ft * 2, 22); sc.fill();
+      sc.strokeStyle = "#5c3218"; sc.lineWidth = 2;
+      sc.beginPath(); sc.roundRect(bx0 - ft + 2, by0 - ft + 2, bs + ft * 2 - 4, bs + ft * 2 - 4, 20); sc.stroke();
+
+      const capSize = ft * 1.9;
+      sc.fillStyle = "#c48454";
+      sc.strokeStyle = "#6e3b1c";
+      sc.lineWidth = 1.5;
+      for (const [cx, cy, rTL, rTR, rBR, rBL] of [
+        [bx0 - ft, by0 - ft, 20, 4, 8, 4],
+        [bx0 + bs + ft - capSize, by0 - ft, 4, 20, 4, 8],
+        [bx0 - ft, by0 + bs + ft - capSize, 4, 8, 4, 20],
+        [bx0 + bs + ft - capSize, by0 + bs + ft - capSize, 8, 4, 20, 4],
+      ] as Array<[number, number, number, number, number, number]>) {
+        sc.beginPath();
+        sc.roundRect(cx, cy, capSize, capSize, [rTL, rTR, rBR, rBL]);
+        sc.fill();
+        sc.stroke();
+      }
+
+      // Inner wood surface + markings + pockets
+      sc.save();
+      sc.translate(bx0, by0);
+      sc.scale(L.scale, L.scale);
+      sc.drawImage(woodCanvas, 0, 0, 1000, 1000);
+
+      sc.strokeStyle = "rgba(30, 12, 2, 0.35)";
+      sc.lineWidth = 16;
+      sc.strokeRect(0, 0, 1000, 1000);
+
+      sc.save();
+      sc.globalAlpha = 0.55;
+      sc.strokeStyle = "#4d2712";
+      sc.lineWidth = 3;
+
+      sc.beginPath(); sc.arc(500, 500, 112, 0, Math.PI * 2); sc.stroke();
+      sc.beginPath(); sc.arc(500, 500, 96, 0, Math.PI * 2); sc.stroke();
+      sc.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8;
+        const rad = i % 2 === 0 ? 94 : 40;
+        const px = 500 + Math.cos(a) * rad;
+        const py = 500 + Math.sin(a) * rad;
+        if (i === 0) sc.moveTo(px, py);
+        else sc.lineTo(px, py);
+      }
+      sc.closePath();
+      sc.fillStyle = "rgba(77, 39, 18, 0.16)";
+      sc.fill();
+      sc.stroke();
+
+      const drawBaseline = (x1: number, y1: number, x2: number, y2: number, horiz: boolean) => {
+        const off = 22;
+        sc.beginPath();
+        if (horiz) {
+          sc.moveTo(x1, y1 - off); sc.lineTo(x2, y2 - off);
+          sc.moveTo(x1, y1 + off); sc.lineTo(x2, y2 + off);
+        } else {
+          sc.moveTo(x1 - off, y1); sc.lineTo(x2 - off, y2);
+          sc.moveTo(x1 + off, y1); sc.lineTo(x2 + off, y2);
+        }
+        sc.stroke();
+        for (const [ex, ey] of [[x1, y1], [x2, y2]] as Array<[number, number]>) {
+          sc.beginPath(); sc.arc(ex, ey, 22, 0, Math.PI * 2);
+          sc.fillStyle = "#c97459"; sc.fill(); sc.stroke();
+          sc.beginPath(); sc.arc(ex, ey, 15, 0, Math.PI * 2); sc.stroke();
+        }
+      };
+      drawBaseline(175, BASELINE_OFFSET, 825, BASELINE_OFFSET, true);
+      drawBaseline(175, 1000 - BASELINE_OFFSET, 825, 1000 - BASELINE_OFFSET, true);
+      drawBaseline(BASELINE_OFFSET, 175, BASELINE_OFFSET, 825, false);
+      drawBaseline(1000 - BASELINE_OFFSET, 175, 1000 - BASELINE_OFFSET, 825, false);
+
+      for (const [sx, sy, ex, ey] of [
+        [315, 315, 125, 125],
+        [685, 315, 875, 125],
+        [315, 685, 125, 875],
+        [685, 685, 875, 875],
+      ] as Array<[number, number, number, number]>) {
+        sc.beginPath(); sc.moveTo(sx, sy); sc.lineTo(ex, ey); sc.stroke();
+        const ang = Math.atan2(ey - sy, ex - sx);
+        sc.beginPath(); sc.arc(sx, sy, 36, ang + 0.5, ang + Math.PI * 2 - 0.5); sc.stroke();
+        sc.beginPath();
+        sc.moveTo(ex, ey); sc.lineTo(ex - Math.cos(ang - 0.45) * 20, ey - Math.sin(ang - 0.45) * 20);
+        sc.moveTo(ex, ey); sc.lineTo(ex - Math.cos(ang + 0.45) * 20, ey - Math.sin(ang + 0.45) * 20);
+        sc.stroke();
+      }
+      sc.restore();
+
+      for (const pkt of POCKETS) {
+        sc.save();
+        sc.beginPath(); sc.arc(pkt.x, pkt.y, POCKET_RADIUS, 0, Math.PI * 2);
+        sc.fillStyle = "#0b0b0b"; sc.fill();
+        sc.clip();
+        sc.strokeStyle = "rgba(180, 150, 110, 0.25)";
+        sc.lineWidth = 2;
+        for (let d = -60; d <= 60; d += 12) {
+          sc.beginPath();
+          sc.moveTo(pkt.x + d - 40, pkt.y - 40); sc.lineTo(pkt.x + d + 40, pkt.y + 40);
+          sc.moveTo(pkt.x + d + 40, pkt.y - 40); sc.lineTo(pkt.x + d - 40, pkt.y + 40);
+          sc.stroke();
+        }
+        sc.restore();
+        sc.beginPath(); sc.arc(pkt.x, pkt.y, POCKET_RADIUS, 0, Math.PI * 2);
+        sc.strokeStyle = "#261207"; sc.lineWidth = 7; sc.stroke();
+      }
+      sc.restore();
+
+      // Striker tray static base
+      const tr = L.trayRect;
+      sc.fillStyle = "#165c36"; sc.strokeStyle = "#4a2a14"; sc.lineWidth = 4;
+      sc.beginPath(); sc.roundRect(tr.x, tr.y, tr.w, tr.h, 18); sc.fill(); sc.stroke();
+      sc.fillStyle = "#0b301c"; sc.beginPath(); sc.roundRect(tr.x + 12, tr.y + 10, tr.w - 24, tr.h - 20, 12); sc.fill();
+    };
 
     const computeLayout = () => {
       const vw = window.innerWidth;
@@ -322,6 +639,7 @@ export function CarromPlay({ room }: GamePlayProps) {
         w: totalBoardOuter * 0.68,
         h: 60,
       };
+      rebuildStaticCache();
     };
 
     const getActiveSeat = (): CarromSeatView | undefined => {
@@ -335,11 +653,73 @@ export function CarromPlay({ room }: GamePlayProps) {
       return Boolean(v && active && active.playerId === selfIdRef.current && v.phase === "AIM");
     };
 
-    const getDisplayStriker = (): CarromPieceView | undefined => {
-      for (const p of displayPiecesRef.current.values()) {
-        if (p.type === "striker") return p;
+    const getDisplayStriker = (): LocalSimPiece | undefined => {
+      for (const p of simPiecesRef.current.values()) {
+        if (p.type === "striker" && p.alive) return p;
       }
       return undefined;
+    };
+
+    const stepLocalPhysicsSubstep = (dt: number) => {
+      const alive = Array.from(simPiecesRef.current.values()).filter((p) => p.alive);
+      for (const p of alive) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        const lin = p.type === "striker" ? LINEAR_FRICTION_STRIKER : LINEAR_FRICTION_COIN;
+        const damp = Math.max(0, 1 - lin * dt);
+        p.vx *= damp;
+        p.vy *= damp;
+        if (Math.hypot(p.vx, p.vy) < STOP_SPEED) {
+          p.vx = 0;
+          p.vy = 0;
+        }
+      }
+      for (const p of alive) {
+        if (p.x - p.r < 0) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.85; p.vy *= 0.97; }
+        else if (p.x + p.r > LOGICAL_SIZE) { p.x = LOGICAL_SIZE - p.r; p.vx = -Math.abs(p.vx) * 0.85; p.vy *= 0.97; }
+        if (p.y - p.r < 0) { p.y = p.r; p.vy = Math.abs(p.vy) * 0.85; p.vx *= 0.97; }
+        else if (p.y + p.r > LOGICAL_SIZE) { p.y = LOGICAL_SIZE - p.r; p.vy = -Math.abs(p.vy) * 0.85; p.vx *= 0.97; }
+      }
+      for (let i = 0; i < alive.length; i++) {
+        for (let j = i + 1; j < alive.length; j++) {
+          const p1 = alive[i]!;
+          const p2 = alive[j]!;
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = p1.r + p2.r;
+          if (dist < minDist && dist > 0.0001) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = minDist - dist;
+            const inv1 = 1 / p1.mass;
+            const inv2 = 1 / p2.mass;
+            const invSum = inv1 + inv2;
+            p1.x -= nx * overlap * (inv1 / invSum);
+            p1.y -= ny * overlap * (inv1 / invSum);
+            p2.x += nx * overlap * (inv2 / invSum);
+            p2.y += ny * overlap * (inv2 / invSum);
+            const vn = (p2.vx - p1.vx) * nx + (p2.vy - p1.vy) * ny;
+            if (vn < 0) {
+              const jImp = (-(1 + 0.86) * vn) / invSum;
+              p1.vx -= jImp * inv1 * nx;
+              p1.vy -= jImp * inv1 * ny;
+              p2.vx += jImp * inv2 * nx;
+              p2.vy += jImp * inv2 * ny;
+            }
+          }
+        }
+      }
+      for (const p of alive) {
+        for (const pkt of POCKETS) {
+          if (Math.hypot(p.x - pkt.x, p.y - pkt.y) <= POCKET_RADIUS) {
+            p.alive = false;
+            p.vx = 0;
+            p.vy = 0;
+            break;
+          }
+        }
+      }
     };
 
     const getAimData = () => {
@@ -361,102 +741,17 @@ export function CarromPlay({ room }: GamePlayProps) {
       return { power, dirX: nx, dirY: ny };
     };
 
-    const drawRealisticPiece = (c: CanvasRenderingContext2D, x: number, y: number, r: number, type: PieceType, alpha = 1) => {
-      c.save();
-      c.globalAlpha = alpha;
-
-      c.fillStyle = "rgba(0, 0, 0, 0.36)";
-      c.beginPath();
-      c.arc(x + r * 0.14, y + r * 0.18, r * 1.02, 0, Math.PI * 2);
-      c.fill();
-
-      c.beginPath();
-      c.arc(x, y, r, 0, Math.PI * 2);
-      if (type === "white") {
-        const g = c.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.1, x, y, r);
-        g.addColorStop(0, "#fffdf5");
-        g.addColorStop(0.7, "#efe3c8");
-        g.addColorStop(1, "#cbb994");
-        c.fillStyle = g;
-        c.fill();
-        c.lineWidth = Math.max(1.5, r * 0.08);
-        c.strokeStyle = "#9c8763";
-        c.stroke();
-        for (const scale of [0.76, 0.54, 0.3]) {
-          c.beginPath();
-          c.arc(x, y, r * scale, 0, Math.PI * 2);
-          c.strokeStyle = "rgba(130, 105, 70, 0.35)";
-          c.lineWidth = Math.max(1, r * 0.055);
-          c.stroke();
-        }
-      } else if (type === "black") {
-        const g = c.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.1, x, y, r);
-        g.addColorStop(0, "#4a4e54");
-        g.addColorStop(0.55, "#1f2226");
-        g.addColorStop(1, "#0d0e10");
-        c.fillStyle = g;
-        c.fill();
-        c.lineWidth = Math.max(1.5, r * 0.08);
-        c.strokeStyle = "#08090a";
-        c.stroke();
-        for (const scale of [0.76, 0.54, 0.3]) {
-          c.beginPath();
-          c.arc(x, y, r * scale, 0, Math.PI * 2);
-          c.strokeStyle = "rgba(255, 255, 255, 0.16)";
-          c.lineWidth = Math.max(1, r * 0.055);
-          c.stroke();
-        }
-      } else if (type === "queen") {
-        const g = c.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.1, x, y, r);
-        g.addColorStop(0, "#ff5c6c");
-        g.addColorStop(0.65, "#c91d2e");
-        g.addColorStop(1, "#7d0b17");
-        c.fillStyle = g;
-        c.fill();
-        c.lineWidth = Math.max(1.5, r * 0.08);
-        c.strokeStyle = "#5c0610";
-        c.stroke();
-        for (const scale of [0.74, 0.48, 0.25]) {
-          c.beginPath();
-          c.arc(x, y, r * scale, 0, Math.PI * 2);
-          c.strokeStyle = "rgba(255, 215, 160, 0.4)";
-          c.lineWidth = Math.max(1, r * 0.055);
-          c.stroke();
-        }
-      } else {
-        const g = c.createRadialGradient(x - r * 0.25, y - r * 0.25, r * 0.1, x, y, r);
-        g.addColorStop(0, "#ffffff");
-        g.addColorStop(0.68, "#f3d882");
-        g.addColorStop(1, "#b88228");
-        c.fillStyle = g;
-        c.fill();
-        c.lineWidth = 2.6;
-        c.strokeStyle = "#52330f";
-        c.stroke();
-        c.beginPath();
-        c.arc(x, y, r * 0.65, 0, Math.PI * 2);
-        c.strokeStyle = "#b3202a";
-        c.lineWidth = 2.2;
-        c.stroke();
-        c.beginPath();
-        c.arc(x, y, r * 0.32, 0, Math.PI * 2);
-        c.fillStyle = "#b3202a";
-        c.fill();
-      }
-      c.restore();
-    };
-
     const computeAimPreview = (sx: number, sy: number, dx: number, dy: number) => {
       let closestT = 1600;
       let hitWall: "x" | "y" | null = null;
-      let hitPiece: CarromPieceView | null = null;
+      let hitPiece: LocalSimPiece | null = null;
       const r = STRIKER_RADIUS;
       if (dx < -0.001) { const t = (r - sx) / dx; if (t > 0 && t < closestT) { closestT = t; hitWall = "x"; } }
       else if (dx > 0.001) { const t = (1000 - r - sx) / dx; if (t > 0 && t < closestT) { closestT = t; hitWall = "x"; } }
       if (dy < -0.001) { const t = (r - sy) / dy; if (t > 0 && t < closestT) { closestT = t; hitWall = "y"; } }
       else if (dy > 0.001) { const t = (1000 - r - sy) / dy; if (t > 0 && t < closestT) { closestT = t; hitWall = "y"; } }
-      for (const p of displayPiecesRef.current.values()) {
-        if (p.type === "striker") continue;
+      for (const p of simPiecesRef.current.values()) {
+        if (!p.alive || p.type === "striker") continue;
         const ox = sx - p.x; const oy = sy - p.y;
         const b = ox * dx + oy * dy;
         const c = ox * ox + oy * oy - (r + p.r) ** 2;
@@ -486,47 +781,15 @@ export function CarromPlay({ room }: GamePlayProps) {
       const v = viewRef.current;
       const ui = uiRef.current;
       const W = L.width;
-      const H = L.height;
+      const topY = L.pauseBtn.y - 10;
+
+      // 1. Blit pre-rendered board & felt in a single GPU copy
+      ctx.drawImage(staticCache, 0, 0);
+
       ctx.save();
       ctx.scale(L.dpr, L.dpr);
 
-      const pat = ctx.createPattern(feltCanvas, "repeat");
-      ctx.fillStyle = pat || "#0e3821";
-      ctx.fillRect(0, 0, W, H);
-      const vig = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.2, W / 2, H * 0.5, H * 0.75);
-      vig.addColorStop(0, "rgba(0,0,0,0)");
-      vig.addColorStop(1, "rgba(0,0,0,0.52)");
-      ctx.fillStyle = vig;
-      ctx.fillRect(0, 0, W, H);
-
-      // Top bar
-      const topY = L.pauseBtn.y - 10;
-      ctx.fillStyle = "rgba(0,0,0,0.42)";
-      ctx.beginPath(); ctx.roundRect(12, topY + 12, 66, 26, 13); ctx.fill();
-      ctx.fillStyle = "#e8f2ec"; ctx.font = "600 12px system-ui, sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("Carrom", 45, topY + 25);
-
-      const bw = 176; const bh = 38; const bx = W / 2 - bw / 2; const by = topY + 10;
-      ctx.save();
-      ctx.fillStyle = "#143d26"; ctx.strokeStyle = "#e8c36a"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, [16, 16, 8, 8]); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#f5e6b8"; ctx.font = "700 17px Oswald, sans-serif"; ctx.textAlign = "left";
-      ctx.fillText("DELHI LOUNGE", bx + 14, by + 20);
-      ctx.strokeStyle = "#e8c36a"; ctx.lineWidth = 1.5;
-      const mx = bx + bw - 34; const my = by + 28;
-      ctx.beginPath();
-      ctx.moveTo(mx, my); ctx.lineTo(mx, my - 11); ctx.moveTo(mx + 20, my); ctx.lineTo(mx + 20, my - 11);
-      ctx.moveTo(mx + 4, my); ctx.lineTo(mx + 4, my - 9); ctx.arc(mx + 10, my - 9, 6, Math.PI, 0);
-      ctx.lineTo(mx + 16, my); ctx.moveTo(mx + 10, my - 15); ctx.lineTo(mx + 10, my - 19);
-      ctx.stroke();
-      ctx.restore();
-
-      const pb = L.pauseBtn;
-      ctx.fillStyle = "#ff8a1f";
-      ctx.beginPath(); ctx.roundRect(pb.x + 12, pb.y + 10, 7, 24, 3); ctx.roundRect(pb.x + 25, pb.y + 10, 7, 24, 3); ctx.fill();
-
-      // Player scoreboard row (1-4 players)
+      // 2. Player scoreboard row
       const panelY = topY + 60;
       const seats = v?.seats ?? [];
       if (seats.length > 0) {
@@ -547,110 +810,20 @@ export function CarromPlay({ room }: GamePlayProps) {
           ctx.textAlign = "center";
           ctx.fillText(label, px + boxW / 2, panelY + 14);
 
-          drawRealisticPiece(ctx, px + boxW / 2, panelY + 42, 14, seat.coinColor);
+          drawSpritePiece(ctx, px + boxW / 2, panelY + 42, 14, seat.coinColor);
           ctx.fillStyle = "#f5e6b8";
           ctx.font = "700 19px Oswald, sans-serif";
           ctx.fillText(`${seat.score}${seat.hasQueen ? " +Q" : ""}`, px + boxW / 2, panelY + 74);
         });
       }
 
-      // Realistic Walnut & Rosewood Corner Frame
-      const bx0 = L.boardX; const by0 = L.boardY; const bs = L.boardSize; const ft = L.frameThick;
-      ctx.fillStyle = "#3a1d0c";
-      ctx.beginPath(); ctx.roundRect(bx0 - ft, by0 - ft, bs + ft * 2, bs + ft * 2, 22); ctx.fill();
-      ctx.strokeStyle = "#5c3218"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(bx0 - ft + 2, by0 - ft + 2, bs + ft * 2 - 4, bs + ft * 2 - 4, 20); ctx.stroke();
-
-      const capSize = ft * 1.9;
-      ctx.fillStyle = "#c48454";
-      ctx.strokeStyle = "#6e3b1c";
-      ctx.lineWidth = 1.5;
-      for (const [cx, cy, rTL, rTR, rBR, rBL] of [
-        [bx0 - ft, by0 - ft, 20, 4, 8, 4],
-        [bx0 + bs + ft - capSize, by0 - ft, 4, 20, 4, 8],
-        [bx0 - ft, by0 + bs + ft - capSize, 4, 8, 4, 20],
-        [bx0 + bs + ft - capSize, by0 + bs + ft - capSize, 8, 4, 20, 4],
-      ] as Array<[number, number, number, number, number, number]>) {
-        ctx.beginPath();
-        ctx.roundRect(cx, cy, capSize, capSize, [rTL, rTR, rBR, rBL]);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      // Inner wood playing area
+      // 3. Board dynamic layer
       ctx.save();
-      ctx.translate(bx0, by0);
+      ctx.translate(L.boardX, L.boardY);
       ctx.scale(L.scale, L.scale);
-      ctx.drawImage(woodCanvas, 0, 0, 1000, 1000);
 
-      ctx.strokeStyle = "rgba(30, 12, 2, 0.35)";
-      ctx.lineWidth = 16;
-      ctx.strokeRect(0, 0, 1000, 1000);
-
-      // Authentic Carrom Board Markings
-      ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.strokeStyle = "#4d2712";
-      ctx.lineWidth = 3;
-
-      ctx.beginPath(); ctx.arc(500, 500, 112, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(500, 500, 96, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath();
-      for (let i = 0; i < 16; i++) {
-        const a = (i * Math.PI) / 8;
-        const rad = i % 2 === 0 ? 94 : 40;
-        const px = 500 + Math.cos(a) * rad;
-        const py = 500 + Math.sin(a) * rad;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(77, 39, 18, 0.16)";
-      ctx.fill();
-      ctx.stroke();
-
-      const drawBaseline = (x1: number, y1: number, x2: number, y2: number, horiz: boolean) => {
-        const off = 22;
-        ctx.beginPath();
-        if (horiz) {
-          ctx.moveTo(x1, y1 - off); ctx.lineTo(x2, y2 - off);
-          ctx.moveTo(x1, y1 + off); ctx.lineTo(x2, y2 + off);
-        } else {
-          ctx.moveTo(x1 - off, y1); ctx.lineTo(x2 - off, y2);
-          ctx.moveTo(x1 + off, y1); ctx.lineTo(x2 + off, y2);
-        }
-        ctx.stroke();
-        for (const [ex, ey] of [[x1, y1], [x2, y2]] as Array<[number, number]>) {
-          ctx.beginPath(); ctx.arc(ex, ey, 22, 0, Math.PI * 2);
-          ctx.fillStyle = "#c97459"; ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(ex, ey, 15, 0, Math.PI * 2); ctx.stroke();
-        }
-      };
-      drawBaseline(175, BASELINE_OFFSET, 825, BASELINE_OFFSET, true);
-      drawBaseline(175, 1000 - BASELINE_OFFSET, 825, 1000 - BASELINE_OFFSET, true);
-      drawBaseline(BASELINE_OFFSET, 175, BASELINE_OFFSET, 825, false);
-      drawBaseline(1000 - BASELINE_OFFSET, 175, 1000 - BASELINE_OFFSET, 825, false);
-
-      for (const [sx, sy, ex, ey] of [
-        [315, 315, 125, 125],
-        [685, 315, 875, 125],
-        [315, 685, 125, 875],
-        [685, 685, 875, 875],
-      ] as Array<[number, number, number, number]>) {
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
-        const ang = Math.atan2(ey - sy, ex - sx);
-        ctx.beginPath(); ctx.arc(sx, sy, 36, ang + 0.5, ang + Math.PI * 2 - 0.5); ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(ex, ey); ctx.lineTo(ex - Math.cos(ang - 0.45) * 20, ey - Math.sin(ang - 0.45) * 20);
-        ctx.moveTo(ex, ey); ctx.lineTo(ex - Math.cos(ang + 0.45) * 20, ey - Math.sin(ang + 0.45) * 20);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // Active baseline glow
       if (isMyTurn()) {
         const side = getActiveSeat()?.side ?? "bottom";
-        ctx.save();
         ctx.strokeStyle = "rgba(255, 214, 10, 0.42)";
         ctx.lineWidth = 10;
         ctx.lineCap = "round";
@@ -660,26 +833,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         else if (side === "left") { ctx.moveTo(BASELINE_OFFSET, 175); ctx.lineTo(BASELINE_OFFSET, 825); }
         else { ctx.moveTo(1000 - BASELINE_OFFSET, 175); ctx.lineTo(1000 - BASELINE_OFFSET, 825); }
         ctx.stroke();
-        ctx.restore();
-      }
-
-      // 4 Woven-net corner pockets
-      for (const pkt of POCKETS) {
-        ctx.save();
-        ctx.beginPath(); ctx.arc(pkt.x, pkt.y, POCKET_RADIUS, 0, Math.PI * 2);
-        ctx.fillStyle = "#0b0b0b"; ctx.fill();
-        ctx.clip();
-        ctx.strokeStyle = "rgba(180, 150, 110, 0.25)";
-        ctx.lineWidth = 2;
-        for (let d = -60; d <= 60; d += 12) {
-          ctx.beginPath();
-          ctx.moveTo(pkt.x + d - 40, pkt.y - 40); ctx.lineTo(pkt.x + d + 40, pkt.y + 40);
-          ctx.moveTo(pkt.x + d + 40, pkt.y - 40); ctx.lineTo(pkt.x + d - 40, pkt.y + 40);
-          ctx.stroke();
-        }
-        ctx.restore();
-        ctx.beginPath(); ctx.arc(pkt.x, pkt.y, POCKET_RADIUS, 0, Math.PI * 2);
-        ctx.strokeStyle = "#261207"; ctx.lineWidth = 7; ctx.stroke();
       }
 
       const aim = getAimData();
@@ -694,8 +847,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         const pyHandle = striker.y - aim.dirY * pullDist;
 
         ctx.save();
-
-        // 1. Translucent power-zone circle around striker
         ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
         ctx.beginPath();
         ctx.arc(striker.x, striker.y, MAX_PULL, 0, Math.PI * 2);
@@ -704,7 +855,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // 2. Pull-back black dotted line + handle dot
         ctx.strokeStyle = "rgba(15, 15, 15, 0.85)";
         ctx.lineWidth = 5;
         ctx.lineCap = "round";
@@ -722,7 +872,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.fill();
         ctx.stroke();
 
-        // 3. White dotted trajectory line ahead of arrow
         ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
         ctx.lineWidth = 5;
         ctx.setLineDash([2, 13]);
@@ -750,7 +899,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         }
         ctx.setLineDash([]);
 
-        // 4. Gradient-filled power arrow (yellow -> orange -> red) with red arrowhead
         const ang = Math.atan2(aim.dirY, aim.dirX);
         const shaftEndX = striker.x + aim.dirX * Math.max(16, arrowLen - 20);
         const shaftEndY = striker.y + aim.dirY * Math.max(16, arrowLen - 20);
@@ -783,12 +931,11 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-
         ctx.restore();
       }
 
-      for (const p of displayPiecesRef.current.values()) {
-        drawRealisticPiece(ctx, p.x, p.y, p.r, p.type);
+      for (const p of simPiecesRef.current.values()) {
+        if (p.alive) drawSpritePiece(ctx, p.x, p.y, p.r, p.type);
       }
 
       if (ui.handHintVisible && striker && isMyTurn()) {
@@ -803,11 +950,13 @@ export function CarromPlay({ room }: GamePlayProps) {
 
       if (ui.instructionAlpha > 0.01 && isMyTurn()) {
         ctx.save();
-        ctx.globalAlpha = ui.instructionAlpha; ctx.fillStyle = "#fff";
-        ctx.shadowColor = "rgba(0,0,0,0.8)"; ctx.shadowBlur = 10;
+        ctx.globalAlpha = ui.instructionAlpha;
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.beginPath(); ctx.roundRect(140, 192, 720, 96, 16); ctx.fill();
+        ctx.fillStyle = "#fff";
         ctx.font = "700 32px Oswald, sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("DRAG THE STRIKER TO AIM AND", 500, 225);
-        ctx.fillText("CHOOSE THE POWER OF YOUR STRIKE", 500, 268);
+        ctx.fillText("DRAG THE STRIKER TO AIM AND", 500, 228);
+        ctx.fillText("CHOOSE THE POWER OF YOUR STRIKE", 500, 270);
         ctx.restore();
       }
 
@@ -822,12 +971,10 @@ export function CarromPlay({ room }: GamePlayProps) {
       }
       ctx.restore();
 
+      // 4. Tray indicator
       const tr = L.trayRect;
-      ctx.fillStyle = "#165c36"; ctx.strokeStyle = "#4a2a14"; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(tr.x, tr.y, tr.w, tr.h, 18); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0b301c"; ctx.beginPath(); ctx.roundRect(tr.x + 12, tr.y + 10, tr.w - 24, tr.h - 20, 12); ctx.fill();
       if (isMyTurn()) {
-        drawRealisticPiece(ctx, tr.x + tr.w / 2, tr.y + tr.h / 2, 16, "striker", 0.72);
+        drawSpritePiece(ctx, tr.x + tr.w / 2, tr.y + tr.h / 2, 16, "striker", 0.72);
       } else if (v && v.phase !== "GAMEOVER") {
         const active = getActiveSeat();
         ctx.fillStyle = "#d9eadf";
@@ -837,6 +984,7 @@ export function CarromPlay({ room }: GamePlayProps) {
         ctx.fillText(`${active?.nickname ?? "OPPONENT"}'S TURN`, tr.x + tr.w / 2, tr.y + tr.h / 2);
       }
 
+      // 5. Sound button
       const sb = L.soundBtn;
       ctx.fillStyle = "rgba(10,24,16,0.88)"; ctx.strokeStyle = "#e8c36a"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(sb.x, sb.y, sb.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -852,6 +1000,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       } else {
         ctx.beginPath(); ctx.arc(sb.x + 5, sb.y, 5, -0.8, 0.8); ctx.stroke();
       }
+
       ctx.restore();
     };
 
@@ -878,9 +1027,9 @@ export function CarromPlay({ room }: GamePlayProps) {
         else striker.y = pos;
       }
       const now = performance.now();
-      if (forceSend || now - uiRef.current.lastSlideSentAt >= 45) {
+      if (forceSend || now - uiRef.current.lastSlideSentAt >= 80) {
         uiRef.current.lastSlideSentAt = now;
-        void sendGameAction("slide", { pos });
+        void sendActionRef.current("slide", { pos });
       }
     };
 
@@ -946,10 +1095,16 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (e.pointerId !== inp.activePointerId) return;
       if (inp.mode === "aim") {
         const aim = getAimData();
-        if (aim && aim.power >= 0.08 && isMyTurn()) {
+        const striker = getDisplayStriker();
+        if (aim && striker && aim.power >= 0.08 && isMyTurn()) {
           uiRef.current.firstShotDone = true;
           uiRef.current.localSlidePos = null;
-          void sendGameAction("shoot", { dirX: aim.dirX, dirY: aim.dirY, power: aim.power });
+          // Immediate local predictive launch for 0ms latency!
+          striker.vx = aim.dirX * aim.power * MAX_LAUNCH_SPEED;
+          striker.vy = aim.dirY * aim.power * MAX_LAUNCH_SPEED;
+          localSimActiveRef.current = true;
+          playSound("launch");
+          void sendActionRef.current("shoot", { dirX: aim.dirX, dirY: aim.dirY, power: aim.power });
         }
       } else if (inp.mode === "slide") {
         const pt = screenToBoard(e.clientX, e.clientY);
@@ -970,6 +1125,7 @@ export function CarromPlay({ room }: GamePlayProps) {
     computeLayout();
 
     let lastTime = performance.now();
+    let acc = 0;
     let rafId = 0;
     const loop = (now: number) => {
       const rawDt = Math.min(0.05, (now - lastTime) / 1000);
@@ -982,20 +1138,21 @@ export function CarromPlay({ room }: GamePlayProps) {
         ui.instructionAlpha = Math.max(0, ui.instructionAlpha - rawDt / 0.4);
       }
 
-      if (v) {
-        const lerpAlpha = Math.min(1, rawDt * 24);
-        const side = getActiveSeat()?.side ?? "bottom";
-        for (const serverPiece of v.pieces) {
-          const cur = displayPiecesRef.current.get(serverPiece.id);
-          if (!cur) continue;
-          if (serverPiece.type === "striker" && inputRef.current.mode === "slide" && ui.localSlidePos !== null) {
-            if (side === "bottom" || side === "top") cur.x = ui.localSlidePos;
-            else cur.y = ui.localSlidePos;
-            cur.y = serverPiece.type === "striker" && (side === "bottom" || side === "top") ? serverPiece.y : cur.y;
-            cur.x = serverPiece.type === "striker" && (side === "left" || side === "right") ? serverPiece.x : cur.x;
-          } else {
-            cur.x += (serverPiece.x - cur.x) * lerpAlpha;
-            cur.y += (serverPiece.y - cur.y) * lerpAlpha;
+      if (localSimActiveRef.current) {
+        acc += rawDt;
+        while (acc >= FIXED_DT) {
+          acc -= FIXED_DT;
+          const striker = getDisplayStriker();
+          const substeps = striker && Math.hypot(striker.vx, striker.vy) > 1500 ? 4 : 1;
+          for (let sub = 0; sub < substeps; sub++) stepLocalPhysicsSubstep(FIXED_DT / substeps);
+        }
+      } else if (v && v.phase === "SIMULATING") {
+        // Remote player's shot: smoothly interpolate toward server target stored in vx/vy
+        const lerpAlpha = Math.min(1, rawDt * 22);
+        for (const p of simPiecesRef.current.values()) {
+          if (p.vx > 0 || p.vy > 0) {
+            p.x += (p.vx - p.x) * lerpAlpha;
+            p.y += (p.vy - p.y) * lerpAlpha;
           }
         }
       }
@@ -1014,7 +1171,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       window.removeEventListener("resize", computeLayout);
       window.removeEventListener("orientationchange", computeLayout);
     };
-  }, [sendGameAction]);
+  }, []);
 
   useEffect(() => {
     if (!paused) return;
