@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">College TimePass</string>
-    <string name="title_activity_main">College TimePass</string>
-    <string name="package_name">com.collegetimepass.app</string>
-    <string name="custom_url_scheme">com.collegetimepass.app</string>
+    <string name="app_name">RAGNAROK</string>
+    <string name="title_activity_main">RAGNAROK — The Realm of Rivals</string>
+    <string name="package_name">com.ragnarok.realmofrivals</string>
+    <string name="custom_url_scheme">com.ragnarok.realmofrivals</string>
 </resources>

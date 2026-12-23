@@ -95,6 +95,15 @@ const WORLD_W = 1600;
 const WORLD_H = 760;
 const GROUND_Y = 680;
 
+const CHAR_BANDS = [
+  { name: "Prince", sx: 0.0, sw: 0.17 },
+  { name: "Mage", sx: 0.16, sw: 0.16 },
+  { name: "Striker", sx: 0.31, sw: 0.21 },
+  { name: "Twintail", sx: 0.5, sw: 0.17 },
+  { name: "Detective", sx: 0.65, sw: 0.17 },
+  { name: "Ribbon", sx: 0.8, sw: 0.2 },
+] as const;
+
 const BLOCK_CATALOG: Array<{ id: BlockAssetId; label: string; mat: BlockMaterial; w: number; h: number; color: string }> = [
   { id: "wood_crate_braced", label: "Crate", mat: "wood", w: 48, h: 48, color: "#b57642" },
   { id: "wood_plank_vertical", label: "Plank", mat: "wood", w: 24, h: 64, color: "#b57642" },
@@ -162,9 +171,11 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
   const [removeMode, setRemoveMode] = useState(false);
   const [selectedWeapon, setSelectedWeapon] = useState<WeaponId>("basic");
   const [muted, setMuted] = useState(false);
+  const [charIds, setCharIds] = useState<[number, number]>([2, 5]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const atlasRef = useRef<SiegeSpriteAtlas | null>(null);
+  const charImgRef = useRef<HTMLImageElement | null>(null);
   const audioRef = useRef<SiegeAudio>(new SiegeAudio());
   const poolRef = useRef<ParticlePool>(new ParticlePool(isPhone ? 90 : 150));
   const viewRef = useRef<TowerSiegeView | undefined>(view);
@@ -190,6 +201,7 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
     selectedWeapon,
     perfTier,
     debugFps,
+    charIds,
     hoverX: 0,
     hoverY: 0,
     hoverActive: false,
@@ -206,6 +218,7 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
   toolRef.current.selectedWeapon = selectedWeapon;
   toolRef.current.perfTier = perfTier;
   toolRef.current.debugFps = debugFps;
+  toolRef.current.charIds = charIds;
 
   const moveInputRef = useRef({ left: false, right: false, lastSentX: 0, lastSentAt: 0 });
 
@@ -315,6 +328,12 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
 
     if (!atlasRef.current) atlasRef.current = createSiegeSpriteAtlas();
     const atlas = atlasRef.current;
+
+    if (!charImgRef.current) {
+      const img = new Image();
+      img.src = "/towersiege-chars.jpg";
+      charImgRef.current = img;
+    }
 
     const toWorld = (clientX: number, clientY: number) => {
       const rect = canvas.getBoundingClientRect();
@@ -510,8 +529,11 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
           if (!liveIds.has(id)) interpBlocksRef.current.delete(id);
         }
 
-        // Animated Pixel-Art Characters + overhead HP bars
+        // Animated Characters (uploaded anime lineup) + overhead HP bars
         const walkFrame = Math.floor(now / 160) % 2 === 0 ? "walk1" : "walk2";
+        const charImg = charImgRef.current;
+        const imgReady = Boolean(charImg && charImg.complete && charImg.naturalWidth > 0);
+
         for (const i of [0, 1] as const) {
           const seat = v.seats[i]!;
           const ic = interpCharsRef.current[i]!;
@@ -520,27 +542,51 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
 
           const anim: CharAnim =
             seat.hp <= 0 ? "ko" : seat.hit ? "hit" : Math.abs(seat.vx) > 10 ? walkFrame : "idle";
-          const rect = atlas.rects.get(`char:${i}:${anim}`);
-          if (rect) {
-            ctx.drawImage(
-              atlas.atlasCanvas,
-              rect.sx,
-              rect.sy,
-              rect.sw,
-              rect.sh,
-              Math.round(ic.x - 28),
-              Math.round(ic.y - 34),
-              56,
-              64
-            );
+
+          if (imgReady && charImg) {
+            const band = CHAR_BANDS[t.charIds[i]!] ?? CHAR_BANDS[2];
+            const sx = Math.floor(band.sx * charImg.naturalWidth);
+            const sw = Math.floor(band.sw * charImg.naturalWidth);
+            const sh = charImg.naturalHeight;
+            const bobY = anim === "walk1" ? -3 : anim === "walk2" ? 2 : 0;
+
+            ctx.save();
+            ctx.translate(Math.round(ic.x), Math.round(ic.y + bobY));
+            if (anim === "ko") {
+              ctx.rotate(i === 0 ? -Math.PI / 2 : Math.PI / 2);
+            } else if (i === 1) {
+              ctx.scale(-1, 1);
+            }
+            // Team aura ring behind character
+            ctx.fillStyle = seat.hit ? "rgba(255,255,255,0.7)" : i === 0 ? "rgba(239,68,68,0.28)" : "rgba(59,130,246,0.28)";
+            ctx.beginPath();
+            ctx.ellipse(0, 2, 26, 32, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.drawImage(charImg, sx, 0, sw, sh, -28, -36, 56, 68);
+            ctx.restore();
+          } else {
+            const rect = atlas.rects.get(`char:${i}:${anim}`);
+            if (rect) {
+              ctx.drawImage(
+                atlas.atlasCanvas,
+                rect.sx,
+                rect.sy,
+                rect.sw,
+                rect.sh,
+                Math.round(ic.x - 28),
+                Math.round(ic.y - 34),
+                56,
+                64
+              );
+            }
           }
 
           // Overhead HP bar
           const hpPct = Math.max(0, Math.min(1, seat.hp / seat.maxHp));
           ctx.fillStyle = "#0f172a";
-          ctx.fillRect(Math.round(ic.x - 24), Math.round(ic.y - 46), 48, 8);
+          ctx.fillRect(Math.round(ic.x - 24), Math.round(ic.y - 48), 48, 8);
           ctx.fillStyle = i === 0 ? "#ef4444" : "#3b82f6";
-          ctx.fillRect(Math.round(ic.x - 22), Math.round(ic.y - 44), Math.round(44 * hpPct), 4);
+          ctx.fillRect(Math.round(ic.x - 22), Math.round(ic.y - 46), Math.round(44 * hpPct), 4);
         }
 
         // Projectiles & trails (capped by performance tier)
@@ -651,10 +697,20 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
   return (
     <div className="flex h-[100dvh] w-full flex-col bg-[#0f172a] text-white select-none">
       {/* Top Pixel-Art HUD */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#334155] bg-[#1e293b] px-3 py-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#334155] bg-[#1e293b] px-3 pb-1.5 pt-[max(env(safe-area-inset-top),6px)]">
         <div className="flex items-center gap-2 rounded border-2 border-[#ef4444] bg-[#0f172a] px-2 py-1">
-          <div className="h-6 w-6 rounded border border-[#fca5a5] bg-[#dc2626]" />
-          <div className="min-w-[92px]">
+          <button
+            type="button"
+            title="Tap to switch character"
+            onClick={() => setCharIds(([c0, c1]) => [(c0 + 1) % CHAR_BANDS.length, c1])}
+            className="h-7 w-7 overflow-hidden rounded border border-[#fca5a5] bg-[#dc2626] bg-cover bg-no-repeat"
+            style={{
+              backgroundImage: "url(/towersiege-chars.jpg)",
+              backgroundPosition: `${CHAR_BANDS[charIds[0]]!.sx * 115}% 8%`,
+              backgroundSize: "520% auto",
+            }}
+          />
+          <div className="min-w-[84px]">
             <div className="flex items-center justify-between text-xs font-bold text-[#fca5a5]">
               <span>{p0?.nickname ?? "P1"}</span>
               <span>{p0?.hp ?? 100} HP</span>
@@ -691,7 +747,17 @@ export function TowerSiegePlay({ room }: GamePlayProps) {
                 <div className="h-full bg-[#3b82f6] transition-all" style={{ width: `${Math.max(0, p1?.hp ?? 100)}%` }} />
               </div>
             </div>
-            <div className="h-6 w-6 rounded border border-[#93c5fd] bg-[#2563eb]" />
+            <button
+              type="button"
+              title="Tap to switch character"
+              onClick={() => setCharIds(([c0, c1]) => [c0, (c1 + 1) % CHAR_BANDS.length])}
+              className="h-7 w-7 overflow-hidden rounded border border-[#93c5fd] bg-[#2563eb] bg-cover bg-no-repeat"
+              style={{
+                backgroundImage: "url(/towersiege-chars.jpg)",
+                backgroundPosition: `${CHAR_BANDS[charIds[1]]!.sx * 115}% 8%`,
+                backgroundSize: "520% auto",
+              }}
+            />
           </div>
           <button
             type="button"
