@@ -29,7 +29,7 @@ export function getAuthConfig(): AuthConfig {
     adminPasswordHash: process.env.ADMIN_PASSWORD_HASH?.trim() || "",
     adminPath: (process.env.ADMIN_PATH?.trim() || EPHEMERAL_ADMIN_PATH).replace(/^\/+/, ""),
     resendApiKey: process.env.RESEND_API_KEY?.trim() || "",
-    resendFrom: process.env.RESEND_FROM?.trim() || "Ragnarok <noreply@ragnarok-jay.onrender.com>",
+    resendFrom: process.env.RESEND_FROM?.trim() || "Ragnarok <onboarding@resend.dev>",
     googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || "",
     googleClientSecret: process.env.GOOGLE_CLIENT_SECRET?.trim() || "",
     githubClientId: process.env.GITHUB_CLIENT_ID?.trim() || "",

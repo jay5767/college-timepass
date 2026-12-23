@@ -5,8 +5,10 @@ export async function sendLoginCodeEmail(params: {
   code: string;
 }): Promise<{ ok: boolean; error?: string }> {
   if (!params.apiKey) {
-    // In local dev/test without RESEND_API_KEY configured, skip external HTTP
-    return { ok: true };
+    if (process.env.NODE_ENV === "test" || process.env.VITEST) {
+      return { ok: true };
+    }
+    return { ok: false, error: "Email service not configured (missing RESEND_API_KEY)." };
   }
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -24,7 +26,9 @@ export async function sendLoginCodeEmail(params: {
   });
 
   if (!res.ok) {
-    return { ok: false, error: `Email delivery failed (${res.status})` };
+    const body = await res.text().catch(() => "");
+    console.error("Resend email error:", res.status, body);
+    return { ok: false, error: `Email delivery failed (${res.status}). Check RESEND_API_KEY and sender domain.` };
   }
   return { ok: true };
 }

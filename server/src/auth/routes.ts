@@ -216,7 +216,7 @@ export function createAuthRouter(deps: {
     });
 
     if (!sent.ok) {
-      res.status(500).json({ ok: false, error: "Could not send verification code. Please try again." });
+      res.status(500).json({ ok: false, error: sent.error || "Could not send verification code. Please try again." });
       return;
     }
     res.json({ ok: true });
