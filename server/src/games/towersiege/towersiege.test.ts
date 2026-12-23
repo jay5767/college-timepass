@@ -10,28 +10,39 @@ function makePlayers() {
 }
 
 describe("Tower Siege server module", () => {
-  it("handles grid-snapped build placement, removal, and early combat transition", () => {
+  it("handles named block placement, removal, character movement, and early combat transition", () => {
     const now = 1000;
     let state = towerSiegeServerModule.initGame(makePlayers(), DEFAULT_TOWER_SIEGE_SETTINGS, now);
     expect(state.phase).toBe("BUILD");
 
     // Reject placing outside build zone
-    const bad = towerSiegeServerModule.handleEvent(state, "p1", "place_block", { material: "wood", x: 1200, y: 640, rotated: false }, now);
+    const bad = towerSiegeServerModule.handleEvent(state, "p1", "place_block", { assetId: "wood_crate_braced", x: 1200, y: 640, rotated: false }, now);
     expect(bad.changed).toBe(false);
 
-    // Place wood block in P1 zone
-    const ok = towerSiegeServerModule.handleEvent(state, "p1", "place_block", { material: "wood", x: 320, y: 640, rotated: false }, now);
+    // Place wood_crate_braced in P1 zone
+    const ok = towerSiegeServerModule.handleEvent(state, "p1", "place_block", { assetId: "wood_crate_braced", x: 320, y: 640, rotated: false }, now);
     expect(ok.changed).toBe(true);
     state = ok.state;
     expect(state.sim.blocks.size).toBe(1);
-    expect(state.seats[0].inventory.wood).toBe(9);
+    expect(state.seats[0].inventory.wood_crate_braced).toBe(5);
 
-    // Remove it and refund inventory
+    // Place wedge ramp
+    const wedge = towerSiegeServerModule.handleEvent(state, "p1", "place_block", { assetId: "stone_ramp_wedge", x: 400, y: 640, rotated: false }, now);
+    expect(wedge.changed).toBe(true);
+    state = wedge.state;
+
+    // Remove wood_crate_braced and refund inventory
     const rem = towerSiegeServerModule.handleEvent(state, "p1", "remove_at", { x: 320, y: 640 }, now);
     expect(rem.changed).toBe(true);
     state = rem.state;
-    expect(state.sim.blocks.size).toBe(0);
-    expect(state.seats[0].inventory.wood).toBe(10);
+    expect(state.seats[0].inventory.wood_crate_braced).toBe(6);
+
+    // Character movement + jump
+    const startX = state.sim.chars[0].x;
+    state = towerSiegeServerModule.handleEvent(state, "p1", "move", { moveX: 1, jump: true }, now).state;
+    state = towerSiegeServerModule.onTick!(state, now + 40).state;
+    expect(state.sim.chars[0].x).toBeGreaterThan(startX);
+    expect(state.sim.chars[0].y).toBeLessThan(WORLD.charY);
 
     // Both finish building -> immediate COMBAT
     state = towerSiegeServerModule.handleEvent(state, "p1", "finish_build", {}, now).state;
@@ -52,8 +63,7 @@ describe("Tower Siege server module", () => {
       expect(res.changed).toBe(true);
       state = res.state;
       expect(state.sim.projectiles.size).toBeGreaterThan(0);
-      const ticked = towerSiegeServerModule.onTick!(state, now + 40);
-      state = ticked.state;
+      state = towerSiegeServerModule.onTick!(state, now + 40).state;
     }
 
     // Force KO on P2

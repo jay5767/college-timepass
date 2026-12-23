@@ -27,9 +27,11 @@ const MAT_COLORS: Record<BlockMaterial, string[]> = {
 export class ParticlePool {
   private pool: ParticleSlot[];
   private cursor = 0;
+  private maxActive: number;
 
   constructor(maxParticles: number) {
-    this.pool = Array.from({ length: maxParticles }, () => ({
+    this.maxActive = maxParticles;
+    this.pool = Array.from({ length: 160 }, () => ({
       active: false,
       x: 0,
       y: 0,
@@ -45,9 +47,21 @@ export class ParticlePool {
     }));
   }
 
+  setMaxActive(limit: number) {
+    this.maxActive = Math.max(20, Math.min(this.pool.length, limit));
+  }
+
+  getActiveCount(): number {
+    let count = 0;
+    for (let i = 0; i < this.maxActive; i++) {
+      if (this.pool[i]!.active) count++;
+    }
+    return count;
+  }
+
   private alloc(): ParticleSlot {
     const slot = this.pool[this.cursor]!;
-    this.cursor = (this.cursor + 1) % this.pool.length;
+    this.cursor = (this.cursor + 1) % this.maxActive;
     return slot;
   }
 
@@ -94,7 +108,7 @@ export class ParticlePool {
   }
 
   updateAndDraw(ctx: CanvasRenderingContext2D, dt: number) {
-    for (let i = 0; i < this.pool.length; i++) {
+    for (let i = 0; i < this.maxActive; i++) {
       const p = this.pool[i]!;
       if (!p.active) continue;
       p.life -= dt;

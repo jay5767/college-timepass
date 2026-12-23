@@ -499,12 +499,23 @@ export const PLANNED_GAME_CATALOG: GameMeta[] = [
           { label: "Generous (1.5x)", value: "generous" },
         ],
       },
+      {
+        key: "movementMode",
+        label: "Character Movement",
+        type: "select",
+        options: [
+          { label: "Build & Combat (Default)", value: "both" },
+          { label: "Build Phase Only", value: "build_only" },
+          { label: "Disabled (Stationary)", value: "off" },
+        ],
+      },
     ],
     defaultSettings: {
       buildDurationSec: "90",
       combatDurationSec: "120",
       turnMode: "simultaneous",
       inventoryScale: "standard",
+      movementMode: "both",
     },
     implemented: true,
   },

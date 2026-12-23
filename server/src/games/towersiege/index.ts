@@ -2,14 +2,14 @@ import type { GameMeta, GameRankingEntry, GameResultSummary } from "@ctp/shared"
 import type { z } from "zod";
 import type { ServerGameModule } from "../../core/GameRegistry.js";
 import {
+  BLOCK_ASSETS,
   DEFAULT_TOWER_SIEGE_SETTINGS,
   DECO_ITEMS,
-  MATERIALS,
   WEAPONS,
   WORLD,
   buildInventory,
   towerSiegeSettingsSchema,
-  type BlockMaterial,
+  type BlockAssetId,
   type DecoType,
   type TowerSiegeSettings,
   type WeaponId,
@@ -20,6 +20,7 @@ import {
   createSiegeWorld,
   removeAtPoint,
   spawnWeaponShot,
+  stepCharacterMovement,
   stepSiegePhysics,
   unlockPhysicsForCombat,
   type SiegeEvent,
@@ -38,9 +39,9 @@ const META: GameMeta = {
     summary:
       "Build a protective tower around your character using Wood, Stone, Concrete, Brick, Steel, and Glass blocks, then blast through your opponent's fortress in Combat Phase.",
     steps: [
-      "Build Phase: Left-click/tap to snap blocks onto your side of the grid, right-click to remove, press R to rotate, and click Finished Building when ready.",
-      "Combat Phase: Select from 6 weapons (keys 1-6), aim from your character with mouse or touch drag, and fire!",
-      "Win by knocking out the enemy character (0 HP) or having more HP when the combat timer expires.",
+      "Move with A/D (or Arrows) & W/Space to jump; Left-click/tap to snap blocks onto your grid, Right-click to remove, R to rotate.",
+      "Click Finished Building when ready (if both players finish early, Combat begins immediately).",
+      "Combat Phase: Pick from 6 weapons (keys 1-6), aim from your character, and fire! Knock out the enemy character or have higher HP when time expires.",
     ],
   },
   settingsSchema: [],
@@ -53,11 +54,13 @@ export interface SiegeSeat {
   nickname: string;
   isBot: boolean;
   connected: boolean;
-  inventory: Record<BlockMaterial, number>;
+  inventory: Record<BlockAssetId, number>;
   decoInventory: Record<DecoType, number>;
   finishedBuild: boolean;
   nextFireAt: number;
   lastShotAt: number;
+  moveX: number;
+  jumpRequested: boolean;
 }
 
 export interface TowerSiegeState {
@@ -78,25 +81,23 @@ export interface TowerSiegeState {
 function buildPresetBotFort(sim: SiegePhysicsWorld, seat: SiegeSeat, step: number): boolean {
   const cx = WORLD.p2CharX;
   const g = WORLD.groundY;
-  const plan: Array<{ mat: BlockMaterial; x: number; y: number; rot: boolean }> = [
-    { mat: "stone", x: cx - 100, y: g - 20, rot: false },
-    { mat: "concrete", x: cx - 60, y: g - 40, rot: false },
-    { mat: "brick", x: cx - 100, y: g - 60, rot: false },
-    { mat: "steel", x: cx - 140, y: g - 20, rot: false },
-    { mat: "steel", x: cx - 140, y: g - 60, rot: false },
-    { mat: "wood", x: cx - 60, y: g - 100, rot: false },
-    { mat: "brick", x: cx - 100, y: g - 100, rot: false },
-    { mat: "wood", x: cx, y: g - 140, rot: false },
-    { mat: "stone", x: cx + 80, y: g - 20, rot: false },
-    { mat: "concrete", x: cx + 80, y: g - 80, rot: false },
-    { mat: "glass", x: cx - 100, y: g - 160, rot: false },
-    { mat: "wood", x: cx - 40, y: g - 180, rot: false },
+  const plan: Array<{ assetId: BlockAssetId; x: number; y: number; rot: boolean }> = [
+    { assetId: "steel_base_plate", x: cx - 96, y: g - 12, rot: false },
+    { assetId: "stone_wall", x: cx - 96, y: g - 48, rot: false },
+    { assetId: "brick_wall_large", x: cx - 96, y: g - 96, rot: false },
+    { assetId: "concrete_slab", x: cx - 96, y: g - 136, rot: false },
+    { assetId: "stone_ramp_wedge", x: cx - 152, y: g - 24, rot: false },
+    { assetId: "wood_frame_post", x: cx - 48, y: g - 40, rot: false },
+    { assetId: "wood_beam_long", x: cx - 48, y: g - 96, rot: false },
+    { assetId: "steel_plate_riveted", x: cx - 96, y: g - 176, rot: false },
+    { assetId: "concrete_cinder_block", x: cx + 64, y: g - 16, rot: false },
+    { assetId: "glass_pane_large", x: cx - 96, y: g - 232, rot: false },
   ];
   if (step >= plan.length) return false;
   const item = plan[step]!;
-  if (seat.inventory[item.mat] > 0) {
-    const placed = addBlock(sim, 1, item.mat, item.x, item.y, item.rot);
-    if (placed) seat.inventory[item.mat] -= 1;
+  if (seat.inventory[item.assetId] > 0) {
+    const placed = addBlock(sim, 1, item.assetId, item.x, item.y, item.rot);
+    if (placed) seat.inventory[item.assetId] -= 1;
   }
   return step + 1 < plan.length;
 }
@@ -176,6 +177,8 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
       finishedBuild: false,
       nextFireAt: 0,
       lastShotAt: 0,
+      moveX: 0,
+      jumpRequested: false,
     };
     const seat1: SiegeSeat = {
       playerId: p1?.id ?? "bot-siege",
@@ -187,6 +190,8 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
       finishedBuild: false,
       nextFireAt: 0,
       lastShotAt: 0,
+      moveX: 0,
+      jumpRequested: false,
     };
 
     const sim = createSiegeWorld();
@@ -214,20 +219,35 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
     const seat = state.seats[idx]!;
     const data = (payload ?? {}) as Record<string, unknown>;
 
+    if (eventType === "move") {
+      const canMove =
+        state.settings.movementMode === "both" ||
+        (state.settings.movementMode === "build_only" && state.phase === "BUILD");
+      if (!canMove) {
+        seat.moveX = 0;
+        seat.jumpRequested = false;
+        return { state, changed: false };
+      }
+      const mx = Number(data.moveX);
+      seat.moveX = Number.isFinite(mx) ? Math.max(-1, Math.min(1, mx)) : 0;
+      if (data.jump) seat.jumpRequested = true;
+      return { state, changed: false };
+    }
+
     if (state.phase === "BUILD") {
       if (eventType === "place_block") {
         if (seat.finishedBuild) return { state, changed: false, error: "Already finished building" };
-        const mat = String(data.material) as BlockMaterial;
-        if (!MATERIALS[mat] || seat.inventory[mat] <= 0) {
+        const assetId = String(data.assetId) as BlockAssetId;
+        if (!BLOCK_ASSETS[assetId] || seat.inventory[assetId] <= 0) {
           return { state, changed: false, error: "Out of blocks" };
         }
         const x = Number(data.x);
         const y = Number(data.y);
         const rotated = Boolean(data.rotated);
         if (!Number.isFinite(x) || !Number.isFinite(y)) return { state, changed: false };
-        const placed = addBlock(state.sim, idx, mat, x, y, rotated);
+        const placed = addBlock(state.sim, idx, assetId, x, y, rotated);
         if (!placed) return { state, changed: false, error: "Cannot place there" };
-        seat.inventory[mat] -= 1;
+        seat.inventory[assetId] -= 1;
         return { state, changed: true };
       }
 
@@ -254,7 +274,7 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
         const removed = removeAtPoint(state.sim, idx, x, y);
         if (!removed) return { state, changed: false };
         if (removed in seat.inventory) {
-          seat.inventory[removed as BlockMaterial] += 1;
+          seat.inventory[removed as BlockAssetId] += 1;
         } else if (removed in seat.decoInventory) {
           seat.decoInventory[removed as DecoType] += 1;
         }
@@ -308,6 +328,37 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
     }
 
     let changed = false;
+    const dtMs = Math.min(50, Math.max(0, now - state.lastTickAt));
+    state.lastTickAt = now;
+
+    // Step character movement if enabled in this phase
+    const canMoveNow =
+      state.settings.movementMode === "both" ||
+      (state.settings.movementMode === "build_only" && state.phase === "BUILD");
+    if (canMoveNow && dtMs > 0) {
+      const prevX0 = state.sim.chars[0].x;
+      const prevY0 = state.sim.chars[0].y;
+      const prevX1 = state.sim.chars[1].x;
+      const prevY1 = state.sim.chars[1].y;
+      stepCharacterMovement(
+        state.sim,
+        [
+          { moveX: state.seats[0].moveX, jump: state.seats[0].jumpRequested },
+          { moveX: state.seats[1].moveX, jump: state.seats[1].jumpRequested },
+        ],
+        dtMs
+      );
+      state.seats[0].jumpRequested = false;
+      state.seats[1].jumpRequested = false;
+      if (
+        Math.abs(state.sim.chars[0].x - prevX0) > 0.2 ||
+        Math.abs(state.sim.chars[0].y - prevY0) > 0.2 ||
+        Math.abs(state.sim.chars[1].x - prevX1) > 0.2 ||
+        Math.abs(state.sim.chars[1].y - prevY1) > 0.2
+      ) {
+        changed = true;
+      }
+    }
 
     if (state.phase === "BUILD") {
       const botSeat = state.seats[1];
@@ -320,7 +371,7 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
             enterCombatPhase(state, now);
           }
         } else {
-          state.nextBotActionAt = now + 380;
+          state.nextBotActionAt = now + 340;
         }
         changed = true;
       }
@@ -329,13 +380,10 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
         enterCombatPhase(state, now);
         changed = true;
       }
-      state.lastTickAt = now;
       return { state, changed };
     }
 
-    // COMBAT PHASE
-    const dtMs = Math.min(50, Math.max(0, now - state.lastTickAt));
-    state.lastTickAt = now;
+    // COMBAT PHASE: fixed 60 Hz Matter.js physics
     state.accMs += dtMs;
     const STEP_MS = 1000 / 60;
     while (state.accMs >= STEP_MS) {
@@ -350,17 +398,21 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
       changed = true;
     }
 
-    // Alternating turn timeout
     if (state.settings.turnMode === "alternating" && now >= state.turnEndsAt) {
       state.activeTurnIdx = state.activeTurnIdx === 0 ? 1 : 0;
       state.turnEndsAt = now + 15000;
       changed = true;
     }
 
-    // Bot AI firing
+    // Bot AI firing & occasional dodge movement
     for (const idx of [0, 1] as const) {
       const seat = state.seats[idx]!;
       if (!seat.isBot) continue;
+      if (state.settings.movementMode === "both") {
+        const ch = state.sim.chars[idx]!;
+        const homeX = idx === 0 ? WORLD.p1CharX : WORLD.p2CharX;
+        seat.moveX = Math.sin(now / 900 + idx) * 0.45 + (homeX - ch.x) * 0.005;
+      }
       const canAct = state.settings.turnMode === "simultaneous" || state.activeTurnIdx === idx;
       if (canAct && now >= seat.nextFireAt && now >= state.nextBotActionAt) {
         const weapons: WeaponId[] = ["basic", "heavy", "triple", "blaster", "bouncer", "disruptor"];
@@ -380,7 +432,6 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
       }
     }
 
-    // Win check
     if (state.sim.charHp[0] <= 0 || state.sim.charHp[1] <= 0 || now >= state.phaseEndsAt) {
       state.phase = "GAMEOVER";
       return { state, changed: true, finished: buildResults(state) };
@@ -402,6 +453,7 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
     if (idx === -1) return { state, changed: false };
     state.seats[idx]!.connected = true;
     state.seats[idx]!.isBot = false;
+    state.seats[idx]!.moveX = 0;
     return { state, changed: true };
   },
 
@@ -410,12 +462,14 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
     const blocks = Array.from(state.sim.blocks.values()).map((b) => ({
       id: b.id,
       o: b.ownerIdx,
+      aId: b.assetId,
       m: b.material,
       x: Math.round(b.body.position.x),
       y: Math.round(b.body.position.y),
       a: Math.round(b.body.angle * 100) / 100,
       w: b.w,
       h: b.h,
+      rot: b.rotated,
       hp: Math.max(0, Math.round(b.hp)),
       maxHp: b.maxHp,
       dis: now < b.disruptedUntil,
@@ -424,9 +478,8 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
       id: d.id,
       o: d.ownerIdx,
       d: d.deco,
-      x: Math.round(d.body.position.x),
-      y: Math.round(d.body.position.y),
-      a: Math.round(d.body.angle * 100) / 100,
+      x: d.x,
+      y: d.y,
       w: d.w,
       h: d.h,
     }));
@@ -436,28 +489,34 @@ export const towerSiegeServerModule: ServerGameModule<TowerSiegeState, TowerSieg
       w: p.weapon,
       x: Math.round(p.body.position.x),
       y: Math.round(p.body.position.y),
-      vx: Math.round(p.body.velocity.x * 10) / 10,
-      vy: Math.round(p.body.velocity.y * 10) / 10,
     }));
     return {
       phase: state.phase,
       phaseTimeLeftMs: Math.max(0, state.phaseEndsAt - now),
       turnMode: state.settings.turnMode,
+      movementMode: state.settings.movementMode,
       activeTurnIdx: state.activeTurnIdx,
-      turnTimeLeftMs: Math.max(0, state.turnEndsAt - now),
-      seats: state.seats.map((s, i) => ({
-        playerId: s.playerId,
-        nickname: s.nickname,
-        isBot: s.isBot,
-        connected: s.connected,
-        hp: state.sim.charHp[i]!,
-        maxHp: WORLD.charMaxHp,
-        inventory: s.inventory,
-        decoInventory: s.decoInventory,
-        finishedBuild: s.finishedBuild,
-        cooldownMs: Math.max(0, s.nextFireAt - now),
-        blockCount: blocks.filter((b) => b.o === i).length,
-      })),
+      seats: state.seats.map((s, i) => {
+        const ch = state.sim.chars[i]!;
+        return {
+          playerId: s.playerId,
+          nickname: s.nickname,
+          isBot: s.isBot,
+          connected: s.connected,
+          hp: state.sim.charHp[i]!,
+          maxHp: WORLD.charMaxHp,
+          x: Math.round(ch.x),
+          y: Math.round(ch.y),
+          vx: Math.round(ch.vx),
+          facing: ch.facing,
+          hit: now - ch.hitAt < 240,
+          inventory: s.inventory,
+          decoInventory: s.decoInventory,
+          finishedBuild: s.finishedBuild,
+          cooldownMs: Math.max(0, s.nextFireAt - now),
+          blockCount: blocks.filter((b) => b.o === i).length,
+        };
+      }),
       blocks,
       decos,
       projectiles,
