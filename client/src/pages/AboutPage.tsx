@@ -437,12 +437,12 @@ function ScrollGradientStory({ text }: { text: string }) {
   let runningIndex = 0;
 
   return (
-    <section
+    <div
       ref={containerRef}
       aria-label="About RAGNAROK Story"
-      className="rounded-3xl border border-white/10 bg-[#06070d] px-6 py-10 sm:px-10 sm:py-14 shadow-2xl"
+      className="border-t border-[var(--border)] pt-6"
     >
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="space-y-5">
         {paragraphs.map((words, pIdx) => {
           const isLast = pIdx === paragraphs.length - 1;
           return (
@@ -486,7 +486,7 @@ function ScrollGradientStory({ text }: { text: string }) {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -763,10 +763,10 @@ export function AboutPage() {
                 </div>
               )}
             </div>
-        </motion.section>
 
-        {/* Apple-style Scroll-Driven Gradient Editorial Story */}
-        {isPopulated(about.bio) && <ScrollGradientStory text={about.bio} />}
+            {/* Apple-style Scroll-Driven Gradient Editorial Story inside the same box */}
+            {isPopulated(about.bio) && <ScrollGradientStory text={about.bio} />}
+        </motion.section>
 
         {/* Download Apps (Windows & Android) — hidden when already running inside the installed app */}
         {!isStandaloneApp() ? (
