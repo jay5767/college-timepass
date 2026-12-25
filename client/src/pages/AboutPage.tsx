@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { FeedbackBlock } from "../feedback/FeedbackBlock";
 import {
   ArrowLeft,
@@ -94,11 +94,6 @@ function InteractiveProfilePhoto({
   const [glare, setGlare] = useState({ x: 50, y: 50 });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const rotateX = useSpring(rawX, { stiffness: 240, damping: 20 });
-  const rotateY = useSpring(rawY, { stiffness: 240, damping: 20 });
-
   useEffect(() => {
     const mq = window.matchMedia?.("(hover: none), (pointer: coarse)");
     setIsTouchDevice(Boolean(mq?.matches));
@@ -109,21 +104,16 @@ function InteractiveProfilePhoto({
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / Math.max(1, rect.width);
     const py = (e.clientY - rect.top) / Math.max(1, rect.height);
-    rawX.set((0.5 - py) * 16);
-    rawY.set((px - 0.5) * 16);
     setGlare({ x: px * 100, y: py * 100 });
   };
 
   const handleMouseLeave = () => {
     setHovered(false);
-    rawX.set(0);
-    rawY.set(0);
   };
 
   return (
     <div
       className="relative shrink-0"
-      style={{ perspective: 900 }}
       onMouseEnter={() => !isTouchDevice && setHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -151,10 +141,19 @@ function InteractiveProfilePhoto({
       </AnimatePresence>
 
       <motion.div
-        style={isTouchDevice ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-        animate={!isTouchDevice && hovered ? { scale: 1.035 } : { scale: 1 }}
+        animate={
+          !isTouchDevice && hovered
+            ? { scale: 1.12, y: -6 }
+            : { scale: 1, y: 0 }
+        }
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="relative"
+        style={{
+          filter:
+            !isTouchDevice && hovered
+              ? "drop-shadow(0 22px 32px rgba(0, 0, 0, 0.65))"
+              : "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35))",
+        }}
+        className="relative z-20"
       >
         {/* Subtle blue-purple holographic glow around the border */}
         <div
