@@ -25,10 +25,13 @@ import {
   Vibrate,
   Zap,
 } from "lucide-react";
-import { PLANNED_GAME_CATALOG, SITE_CONFIG, type AboutInfo } from "@ctp/shared";
+import { DEFAULT_AVATAR_ID, PLANNED_GAME_CATALOG, SITE_CONFIG, sanitizeAvatarId, type AboutInfo } from "@ctp/shared";
 import { LOCKED_GAME_IDS, isSecretGamesUnlocked } from "../utils/secretGames";
 import { useToast } from "../components/Toast";
 import { useSound } from "../context/SoundContext";
+import { AvatarPicker } from "../components/AvatarPicker";
+import { PlayerAvatar } from "../components/PlayerAvatar";
+import { LAST_AVATAR_KEY, LAST_NICKNAME_KEY } from "../context/SocketContext";
 import { copyToClipboard } from "../utils/clipboard";
 import { apiUrl } from "../utils/api";
 import { isStandaloneApp } from "../utils/haptics";
@@ -88,6 +91,13 @@ export function AboutPage() {
   });
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [defaultNickname, setDefaultNickname] = useState(
+    () => localStorage.getItem(LAST_NICKNAME_KEY) ?? ""
+  );
+  const [defaultAvatarId, setDefaultAvatarId] = useState(() =>
+    sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? DEFAULT_AVATAR_ID)
+  );
+  const [showDefaultAvatarPicker, setShowDefaultAvatarPicker] = useState(false);
   const [activeTab, setActiveTab] = useState<"games" | "stack" | "flow">("games");
   const [selectedGameId, setSelectedGameId] = useState<string>(
     PLANNED_GAME_CATALOG[0]?.id ?? "imposter"
@@ -729,6 +739,80 @@ export function AboutPage() {
               </motion.button>
             ))}
           </div>
+        </motion.section>
+
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="ctp-card-solid p-5 sm:p-6 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <PlayerAvatar
+                avatarId={defaultAvatarId}
+                initials={(defaultNickname.trim().slice(0, 2) || "ME").toUpperCase()}
+                size="md"
+              />
+              <div>
+                <h2 className="text-base sm:text-lg font-bold tracking-tight">
+                  Default Player Name &amp; Avatar
+                </h2>
+                <p className="text-xs text-[var(--muted)]">
+                  Set this once here — it auto-fills whenever you create or join a game.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowDefaultAvatarPicker((v) => !v)}
+              className="ctp-btn-secondary min-h-[38px] px-3 text-xs font-bold"
+            >
+              {showDefaultAvatarPicker ? "Hide Avatars" : "Choose Avatar"}
+            </button>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              maxLength={18}
+              value={defaultNickname}
+              onChange={(e) => {
+                const v = e.target.value;
+                setDefaultNickname(v);
+                localStorage.setItem(LAST_NICKNAME_KEY, v.trim());
+              }}
+              placeholder="Your default nickname..."
+              className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text)] focus:border-indigo-500 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.setItem(LAST_NICKNAME_KEY, defaultNickname.trim());
+                localStorage.setItem(LAST_AVATAR_KEY, defaultAvatarId);
+                playSound("success");
+                showToast("Default name & avatar saved for games!");
+              }}
+              className="ctp-btn-primary text-xs px-4"
+            >
+              Save Default
+            </button>
+          </div>
+
+          {showDefaultAvatarPicker && (
+            <div className="pt-2 border-t border-[var(--border)]">
+              <AvatarPicker
+                value={defaultAvatarId}
+                onChange={(nextId) => {
+                  setDefaultAvatarId(nextId);
+                  localStorage.setItem(LAST_AVATAR_KEY, nextId);
+                  playSound("notify");
+                }}
+                initialsPreview={(defaultNickname.trim().slice(0, 2) || "ME").toUpperCase()}
+                compact
+              />
+            </div>
+          )}
         </motion.section>
 
         <FeedbackBlock />

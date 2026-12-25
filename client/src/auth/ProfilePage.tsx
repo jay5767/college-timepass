@@ -69,6 +69,7 @@ export function ProfilePage() {
   const [displayName, setDisplayName] = useState("");
   const [avatarKey, setAvatarKey] = useState("pixel-1");
   const [saving, setSaving] = useState(false);
+  const [showAvatarPicker, setShowAvatarPicker] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -362,31 +363,50 @@ export function ProfilePage() {
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold text-[var(--muted)]">Or choose a built-in pixel avatar</p>
-            <div className="grid grid-cols-8 sm:grid-cols-16 gap-2">
-              {(data?.builtinAvatars ?? []).map((av) => {
-                const selected = avatarKey === av;
-                return (
-                  <button
-                    key={av}
-                    type="button"
-                    onClick={() => setAvatarKey(av)}
-                    className={`relative flex items-center justify-center rounded-xl p-1 transition-all ${
-                      selected
-                        ? "ring-2 ring-indigo-500 bg-indigo-500/10 scale-105"
-                        : "hover:bg-[var(--bg)] opacity-85 hover:opacity-100"
-                    }`}
-                  >
-                    <PixelAvatarBadge avatarKey={av} size={32} />
-                    {selected && (
-                      <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-white shadow">
-                        <Check className="h-2.5 w-2.5" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <PixelAvatarBadge avatarKey={avatarKey} size={32} />
+                <span className="text-xs font-semibold text-[var(--muted)]">
+                  Built-in pixel avatars are hidden until you choose to change yours.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAvatarPicker((v) => !v)}
+                className="ctp-btn-secondary min-h-[36px] px-3 text-xs font-bold"
+              >
+                {showAvatarPicker ? "Hide Avatars" : "Change Avatar"}
+              </button>
             </div>
+            {showAvatarPicker && (
+              <div className="grid grid-cols-8 sm:grid-cols-16 gap-2 pt-2">
+                {(data?.builtinAvatars ?? []).map((av) => {
+                  const selected = avatarKey === av;
+                  return (
+                    <button
+                      key={av}
+                      type="button"
+                      onClick={() => {
+                        setAvatarKey(av);
+                        setShowAvatarPicker(false);
+                      }}
+                      className={`relative flex items-center justify-center rounded-xl p-1 transition-all ${
+                        selected
+                          ? "ring-2 ring-indigo-500 bg-indigo-500/10 scale-105"
+                          : "hover:bg-[var(--bg)] opacity-85 hover:opacity-100"
+                      }`}
+                    >
+                      <PixelAvatarBadge avatarKey={av} size={32} />
+                      {selected && (
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-white shadow">
+                          <Check className="h-2.5 w-2.5" />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-end border-t border-[var(--border)] pt-4">
