@@ -40,16 +40,22 @@ export function RouteSeoSync() {
     const meta = getRouteSeoMeta(pathname);
     document.title = meta.title;
     setMetaTag("name", "description", meta.description);
+    setMetaTag("name", "keywords", meta.keywords);
+    setMetaTag("name", "author", meta.author);
     setMetaTag("name", "robots", meta.robots);
+    setMetaTag("name", "googlebot", meta.googlebot);
     setCanonical(meta.canonical);
     setMetaTag("property", "og:type", meta.ogType);
+    setMetaTag("property", "og:locale", meta.ogLocale);
     setMetaTag("property", "og:title", meta.title);
     setMetaTag("property", "og:description", meta.description);
     setMetaTag("property", "og:url", meta.canonical);
     setMetaTag("property", "og:image", meta.ogImage);
+    setMetaTag("property", "og:image:alt", meta.ogImageAlt);
     setMetaTag("name", "twitter:title", meta.title);
     setMetaTag("name", "twitter:description", meta.description);
     setMetaTag("name", "twitter:image", meta.ogImage);
+    setMetaTag("name", "twitter:image:alt", meta.ogImageAlt);
     setJsonLd(meta.jsonLd);
   }, [pathname]);
 

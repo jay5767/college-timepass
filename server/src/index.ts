@@ -293,10 +293,15 @@ export function createAppServer() {
     const meta = getRouteSeoMeta(pathname);
     const title = escapeHtmlText(meta.title);
     const desc = escapeHtmlAttr(meta.description);
+    const keywords = escapeHtmlAttr(meta.keywords);
+    const author = escapeHtmlAttr(meta.author);
     const canonical = escapeHtmlAttr(meta.canonical);
     const robots = escapeHtmlAttr(meta.robots);
+    const googlebot = escapeHtmlAttr(meta.googlebot);
     const ogType = escapeHtmlAttr(meta.ogType);
+    const ogLocale = escapeHtmlAttr(meta.ogLocale);
     const ogImage = escapeHtmlAttr(meta.ogImage);
+    const ogImageAlt = escapeHtmlAttr(meta.ogImageAlt);
     const jsonLd = JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c");
 
     return {
@@ -308,8 +313,20 @@ export function createAppServer() {
           `<meta name="description" content="${desc}" />`
         )
         .replace(
+          /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="keywords" content="${keywords}" />`
+        )
+        .replace(
+          /<meta\s+name="author"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="author" content="${author}" />`
+        )
+        .replace(
           /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
           `<meta name="robots" content="${robots}" />`
+        )
+        .replace(
+          /<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="googlebot" content="${googlebot}" />`
         )
         .replace(
           /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
@@ -318,6 +335,10 @@ export function createAppServer() {
         .replace(
           /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/,
           `<meta property="og:type" content="${ogType}" />`
+        )
+        .replace(
+          /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:locale" content="${ogLocale}" />`
         )
         .replace(
           /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
@@ -336,6 +357,10 @@ export function createAppServer() {
           `<meta property="og:image" content="${ogImage}" />`
         )
         .replace(
+          /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:image:alt" content="${ogImageAlt}" />`
+        )
+        .replace(
           /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
           `<meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />`
         )
@@ -346,6 +371,10 @@ export function createAppServer() {
         .replace(
           /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
           `<meta name="twitter:image" content="${ogImage}" />`
+        )
+        .replace(
+          /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:image:alt" content="${ogImageAlt}" />`
         )
         .replace(
           /<script\s+id="ragnarok-ld-json"\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
@@ -373,11 +402,19 @@ export function createAppServer() {
         res.sendFile(clientIndexHtml);
         return;
       }
+      if (req.path.length > 1 && req.path.endsWith("/")) {
+        const cleanPath = req.path.replace(/\/+$/, "") || "/";
+        const qIdx = req.originalUrl.indexOf("?");
+        const query = qIdx >= 0 ? req.originalUrl.slice(qIdx) : "";
+        res.redirect(301, `${cleanPath}${query}`);
+        return;
+      }
       const { meta, html } = injectSeoHtml(cachedTemplate, req.path);
       if (meta.robots !== "index, follow") {
         res.setHeader("X-Robots-Tag", meta.robots);
       }
-      res.type("html").send(html);
+      const status = meta.isKnownRoute ? 200 : 404;
+      res.status(status).type("html").send(html);
     });
   }
 
