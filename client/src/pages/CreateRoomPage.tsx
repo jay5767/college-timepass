@@ -158,8 +158,8 @@ export function CreateRoomPage() {
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <div>
-                <div className="text-sm font-semibold">{selectedGame.name}</div>
+              <div className="space-y-1">
+                <div className="fx-microchip text-sm font-semibold">{selectedGame.name}</div>
                 <div className="text-xs text-[var(--muted)]">{selectedGame.description}</div>
               </div>
               <span className="text-xs font-mono-tabular text-[var(--muted)] inline-flex items-center gap-1 shrink-0 ml-3">
@@ -169,7 +169,7 @@ export function CreateRoomPage() {
             </div>
             {selectedGame.howToPlay && (
               <div className="border-t border-[var(--border)] pt-2.5 space-y-1.5 text-xs">
-                <div className="font-semibold text-[var(--text)]">About &amp; Rules</div>
+                <div className="fx-microchip text-xs font-semibold">About &amp; Rules</div>
                 <p className="text-[var(--muted)] leading-relaxed">
                   <HoverWords text={selectedGame.howToPlay.summary} />
                 </p>

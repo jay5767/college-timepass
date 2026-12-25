@@ -395,6 +395,9 @@
   .fx-ember {
     animation: none;
   }
+  .fx-microchip {
+    animation: none;
+  }
   .beam::before {
     animation: none;
   }
@@ -811,6 +814,33 @@
       0 -9px 20px #ff8f1f,
       0 -18px 38px #ff3d00,
       0 -30px 60px rgba(213, 0, 0, 0.8);
+  }
+}
+
+/* 48 Microchip — circuit-board traces scroll beneath monospaced letter masks */
+.fx-microchip {
+  --ink: var(--text);
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: transparent;
+  padding: 0.25em 0.5em;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 0 44%, var(--ink-3) 44% 47%, transparent 47% 100%),
+    linear-gradient(0deg, transparent 0 46%, var(--ink-2) 46% 49%, transparent 49% 100%),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink-3) 35%, transparent) 0 1px, transparent 1px 14px),
+    linear-gradient(100deg, var(--ink), var(--ink-3));
+  background-size: 42px 42px, 42px 42px, 14px 100%, 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  border: 1px solid color-mix(in srgb, var(--ink-3) 24%, transparent);
+  animation: fx-microchip 3.8s linear infinite;
+}
+@keyframes fx-microchip {
+  to {
+    background-position: 42px 0, 0 42px, 14px 0, -120% 0;
   }
 }
 
