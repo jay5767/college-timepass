@@ -143,14 +143,14 @@ function InteractiveProfilePhoto({
       <motion.div
         animate={
           !isTouchDevice && hovered
-            ? { scale: 1.12, y: -6 }
+            ? { scale: 1.03, y: -3 }
             : { scale: 1, y: 0 }
         }
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         style={{
           filter:
             !isTouchDevice && hovered
-              ? "drop-shadow(0 22px 32px rgba(0, 0, 0, 0.65))"
+              ? "drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55))"
               : "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35))",
         }}
         className="relative z-20"
@@ -348,19 +348,19 @@ function LucidSmokeName({ name }: { name: string }) {
   }, [upperName]);
 
   return (
-    <div ref={wrapRef} className="relative pt-10 sm:pt-12 pb-1">
+    <div ref={wrapRef} className="relative pt-6 pb-0.5">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 w-full h-full"
       />
       <h1
-        className="relative z-10 text-3xl sm:text-[42px] font-black tracking-[0.05em] leading-[1.08] select-text"
+        className="relative z-10 text-3xl sm:text-[40px] font-extrabold tracking-tight leading-[1.08] select-text"
         style={{
           color: "#0b0f1e",
-          WebkitTextStroke: "1.4px rgba(139, 92, 246, 0.92)",
+          WebkitTextStroke: "1.2px rgba(139, 92, 246, 0.92)",
           textShadow:
-            "0 0 12px rgba(56, 189, 248, 0.65), 0 0 24px rgba(139, 92, 246, 0.45), 0 -4px 18px rgba(244, 114, 182, 0.28)",
+            "0 0 12px rgba(56, 189, 248, 0.65), 0 0 22px rgba(139, 92, 246, 0.45), 0 -4px 16px rgba(244, 114, 182, 0.25)",
         }}
       >
         {upperName.split("").map((ch, idx) =>
