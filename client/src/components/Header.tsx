@@ -40,7 +40,7 @@ export function Header() {
               <Gamepad2 className="w-4 h-4" />
             )}
           </span>
-          <span className="truncate">{SITE_CONFIG.name}</span>
+          <span className="fx-eclipse truncate">{SITE_CONFIG.name}</span>
         </Link>
 
         <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0">
