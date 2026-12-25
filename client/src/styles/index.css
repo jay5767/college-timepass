@@ -383,45 +383,58 @@
     animation: none;
     opacity: 0;
   }
-  .fx-tiltshift::before {
+  .fx-grunge,
+  .fx-grunge::before {
     animation: none;
-    clip-path: none;
   }
   .beam::before {
     animation: none;
   }
 }
 
-/* 55 Tilt-Shift — a sharp focal strip travels through blurred duplicate text */
-.fx-tiltshift {
+/* 92 Grunge — distressed type: inline SVG noise masks wear blotches, pinholes
+   and scratches into the letters over a misregistered second ink plate */
+.fx-grunge {
   position: relative;
+  z-index: 0;
   font-family: "JetBrains Mono", monospace;
-  letter-spacing: 0.1em;
-  color: transparent;
-  text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 32%, transparent);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='s' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 0 0 0 7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(-62deg, #000 0 17px, transparent 17px 18px, #000 18px 43px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='s' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 0 0 0 7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(-62deg, #000 0 17px, transparent 17px 18px, #000 18px 43px);
+  mask-composite: intersect;
+  animation: fx-grunge 2.4s infinite;
 }
-.fx-tiltshift::before,
-.fx-tiltshift::after {
+/* second ink plate, printed slightly off-register */
+.fx-grunge::before {
   content: attr(data-text);
   position: absolute;
   inset: 0;
+  z-index: -1;
+  color: var(--ink-2);
+  opacity: 0.8;
   pointer-events: none;
-  text-shadow: none;
+  transform: translate(3px, 2px);
+  animation: fx-grunge-plate 2.4s infinite;
 }
-.fx-tiltshift::before {
-  color: var(--ink);
-  filter: blur(0);
-  clip-path: inset(32% 0 32% 0);
-  animation: fx-tiltshift 2.8s ease-in-out infinite alternate;
+@keyframes fx-grunge {
+  0%   { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; animation-timing-function: steps(1, end); }
+  33%  { -webkit-mask-position: -60px 20px, 31px -17px, 9px 0; mask-position: -60px 20px, 31px -17px, 9px 0; animation-timing-function: steps(1, end); }
+  66%  { -webkit-mask-position: 40px -35px, -22px 40px, -14px 0; mask-position: 40px -35px, -22px 40px, -14px 0; animation-timing-function: steps(1, end); }
+  100% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
 }
-.fx-tiltshift::after {
-  color: var(--ink-3);
-  opacity: 0.35;
-  filter: blur(6px);
-}
-@keyframes fx-tiltshift {
-  0%   { clip-path: inset(0 0 64% 0); transform: translateY(-2px); }
-  100% { clip-path: inset(64% 0 0 0); transform: translateY(2px); }
+@keyframes fx-grunge-plate {
+  0%   { transform: translate(3px, 2px); animation-timing-function: steps(1, end); }
+  33%  { transform: translate(-2px, 3px); animation-timing-function: steps(1, end); }
+  66%  { transform: translate(2px, -2px); animation-timing-function: steps(1, end); }
+  100% { transform: translate(3px, 2px); }
 }
 
 /* Hover Border Beam for game cards */

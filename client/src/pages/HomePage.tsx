@@ -389,7 +389,7 @@ export function HomePage() {
               <h1
                 data-text={SITE_CONFIG.name}
                 style={{ ["--ink" as string]: "#ffffff" }}
-                className="fx-tiltshift inline-block text-[36px] sm:text-[48px] font-extrabold leading-[1.06] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                className="fx-grunge inline-block text-[36px] sm:text-[48px] font-extrabold leading-[1.06] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
               >
                 {SITE_CONFIG.name}
               </h1>
