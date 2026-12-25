@@ -144,9 +144,11 @@ function SettingFieldRow({
                 aria-label={`Decrease ${field.label}`}
                 disabled={displayVal <= field.min}
                 onClick={() => commitVal(displayVal - step)}
-                className="step-btn w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
+                className="step-btn btn fx-13 !w-8 !h-8 !min-h-0 !p-0 !rounded-lg !border-[var(--border)] bg-[var(--bg)] hover:!border-[var(--bink)]"
               >
-                <Minus className="w-3.5 h-3.5" />
+                <span className="btn-label">
+                  <Minus className="w-3.5 h-3.5" />
+                </span>
               </button>
             )}
             <span className={`step-val font-mono-tabular font-semibold min-w-[54px] text-center ${bump ? "bump" : ""}`}>
@@ -159,9 +161,11 @@ function SettingFieldRow({
                 aria-label={`Increase ${field.label}`}
                 disabled={displayVal >= field.max}
                 onClick={() => commitVal(displayVal + step)}
-                className="step-btn w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
+                className="step-btn btn fx-13 !w-8 !h-8 !min-h-0 !p-0 !rounded-lg !border-[var(--border)] bg-[var(--bg)] hover:!border-[var(--bink)]"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <span className="btn-label">
+                  <Plus className="w-3.5 h-3.5" />
+                </span>
               </button>
             )}
           </div>
@@ -222,13 +226,13 @@ function SettingFieldRow({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange(opt.value)}
-                className={`min-h-[44px] px-3.5 rounded-xl border text-xs font-medium transition-colors ${
+                className={`btn fx-13 !min-h-[44px] !px-3.5 !py-2 !rounded-xl !text-xs !normal-case !tracking-normal font-medium ${
                   active
-                    ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
-                    : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)]"
-                } disabled:opacity-60`}
+                    ? "!border-[var(--bink)] !bg-[var(--text)] !text-[var(--bg)] font-semibold"
+                    : "!border-[var(--border)] bg-[var(--bg)] hover:!border-[var(--bink)]"
+                }`}
               >
-                {opt.label}
+                <span className="btn-label">{opt.label}</span>
               </button>
             );
           })}

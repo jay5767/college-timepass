@@ -761,6 +761,18 @@
   );
 }
 
+/* Shadow Grow button effect (fx-13) */
+.fx-13 {
+  overflow: visible;
+}
+.fx-13::before {
+  display: none;
+}
+.fx-13:is(:hover, :focus-visible, [data-preview]):not(:disabled) {
+  box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--bink) 45%, transparent);
+  transform: translateY(-2px);
+}
+
 /* Gradient Slide button effect (fx-26) */
 .fx-26 {
   background: linear-gradient(90deg, var(--bink) 0 50%, var(--bsurf) 50% 100%);
