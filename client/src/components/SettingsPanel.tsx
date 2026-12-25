@@ -261,14 +261,14 @@ function SettingFieldRow({
             <button
               type="button"
               onClick={() => onChange(field.options.map((o) => o.value))}
-              className="btn fx-13 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] bg-[var(--surface)]"
+              className="btn fx-93 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)]"
             >
               <span className="btn-label">Select All</span>
             </button>
             <button
               type="button"
               onClick={() => onChange([])}
-              className="btn fx-13 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] bg-[var(--surface)]"
+              className="btn fx-93 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)]"
             >
               <span className="btn-label">Unselect All</span>
             </button>
@@ -278,7 +278,7 @@ function SettingFieldRow({
                 const shuffled = [...field.options].sort(() => Math.random() - 0.5);
                 onChange(shuffled.slice(0, 5).map((o) => o.value));
               }}
-              className="btn fx-13 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] bg-[var(--surface)]"
+              className="btn fx-93 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)]"
             >
               <span className="btn-label">Random 5</span>
             </button>
@@ -313,7 +313,7 @@ function SettingFieldRow({
               type="button"
               disabled={disabled}
               onClick={() => toggleItem(opt.value)}
-              className={`btn fx-13 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal text-left bg-[var(--bg)] ${
+              className={`btn fx-93 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal text-left ${
                 active
                   ? "!border-[var(--bink)] !text-[var(--bink)] font-semibold"
                   : "!border-[var(--border)] !text-[var(--muted)] hover:!border-[var(--bink)]"

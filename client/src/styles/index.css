@@ -549,8 +549,9 @@
   transform: translateX(22px);
 }
 
-/* Bracketed button effect (fx-19) */
+/* Bracketed (fx-19) & Spotlight (fx-93) button effects */
 .btn {
+  --primary: #f4ff2b;
   --bink: var(--text);
   --bsurf: var(--bg);
   position: relative;
@@ -620,16 +621,24 @@
   transform: scaleX(1);
 }
 
-/* Shadow Grow button effect (fx-13) */
-.fx-13 {
-  overflow: visible;
+/* Spotlight button effect (fx-93) */
+.fx-93 {
+  background: radial-gradient(
+    120px circle at 50% 120%,
+    color-mix(in srgb, var(--primary) 45%, transparent),
+    transparent 60%
+  );
+  transition: background 0.4s ease, border-color 0.25s ease;
 }
-.fx-13::before {
+.fx-93::before {
   display: none;
 }
-.fx-13:is(:hover, :focus-visible, [data-preview]) {
-  box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--bink) 45%, transparent);
-  transform: translateY(-2px);
+.fx-93:is(:hover, :focus-visible, [data-preview]) {
+  background: radial-gradient(
+    160px circle at 50% 50%,
+    color-mix(in srgb, var(--primary) 55%, transparent),
+    transparent 70%
+  );
 }
 .btn:focus-visible {
   outline: 2px solid var(--bink);
