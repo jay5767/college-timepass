@@ -324,7 +324,9 @@ export function AboutPage() {
                   <motion.a
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
-                    href={`mailto:${about.email}`}
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(about.email)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="ctp-btn-secondary"
                   >
                     <Mail className="w-4 h-4" />
