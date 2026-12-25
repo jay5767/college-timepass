@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, Search } from "lucide-react";
 import type { GameMeta, GameSettingField } from "@ctp/shared";
+import { RubberSlider } from "./RubberSlider";
 import { SpringSwitch } from "./SpringSwitch";
 
 interface SettingsPanelProps {
@@ -170,40 +171,21 @@ function SettingFieldRow({
             )}
           </div>
         </div>
-        <input
-          type="range"
+        <RubberSlider
           min={field.min}
           max={field.max}
           step={step}
           value={displayVal}
           disabled={disabled}
-          onPointerDown={() => {
+          ariaLabel={field.label}
+          onDraftChange={(next) => {
             draggingRef.current = true;
-          }}
-          onPointerUp={() => {
-            if (draggingRef.current) {
-              draggingRef.current = false;
-              commitVal(draftNum);
-            }
-          }}
-          onPointerCancel={() => {
-            draggingRef.current = false;
-            setDraftNum(externalNum);
-          }}
-          onBlur={() => {
-            if (draggingRef.current) {
-              draggingRef.current = false;
-              commitVal(draftNum);
-            }
-          }}
-          onChange={(e) => {
-            const next = Number(e.target.value);
             setDraftNum(next);
-            if (!draggingRef.current) {
-              onChange(next);
-            }
           }}
-          className="w-full accent-[var(--text)] cursor-pointer disabled:cursor-not-allowed"
+          onCommit={(next) => {
+            draggingRef.current = false;
+            commitVal(next);
+          }}
         />
         {field.description && (
           <p className="text-xs text-[var(--muted)]">{field.description}</p>
