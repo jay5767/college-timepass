@@ -387,6 +387,9 @@
     animation: none;
     clip-path: none;
   }
+  .beam::before {
+    animation: none;
+  }
 }
 
 /* 55 Tilt-Shift — a sharp focal strip travels through blurred duplicate text */
@@ -419,4 +422,56 @@
 @keyframes fx-tiltshift {
   0%   { clip-path: inset(0 0 64% 0); transform: translateY(-2px); }
   100% { clip-path: inset(64% 0 0 0); transform: translateY(2px); }
+}
+
+/* Hover Border Beam for game cards */
+.beam {
+  position: relative;
+  padding: 1.5px;
+  overflow: hidden;
+  border-radius: 14px;
+  height: 100%;
+  transition: transform 180ms ease-out;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 72%,
+    #ff8a00 84%,
+    #ede9e0 90%,
+    transparent 96%
+  );
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  animation: beam-spin 3s linear infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.beam:hover,
+.beam:focus-within {
+  transform: translate3d(0, -3px, 0);
+}
+.beam:hover::before,
+.beam:focus-within::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+.beam-inner {
+  position: relative;
+  border-radius: 12.5px;
+  background: var(--bg);
+  height: 100%;
+}
+.beam:hover .ctp-game-card,
+.beam:focus-within .ctp-game-card {
+  border-color: transparent;
+  transform: none;
+}
+@keyframes beam-spin {
+  to {
+    transform: rotate(1turn);
+  }
 }

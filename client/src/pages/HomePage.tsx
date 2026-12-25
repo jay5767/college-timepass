@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { GameMiniPreview } from "../components/GameMiniPreview";
 import {
@@ -168,6 +168,16 @@ interface PublicRoomSummary {
   gameName: string;
   playerCount: number;
   maxPlayers: number;
+}
+
+function BorderBeam({ children }: { children: ReactNode }) {
+  // Pure CSS: a spinning conic gradient sits behind an inset
+  // inner panel, so only the sliver at the edge shows as a beam on hover.
+  return (
+    <div className="beam">
+      <div className="beam-inner">{children}</div>
+    </div>
+  );
 }
 
 export function HomePage() {
@@ -623,31 +633,31 @@ export function HomePage() {
                 tag: "Arcade",
               };
               return (
-                <button
-                  key={game.id}
-                  type="button"
-                  onMouseEnter={() => setPreviewGameId(game.id)}
-                  onMouseLeave={() => setPreviewGameId((cur) => (cur === game.id ? null : cur))}
-                  onTouchStart={() => {
-                    heldCardRef.current = false;
-                    if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
-                    holdTimerRef.current = window.setTimeout(() => {
-                      heldCardRef.current = true;
-                      setPreviewGameId(game.id);
-                    }, 240);
-                  }}
-                  onTouchEnd={clearHoldPreview}
-                  onTouchCancel={clearHoldPreview}
-                  onTouchMove={clearHoldPreview}
-                  onClick={() => {
-                    if (heldCardRef.current) {
+                <BorderBeam key={game.id}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setPreviewGameId(game.id)}
+                    onMouseLeave={() => setPreviewGameId((cur) => (cur === game.id ? null : cur))}
+                    onTouchStart={() => {
                       heldCardRef.current = false;
-                      return;
-                    }
-                    navigate(`/create?game=${encodeURIComponent(game.id)}`);
-                  }}
-                  className={`group ctp-game-card ctp-card-solid p-5 text-left flex flex-col justify-between gap-5 ${style.borderHover}`}
-                >
+                      if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
+                      holdTimerRef.current = window.setTimeout(() => {
+                        heldCardRef.current = true;
+                        setPreviewGameId(game.id);
+                      }, 240);
+                    }}
+                    onTouchEnd={clearHoldPreview}
+                    onTouchCancel={clearHoldPreview}
+                    onTouchMove={clearHoldPreview}
+                    onClick={() => {
+                      if (heldCardRef.current) {
+                        heldCardRef.current = false;
+                        return;
+                      }
+                      navigate(`/create?game=${encodeURIComponent(game.id)}`);
+                    }}
+                    className={`group ctp-game-card ctp-card-solid w-full h-full rounded-[12.5px] p-5 text-left flex flex-col justify-between gap-5 ${style.borderHover}`}
+                  >
                   <div className="space-y-4">
                     {previewGameId === game.id ? (
                       <GameMiniPreview gameId={game.id} />
@@ -773,6 +783,7 @@ export function HomePage() {
                     </span>
                   </div>
                 </button>
+                </BorderBeam>
               );
             })}
           </div>
