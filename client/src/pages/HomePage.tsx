@@ -491,65 +491,69 @@ export function HomePage() {
 
       {/* Interactive Filter + Search + Game Grid */}
       <section className="space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-          <div className="flex items-baseline gap-2.5">
-            <h2 className="text-2xl font-bold tracking-tight">Choose a Game</h2>
-            <span className="text-xs text-[var(--muted)] font-mono-tabular">
-              {filteredGames.length} / {games.length}
-            </span>
-          </div>
+        <div className="space-y-4 border-b border-[var(--border)] pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <h2 className="text-2xl font-bold tracking-tight whitespace-nowrap">Choose a Game</h2>
+              <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-semibold text-[var(--muted)] font-mono-tabular whitespace-nowrap">
+                {filteredGames.length} / {games.length}
+              </span>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 sm:flex-initial">
-              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <div className="relative w-full sm:w-64">
+              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search games…"
                 aria-label="Search games"
-                className="h-9 pl-9 pr-3 w-full sm:w-44 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm focus:border-[var(--text)] focus:outline-none"
+                className="h-10 pl-10 pr-3 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm focus:border-[var(--text)] focus:outline-none transition-colors"
               />
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {FILTER_TABS.map((tab) => {
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                      active
-                        ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)]"
-                        : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--muted)]"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+          <div className="flex flex-wrap items-center gap-2">
+            {FILTER_TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${
+                    active
+                      ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] shadow-sm"
+                      : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--muted)]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (hiddenUnlocked) {
-                    lockSecretGames();
-                    setHiddenUnlocked(false);
-                  } else {
-                    setUnlockError(null);
-                    setUnlockPassword("");
-                    setUnlockOpen(true);
-                  }
-                }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
-                title={hiddenUnlocked ? "Lock hidden games" : "Unlock hidden games"}
-              >
-                {hiddenUnlocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-                <span>{hiddenUnlocked ? "Unlocked" : "Secret"}</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (hiddenUnlocked) {
+                  lockSecretGames();
+                  setHiddenUnlocked(false);
+                } else {
+                  setUnlockError(null);
+                  setUnlockPassword("");
+                  setUnlockOpen(true);
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${
+                hiddenUnlocked
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--muted)]"
+              }`}
+              title={hiddenUnlocked ? "Lock hidden games" : "Unlock hidden games"}
+            >
+              {hiddenUnlocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+              <span>{hiddenUnlocked ? "Unlocked" : "Secret"}</span>
+            </button>
           </div>
         </div>
 
