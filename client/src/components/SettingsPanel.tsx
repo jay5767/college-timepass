@@ -74,13 +74,21 @@ function SettingFieldRow({
   const externalNum =
     field.type === "number" && typeof value === "number" ? value : numFallback;
   const [draftNum, setDraftNum] = useState<number>(externalNum);
+  const [bump, setBump] = useState(false);
   const draggingRef = useRef(false);
+  const bumpTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!draggingRef.current) {
       setDraftNum(externalNum);
     }
   }, [externalNum]);
+
+  useEffect(() => {
+    return () => {
+      if (bumpTimerRef.current !== null) window.clearTimeout(bumpTimerRef.current);
+    };
+  }, []);
 
   const filteredOptions = useMemo(() => {
     if (field.type !== "multiselect") return [];
@@ -120,6 +128,9 @@ function SettingFieldRow({
       const clamped = Math.min(field.max, Math.max(field.min, next));
       setDraftNum(clamped);
       onChange(clamped);
+      setBump(true);
+      if (bumpTimerRef.current !== null) window.clearTimeout(bumpTimerRef.current);
+      bumpTimerRef.current = window.setTimeout(() => setBump(false), 350);
     };
 
     return (
@@ -133,12 +144,12 @@ function SettingFieldRow({
                 aria-label={`Decrease ${field.label}`}
                 disabled={displayVal <= field.min}
                 onClick={() => commitVal(displayVal - step)}
-                className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
+                className="step-btn w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
             )}
-            <span className="font-mono-tabular font-semibold min-w-[54px] text-center">
+            <span className={`step-val font-mono-tabular font-semibold min-w-[54px] text-center ${bump ? "bump" : ""}`}>
               {displayVal}
               {field.unit ? ` ${field.unit}` : ""}
             </span>
@@ -148,7 +159,7 @@ function SettingFieldRow({
                 aria-label={`Increase ${field.label}`}
                 disabled={displayVal >= field.max}
                 onClick={() => commitVal(displayVal + step)}
-                className="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
+                className="step-btn w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--text)] disabled:opacity-40 inline-flex items-center justify-center"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
