@@ -22,7 +22,7 @@ export function CenterCampusPhoto({
       <img
         src={src}
         alt={alt}
-        className="w-full h-full object-contain object-center"
+        className="w-full h-full object-cover object-center"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />
     </div>
