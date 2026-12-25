@@ -464,7 +464,7 @@ export function AboutPage() {
                 <Code2 className="w-3.5 h-3.5 text-sky-400" />
                 Developer &amp; Game Designer
               </div>
-              <h1 className="relative text-3xl sm:text-[40px] font-bold tracking-tight leading-tight">
+              <h1 className="fx-glitch inline-block" data-text={about.name}>
                 {about.name}
               </h1>
               {isPopulated(about.tagline) && (
