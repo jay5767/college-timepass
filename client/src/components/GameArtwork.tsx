@@ -144,7 +144,7 @@ export function WordChainReactorArt({ letter }: { letter: string }) {
         />
       </motion.svg>
       <div className="relative z-10 w-20 h-20 rounded-2xl border-2 border-emerald-500 bg-[var(--bg)] flex flex-col items-center justify-center">
-        <span className="text-[10px] uppercase tracking-widest text-emerald-500 font-bold">
+        <span className="text-[10px] uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-bold">
           Start
         </span>
         <span
@@ -258,7 +258,7 @@ export function GuessLogoCardArt() {
         <div className="space-y-1.5 w-24">
           <div className="h-2.5 w-20 rounded-full bg-amber-500/50" />
           <div className="h-2 w-14 rounded-full bg-[var(--border)]" />
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-amber-500/35 bg-[var(--bg)] text-[10px] font-mono-tabular font-bold text-amber-600 dark:text-amber-400">
+          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-amber-500/35 bg-[var(--bg)] text-[10px] font-mono-tabular font-bold text-amber-800 dark:text-amber-400">
             ? BRAND
           </div>
         </div>
@@ -281,7 +281,7 @@ export function EmojiDecoderCardArt() {
           </div>
         ))}
         <span className="font-mono-tabular text-xs font-bold text-[var(--muted)]">→</span>
-        <div className="px-2.5 py-1.5 rounded-xl border border-fuchsia-500/35 bg-[var(--bg)] font-mono-tabular text-[11px] font-bold text-fuchsia-600 dark:text-fuchsia-400">
+        <div className="px-2.5 py-1.5 rounded-xl border border-fuchsia-500/35 bg-[var(--bg)] font-mono-tabular text-[11px] font-bold text-fuchsia-700 dark:text-fuchsia-400">
           _ _ _ _
         </div>
       </div>
@@ -301,7 +301,7 @@ export function FlagFrenzyCardArt() {
           <span className="flex-1 bg-emerald-600" />
         </div>
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-amber-500/40 bg-[var(--bg)] text-[11px] font-mono-tabular font-bold text-amber-600 dark:text-amber-400">
+          <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-amber-500/40 bg-[var(--bg)] text-[11px] font-mono-tabular font-bold text-amber-800 dark:text-amber-400">
             ×3 STREAK
           </div>
           <div className="h-2 w-16 rounded-full bg-teal-500/40" />
@@ -336,7 +336,7 @@ export function SpotDifferenceCardArt() {
           </div>
           <div className="rounded bg-slate-500/20" />
           <div className="rounded border border-dashed border-rose-500/50" />
-          <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full border-2 border-rose-500 bg-rose-500/15 flex items-center justify-center text-[10px] font-bold text-rose-600 dark:text-rose-400">
+          <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full border-2 border-rose-500 bg-rose-500/15 flex items-center justify-center text-[10px] font-bold text-rose-700 dark:text-rose-400">
             ✓
           </span>
         </div>
@@ -354,16 +354,16 @@ export function HigherLowerCardArt() {
           <div className="text-sm font-bold font-mono-tabular">8,849m</div>
         </div>
         <div className="flex flex-col gap-1">
-          <div className="px-2.5 py-0.5 rounded-md border border-emerald-500/45 bg-emerald-500/15 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="px-2.5 py-0.5 rounded-md border border-emerald-500/45 bg-emerald-500/15 text-[10px] font-bold text-emerald-800 dark:text-emerald-400">
             ▲ HIGHER
           </div>
-          <div className="px-2.5 py-0.5 rounded-md border border-rose-500/45 bg-rose-500/15 text-[10px] font-bold text-rose-600 dark:text-rose-400">
+          <div className="px-2.5 py-0.5 rounded-md border border-rose-500/45 bg-rose-500/15 text-[10px] font-bold text-rose-700 dark:text-rose-400">
             ▼ LOWER
           </div>
         </div>
         <div className="px-3 py-2 rounded-xl border border-orange-500/40 bg-[var(--bg)] text-center shadow-sm">
           <div className="text-[10px] text-[var(--muted)] uppercase font-mono-tabular">Stat B</div>
-          <div className="text-sm font-bold font-mono-tabular text-orange-600 dark:text-orange-400">???</div>
+          <div className="text-sm font-bold font-mono-tabular text-orange-700 dark:text-orange-400">???</div>
         </div>
       </div>
     </div>
@@ -372,10 +372,10 @@ export function HigherLowerCardArt() {
 
 export function BusinessCitiesCardArt() {
   const miniTiles = [
-    { label: "$450", color: "#e35643" },
+    { label: "$450", color: "#b83222" },
     { label: "$350", color: "#8f54c4" },
-    { label: "$250", color: "#0e8e79" },
-    { label: "$100", color: "#6cb43f" },
+    { label: "$250", color: "#0a7362" },
+    { label: "$100", color: "#3e781b" },
   ];
   return (
     <div className="relative w-full h-32 rounded-xl overflow-hidden border border-sky-500/25 bg-gradient-to-br from-slate-900/90 via-slate-800/90 to-sky-900/70 flex items-center justify-center px-4">
@@ -445,7 +445,7 @@ export function DotsBoxesCardArt() {
         <span className="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-bold">
           2–8P
         </span>
-        <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">
+        <span className="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[10px] font-bold">
           Chain +1
         </span>
       </div>
