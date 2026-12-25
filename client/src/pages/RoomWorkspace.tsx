@@ -617,15 +617,58 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
             )}
           </div>
 
-          <SettingsComponent
-            meta={currentGame}
-            settings={room.settings}
-            isHost={isHost}
-            onChange={async (patch) => {
-              const res = await updateSettings(patch);
-              if (!res.ok) showToast(res.error, "error");
-            }}
-          />
+          {isHost ? (
+            <SettingsComponent
+              meta={currentGame}
+              settings={room.settings}
+              isHost={isHost}
+              onChange={async (patch) => {
+                const res = await updateSettings(patch);
+                if (!res.ok) showToast(res.error, "error");
+              }}
+            />
+          ) : (
+            <div className="ctp-card p-5 space-y-4">
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold tracking-tight">Game Settings</h3>
+                <p className="text-sm text-[var(--muted)]">
+                  Waiting for the host to set up <strong>{currentGame.name}</strong> and start the match.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--muted)] space-y-1">
+                <div>
+                  <span className="font-semibold text-[var(--text)]">Game:</span> {currentGame.name}
+                </div>
+                <div>
+                  <span className="font-semibold text-[var(--text)]">Players:</span> {room.players.length}/{currentGame.maxPlayers}
+                </div>
+              </div>
+              <div className="space-y-2 pt-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+                  Ask Host to Modify
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Can we change the settings?",
+                    "Can we switch the game?",
+                    "Ready when you are!",
+                  ].map((msg) => (
+                    <button
+                      key={msg}
+                      type="button"
+                      onClick={() => {
+                        void sendChat(msg);
+                        showToast("Sent request to host in chat", "success");
+                      }}
+                      className="ctp-btn-secondary min-h-[34px] px-3 text-xs"
+                    >
+                      {msg}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
