@@ -43,6 +43,7 @@ interface CarromView {
   pot: number;
   pieces: CarromPieceView[];
   bannerText: string;
+  lastShot?: { seq: number; strikerX: number; strikerY: number; dirX: number; dirY: number; power: number } | null;
   lastSoundEvent: { kind: SoundKind; at: number } | null;
 }
 
@@ -265,6 +266,21 @@ export function CarromPlay({ room }: GamePlayProps) {
     if (gameView.phase === "SIMULATING") {
       uiRef.current.firstShotDone = true;
       uiRef.current.localSlidePos = null;
+      if (gameView.lastShot && gameView.lastShot.seq !== shotTurnSeqRef.current) {
+        const ls = gameView.lastShot;
+        shotTurnSeqRef.current = ls.seq;
+        localSimActiveRef.current = true;
+        for (const p of simPiecesRef.current.values()) {
+          if (p.type === "striker") {
+            p.x = ls.strikerX;
+            p.y = ls.strikerY;
+            p.vx = ls.dirX * ls.power * MAX_LAUNCH_SPEED;
+            p.vy = ls.dirY * ls.power * MAX_LAUNCH_SPEED;
+            p.alive = true;
+          }
+        }
+        return;
+      }
     } else {
       localSimActiveRef.current = false;
     }
@@ -480,7 +496,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       sc.textAlign = "center"; sc.textBaseline = "middle";
       sc.fillText("Carrom", 45, topY + 25);
 
-      const bw = 176; const bh = 38; const bx = W / 2 - bw / 2; const by = topY + 10;
+      const bw = 192; const bh = 38; const bx = W / 2 - bw / 2; const by = topY + 10;
       sc.save();
       sc.fillStyle = "#143d26"; sc.strokeStyle = "#e8c36a"; sc.lineWidth = 2;
       sc.beginPath(); sc.roundRect(bx, by, bw, bh, [16, 16, 8, 8]); sc.fill(); sc.stroke();

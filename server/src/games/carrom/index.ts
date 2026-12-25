@@ -60,6 +60,7 @@ export interface CarromState {
   aiReadyAt: number;
   aiTargetX: number;
   aiShot: { angle: number; power: number };
+  lastShot: { seq: number; strikerX: number; strikerY: number; dirX: number; dirY: number; power: number } | null;
   lastSoundEvent: { kind: "launch" | "click" | "wall" | "pocket" | "foul"; at: number } | null;
 }
 
@@ -215,6 +216,7 @@ function findNearestFreeSpot(state: CarromState, tx: number, ty: number, radius:
 
 function resetStrikerForTurn(state: CarromState) {
   state.turnSeq += 1;
+  state.lastShot = null;
   const side = state.seats[state.activeSeatIdx]?.side ?? "bottom";
   const anchor =
     side === "bottom"
@@ -518,6 +520,7 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
       aiReadyAt: 0,
       aiTargetX: 500,
       aiShot: { angle: Math.PI / 2, power: 0.6 },
+      lastShot: null,
       lastSoundEvent: null,
     };
     resetStrikerForTurn(state);
@@ -549,9 +552,19 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
         return { state, changed: false, error: "Invalid shot" };
       }
       const len = Math.hypot(dirX, dirY) || 1;
+      const nx = dirX / len;
+      const ny = dirY / len;
       const clampedPower = Math.max(0.08, Math.min(1, power));
-      striker.vx = (dirX / len) * clampedPower * MAX_LAUNCH_SPEED;
-      striker.vy = (dirY / len) * clampedPower * MAX_LAUNCH_SPEED;
+      striker.vx = nx * clampedPower * MAX_LAUNCH_SPEED;
+      striker.vy = ny * clampedPower * MAX_LAUNCH_SPEED;
+      state.lastShot = {
+        seq: state.turnSeq,
+        strikerX: striker.x,
+        strikerY: striker.y,
+        dirX: nx,
+        dirY: ny,
+        power: clampedPower,
+      };
       state.phase = "SIMULATING";
       state.lastTickAt = now;
       state.lastSoundEvent = { kind: "launch", at: now };
@@ -588,8 +601,18 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
         } else {
           striker.x = state.aiTargetX;
           const spd = state.aiShot.power * MAX_LAUNCH_SPEED;
-          striker.vx = Math.cos(state.aiShot.angle) * spd;
-          striker.vy = Math.sin(state.aiShot.angle) * spd;
+          const dx = Math.cos(state.aiShot.angle);
+          const dy = Math.sin(state.aiShot.angle);
+          striker.vx = dx * spd;
+          striker.vy = dy * spd;
+          state.lastShot = {
+            seq: state.turnSeq,
+            strikerX: striker.x,
+            strikerY: striker.y,
+            dirX: dx,
+            dirY: dy,
+            power: state.aiShot.power,
+          };
           state.phase = "SIMULATING";
           state.lastSoundEvent = { kind: "launch", at: now };
         }
@@ -650,6 +673,7 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
         r: p.r,
       })),
       bannerText: now < state.bannerUntil ? state.bannerText : "",
+      lastShot: state.lastShot,
       lastSoundEvent: state.lastSoundEvent,
     };
   },
