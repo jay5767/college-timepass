@@ -549,7 +549,7 @@
   transform: translateX(22px);
 }
 
-/* Long Shadow button effect (fx-87) */
+/* Bracketed button effect (fx-19) */
 .btn {
   --bink: var(--text);
   --bsurf: var(--bg);
@@ -565,7 +565,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 11px 20px;
+  padding: 13px 24px;
   border: 1px solid var(--bink);
   border-radius: 8px;
   background: transparent;
@@ -591,17 +591,33 @@
   background: var(--bink);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
 }
-.fx-87 {
-  overflow: visible;
+.fx-19 {
+  border: none;
+  padding: 13px 10px;
+  border-radius: 0;
 }
-.fx-87::before {
-  display: none;
+.fx-19::before {
+  top: 0;
+  bottom: auto;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: right;
 }
-.fx-87:is(:hover, :focus-visible, [data-preview]) {
-  box-shadow:
-    3px 3px 0 color-mix(in srgb, var(--bink) 55%, transparent),
-    6px 6px 0 color-mix(in srgb, var(--bink) 35%, transparent),
-    9px 9px 0 color-mix(in srgb, var(--bink) 15%, transparent);
+.fx-19::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--bink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.fx-19:is(:hover, :focus-visible, [data-preview])::before,
+.fx-19:is(:hover, :focus-visible, [data-preview])::after {
+  transform: scaleX(1);
 }
 .btn:focus-visible {
   outline: 2px solid var(--bink);

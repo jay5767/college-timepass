@@ -504,7 +504,7 @@ export function AboutPage() {
               href="https://t.me/GaminggClips"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn fx-87"
+              className="btn fx-19"
               aria-label="Telegram Channel"
             >
               <span className="btn-label">
@@ -518,7 +518,7 @@ export function AboutPage() {
                   href={about.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn fx-87"
+                  className="btn fx-19"
                   aria-label="GitHub"
                 >
                   <span className="btn-label">
@@ -533,7 +533,7 @@ export function AboutPage() {
                   href={about.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn fx-87"
+                  className="btn fx-19"
                   aria-label="LinkedIn"
                 >
                   <span className="btn-label">
@@ -549,7 +549,7 @@ export function AboutPage() {
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(about.email)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn fx-87"
+                    className="btn fx-19"
                     aria-label={about.email}
                   >
                     <span className="btn-label">
@@ -562,10 +562,8 @@ export function AboutPage() {
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className={`btn fx-87 ${
-                      copiedEmail
-                        ? "!border-emerald-500/70 !text-emerald-300 bg-emerald-500/15"
-                        : "!px-3.5 min-w-[44px]"
+                    className={`btn fx-19 min-w-[44px] ${
+                      copiedEmail ? "!text-emerald-400" : ""
                     }`}
                   >
                     <span className="btn-label">
