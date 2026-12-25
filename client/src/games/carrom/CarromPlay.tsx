@@ -29,6 +29,8 @@ interface CarromPieceView {
 interface LocalSimPiece extends CarromPieceView {
   vx: number;
   vy: number;
+  targetX: number;
+  targetY: number;
   mass: number;
   alive: boolean;
 }
@@ -52,9 +54,9 @@ const BASELINE_MAX = 825;
 const BASELINE_OFFSET = 158;
 const MAX_PULL = 220;
 const MAX_LAUNCH_SPEED = 2650;
-const LINEAR_FRICTION_COIN = 1.12;
-const LINEAR_FRICTION_STRIKER = 0.88;
-const STOP_SPEED = 6;
+const LINEAR_FRICTION_COIN = 1.18;
+const LINEAR_FRICTION_STRIKER = 0.92;
+const STOP_SPEED = 10;
 const FIXED_DT = 1 / 120;
 const POCKETS = [
   { x: 56, y: 56 },
@@ -73,12 +75,14 @@ export function CarromPlay({ room }: GamePlayProps) {
 
   const viewRef = useRef<CarromView | undefined>(gameView);
   const selfIdRef = useRef<string>(room.selfId);
+  selfIdRef.current = room.selfId;
   const pausedRef = useRef<boolean>(paused);
   const sendActionRef = useRef(sendGameAction);
   sendActionRef.current = sendGameAction;
 
   const simPiecesRef = useRef<Map<number, LocalSimPiece>>(new Map());
   const localSimActiveRef = useRef<boolean>(false);
+  const pendingShotUntilRef = useRef<number>(0);
 
   const uiRef = useRef({
     muted: false,
@@ -238,15 +242,18 @@ export function CarromPlay({ room }: GamePlayProps) {
     uiRef.current.lastPhase = gameView.phase;
 
     if (gameView.phase === "SIMULATING") {
+      pendingShotUntilRef.current = 0;
       uiRef.current.firstShotDone = true;
       uiRef.current.localSlidePos = null;
+    } else if (performance.now() < pendingShotUntilRef.current) {
+      // Ignore stale AIM snapshots arriving right after local shot launch
+      return;
     } else {
       localSimActiveRef.current = false;
     }
 
     if (gameView.lastSoundEvent && gameView.lastSoundEvent.at > uiRef.current.lastSoundAt) {
       uiRef.current.lastSoundAt = gameView.lastSoundEvent.at;
-      // If we are running local predictive sim, avoid double-playing launch sound
       if (!(localSimActiveRef.current && gameView.lastSoundEvent.kind === "launch" && prevPhase === "SIMULATING")) {
         playSound(gameView.lastSoundEvent.kind);
       }
@@ -260,28 +267,27 @@ export function CarromPlay({ room }: GamePlayProps) {
       const cur = simPiecesRef.current.get(p.id);
       const mass = p.type === "striker" ? 2.2 : 1;
       if (!cur) {
-        simPiecesRef.current.set(p.id, { ...p, vx: 0, vy: 0, mass, alive: true });
+        simPiecesRef.current.set(p.id, { ...p, vx: 0, vy: 0, targetX: p.x, targetY: p.y, mass, alive: true });
       } else if (gameView.phase !== "SIMULATING") {
-        // Authoritative snap/sync when not actively simulating
         if (p.type === "striker" && inputRef.current.mode === "slide" && uiRef.current.localSlidePos !== null) {
           continue;
         }
         cur.x = p.x;
         cur.y = p.y;
+        cur.targetX = p.x;
+        cur.targetY = p.y;
         cur.vx = 0;
         cur.vy = 0;
         cur.alive = true;
       } else if (localSimActiveRef.current) {
-        // Gentle drift correction during predictive local simulation
         const drift = Math.hypot(p.x - cur.x, p.y - cur.y);
-        if (drift > 18) {
-          cur.x += (p.x - cur.x) * 0.28;
-          cur.y += (p.y - cur.y) * 0.28;
+        if (drift > 28) {
+          cur.x += (p.x - cur.x) * 0.25;
+          cur.y += (p.y - cur.y) * 0.25;
         }
       } else {
-        // Remote player's shot: store target for smooth interpolation
-        cur.vx = p.x;
-        cur.vy = p.y;
+        cur.targetX = p.x;
+        cur.targetY = p.y;
       }
     }
   }, [gameView]);
@@ -663,18 +669,28 @@ export function CarromPlay({ room }: GamePlayProps) {
     const stepLocalPhysicsSubstep = (dt: number) => {
       const alive = Array.from(simPiecesRef.current.values()).filter((p) => p.alive);
       for (const p of alive) {
+        if (p.vx === 0 && p.vy === 0) continue;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         const lin = p.type === "striker" ? LINEAR_FRICTION_STRIKER : LINEAR_FRICTION_COIN;
         const damp = Math.max(0, 1 - lin * dt);
         p.vx *= damp;
         p.vy *= damp;
-        if (Math.hypot(p.vx, p.vy) < STOP_SPEED) {
+        let spd = Math.hypot(p.vx, p.vy);
+        if (spd > 0 && spd < 55) {
+          const nextSpd = Math.max(0, spd - 160 * dt);
+          const scale = nextSpd / spd;
+          p.vx *= scale;
+          p.vy *= scale;
+          spd = nextSpd;
+        }
+        if (spd < STOP_SPEED) {
           p.vx = 0;
           p.vy = 0;
         }
       }
       for (const p of alive) {
+        if (p.vx === 0 && p.vy === 0) continue;
         if (p.x - p.r < 0) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.85; p.vy *= 0.97; }
         else if (p.x + p.r > LOGICAL_SIZE) { p.x = LOGICAL_SIZE - p.r; p.vx = -Math.abs(p.vx) * 0.85; p.vy *= 0.97; }
         if (p.y - p.r < 0) { p.y = p.r; p.vy = Math.abs(p.vy) * 0.85; p.vx *= 0.97; }
@@ -684,6 +700,7 @@ export function CarromPlay({ room }: GamePlayProps) {
         for (let j = i + 1; j < alive.length; j++) {
           const p1 = alive[i]!;
           const p2 = alive[j]!;
+          if (p1.vx === 0 && p1.vy === 0 && p2.vx === 0 && p2.vy === 0) continue;
           const dx = p2.x - p1.x;
           const dy = p2.y - p1.y;
           const dist = Math.hypot(dx, dy);
@@ -1065,7 +1082,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (!striker) return;
 
       inp.activePointerId = e.pointerId;
-      canvas.setPointerCapture(e.pointerId);
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
       if (Math.hypot(pt.x - striker.x, pt.y - striker.y) <= 64) {
         inp.mode = "aim";
         inp.startX = pt.x; inp.startY = pt.y;
@@ -1102,6 +1119,7 @@ export function CarromPlay({ room }: GamePlayProps) {
           // Immediate local predictive launch for 0ms latency!
           striker.vx = aim.dirX * aim.power * MAX_LAUNCH_SPEED;
           striker.vy = aim.dirY * aim.power * MAX_LAUNCH_SPEED;
+          pendingShotUntilRef.current = performance.now() + 900;
           localSimActiveRef.current = true;
           playSound("launch");
           void sendActionRef.current("shoot", { dirX: aim.dirX, dirY: aim.dirY, power: aim.power });
@@ -1147,13 +1165,11 @@ export function CarromPlay({ room }: GamePlayProps) {
           for (let sub = 0; sub < substeps; sub++) stepLocalPhysicsSubstep(FIXED_DT / substeps);
         }
       } else if (v && v.phase === "SIMULATING") {
-        // Remote player's shot: smoothly interpolate toward server target stored in vx/vy
+        // Remote player's shot: smoothly interpolate toward server target
         const lerpAlpha = Math.min(1, rawDt * 22);
         for (const p of simPiecesRef.current.values()) {
-          if (p.vx > 0 || p.vy > 0) {
-            p.x += (p.vx - p.x) * lerpAlpha;
-            p.y += (p.vy - p.y) * lerpAlpha;
-          }
+          p.x += (p.targetX - p.x) * lerpAlpha;
+          p.y += (p.targetY - p.y) * lerpAlpha;
         }
       }
 

@@ -70,9 +70,9 @@ const BASELINE_MIN = 175;
 const BASELINE_MAX = 825;
 const BASELINE_OFFSET = 158;
 const MAX_LAUNCH_SPEED = 2650;
-const LINEAR_FRICTION_COIN = 1.12;
-const LINEAR_FRICTION_STRIKER = 0.88;
-const STOP_SPEED = 6;
+const LINEAR_FRICTION_COIN = 1.18;
+const LINEAR_FRICTION_STRIKER = 0.92;
+const STOP_SPEED = 10;
 const FIXED_DT = 1 / 120;
 const POCKETS = [
   { x: 56, y: 56 },
@@ -243,19 +243,29 @@ function resetStrikerForTurn(state: CarromState) {
 function stepPhysicsSubstep(state: CarromState, dt: number, now: number) {
   const alive = state.pieces.filter((p) => p.alive);
   for (const p of alive) {
+    if (p.vx === 0 && p.vy === 0) continue;
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     const lin = p.type === "striker" ? LINEAR_FRICTION_STRIKER : LINEAR_FRICTION_COIN;
     const damp = Math.max(0, 1 - lin * dt);
     p.vx *= damp;
     p.vy *= damp;
-    if (Math.hypot(p.vx, p.vy) < STOP_SPEED) {
+    let spd = Math.hypot(p.vx, p.vy);
+    if (spd > 0 && spd < 55) {
+      const nextSpd = Math.max(0, spd - 160 * dt);
+      const scale = nextSpd / spd;
+      p.vx *= scale;
+      p.vy *= scale;
+      spd = nextSpd;
+    }
+    if (spd < STOP_SPEED) {
       p.vx = 0;
       p.vy = 0;
     }
   }
 
   for (const p of alive) {
+    if (p.vx === 0 && p.vy === 0) continue;
     let hitWall = false;
     const spd = Math.hypot(p.vx, p.vy);
     if (p.x - p.r < 0) { p.x = p.r; p.vx = Math.abs(p.vx) * 0.85; p.vy *= 0.97; hitWall = true; }
@@ -271,6 +281,7 @@ function stepPhysicsSubstep(state: CarromState, dt: number, now: number) {
     for (let j = i + 1; j < alive.length; j++) {
       const p1 = alive[i]!;
       const p2 = alive[j]!;
+      if (p1.vx === 0 && p1.vy === 0 && p2.vx === 0 && p2.vy === 0) continue;
       const dx = p2.x - p1.x;
       const dy = p2.y - p1.y;
       const dist = Math.hypot(dx, dy);
