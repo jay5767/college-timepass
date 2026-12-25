@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { FeedbackBlock } from "../feedback/FeedbackBlock";
@@ -69,6 +69,116 @@ interface FloatingBurst {
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+function ScrollGradientStory({ text }: { text: string }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [progress, setProgress] = useState(0);
+
+  const paragraphs = useMemo(
+    () =>
+      text
+        .split("\n\n")
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => p.split(/\s+/)),
+    [text]
+  );
+
+  const totalWords = useMemo(
+    () => Math.max(1, paragraphs.reduce((sum, words) => sum + words.length, 0)),
+    [paragraphs]
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (mq?.matches) {
+      setProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.85;
+      const endY = vh * 0.2;
+      const raw = (startY - rect.top) / Math.max(1, startY - endY + rect.height * 0.45);
+      const clamped = Math.max(0, Math.min(1, raw));
+      setProgress(clamped);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  let runningIndex = 0;
+
+  return (
+    <section
+      ref={containerRef}
+      aria-label="About RAGNAROK Story"
+      className="rounded-3xl border border-white/10 bg-[#06070d] px-6 py-10 sm:px-10 sm:py-14 shadow-2xl"
+    >
+      <div className="max-w-2xl mx-auto space-y-6">
+        {paragraphs.map((words, pIdx) => {
+          const isLast = pIdx === paragraphs.length - 1;
+          return (
+            <p
+              key={pIdx}
+              className={`text-xl sm:text-2xl md:text-[26px] leading-[1.48] tracking-tight ${
+                isLast ? "font-bold pt-2" : "font-semibold"
+              }`}
+            >
+              {words.map((word, wIdx) => {
+                const idx = runningIndex++;
+                const wordStart = (idx / totalWords) * 0.72;
+                const reveal = Math.max(0, Math.min(1, (progress - wordStart) / 0.28));
+                // Map word position across Deep Violet -> Electric Purple -> Magenta -> Soft Pink
+                const t = totalWords > 1 ? idx / (totalWords - 1) : 0;
+                const bgPos = `${Math.round(t * 100)}% 50%`;
+
+                return (
+                  <span key={`${pIdx}-${wIdx}`} className="relative inline-block mr-[0.28em]">
+                    <span className="text-zinc-500/45 select-none">{word}</span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        opacity: reveal,
+                        backgroundImage:
+                          "linear-gradient(90deg, #5b21b6 0%, #8b5cf6 35%, #d946ef 70%, #f472b6 100%)",
+                        backgroundSize: "300% 100%",
+                        backgroundPosition: bgPos,
+                        WebkitBackgroundClip: "text",
+                        backgroundClip: "text",
+                        color: "transparent",
+                      }}
+                    >
+                      {word}
+                    </span>
+                  </span>
+                );
+              })}
+            </p>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 const WINDOWS_DOWNLOAD_URL =
@@ -311,20 +421,6 @@ export function AboutPage() {
                   {about.tagline}
                 </p>
               )}
-              {isPopulated(about.bio) && (
-                <div className="relative text-sm sm:text-base leading-relaxed text-[var(--muted)] whitespace-pre-line space-y-2">
-                  {about.bio.split("\n\n").map((para, i, arr) => (
-                    <p
-                      key={i}
-                      className={`transition-all duration-200 rounded-lg px-1.5 py-0.5 -mx-1.5 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-sky-300 hover:via-fuchsia-300 hover:to-emerald-300 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.35)] ${
-                        i === arr.length - 1 ? "font-bold text-[var(--text)]" : ""
-                      }`}
-                    >
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              )}
             </div>
           </div>
 
@@ -398,6 +494,9 @@ export function AboutPage() {
               )}
             </div>
         </motion.section>
+
+        {/* Apple-style Scroll-Driven Gradient Editorial Story */}
+        {isPopulated(about.bio) && <ScrollGradientStory text={about.bio} />}
 
         {/* Download Apps (Windows & Android) — hidden when already running inside the installed app */}
         {!isStandaloneApp() ? (
