@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { GameMiniPreview } from "../components/GameMiniPreview";
 import {
   ArrowRight,
   ArrowUpDown,
@@ -186,6 +187,17 @@ export function HomePage() {
   const [verifiedRejoinCode, setVerifiedRejoinCode] = useState<string | null>(
     () => room?.code ?? getLastActiveRoomCode()
   );
+  const [previewGameId, setPreviewGameId] = useState<string | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const heldCardRef = useRef(false);
+
+  const clearHoldPreview = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setPreviewGameId(null);
+  };
 
   useEffect(() => {
     const candidate = room?.code ?? getLastActiveRoomCode();
@@ -603,11 +615,32 @@ export function HomePage() {
                 <button
                   key={game.id}
                   type="button"
-                  onClick={() => navigate(`/create?game=${encodeURIComponent(game.id)}`)}
+                  onMouseEnter={() => setPreviewGameId(game.id)}
+                  onMouseLeave={() => setPreviewGameId((cur) => (cur === game.id ? null : cur))}
+                  onTouchStart={() => {
+                    heldCardRef.current = false;
+                    if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
+                    holdTimerRef.current = window.setTimeout(() => {
+                      heldCardRef.current = true;
+                      setPreviewGameId(game.id);
+                    }, 240);
+                  }}
+                  onTouchEnd={clearHoldPreview}
+                  onTouchCancel={clearHoldPreview}
+                  onTouchMove={clearHoldPreview}
+                  onClick={() => {
+                    if (heldCardRef.current) {
+                      heldCardRef.current = false;
+                      return;
+                    }
+                    navigate(`/create?game=${encodeURIComponent(game.id)}`);
+                  }}
                   className={`group ctp-game-card ctp-card-solid p-5 text-left flex flex-col justify-between gap-5 ${style.borderHover}`}
                 >
                   <div className="space-y-4">
-                    {game.id === "imposter" ? (
+                    {previewGameId === game.id ? (
+                      <GameMiniPreview gameId={game.id} />
+                    ) : game.id === "imposter" ? (
                       <ImposterCardArt />
                     ) : game.id === "word-chain" ? (
                       <WordChainCardArt />
