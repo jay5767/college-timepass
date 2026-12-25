@@ -261,16 +261,16 @@ function SettingFieldRow({
             <button
               type="button"
               onClick={() => onChange(field.options.map((o) => o.value))}
-              className="ctp-btn-secondary min-h-[36px] px-3 py-1 text-xs"
+              className="btn fx-13 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] bg-[var(--surface)]"
             >
-              Select All
+              <span className="btn-label">Select All</span>
             </button>
             <button
               type="button"
               onClick={() => onChange([])}
-              className="ctp-btn-secondary min-h-[36px] px-3 py-1 text-xs"
+              className="btn fx-13 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] bg-[var(--surface)]"
             >
-              Unselect All
+              <span className="btn-label">Unselect All</span>
             </button>
             <button
               type="button"
@@ -278,9 +278,9 @@ function SettingFieldRow({
                 const shuffled = [...field.options].sort(() => Math.random() - 0.5);
                 onChange(shuffled.slice(0, 5).map((o) => o.value));
               }}
-              className="ctp-btn-secondary min-h-[36px] px-3 py-1 text-xs"
+              className="btn fx-13 !min-h-[36px] !px-3 !py-1.5 !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] bg-[var(--surface)]"
             >
-              Random 5
+              <span className="btn-label">Random 5</span>
             </button>
           </div>
         )}
@@ -304,7 +304,7 @@ function SettingFieldRow({
         </div>
       )}
 
-      <div className="max-h-40 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
+      <div className="max-h-44 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 pb-2 pr-1">
         {filteredOptions.map((opt) => {
           const active = selectedSet.has(opt.value);
           return (
@@ -313,14 +313,16 @@ function SettingFieldRow({
               type="button"
               disabled={disabled}
               onClick={() => toggleItem(opt.value)}
-              className={`min-h-[40px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border text-xs text-left transition-colors ${
+              className={`btn fx-13 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal text-left bg-[var(--bg)] ${
                 active
-                  ? "border-[var(--text)] bg-[var(--bg)] font-semibold"
-                  : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
-              } disabled:opacity-60`}
+                  ? "!border-[var(--bink)] !text-[var(--bink)] font-semibold"
+                  : "!border-[var(--border)] !text-[var(--muted)] hover:!border-[var(--bink)]"
+              }`}
             >
-              <span className="truncate">{opt.label}</span>
-              {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+              <span className="btn-label w-full justify-between">
+                <span className="truncate">{opt.label}</span>
+                {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+              </span>
             </button>
           );
         })}

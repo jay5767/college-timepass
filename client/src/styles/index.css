@@ -619,6 +619,18 @@
 .fx-19:is(:hover, :focus-visible, [data-preview])::after {
   transform: scaleX(1);
 }
+
+/* Shadow Grow button effect (fx-13) */
+.fx-13 {
+  overflow: visible;
+}
+.fx-13::before {
+  display: none;
+}
+.fx-13:is(:hover, :focus-visible, [data-preview]) {
+  box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--bink) 45%, transparent);
+  transform: translateY(-2px);
+}
 .btn:focus-visible {
   outline: 2px solid var(--bink);
   outline-offset: 5px;
