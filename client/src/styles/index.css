@@ -629,10 +629,11 @@
 
 /* Spotlight button effect (fx-93) */
 .fx-93 {
+  --spot: #38bdf8;
   background: radial-gradient(
-    120px circle at 50% 120%,
-    color-mix(in srgb, var(--primary) 45%, transparent),
-    transparent 60%
+    140px circle at 50% 125%,
+    color-mix(in srgb, var(--spot) 18%, transparent),
+    transparent 65%
   );
   transition: background 0.4s ease, border-color 0.25s ease;
 }
@@ -641,9 +642,9 @@
 }
 .fx-93:is(:hover, :focus-visible, [data-preview]) {
   background: radial-gradient(
-    160px circle at 50% 50%,
-    color-mix(in srgb, var(--primary) 55%, transparent),
-    transparent 70%
+    180px circle at 50% 50%,
+    color-mix(in srgb, var(--spot) 30%, transparent),
+    transparent 72%
   );
 }
 
@@ -871,11 +872,11 @@
 
 /* Fill Up checkbox (ck-7) */
 .check {
-  --primary: #a855f7;
+  --primary: #7c3aed;
   --secondary: var(--text);
   --surface: var(--bg);
-  --on: var(--secondary);
-  --mark: var(--surface);
+  --on: #7c3aed;
+  --mark: #ffffff;
   position: relative;
   display: inline-flex;
   align-items: center;
