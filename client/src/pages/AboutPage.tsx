@@ -381,6 +381,66 @@ function CursorTrail({ count = 6 }: { count?: number }) {
   );
 }
 
+function StarRating({
+  count = 5,
+  onRate,
+}: {
+  count?: number;
+  onRate?: (n: number) => void;
+}) {
+  const [value, setValue] = useState<number>(() => {
+    const saved = Number(localStorage.getItem("ctp-about-star-rating") ?? "0");
+    return Number.isFinite(saved) && saved >= 0 && saved <= count ? saved : 0;
+  });
+  const [hover, setHover] = useState(0);
+  const [popIndex, setPopIndex] = useState<number | null>(null);
+  const popTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (popTimerRef.current !== null) window.clearTimeout(popTimerRef.current);
+    };
+  }, []);
+
+  const handleSelect = (n: number) => {
+    setValue(n);
+    localStorage.setItem("ctp-about-star-rating", String(n));
+    setPopIndex(n);
+    if (popTimerRef.current !== null) window.clearTimeout(popTimerRef.current);
+    popTimerRef.current = window.setTimeout(() => setPopIndex(null), 260);
+    onRate?.(n);
+  };
+
+  return (
+    <div
+      className="inline-flex items-center gap-0.5"
+      onMouseLeave={() => setHover(0)}
+      role="radiogroup"
+      aria-label="Rate Ragnarok"
+    >
+      {Array.from({ length: count }).map((_, i) => {
+        const n = i + 1;
+        const lit = (hover || value) >= n;
+        const popping = popIndex === n;
+        return (
+          <button
+            key={n}
+            type="button"
+            role="radio"
+            aria-checked={value === n}
+            aria-label={`Rate ${n} out of ${count} stars`}
+            onMouseEnter={() => setHover(n)}
+            onClick={() => handleSelect(n)}
+            className={`star text-xl ${lit ? "on" : ""} ${popping ? "pop" : ""}`.trim()}
+          >
+            ★
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function AboutPage() {
   const { showToast } = useToast();
   const { playSound, hapticsOn, toggleHaptics } = useSound();
@@ -1034,14 +1094,22 @@ export function AboutPage() {
           transition={{ duration: 0.35, delay: 0.2 }}
           className="ctp-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-visible"
         >
-          <div className="text-center sm:text-left">
+          <div className="text-center sm:text-left space-y-1.5">
             <div className="text-sm font-extrabold flex items-center justify-center sm:justify-start gap-1.5">
               <Flame className="w-4 h-4 text-amber-400" />
               Enjoying {SITE_CONFIG.name}?
             </div>
             <p className="text-xs text-[var(--muted)]">
-              Tap a reaction to send a live cheer!
+              Tap a reaction or leave a star rating!
             </p>
+            <div className="pt-0.5">
+              <StarRating
+                onRate={(n) => {
+                  playSound("success");
+                  showToast(`Rated ${SITE_CONFIG.name} ${n}/5 ★`, "success");
+                }}
+              />
+            </div>
           </div>
 
           <div className="relative flex flex-wrap items-center justify-center gap-2">
