@@ -347,15 +347,18 @@ export function HomePage() {
       )}
 
       {/* Engaging Interactive Arcade Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8">
-        {/* Lightweight subtle radial ambiance */}
+      <section
+        className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[#070b1a] p-5 sm:p-8"
+        style={{
+          backgroundImage: "url('/hero-ragnarok.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        {/* Subtle dark navy gradient overlay (25–40%) for text readability while preserving portal, purple clouds & emerald accents */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/12"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/10"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b1a]/40 via-[#070b1a]/25 to-[#070b1a]/30"
         />
 
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
@@ -365,34 +368,34 @@ export function HomePage() {
               href="https://t.me/GaminggClips"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-[var(--bg)] text-xs font-semibold hover:border-indigo-400 hover:text-indigo-400 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-400/40 bg-[#070b1a]/75 text-white text-xs font-semibold hover:border-indigo-300 hover:text-indigo-200 transition-colors backdrop-blur-sm"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>Developed by Ashutosh Pandey</span>
             </a>
 
             <div className="space-y-2.5">
-              <h1 className="text-[36px] sm:text-[48px] font-extrabold tracking-tight leading-[1.06]">
+              <h1 className="text-[36px] sm:text-[48px] font-extrabold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
                 {SITE_CONFIG.name}
               </h1>
-              <p className="text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
                 {SITE_CONFIG.tagline} Jump straight into Monopoly-style Business, social deduction, word chains, trivia & arcade battles with friends across phones and PCs.
               </p>
             </div>
 
             {/* Quick 3-step guide strip */}
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 flex items-center gap-1.5">
-                <Gamepad2 className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+            <div className="flex flex-wrap items-center gap-2 text-xs text-white">
+              <div className="rounded-xl border border-white/15 bg-[#070b1a]/70 backdrop-blur-sm px-3 py-1.5 flex items-center gap-1.5">
+                <Gamepad2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                 <span className="font-medium whitespace-nowrap">1. Pick Game</span>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 flex items-center gap-1.5">
-                <Share2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+              <div className="rounded-xl border border-white/15 bg-[#070b1a]/70 backdrop-blur-sm px-3 py-1.5 flex items-center gap-1.5">
+                <Share2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span className="font-medium whitespace-nowrap">2. Share Code</span>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <div className="rounded-xl border border-white/15 bg-[#070b1a]/70 backdrop-blur-sm px-3 py-1.5 flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span className="font-medium whitespace-nowrap">3. Play Live</span>
               </div>
             </div>
@@ -402,7 +405,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => navigate("/create")}
-                className="ctp-btn-primary px-5"
+                className="ctp-btn-primary px-5 shadow-lg shadow-indigo-950/50"
               >
                 <Plus className="w-4 h-4" />
                 <span>Host New Room</span>
@@ -410,9 +413,9 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={handleSurpriseMe}
-                className="ctp-btn-secondary px-4"
+                className="ctp-btn-secondary px-4 bg-[#070b1a]/75 text-white border-white/25 hover:bg-[#070b1a]/90 backdrop-blur-sm"
               >
-                <Dices className="w-4 h-4 text-indigo-500" />
+                <Dices className="w-4 h-4 text-indigo-400" />
                 <span>Surprise Me</span>
               </button>
             </div>
@@ -422,7 +425,7 @@ export function HomePage() {
           <div className="lg:col-span-5">
             <form
               onSubmit={handleJoinSubmit}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 space-y-3.5 shadow-sm"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md p-5 space-y-3.5 shadow-xl"
               aria-label="Join room by code"
             >
               <div className="flex items-center justify-between">
