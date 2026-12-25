@@ -856,6 +856,7 @@ export function AboutPage() {
                 const v = e.target.value;
                 setDefaultNickname(v);
                 localStorage.setItem(LAST_NICKNAME_KEY, v.trim());
+                localStorage.setItem(LAST_AVATAR_KEY, defaultAvatarId);
               }}
               placeholder="Your default nickname..."
               className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text)] focus:border-indigo-500 focus:outline-none"

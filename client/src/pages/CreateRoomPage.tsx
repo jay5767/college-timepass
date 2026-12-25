@@ -10,6 +10,7 @@ import {
   type GameMeta,
 } from "@ctp/shared";
 import { LAST_AVATAR_KEY, LAST_NICKNAME_KEY, useSocket } from "../context/SocketContext";
+import { useAuth } from "../auth/AuthContext";
 import { AvatarPicker } from "../components/AvatarPicker";
 import { PlayerAvatar } from "../components/PlayerAvatar";
 import {
@@ -26,17 +27,27 @@ export function CreateRoomPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { createRoom } = useSocket();
+  const { user } = useAuth();
 
   const [games, setGames] = useState<GameMeta[]>(DEFAULT_ENABLED_GAMES);
   const initialGame = searchParams.get("game") || DEFAULT_ENABLED_GAMES[0]?.id || "imposter";
   const [selectedGameId, setSelectedGameId] = useState(initialGame);
-  const [nickname, setNickname] = useState(() => localStorage.getItem(LAST_NICKNAME_KEY) ?? "");
+  const [nickname, setNickname] = useState(
+    () => localStorage.getItem(LAST_NICKNAME_KEY)?.trim() || user?.displayName || ""
+  );
   const [avatarId, setAvatarId] = useState(() =>
-    sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? DEFAULT_AVATAR_ID)
+    sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? user?.avatarKey ?? DEFAULT_AVATAR_ID)
   );
-  const [showIdentityMenu, setShowIdentityMenu] = useState(
-    () => !(localStorage.getItem(LAST_NICKNAME_KEY)?.trim() && localStorage.getItem(LAST_AVATAR_KEY))
-  );
+  const [showIdentityMenu, setShowIdentityMenu] = useState(false);
+
+  useEffect(() => {
+    if (!nickname.trim() && user?.displayName) {
+      setNickname(user.displayName);
+    }
+    if (!localStorage.getItem(LAST_AVATAR_KEY) && user?.avatarKey) {
+      setAvatarId(sanitizeAvatarId(user.avatarKey));
+    }
+  }, [user]);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [secretUnlocked, setSecretUnlocked] = useState(() => isSecretGamesUnlocked());
@@ -181,7 +192,7 @@ export function CreateRoomPage() {
                 />
                 <div className="min-w-0">
                   <div className="text-[11px] text-[var(--muted)]">Playing as</div>
-                  <div className="text-sm font-semibold truncate">{nickname.trim() || "Enter nickname"}</div>
+                  <div className="text-sm font-semibold truncate">{nickname.trim() || "No name set"}</div>
                 </div>
               </div>
               <button
@@ -192,6 +203,27 @@ export function CreateRoomPage() {
                 {showIdentityMenu ? "Hide Menu" : "Change Avatar / Name"}
               </button>
             </div>
+
+            {!nickname.trim() && !showIdentityMenu && (
+              <div className="space-y-1.5">
+                <label htmlFor="create-nickname-quick" className="block text-xs font-medium text-[var(--muted)]">
+                  Enter Nickname (or set default in About / Sign in)
+                </label>
+                <input
+                  id="create-nickname-quick"
+                  type="text"
+                  value={nickname}
+                  onChange={(e) => {
+                    setNickname(e.target.value);
+                    setError(null);
+                  }}
+                  placeholder="2-16 characters"
+                  maxLength={16}
+                  required
+                  className="ctp-input w-full"
+                />
+              </div>
+            )}
 
             {showIdentityMenu && (
               <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">

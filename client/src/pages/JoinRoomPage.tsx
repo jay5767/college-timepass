@@ -14,6 +14,7 @@ import {
   getSavedSessionToken,
   useSocket,
 } from "../context/SocketContext";
+import { useAuth } from "../auth/AuthContext";
 import { AvatarPicker } from "../components/AvatarPicker";
 import { PlayerAvatar } from "../components/PlayerAvatar";
 import { RoomWorkspace } from "./RoomWorkspace";
@@ -33,15 +34,25 @@ export function JoinRoomPage() {
   const { code: routeCode } = useParams<{ code: string }>();
   const navigate = useNavigate();
   const { room, connected, joinRoom, reconnectRoom } = useSocket();
+  const { user } = useAuth();
 
   const normalizedRouteCode = routeCode ? normalizeRoomCode(routeCode) : "";
-  const [nickname, setNickname] = useState(() => localStorage.getItem(LAST_NICKNAME_KEY) ?? "");
+  const [nickname, setNickname] = useState(
+    () => localStorage.getItem(LAST_NICKNAME_KEY)?.trim() || user?.displayName || ""
+  );
   const [avatarId, setAvatarId] = useState(() =>
-    sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? DEFAULT_AVATAR_ID)
+    sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? user?.avatarKey ?? DEFAULT_AVATAR_ID)
   );
-  const [showIdentityMenu, setShowIdentityMenu] = useState(
-    () => !(localStorage.getItem(LAST_NICKNAME_KEY)?.trim() && localStorage.getItem(LAST_AVATAR_KEY))
-  );
+  const [showIdentityMenu, setShowIdentityMenu] = useState(false);
+
+  useEffect(() => {
+    if (!nickname.trim() && user?.displayName) {
+      setNickname(user.displayName);
+    }
+    if (!localStorage.getItem(LAST_AVATAR_KEY) && user?.avatarKey) {
+      setAvatarId(sanitizeAvatarId(user.avatarKey));
+    }
+  }, [user]);
   const [checking, setChecking] = useState(true);
   const [roomInfo, setRoomInfo] = useState<RoomCheckResult | null>(null);
   const [joining, setJoining] = useState(false);
@@ -258,7 +269,7 @@ export function JoinRoomPage() {
                 />
                 <div className="min-w-0">
                   <div className="text-[11px] text-[var(--muted)]">Joining as</div>
-                  <div className="text-sm font-semibold truncate">{nickname.trim() || "Enter nickname"}</div>
+                  <div className="text-sm font-semibold truncate">{nickname.trim() || "No name set"}</div>
                 </div>
               </div>
               <button
@@ -269,6 +280,27 @@ export function JoinRoomPage() {
                 {showIdentityMenu ? "Hide Menu" : "Change Avatar / Name"}
               </button>
             </div>
+
+            {!nickname.trim() && !showIdentityMenu && (
+              <div className="space-y-1.5">
+                <label htmlFor="join-nickname-quick" className="block text-xs font-medium text-[var(--muted)]">
+                  Enter Nickname (or set default in About / Sign in)
+                </label>
+                <input
+                  id="join-nickname-quick"
+                  type="text"
+                  value={nickname}
+                  onChange={(e) => {
+                    setNickname(e.target.value);
+                    setError(null);
+                  }}
+                  maxLength={16}
+                  placeholder="2-16 characters"
+                  required
+                  className="ctp-input w-full"
+                />
+              </div>
+            )}
 
             {showIdentityMenu && (
               <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">
