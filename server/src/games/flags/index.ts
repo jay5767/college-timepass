@@ -20,14 +20,14 @@ export const flagSettingsSchema = z.object({
   level: z.enum(["easy", "medium", "hard", "expert", "ramp"]),
   flagCount: z.coerce.number().int().min(5).max(30),
   useTierDefaultTimers: z.boolean(),
-  timePerFlag: z.coerce.number().int().min(4).max(20),
+  timePerFlag: z.coerce.number().int().min(4).max(30),
 });
 
 const DEFAULT_FLAG_SETTINGS: FlagSettings = {
   level: "ramp",
   flagCount: 20,
-  useTierDefaultTimers: true,
-  timePerFlag: 10,
+  useTierDefaultTimers: false,
+  timePerFlag: 20,
 };
 
 export const FLAG_META: GameMeta = {
@@ -80,7 +80,7 @@ export const FLAG_META: GameMeta = {
       label: "Custom Timer per Flag",
       type: "number",
       min: 4,
-      max: 20,
+      max: 30,
       step: 1,
       unit: "s",
       description: "Used when Tier Default Timers is turned off.",

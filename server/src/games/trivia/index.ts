@@ -27,7 +27,7 @@ export const triviaSettingsSchema = z.object({
 const DEFAULT_TRIVIA_SETTINGS: TriviaSettings = {
   categories: TRIVIA_CATEGORY_LIST.map((c) => c.slug),
   questionCount: 10,
-  timePerQuestion: 10,
+  timePerQuestion: 20,
   difficultyRamp: true,
   lifeline5050: false,
   allowHints: true,

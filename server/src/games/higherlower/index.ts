@@ -21,7 +21,7 @@ const manifest = loadHLManifest();
 export const hlSettingsSchema = z.object({
   mode: z.enum(["survival", "score_attack", "solo_endless"]),
   sets: z.array(z.string()).min(1),
-  timerSec: z.coerce.number().int().min(5).max(20),
+  timerSec: z.coerce.number().int().min(5).max(30),
   questionCount: z.coerce.number().int().min(5).max(25),
   difficulty: z.enum(["normal", "hard"]),
 });
@@ -29,7 +29,7 @@ export const hlSettingsSchema = z.object({
 const DEFAULT_HL_SETTINGS: HLSettings = {
   mode: "survival",
   sets: ["country_population", "movie_boxoffice", "india_ipl", "mountain_height"],
-  timerSec: 10,
+  timerSec: 20,
   questionCount: 15,
   difficulty: "normal",
 };
@@ -88,7 +88,7 @@ export const HIGHER_LOWER_META: GameMeta = {
       label: "Timer Per Guess",
       type: "number",
       min: 5,
-      max: 20,
+      max: 30,
       step: 1,
       unit: "s",
     },
