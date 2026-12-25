@@ -23,12 +23,12 @@ export function Header() {
 
   return (
     <header className="border-b border-[var(--border)] bg-[var(--bg)]">
-      <div className="ctp-container h-16 flex items-center justify-between gap-2">
+      <div className="ctp-container !px-3 sm:!px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
         <Link
           to="/"
-          className="flex items-center gap-2.5 font-bold text-sm sm:text-base tracking-tight min-w-0 min-h-[44px]"
+          className="flex items-center gap-1.5 sm:gap-2.5 font-bold text-xs sm:text-base tracking-tight shrink-0 min-h-[44px]"
         >
-          <span className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center overflow-hidden shrink-0">
+          <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center overflow-hidden shrink-0">
             {!logoFailed ? (
               <img
                 src="/logo-96.webp"
@@ -45,22 +45,23 @@ export function Header() {
             )}
           </span>
           <span
-            className="fx-decoder truncate"
+            className="fx-decoder shrink-0 text-[11px] sm:text-base !px-0.5 sm:!px-1"
             role="img"
             aria-label={SITE_CONFIG.name}
           />
         </Link>
 
-        <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="Primary navigation">
+        <nav className="flex items-center gap-1 sm:gap-2 min-w-0" aria-label="Primary navigation">
           {rejoinCode && !isAlreadyInRoomRoute && (
             <Link
               to={`/r/${rejoinCode}`}
               data-testid="header-rejoin-btn"
-              className="btn fx-50 !min-h-[44px] !px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold [--bink:#047857] dark:[--bink:#34d399] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
+              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-3 !py-1.5 !rounded-xl !text-[11px] sm:!text-sm !normal-case !tracking-normal font-bold [--bink:#047857] dark:[--bink:#34d399] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
             >
               <span className="btn-label">
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Rejoin {rejoinCode}</span>
+                <span className="hidden sm:inline">Rejoin {rejoinCode}</span>
+                <span className="sm:hidden">{rejoinCode}</span>
               </span>
             </Link>
           )}
@@ -68,7 +69,7 @@ export function Header() {
             <Link
               to="/about#get-app"
               aria-label="Get App"
-              className="btn fx-50 !min-h-[44px] !px-2.5 sm:!px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold [--bink:#0369a1] dark:[--bink:#38bdf8] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
+              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold [--bink:#0369a1] dark:[--bink:#38bdf8] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
             >
               <span className="btn-label">
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -78,7 +79,7 @@ export function Header() {
           )}
           <Link
             to="/about"
-            className={`btn fx-50 !min-h-[44px] !px-3 !py-2 !rounded-xl !text-sm !normal-case !tracking-normal font-medium ${
+            className={`btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-3 !py-2 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-medium ${
               location.pathname === "/about"
                 ? "!border-[var(--bink)] bg-[var(--surface)]"
                 : "!border-transparent !text-[var(--muted)] hover:!border-[var(--bink)]"
@@ -88,7 +89,7 @@ export function Header() {
           </Link>
           <SoundToggle />
           <label
-            className="switch sw-7"
+            className="switch sw-7 scale-90 sm:scale-100 origin-center"
             title={`Theme: ${theme === "light" ? "Light" : "Dark"}`}
           >
             <input
@@ -104,7 +105,7 @@ export function Header() {
           {user ? (
             <Link
               to="/profile"
-              className="btn fx-50 !min-h-[44px] !px-2.5 !py-1.5 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs !normal-case !tracking-normal font-bold"
+              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-2.5 !py-1.5 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs !normal-case !tracking-normal font-bold"
             >
               <span className="btn-label">
                 <PixelAvatarBadge avatarKey={user.avatarKey} size={24} />
@@ -115,7 +116,7 @@ export function Header() {
             <button
               type="button"
               onClick={openLoginModal}
-              className="btn fx-50 !min-h-[44px] !px-3.5 !py-2 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold"
+              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2.5 sm:!px-3.5 !py-2 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold"
             >
               <span className="btn-label">Sign in</span>
             </button>
