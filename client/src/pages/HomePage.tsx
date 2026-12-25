@@ -389,13 +389,13 @@ export function HomePage() {
               <h1
                 data-text={SITE_CONFIG.name}
                 style={{ ["--ink" as string]: "#ffffff" }}
-                className="fx-grunge inline-block text-[36px] sm:text-[48px] font-extrabold leading-[1.06] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                className="fx-grunge inline-block text-[36px] sm:text-[48px] font-extrabold leading-[1.06]"
               >
                 {SITE_CONFIG.name}
               </h1>
               <p
                 style={{ ["--ink" as string]: "#f1f5f9" }}
-                className="fx-spotlight text-sm sm:text-base font-semibold max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]"
+                className="fx-spotlight text-sm sm:text-base font-semibold max-w-xl leading-relaxed"
               >
                 {SITE_CONFIG.tagline} Jump straight into Monopoly-style Business, social deduction, word chains, trivia & arcade battles with friends across phones and PCs.
               </p>

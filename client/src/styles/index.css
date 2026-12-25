@@ -406,16 +406,13 @@
   letter-spacing: 0.08em;
   color: var(--ink);
   -webkit-mask-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='s' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 0 0 0 7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     repeating-linear-gradient(-62deg, #000 0 17px, transparent 17px 18px, #000 18px 43px);
   -webkit-mask-composite: source-in;
   mask-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='s' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 0 0 0 7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     repeating-linear-gradient(-62deg, #000 0 17px, transparent 17px 18px, #000 18px 43px);
   mask-composite: intersect;
-  animation: fx-grunge 2.4s infinite;
 }
 /* second ink plate, printed slightly off-register */
 .fx-grunge::before {
@@ -426,20 +423,15 @@
   color: var(--ink-2);
   opacity: 0.8;
   pointer-events: none;
-  transform: translate(3px, 2px);
-  animation: fx-grunge-plate 2.4s infinite;
-}
-@keyframes fx-grunge {
-  0%   { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; animation-timing-function: steps(1, end); }
-  33%  { -webkit-mask-position: -60px 20px, 31px -17px, 9px 0; mask-position: -60px 20px, 31px -17px, 9px 0; animation-timing-function: steps(1, end); }
-  66%  { -webkit-mask-position: 40px -35px, -22px 40px, -14px 0; mask-position: 40px -35px, -22px 40px, -14px 0; animation-timing-function: steps(1, end); }
-  100% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
+  will-change: transform;
+  transform: translate3d(3px, 2px, 0);
+  animation: fx-grunge-plate 2.4s steps(1, end) infinite;
 }
 @keyframes fx-grunge-plate {
-  0%   { transform: translate(3px, 2px); animation-timing-function: steps(1, end); }
-  33%  { transform: translate(-2px, 3px); animation-timing-function: steps(1, end); }
-  66%  { transform: translate(2px, -2px); animation-timing-function: steps(1, end); }
-  100% { transform: translate(3px, 2px); }
+  0%   { transform: translate3d(3px, 2px, 0); }
+  33%  { transform: translate3d(-2px, 3px, 0); }
+  66%  { transform: translate3d(2px, -2px, 0); }
+  100% { transform: translate3d(3px, 2px, 0); }
 }
 
 /* 22 Limelight — a spotlight sweeps across readable letters */
@@ -469,6 +461,7 @@
   overflow: hidden;
   border-radius: 14px;
   height: 100%;
+  contain: layout style paint;
   transition: transform 180ms ease-out;
 }
 .beam::before {
@@ -482,6 +475,7 @@
     #ede9e0 90%,
     transparent 96%
   );
+  visibility: hidden;
   opacity: 0;
   transition: opacity 200ms ease-out;
   animation: beam-spin 3s linear infinite;
@@ -494,8 +488,10 @@
 }
 .beam:hover::before,
 .beam:focus-within::before {
+  visibility: visible;
   opacity: 1;
   animation-play-state: running;
+  will-change: transform;
 }
 .beam-inner {
   position: relative;

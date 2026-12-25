@@ -307,30 +307,53 @@ function CursorTrail({ count = 6 }: { count?: number }) {
     if (!finePointer) return;
 
     let rafId = 0;
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      target.current = { x: e.clientX, y: e.clientY };
-      setActive((prev) => (prev ? prev : true));
-    };
-    const onMouseLeave = () => setActive(false);
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.addEventListener("mouseleave", onMouseLeave);
+    let running = false;
 
     const tick = () => {
       let lead = target.current;
+      let moving = false;
       pts.current.forEach((p, i) => {
-        p.x += (lead.x - p.x) * 0.35;
-        p.y += (lead.y - p.y) * 0.35;
+        const dx = lead.x - p.x;
+        const dy = lead.y - p.y;
+        if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) moving = true;
+        p.x += dx * 0.35;
+        p.y += dy * 0.35;
         const el = dots.current[i];
         if (el) {
           el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
         }
         lead = p;
       });
-      rafId = requestAnimationFrame(tick);
+      if (moving) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        running = false;
+      }
     };
-    rafId = requestAnimationFrame(tick);
+
+    const startLoop = () => {
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      target.current = { x: e.clientX, y: e.clientY };
+      setActive((prev) => (prev ? prev : true));
+      startLoop();
+    };
+    const onMouseLeave = () => {
+      setActive(false);
+      if (running) {
+        cancelAnimationFrame(rafId);
+        running = false;
+      }
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -466,18 +489,16 @@ export function AboutPage() {
 
   return (
     <div className="ctp-container py-8 sm:py-12 relative overflow-hidden">
-      {/* Subtle animated ambient background orbs */}
-      <motion.div
+      {/* Subtle static radial ambient background orbs (no continuous blur animation) */}
+      <div
         aria-hidden="true"
-        animate={{ scale: [1, 1.12, 1], opacity: [0.18, 0.28, 0.18] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(14,165,233,0.16) 0%, transparent 70%)" }}
       />
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={{ scale: [1, 1.15, 1], opacity: [0.14, 0.24, 0.14] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-emerald-500/20 blur-3xl"
+        className="pointer-events-none absolute top-40 -right-24 w-96 h-96 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(16,185,129,0.14) 0%, transparent 70%)" }}
       />
 
       <CursorTrail count={6} />
