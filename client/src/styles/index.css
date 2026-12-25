@@ -442,16 +442,16 @@
   100% { transform: translate(3px, 2px); }
 }
 
-/* 22 Limelight — a spotlight sweeps across otherwise unlit letters */
+/* 22 Limelight — a spotlight sweeps across readable letters */
 .fx-spotlight {
   font-family: "JetBrains Mono", monospace;
   letter-spacing: 0.04em;
   background: radial-gradient(
-      3.5ch 100% at 50% 50%,
-      var(--ink) 20%,
-      color-mix(in srgb, var(--ink) 14%, transparent) 75%
+      14ch 120% at 50% 50%,
+      #ffffff 25%,
+      color-mix(in srgb, var(--ink) 65%, transparent) 75%
     )
-    0 0 / 300% 100%;
+    0 0 / 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
