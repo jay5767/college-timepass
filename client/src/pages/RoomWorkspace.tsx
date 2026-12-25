@@ -337,9 +337,15 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
             </div>
             <div
               data-testid="room-code-display"
-              className="font-mono-tabular text-3xl sm:text-4xl font-bold tracking-[0.15em] sm:tracking-[0.22em] leading-none"
+              className="fx-keycap"
+              role="img"
+              aria-label={room.code}
             >
-              {room.code}
+              {room.code.split("").map((ch, i) => (
+                <b key={i} aria-hidden="true" style={{ ["--i" as string]: i }}>
+                  {ch}
+                </b>
+              ))}
             </div>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <button

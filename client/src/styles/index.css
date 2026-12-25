@@ -1165,6 +1165,100 @@
   .rubber-fill.snap {
     transition-duration: 0.01ms !important;
   }
+  .fx-keycap b,
+  .fx-keycap b::after {
+    animation: none !important;
+  }
+}
+
+/* 90 Keycap — mechanical keycaps bottom out one after another */
+.fx-keycap {
+  --ink: #ffffff;
+  --ink-2: #ff4fd8;
+  --ink-3: #4ff8ff;
+  font: 700 19px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 9px;
+}
+.fx-keycap b {
+  position: relative;
+  font-weight: inherit;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--ink);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink) 22%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 7%, transparent) 46%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--ink-2) 10%, #16121f);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ink) 32%, transparent),
+    0 6px 0 color-mix(in srgb, var(--ink-2) 42%, #0b0812),
+    0 10px 16px rgb(0 0 0 / 0.5);
+  animation: fx-keycap 3.4s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+.fx-keycap b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--ink-3) 55%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: fx-keycap-click 3.4s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+@keyframes fx-keycap {
+  0%,
+  8% {
+    transform: translateY(0);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ink) 32%, transparent),
+      0 6px 0 color-mix(in srgb, var(--ink-2) 42%, #0b0812),
+      0 10px 16px rgb(0 0 0 / 0.5);
+  }
+  16% {
+    transform: translateY(6px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent),
+      0 0 0 color-mix(in srgb, var(--ink-2) 42%, #0b0812),
+      0 3px 8px rgb(0 0 0 / 0.55);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ink) 32%, transparent),
+      0 6px 0 color-mix(in srgb, var(--ink-2) 42%, #0b0812),
+      0 10px 16px rgb(0 0 0 / 0.5);
+  }
+}
+@keyframes fx-keycap-click {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.9;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Horizontal Drag Scrubber */
