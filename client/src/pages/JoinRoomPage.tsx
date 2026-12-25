@@ -39,6 +39,9 @@ export function JoinRoomPage() {
   const [avatarId, setAvatarId] = useState(() =>
     sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? DEFAULT_AVATAR_ID)
   );
+  const [showIdentityMenu, setShowIdentityMenu] = useState(
+    () => !(localStorage.getItem(LAST_NICKNAME_KEY)?.trim() && localStorage.getItem(LAST_AVATAR_KEY))
+  );
   const [checking, setChecking] = useState(true);
   const [roomInfo, setRoomInfo] = useState<RoomCheckResult | null>(null);
   const [joining, setJoining] = useState(false);
@@ -245,44 +248,69 @@ export function JoinRoomPage() {
           )}
 
           <form onSubmit={handleJoin} className="space-y-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="block text-sm font-medium">Choose Avatar</label>
-                <div className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
-                  <PlayerAvatar
-                    avatarId={avatarId}
-                    initials={getInitials(nickname || "Player")}
-                    size="xs"
-                  />
-                  <span>{nickname.trim() || "Preview"}</span>
+            {/* Compact Saved Identity Bar */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <PlayerAvatar
+                  avatarId={avatarId}
+                  initials={getInitials(nickname || "Player")}
+                  size="sm"
+                />
+                <div className="min-w-0">
+                  <div className="text-[11px] text-[var(--muted)]">Joining as</div>
+                  <div className="text-sm font-semibold truncate">{nickname.trim() || "Enter nickname"}</div>
                 </div>
               </div>
-              <AvatarPicker
-                value={avatarId}
-                onChange={setAvatarId}
-                initialsPreview={getInitials(nickname || "Player")}
-              />
+              <button
+                type="button"
+                onClick={() => setShowIdentityMenu((v) => !v)}
+                className="ctp-btn-secondary min-h-[34px] px-3 text-xs font-semibold shrink-0"
+              >
+                {showIdentityMenu ? "Hide Menu" : "Change Avatar / Name"}
+              </button>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="join-nickname" className="block text-sm font-medium">
-                Nickname
-              </label>
-              <input
-                id="join-nickname"
-                type="text"
-                value={nickname}
-                onChange={(e) => {
-                  setNickname(e.target.value);
-                  setError(null);
-                }}
-                maxLength={16}
-                placeholder="2-16 characters"
-                required
-                autoFocus
-                className="ctp-input w-full"
-              />
-            </div>
+            {showIdentityMenu && (
+              <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-sm font-medium">Choose Avatar</label>
+                    <div className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
+                      <PlayerAvatar
+                        avatarId={avatarId}
+                        initials={getInitials(nickname || "Player")}
+                        size="xs"
+                      />
+                      <span>{nickname.trim() || "Preview"}</span>
+                    </div>
+                  </div>
+                  <AvatarPicker
+                    value={avatarId}
+                    onChange={setAvatarId}
+                    initialsPreview={getInitials(nickname || "Player")}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor="join-nickname" className="block text-sm font-medium">
+                    Nickname
+                  </label>
+                  <input
+                    id="join-nickname"
+                    type="text"
+                    value={nickname}
+                    onChange={(e) => {
+                      setNickname(e.target.value);
+                      setError(null);
+                    }}
+                    maxLength={16}
+                    placeholder="2-16 characters"
+                    required
+                    className="ctp-input w-full"
+                  />
+                </div>
+              </div>
+            )}
 
             {error && (
               <p className="text-sm font-medium underline underline-offset-4" role="alert">

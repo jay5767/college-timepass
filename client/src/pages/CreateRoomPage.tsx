@@ -34,6 +34,9 @@ export function CreateRoomPage() {
   const [avatarId, setAvatarId] = useState(() =>
     sanitizeAvatarId(localStorage.getItem(LAST_AVATAR_KEY) ?? DEFAULT_AVATAR_ID)
   );
+  const [showIdentityMenu, setShowIdentityMenu] = useState(
+    () => !(localStorage.getItem(LAST_NICKNAME_KEY)?.trim() && localStorage.getItem(LAST_AVATAR_KEY))
+  );
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [secretUnlocked, setSecretUnlocked] = useState(() => isSecretGamesUnlocked());
@@ -141,56 +144,96 @@ export function CreateRoomPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 flex items-center justify-between">
-            <div>
-              <div className="text-sm font-semibold">{selectedGame.name}</div>
-              <div className="text-xs text-[var(--muted)]">{selectedGame.description}</div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-sm font-semibold">{selectedGame.name}</div>
+                <div className="text-xs text-[var(--muted)]">{selectedGame.description}</div>
+              </div>
+              <span className="text-xs font-mono-tabular text-[var(--muted)] inline-flex items-center gap-1 shrink-0 ml-3">
+                <Users className="w-3.5 h-3.5" />
+                {selectedGame.minPlayers}-{selectedGame.maxPlayers}
+              </span>
             </div>
-            <span className="text-xs font-mono-tabular text-[var(--muted)] inline-flex items-center gap-1 shrink-0 ml-3">
-              <Users className="w-3.5 h-3.5" />
-              {selectedGame.minPlayers}-{selectedGame.maxPlayers}
-            </span>
+            {selectedGame.howToPlay && (
+              <div className="border-t border-[var(--border)] pt-2.5 space-y-1.5 text-xs">
+                <div className="font-semibold text-[var(--text)]">About &amp; Rules</div>
+                <p className="text-[var(--muted)] leading-relaxed">{selectedGame.howToPlay.summary}</p>
+                {selectedGame.howToPlay.steps.length > 0 && (
+                  <ol className="list-decimal list-inside space-y-0.5 text-[var(--muted)]">
+                    {selectedGame.howToPlay.steps.map((step, idx) => (
+                      <li key={idx}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            )}
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="block text-sm font-medium">Choose Avatar</label>
-                <div className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
-                  <PlayerAvatar
-                    avatarId={avatarId}
-                    initials={getInitials(nickname || "Host")}
-                    size="xs"
-                  />
-                  <span>{nickname.trim() || "Preview"}</span>
+            {/* Compact Saved Identity Bar */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <PlayerAvatar
+                  avatarId={avatarId}
+                  initials={getInitials(nickname || "Host")}
+                  size="sm"
+                />
+                <div className="min-w-0">
+                  <div className="text-[11px] text-[var(--muted)]">Playing as</div>
+                  <div className="text-sm font-semibold truncate">{nickname.trim() || "Enter nickname"}</div>
                 </div>
               </div>
-              <AvatarPicker
-                value={avatarId}
-                onChange={setAvatarId}
-                initialsPreview={getInitials(nickname || "Host")}
-              />
+              <button
+                type="button"
+                onClick={() => setShowIdentityMenu((v) => !v)}
+                className="ctp-btn-secondary min-h-[34px] px-3 text-xs font-semibold shrink-0"
+              >
+                {showIdentityMenu ? "Hide Menu" : "Change Avatar / Name"}
+              </button>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="create-nickname" className="block text-sm font-medium">
-                Nickname
-              </label>
-              <input
-                id="create-nickname"
-                type="text"
-                value={nickname}
-                onChange={(e) => {
-                  setNickname(e.target.value);
-                  setError(null);
-                }}
-                placeholder="2-16 characters"
-                maxLength={16}
-                required
-                autoFocus
-                className="ctp-input w-full"
-              />
-            </div>
+            {showIdentityMenu && (
+              <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-sm font-medium">Choose Avatar</label>
+                    <div className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
+                      <PlayerAvatar
+                        avatarId={avatarId}
+                        initials={getInitials(nickname || "Host")}
+                        size="xs"
+                      />
+                      <span>{nickname.trim() || "Preview"}</span>
+                    </div>
+                  </div>
+                  <AvatarPicker
+                    value={avatarId}
+                    onChange={setAvatarId}
+                    initialsPreview={getInitials(nickname || "Host")}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor="create-nickname" className="block text-sm font-medium">
+                    Nickname
+                  </label>
+                  <input
+                    id="create-nickname"
+                    type="text"
+                    value={nickname}
+                    onChange={(e) => {
+                      setNickname(e.target.value);
+                      setError(null);
+                    }}
+                    placeholder="2-16 characters"
+                    maxLength={16}
+                    required
+                    className="ctp-input w-full"
+                  />
+                </div>
+              </div>
+            )}
 
             {games.length > 1 && (
               <div className="space-y-2">

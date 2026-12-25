@@ -92,6 +92,11 @@ export function AboutPage() {
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
+  const [bioGlow, setBioGlow] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
   const [defaultNickname, setDefaultNickname] = useState(
     () => localStorage.getItem(LAST_NICKNAME_KEY) ?? ""
   );
@@ -253,28 +258,71 @@ export function AboutPage() {
               </motion.span>
             </motion.div>
 
-            <div className="space-y-2.5 flex-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-[var(--border)] text-[11px] font-semibold text-[var(--muted)]">
+            <div
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                setBioGlow({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+              }}
+              onMouseLeave={() => setBioGlow((prev) => ({ ...prev, active: false }))}
+              className="relative space-y-2.5 flex-1 rounded-2xl p-2 -m-2 overflow-hidden"
+            >
+              {/* Soft reactive smoke/glow aura following the cursor */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300 blur-xl"
+                style={{
+                  opacity: bioGlow.active ? 1 : 0,
+                  background: `radial-gradient(210px circle at ${bioGlow.x}px ${bioGlow.y}px, rgba(56,189,248,0.22), rgba(168,85,247,0.16) 45%, rgba(52,211,153,0.1) 70%, transparent 100%)`,
+                }}
+              />
+              <div className="relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-[var(--border)] text-[11px] font-semibold text-[var(--muted)]">
                 <Code2 className="w-3.5 h-3.5 text-sky-400" />
                 Developer &amp; Game Designer
               </div>
-              <h1 className="text-3xl sm:text-[40px] font-bold tracking-tight leading-tight">
+              <h1
+                className="relative text-3xl sm:text-[40px] font-bold tracking-tight leading-tight transition-all duration-150"
+                style={
+                  bioGlow.active
+                    ? {
+                        backgroundImage:
+                          "linear-gradient(95deg, #ffffff 0%, #38bdf8 30%, #a855f7 65%, #34d399 100%)",
+                        WebkitBackgroundClip: "text",
+                        backgroundClip: "text",
+                        color: "transparent",
+                        filter: "drop-shadow(0 0 14px rgba(56,189,248,0.28))",
+                      }
+                    : undefined
+                }
+              >
                 {about.name}
               </h1>
               {isPopulated(about.tagline) && (
-                <p className="text-sm font-semibold text-sky-400">{about.tagline}</p>
+                <p
+                  className="relative text-sm font-semibold transition-all duration-200 hover:tracking-[0.01em]"
+                  style={{
+                    backgroundImage: bioGlow.active
+                      ? "linear-gradient(90deg, #38bdf8, #818cf8, #34d399)"
+                      : "linear-gradient(90deg, #38bdf8, #38bdf8)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    color: "transparent",
+                  }}
+                >
+                  {about.tagline}
+                </p>
               )}
               {isPopulated(about.bio) && (
-                <div className="text-sm sm:text-base leading-relaxed text-[var(--muted)] whitespace-pre-line space-y-2">
-                  {about.bio.split("\n\n").map((para, i, arr) =>
-                    i === arr.length - 1 ? (
-                      <p key={i} className="font-bold text-[var(--text)]">
-                        {para}
-                      </p>
-                    ) : (
-                      <p key={i}>{para}</p>
-                    )
-                  )}
+                <div className="relative text-sm sm:text-base leading-relaxed text-[var(--muted)] whitespace-pre-line space-y-2">
+                  {about.bio.split("\n\n").map((para, i, arr) => (
+                    <p
+                      key={i}
+                      className={`transition-all duration-200 rounded-lg px-1.5 py-0.5 -mx-1.5 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-sky-300 hover:via-fuchsia-300 hover:to-emerald-300 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.35)] ${
+                        i === arr.length - 1 ? "font-bold text-[var(--text)]" : ""
+                      }`}
+                    >
+                      {para}
+                    </p>
+                  ))}
                 </div>
               )}
             </div>
