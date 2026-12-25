@@ -34,10 +34,8 @@ export class MemoryDataStore implements IDataStore {
 
   async init(): Promise<void> {}
 
-  async pruneOldLogs(nowMs = Date.now()): Promise<void> {
-    const cutoff = nowMs - NINETY_DAYS_MS;
-    this.loginEvents = this.loginEvents.filter((e) => Date.parse(e.createdAt) >= cutoff);
-    this.joinEvents = this.joinEvents.filter((e) => Date.parse(e.joinedAt) >= cutoff);
+  async pruneOldLogs(): Promise<void> {
+    // Permanent storage mode: logs are retained until explicitly deleted.
   }
 
   async checkAndIncrementRateLimit(
@@ -344,7 +342,6 @@ export class MemoryDataStore implements IDataStore {
   }
 
   async recordAdminAudit(action: string, target: string, adminIpMasked: string): Promise<AdminAuditRecord> {
-    const cutoff = Date.now() - 3 * 24 * 60 * 60 * 1000;
     const rec: AdminAuditRecord = {
       id: randomUUID(),
       action,
@@ -353,13 +350,10 @@ export class MemoryDataStore implements IDataStore {
       createdAt: new Date().toISOString(),
     };
     this.adminAudit.unshift(rec);
-    this.adminAudit = this.adminAudit.filter((a) => Date.parse(a.createdAt) >= cutoff);
     return rec;
   }
 
   async listAdminAudit(): Promise<AdminAuditRecord[]> {
-    const cutoff = Date.now() - 3 * 24 * 60 * 60 * 1000;
-    this.adminAudit = this.adminAudit.filter((a) => Date.parse(a.createdAt) >= cutoff);
     return this.adminAudit;
   }
 

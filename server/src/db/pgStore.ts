@@ -54,8 +54,7 @@ export class PgDataStore implements IDataStore {
   }
 
   async pruneOldLogs(): Promise<void> {
-    await this.pool.query(`DELETE FROM login_events WHERE created_at < NOW() - INTERVAL '90 days'`);
-    await this.pool.query(`DELETE FROM join_events WHERE joined_at < NOW() - INTERVAL '90 days'`);
+    // Permanent storage mode: logs are retained until explicitly deleted by an admin.
   }
 
   async checkAndIncrementRateLimit(
@@ -464,7 +463,6 @@ export class PgDataStore implements IDataStore {
       `INSERT INTO admin_audit (id, action, target, admin_ip_masked) VALUES ($1, $2, $3, $4) RETURNING *`,
       [id, action, target, adminIpMasked]
     );
-    await this.pool.query(`DELETE FROM admin_audit WHERE created_at < NOW() - INTERVAL '3 days'`).catch(() => {});
     const r = res.rows[0];
     return {
       id: r.id,
@@ -477,7 +475,7 @@ export class PgDataStore implements IDataStore {
 
   async listAdminAudit(): Promise<AdminAuditRecord[]> {
     const res = await this.pool.query(
-      `SELECT * FROM admin_audit WHERE created_at >= NOW() - INTERVAL '3 days' ORDER BY created_at DESC LIMIT 2000`
+      `SELECT * FROM admin_audit ORDER BY created_at DESC LIMIT 2000`
     );
     return res.rows.map((r) => ({
       id: r.id,

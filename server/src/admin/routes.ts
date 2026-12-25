@@ -94,7 +94,8 @@ export function createAdminRouter(deps: {
   router.get("/api/admin/dashboard", async (_req, res) => {
     const stats = await store.getDashboardStats();
     const activeRooms = roomStore.all().length;
-    res.json({ ...stats, activeRooms });
+    const storageMode = process.env.DATABASE_URL?.trim() ? "postgres" : "memory";
+    res.json({ ...stats, activeRooms, storageMode });
   });
 
   router.get("/api/admin/joins", async (_req, res) => {

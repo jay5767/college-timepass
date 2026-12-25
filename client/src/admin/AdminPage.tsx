@@ -61,6 +61,7 @@ interface DashboardStats {
   feedbackWaiting: number;
   loginFailures24h: number;
   downloads24h: number;
+  storageMode?: "postgres" | "memory";
 }
 
 export function AdminPage() {
@@ -90,7 +91,20 @@ export function AdminPage() {
   const [audit, setAudit] = useState<Array<{ id: string; action: string; target: string; adminIpMasked: string; createdAt: string }>>([]);
   const [downloads, setDownloads] = useState<AppDownloadRow[]>([]);
   const [dlPlatform, setDlPlatform] = useState<"" | "windows" | "android" | "pwa">("");
+  const [dlAccount, setDlAccount] = useState<"" | "signed" | "guest">("");
+  const [dlRange, setDlRange] = useState<"" | "24h" | "7d" | "30d">("");
   const [dlQuery, setDlQuery] = useState("");
+  const [joinQuery, setJoinQuery] = useState("");
+  const [joinAccount, setJoinAccount] = useState<"" | "signed" | "guest">("");
+  const [joinGame, setJoinGame] = useState("");
+  const [matchQuery, setMatchQuery] = useState("");
+  const [matchGame, setMatchGame] = useState("");
+  const [logQuery, setLogQuery] = useState("");
+  const [logDate, setLogDate] = useState("");
+  const [fbQuery, setFbQuery] = useState("");
+  const [auditAction, setAuditAction] = useState("");
+  const [auditRange, setAuditRange] = useState<"" | "24h" | "7d" | "30d">("");
+  const [auditQuery, setAuditQuery] = useState("");
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -244,9 +258,17 @@ export function AdminPage() {
   return (
     <div className="ctp-container py-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold">Ragnarok Admin Console</h1>
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="fx-microchip inline-block !text-[10px] !py-1 !px-2 rounded-md">
+              ADMIN CONSOLE
+            </span>
+            <h1
+              data-text="RAGNAROK ADMIN"
+              className="fx-glitch !text-xl sm:!text-2xl font-extrabold"
+            >
+              RAGNAROK ADMIN
+            </h1>
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
                 liveConnected
@@ -257,12 +279,29 @@ export function AdminPage() {
               <span className={`h-2 w-2 rounded-full ${liveConnected ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`} />
               {liveConnected ? "LIVE" : "RECONNECTING"}
             </span>
+            {stats?.storageMode && (
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold border ${
+                  stats.storageMode === "postgres"
+                    ? "border-indigo-500/35 bg-indigo-500/10 text-indigo-400"
+                    : "border-rose-500/35 bg-rose-500/10 text-rose-400"
+                }`}
+              >
+                {stats.storageMode === "postgres" ? "POSTGRES PERMANENT" : "IN-MEMORY (TEMP)"}
+              </span>
+            )}
           </div>
-          <p className="text-xs text-[var(--muted)]">Real-time admin stream (8h strict cookie)</p>
+          <p className="text-xs text-[var(--muted)]">
+            Real-time admin stream (8h strict cookie) · Permanent log retention
+          </p>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => void handleAdminLogout()} className="ctp-btn-secondary text-xs text-red-400">
-            Admin Sign Out
+          <button
+            type="button"
+            onClick={() => void handleAdminLogout()}
+            className="btn fx-50 !min-h-[38px] !px-3.5 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal font-bold [--bink:#ef4444] [--bsurf:#ffffff]"
+          >
+            <span className="btn-label">Admin Sign Out</span>
           </button>
         </div>
       </div>
@@ -279,9 +318,11 @@ export function AdminPage() {
             ["Feedback Waiting", stats.feedbackWaiting],
             ["Login Failures (24h)", stats.loginFailures24h],
           ].map(([label, val]) => (
-            <div key={String(label)} className="ctp-card p-3">
-              <div className="text-[11px] font-semibold text-[var(--muted)]">{label}</div>
-              <div className="mt-1 text-xl font-extrabold">{val}</div>
+            <div key={String(label)} className="beam">
+              <div className="beam-inner bg-[var(--surface)] p-3 h-full">
+                <div className="text-[11px] font-semibold text-[var(--muted)]">{label}</div>
+                <div className="mt-1 text-xl font-extrabold font-mono-tabular">{val}</div>
+              </div>
             </div>
           ))}
         </div>
@@ -307,54 +348,118 @@ export function AdminPage() {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={`rounded-xl px-3 py-1.5 text-xs font-bold ${
-              tab === k ? "bg-indigo-600 text-white" : "border border-[var(--border)] bg-[var(--surface)]"
+            className={`btn fx-50 !min-h-[36px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal font-bold ${
+              tab === k
+                ? "!bg-indigo-600 !text-white !border-indigo-500"
+                : "!border-[var(--border)] bg-[var(--surface)]"
             }`}
           >
-            {label}
+            <span className="btn-label">{label}</span>
           </button>
         ))}
       </div>
 
       {/* Section Content */}
       <div className="ctp-card p-4 overflow-x-auto text-xs">
-        {tab === "joins" && (
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[var(--border)] text-[var(--muted)]">
-                <th className="py-2 pr-3">Name</th>
-                <th className="py-2 pr-3">Account</th>
-                <th className="py-2 pr-3">Game</th>
-                <th className="py-2 pr-3">Room</th>
-                <th className="py-2 pr-3">Masked IP</th>
-                <th className="py-2">Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {joins.map((j) => {
-                const t = formatAdminTime(j.joinedAt);
-                return (
-                  <tr key={j.id} className="border-b border-[var(--border)]/50">
-                    <td className="py-2 pr-3 font-semibold">{j.guestName}</td>
-                    <td className="py-2 pr-3">{j.userId ? "Signed-in" : "Guest"}</td>
-                    <td className="py-2 pr-3">{j.gameType}</td>
-                    <td className="py-2 pr-3 font-mono">{j.roomCode}</td>
-                    <td className="py-2 pr-3 font-mono">{j.ipMasked}</td>
-                    <td className="py-2 whitespace-nowrap">
-                      <span>{t.dateStr}</span>
-                      {t.relStr && <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>}
-                    </td>
+        {tab === "joins" && (() => {
+          const q = joinQuery.trim().toLowerCase();
+          const joinGames = Array.from(new Set(joins.map((j) => j.gameType))).sort();
+          const filtered = joins.filter((j) => {
+            if (joinAccount === "signed" && !j.userId) return false;
+            if (joinAccount === "guest" && j.userId) return false;
+            if (joinGame && j.gameType !== joinGame) return false;
+            if (!q) return true;
+            return (
+              j.guestName.toLowerCase().includes(q) ||
+              j.roomCode.toLowerCase().includes(q) ||
+              j.ipMasked.toLowerCase().includes(q)
+            );
+          });
+          return (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <select
+                    value={joinAccount}
+                    onChange={(e) => setJoinAccount(e.target.value as "" | "signed" | "guest")}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                    aria-label="Filter joins by account type"
+                  >
+                    <option value="">All Accounts</option>
+                    <option value="signed">Signed-in</option>
+                    <option value="guest">Guest</option>
+                  </select>
+                  <select
+                    value={joinGame}
+                    onChange={(e) => setJoinGame(e.target.value)}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                    aria-label="Filter joins by game"
+                  >
+                    <option value="">All Games</option>
+                    {joinGames.map((g) => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
+                  </select>
+                  <input
+                    type="search"
+                    value={joinQuery}
+                    onChange={(e) => setJoinQuery(e.target.value)}
+                    placeholder="Search name, room, or IP..."
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 min-w-[190px]"
+                  />
+                </div>
+                <span className="font-mono text-[var(--muted)]">{filtered.length} / {joins.length} joins</span>
+              </div>
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                    <th className="py-2 pr-3">Name</th>
+                    <th className="py-2 pr-3">Account</th>
+                    <th className="py-2 pr-3">Game</th>
+                    <th className="py-2 pr-3">Room</th>
+                    <th className="py-2 pr-3">Masked IP</th>
+                    <th className="py-2">Time</th>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
+                </thead>
+                <tbody>
+                  {filtered.map((j) => {
+                    const t = formatAdminTime(j.joinedAt);
+                    return (
+                      <tr key={j.id} className="border-b border-[var(--border)]/50">
+                        <td className="py-2 pr-3 font-semibold">{j.guestName}</td>
+                        <td className="py-2 pr-3">{j.userId ? "Signed-in" : "Guest"}</td>
+                        <td className="py-2 pr-3">{j.gameType}</td>
+                        <td className="py-2 pr-3 font-mono">{j.roomCode}</td>
+                        <td className="py-2 pr-3 font-mono">{j.ipMasked}</td>
+                        <td className="py-2 whitespace-nowrap">
+                          <span>{t.dateStr}</span>
+                          {t.relStr && <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          );
+        })()}
 
         {tab === "downloads" && (() => {
           const q = dlQuery.trim().toLowerCase();
+          const nowMs = Date.now();
+          const rangeMs =
+            dlRange === "24h"
+              ? 86400_000
+              : dlRange === "7d"
+                ? 7 * 86400_000
+                : dlRange === "30d"
+                  ? 30 * 86400_000
+                  : 0;
           const filtered = downloads.filter((d) => {
             if (dlPlatform && d.platform !== dlPlatform) return false;
+            if (dlAccount === "signed" && !d.userId) return false;
+            if (dlAccount === "guest" && d.userId) return false;
+            if (rangeMs > 0 && nowMs - Date.parse(d.createdAt) > rangeMs) return false;
             if (!q) return true;
             return (
               d.displayName.toLowerCase().includes(q) ||
@@ -393,6 +498,27 @@ export function AdminPage() {
                     <option value="windows">Windows (.exe)</option>
                     <option value="android">Android (.apk)</option>
                     <option value="pwa">Web App (PWA)</option>
+                  </select>
+                  <select
+                    value={dlAccount}
+                    onChange={(e) => setDlAccount(e.target.value as "" | "signed" | "guest")}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                    aria-label="Filter by account"
+                  >
+                    <option value="">All Accounts</option>
+                    <option value="signed">Signed-in</option>
+                    <option value="guest">Guest</option>
+                  </select>
+                  <select
+                    value={dlRange}
+                    onChange={(e) => setDlRange(e.target.value as "" | "24h" | "7d" | "30d")}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                    aria-label="Filter by time range"
+                  >
+                    <option value="">All Time</option>
+                    <option value="24h">Last 24 Hours</option>
+                    <option value="7d">Last 7 Days</option>
+                    <option value="30d">Last 30 Days</option>
                   </select>
                   <input
                     type="search"
@@ -666,171 +792,325 @@ export function AdminPage() {
           </div>
         )}
 
-        {tab === "matches" && (
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[var(--border)] text-[var(--muted)]">
-                <th className="py-2 pr-3">Game</th>
-                <th className="py-2 pr-3">Players</th>
-                <th className="py-2">Ended</th>
-              </tr>
-            </thead>
-            <tbody>
-              {matches.map((m) => (
-                <tr key={m.id} className="border-b border-[var(--border)]/50">
-                  <td className="py-2 pr-3 font-bold uppercase">{m.gameType}</td>
-                  <td className="py-2 pr-3">{m.players.map((p) => `${p.guestName} (${p.score})`).join(", ")}</td>
-                  <td className="py-2">{new Date(m.endedAt).toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-
-        {tab === "logins" && (
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              <select value={logMethod} onChange={(e) => setLogMethod(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1">
-                <option value="">All methods</option>
-                <option value="email">email</option>
-                <option value="google">google</option>
-                <option value="github">github</option>
-                <option value="admin">admin</option>
-                <option value="logout">logout</option>
-              </select>
-              <select value={logResult} onChange={(e) => setLogResult(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1">
-                <option value="">All results</option>
-                <option value="success">success</option>
-                <option value="failed">failed</option>
-                <option value="blocked">blocked</option>
-                <option value="requested">requested</option>
-              </select>
-            </div>
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-[var(--border)] text-[var(--muted)]">
-                  <th className="py-2 pr-3">Time</th>
-                  <th className="py-2 pr-3">Method</th>
-                  <th className="py-2 pr-3">Result</th>
-                  <th className="py-2 pr-3">Email Hash</th>
-                  <th className="py-2 pr-3">Masked IP</th>
-                  <th className="py-2">Reason</th>
-                </tr>
-              </thead>
-              <tbody>
-                {logs.map((l) => (
-                  <tr key={l.id} className="border-b border-[var(--border)]/50">
-                    <td className="py-2 pr-3">{new Date(l.createdAt).toLocaleString()}</td>
-                    <td className="py-2 pr-3">{l.method}</td>
-                    <td className="py-2 pr-3">{l.result}</td>
-                    <td className="py-2 pr-3 font-mono">{l.emailHash ? l.emailHash.slice(0, 12) + "…" : "—"}</td>
-                    <td className="py-2 pr-3 font-mono">{l.ipMasked}</td>
-                    <td className="py-2">{l.reason || "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {tab === "feedback" && (
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              <select value={fbStatus} onChange={(e) => setFbStatus(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1">
-                <option value="">All statuses</option>
-                <option value="new">new</option>
-                <option value="read">read</option>
-                <option value="resolved">resolved</option>
-              </select>
-              <select value={fbCategory} onChange={(e) => setFbCategory(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1">
-                <option value="">All categories</option>
-                <option value="Bug">Bug</option>
-                <option value="Idea">Idea</option>
-                <option value="Game request">Game request</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div className="space-y-2">
-              {feedback.map((f) => (
-                <div key={f.id} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold">
-                      [{f.category}] {f.displayName} · <span className="uppercase text-indigo-400">{f.status}</span>
-                    </div>
-                    <span className="text-[var(--muted)]">{new Date(f.createdAt).toLocaleString()}</span>
-                  </div>
-                  <p className="text-sm whitespace-pre-wrap">{f.message}</p>
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    {f.hasContactEmail &&
-                      (revealedFbEmails[f.id] ? (
-                        <span className="font-mono text-emerald-400">{revealedFbEmails[f.id]}</span>
-                      ) : (
-                        <button type="button" onClick={() => void revealFbEmail(f.id)} className="underline text-indigo-400">
-                          Reveal contact email
-                        </button>
-                      ))}
-                    <button type="button" onClick={() => void updateFbStatus(f.id, "read")} className="underline">
-                      Mark read
-                    </button>
-                    <button type="button" onClick={() => void updateFbStatus(f.id, "resolved")} className="underline text-emerald-400">
-                      Mark resolved
-                    </button>
-                    <button type="button" onClick={() => void deleteFb(f.id)} className="underline text-red-400">
-                      Delete
-                    </button>
-                  </div>
+        {tab === "matches" && (() => {
+          const q = matchQuery.trim().toLowerCase();
+          const matchGames = Array.from(new Set(matches.map((m) => m.gameType))).sort();
+          const filtered = matches.filter((m) => {
+            if (matchGame && m.gameType !== matchGame) return false;
+            if (!q) return true;
+            return m.players.some((p) => p.guestName.toLowerCase().includes(q));
+          });
+          return (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <select
+                    value={matchGame}
+                    onChange={(e) => setMatchGame(e.target.value)}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                    aria-label="Filter matches by game"
+                  >
+                    <option value="">All Games</option>
+                    {matchGames.map((g) => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
+                  </select>
+                  <input
+                    type="search"
+                    value={matchQuery}
+                    onChange={(e) => setMatchQuery(e.target.value)}
+                    placeholder="Search player name..."
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 min-w-[180px]"
+                  />
                 </div>
-              ))}
+                <span className="font-mono text-[var(--muted)]">{filtered.length} / {matches.length} matches</span>
+              </div>
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                    <th className="py-2 pr-3">Game</th>
+                    <th className="py-2 pr-3">Players</th>
+                    <th className="py-2">Ended</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((m) => {
+                    const t = formatAdminTime(m.endedAt);
+                    return (
+                      <tr key={m.id} className="border-b border-[var(--border)]/50">
+                        <td className="py-2 pr-3 font-bold uppercase">{m.gameType}</td>
+                        <td className="py-2 pr-3">{m.players.map((p) => `${p.guestName} (${p.score})`).join(", ")}</td>
+                        <td className="py-2 whitespace-nowrap">
+                          <span>{t.dateStr}</span>
+                          {t.relStr && <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
-        {tab === "audit" && (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
-              <span>Showing saved admin audits from the last 3 days (72 hours).</span>
-              <span className="font-mono">{audit.length} entries</span>
-            </div>
-            <div className="overflow-x-auto">
+        {tab === "logins" && (() => {
+          const q = logQuery.trim().toLowerCase();
+          const filtered = logs.filter((l) => {
+            if (logDate && !l.createdAt.startsWith(logDate)) return false;
+            if (!q) return true;
+            return (
+              l.ipMasked.toLowerCase().includes(q) ||
+              l.reason.toLowerCase().includes(q) ||
+              l.emailHash.toLowerCase().includes(q)
+            );
+          });
+          return (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <select value={logMethod} onChange={(e) => setLogMethod(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5">
+                    <option value="">All methods</option>
+                    <option value="email">email</option>
+                    <option value="google">google</option>
+                    <option value="github">github</option>
+                    <option value="admin">admin</option>
+                    <option value="logout">logout</option>
+                  </select>
+                  <select value={logResult} onChange={(e) => setLogResult(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5">
+                    <option value="">All results</option>
+                    <option value="success">success</option>
+                    <option value="failed">failed</option>
+                    <option value="blocked">blocked</option>
+                    <option value="requested">requested</option>
+                  </select>
+                  <input
+                    type="date"
+                    value={logDate}
+                    onChange={(e) => setLogDate(e.target.value)}
+                    aria-label="Filter logins by date"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5"
+                  />
+                  <input
+                    type="search"
+                    value={logQuery}
+                    onChange={(e) => setLogQuery(e.target.value)}
+                    placeholder="Search IP, hash, or reason..."
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 min-w-[180px]"
+                  />
+                </div>
+                <span className="font-mono text-[var(--muted)]">{filtered.length} logs</span>
+              </div>
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-[var(--border)] text-[var(--muted)]">
                     <th className="py-2 pr-3">Time</th>
-                    <th className="py-2 pr-3">Action</th>
-                    <th className="py-2 pr-3">Target</th>
-                    <th className="py-2">Admin IP</th>
+                    <th className="py-2 pr-3">Method</th>
+                    <th className="py-2 pr-3">Result</th>
+                    <th className="py-2 pr-3">Email Hash</th>
+                    <th className="py-2 pr-3">Masked IP</th>
+                    <th className="py-2">Reason</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {audit.length === 0 ? (
-                    <tr>
-                      <td colSpan={4} className="py-6 text-center text-[var(--muted)]">
-                        No admin audit entries in the last 3 days.
-                      </td>
-                    </tr>
-                  ) : (
-                    audit.map((a) => {
-                      const t = formatAdminTime(a.createdAt);
-                      return (
-                        <tr key={a.id} className="border-b border-[var(--border)]/50">
-                          <td className="py-2 pr-3 whitespace-nowrap">
-                            <span>{t.dateStr}</span>
-                            {t.relStr && (
-                              <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>
-                            )}
-                          </td>
-                          <td className="py-2 pr-3 font-semibold">{a.action}</td>
-                          <td className="py-2 pr-3 font-mono">{a.target}</td>
-                          <td className="py-2 font-mono">{a.adminIpMasked}</td>
-                        </tr>
-                      );
-                    })
-                  )}
+                  {filtered.map((l) => {
+                    const t = formatAdminTime(l.createdAt);
+                    return (
+                      <tr key={l.id} className="border-b border-[var(--border)]/50">
+                        <td className="py-2 pr-3 whitespace-nowrap">
+                          <span>{t.dateStr}</span>
+                          {t.relStr && <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>}
+                        </td>
+                        <td className="py-2 pr-3">{l.method}</td>
+                        <td className="py-2 pr-3">{l.result}</td>
+                        <td className="py-2 pr-3 font-mono">{l.emailHash ? l.emailHash.slice(0, 12) + "…" : "—"}</td>
+                        <td className="py-2 pr-3 font-mono">{l.ipMasked}</td>
+                        <td className="py-2">{l.reason || "—"}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
-          </div>
-        )}
+          );
+        })()}
+
+        {tab === "feedback" && (() => {
+          const q = fbQuery.trim().toLowerCase();
+          const filtered = feedback.filter((f) => {
+            if (!q) return true;
+            return (
+              f.displayName.toLowerCase().includes(q) ||
+              f.message.toLowerCase().includes(q)
+            );
+          });
+          return (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <select value={fbStatus} onChange={(e) => setFbStatus(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5">
+                    <option value="">All statuses</option>
+                    <option value="new">new</option>
+                    <option value="read">read</option>
+                    <option value="resolved">resolved</option>
+                  </select>
+                  <select value={fbCategory} onChange={(e) => setFbCategory(e.target.value)} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5">
+                    <option value="">All categories</option>
+                    <option value="Bug">Bug</option>
+                    <option value="Idea">Idea</option>
+                    <option value="Game request">Game request</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <input
+                    type="search"
+                    value={fbQuery}
+                    onChange={(e) => setFbQuery(e.target.value)}
+                    placeholder="Search sender or message..."
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 min-w-[180px]"
+                  />
+                </div>
+                <span className="font-mono text-[var(--muted)]">{filtered.length} items</span>
+              </div>
+              <div className="space-y-2">
+                {filtered.map((f) => {
+                  const t = formatAdminTime(f.createdAt);
+                  return (
+                    <div key={f.id} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-bold">
+                          [{f.category}] {f.displayName} · <span className="uppercase text-indigo-400">{f.status}</span>
+                        </div>
+                        <span className="text-[var(--muted)]">
+                          {t.dateStr} {t.relStr ? `(${t.relStr})` : ""}
+                        </span>
+                      </div>
+                      <p className="text-sm whitespace-pre-wrap">{f.message}</p>
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        {f.hasContactEmail &&
+                          (revealedFbEmails[f.id] ? (
+                            <span className="font-mono text-emerald-400">{revealedFbEmails[f.id]}</span>
+                          ) : (
+                            <button type="button" onClick={() => void revealFbEmail(f.id)} className="underline text-indigo-400">
+                              Reveal contact email
+                            </button>
+                          ))}
+                        <button type="button" onClick={() => void updateFbStatus(f.id, "read")} className="underline">
+                          Mark read
+                        </button>
+                        <button type="button" onClick={() => void updateFbStatus(f.id, "resolved")} className="underline text-emerald-400">
+                          Mark resolved
+                        </button>
+                        <button type="button" onClick={() => void deleteFb(f.id)} className="underline text-red-400">
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
+
+        {tab === "audit" && (() => {
+          const q = auditQuery.trim().toLowerCase();
+          const nowMs = Date.now();
+          const rangeMs =
+            auditRange === "24h"
+              ? 86400_000
+              : auditRange === "7d"
+                ? 7 * 86400_000
+                : auditRange === "30d"
+                  ? 30 * 86400_000
+                  : 0;
+          const actions = Array.from(new Set(audit.map((a) => a.action))).sort();
+          const filtered = audit.filter((a) => {
+            if (auditAction && a.action !== auditAction) return false;
+            if (rangeMs > 0 && nowMs - Date.parse(a.createdAt) > rangeMs) return false;
+            if (!q) return true;
+            return (
+              a.action.toLowerCase().includes(q) ||
+              a.target.toLowerCase().includes(q) ||
+              a.adminIpMasked.toLowerCase().includes(q)
+            );
+          });
+          return (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
+                <span>Permanent audit mode — all saved admin audits are kept until manually cleared.</span>
+                <span className="font-mono">{filtered.length} / {audit.length} entries</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <select
+                  value={auditAction}
+                  onChange={(e) => setAuditAction(e.target.value)}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                  aria-label="Filter audits by action"
+                >
+                  <option value="">All Actions</option>
+                  {actions.map((act) => (
+                    <option key={act} value={act}>{act}</option>
+                  ))}
+                </select>
+                <select
+                  value={auditRange}
+                  onChange={(e) => setAuditRange(e.target.value as "" | "24h" | "7d" | "30d")}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                  aria-label="Filter audits by time range"
+                >
+                  <option value="">All Time</option>
+                  <option value="24h">Last 24 Hours</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                </select>
+                <input
+                  type="search"
+                  value={auditQuery}
+                  onChange={(e) => setAuditQuery(e.target.value)}
+                  placeholder="Search action, target, or IP..."
+                  className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 min-w-[200px]"
+                />
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                      <th className="py-2 pr-3">Time</th>
+                      <th className="py-2 pr-3">Action</th>
+                      <th className="py-2 pr-3">Target</th>
+                      <th className="py-2">Admin IP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.length === 0 ? (
+                      <tr>
+                        <td colSpan={4} className="py-6 text-center text-[var(--muted)]">
+                          No matching admin audit entries.
+                        </td>
+                      </tr>
+                    ) : (
+                      filtered.map((a) => {
+                        const t = formatAdminTime(a.createdAt);
+                        return (
+                          <tr key={a.id} className="border-b border-[var(--border)]/50">
+                            <td className="py-2 pr-3 whitespace-nowrap">
+                              <span>{t.dateStr}</span>
+                              {t.relStr && (
+                                <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>
+                              )}
+                            </td>
+                            <td className="py-2 pr-3 font-semibold">{a.action}</td>
+                            <td className="py-2 pr-3 font-mono">{a.target}</td>
+                            <td className="py-2 font-mono">{a.adminIpMasked}</td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+        })()}
 
         {tab === "exports" && (
           <div className="space-y-3">
