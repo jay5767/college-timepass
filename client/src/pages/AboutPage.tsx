@@ -498,95 +498,104 @@ export function AboutPage() {
           </div>
 
           {/* Contact & Social Actions */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-4 border-t border-[var(--border)]">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-4 border-t border-[var(--border)]">
             <motion.a
-              whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
               href="https://t.me/GaminggClips"
               target="_blank"
               rel="noopener noreferrer"
-              className="ctp-btn-secondary"
+              className="btn fx-87"
+              aria-label="Telegram Channel"
             >
-              <Send className="w-4 h-4 text-indigo-400" />
-              <span>Telegram Channel</span>
+              <span className="btn-label">
+                <Send className="w-4 h-4 text-indigo-400" />
+                <span>Telegram Channel</span>
+              </span>
             </motion.a>
               {hasGithub && (
                 <motion.a
-                  whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   href={about.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ctp-btn-secondary"
+                  className="btn fx-87"
+                  aria-label="GitHub"
                 >
-                  <Github className="w-4 h-4" />
-                  <span>GitHub</span>
+                  <span className="btn-label">
+                    <Github className="w-4 h-4" />
+                    <span>GitHub</span>
+                  </span>
                 </motion.a>
               )}
               {hasLinkedin && (
                 <motion.a
-                  whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   href={about.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ctp-btn-secondary"
+                  className="btn fx-87"
+                  aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn</span>
+                  <span className="btn-label">
+                    <Linkedin className="w-4 h-4" />
+                    <span>LinkedIn</span>
+                  </span>
                 </motion.a>
               )}
               {hasEmail && (
-                <div className="inline-flex items-center gap-2">
+                <div className="inline-flex items-center gap-3">
                   <motion.a
-                    whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(about.email)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ctp-btn-secondary"
+                    className="btn fx-87"
+                    aria-label={about.email}
                   >
-                    <Mail className="w-4 h-4" />
-                    <span>{about.email}</span>
+                    <span className="btn-label">
+                      <Mail className="w-4 h-4" />
+                      <span>{about.email}</span>
+                    </span>
                   </motion.a>
                   <motion.button
-                    whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.94 }}
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className={`ctp-btn-secondary min-w-[44px] transition-all duration-200 ${
+                    className={`btn fx-87 ${
                       copiedEmail
-                        ? "px-3 border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
-                        : "p-0"
+                        ? "!border-emerald-500/70 !text-emerald-300 bg-emerald-500/15"
+                        : "!px-3.5 min-w-[44px]"
                     }`}
                   >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {copiedEmail ? (
-                        <motion.span
-                          key="copied"
-                          initial={{ opacity: 0, scale: 0.85 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.85 }}
-                          transition={{ duration: 0.15 }}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold"
-                        >
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>Copied!</span>
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="copy"
-                          initial={{ opacity: 0, scale: 0.85 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.85 }}
-                          transition={{ duration: 0.15 }}
-                          className="inline-flex items-center justify-center"
-                        >
-                          <Copy className="w-4 h-4" />
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
+                    <span className="btn-label">
+                      <AnimatePresence mode="wait" initial={false}>
+                        {copiedEmail ? (
+                          <motion.span
+                            key="copied"
+                            initial={{ opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.85 }}
+                            transition={{ duration: 0.15 }}
+                            className="inline-flex items-center gap-1.5 text-xs font-bold"
+                          >
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>Copied!</span>
+                          </motion.span>
+                        ) : (
+                          <motion.span
+                            key="copy"
+                            initial={{ opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.85 }}
+                            transition={{ duration: 0.15 }}
+                            className="inline-flex items-center justify-center"
+                          >
+                            <Copy className="w-4 h-4" />
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </span>
                   </motion.button>
                 </div>
               )}

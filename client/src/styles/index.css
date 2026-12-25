@@ -523,3 +523,84 @@
   background: #ff8a00;
   transform: translateX(22px);
 }
+
+/* Long Shadow button effect (fx-87) */
+.btn {
+  --bink: var(--text);
+  --bsurf: var(--bg);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  border: 1px solid var(--bink);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bink);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: inherit;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--bink);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.fx-87 {
+  overflow: visible;
+}
+.fx-87::before {
+  display: none;
+}
+.fx-87:is(:hover, :focus-visible, [data-preview]) {
+  box-shadow:
+    3px 3px 0 color-mix(in srgb, var(--bink) 55%, transparent),
+    6px 6px 0 color-mix(in srgb, var(--bink) 35%, transparent),
+    9px 9px 0 color-mix(in srgb, var(--bink) 15%, transparent);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--bink);
+  outline-offset: 5px;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.btn:disabled::before,
+.btn:disabled::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn *,
+  .btn::before,
+  .btn::after,
+  .btn *::before,
+  .btn *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
