@@ -12,13 +12,13 @@ import { Footer } from "./components/Footer";
 import { HelixLoader } from "./components/HelixLoader";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
 import { HomePage } from "./pages/HomePage";
-import { CreateRoomPage } from "./pages/CreateRoomPage";
-import { JoinRoomPage } from "./pages/JoinRoomPage";
-import { AboutPage } from "./pages/AboutPage";
 import { registerAllClientGames } from "./registry";
 import { apiUrl } from "./utils/api";
 import { RouteSeoSync } from "./utils/useSeoMeta";
 
+const CreateRoomPage = lazy(() => import("./pages/CreateRoomPage").then((m) => ({ default: m.CreateRoomPage })));
+const JoinRoomPage = lazy(() => import("./pages/JoinRoomPage").then((m) => ({ default: m.JoinRoomPage })));
+const AboutPage = lazy(() => import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
 const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));

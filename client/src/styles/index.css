@@ -451,24 +451,17 @@
   100% { transform: translate3d(3px, 2px, 0); }
 }
 
-/* 22 Limelight — a spotlight sweeps across readable letters */
+/* 22 Limelight — subtle composited spotlight glow on readable text */
 .fx-spotlight {
   font-family: "JetBrains Mono", monospace;
   letter-spacing: 0.04em;
-  background: radial-gradient(
-      14ch 120% at 50% 50%,
-      #ffffff 25%,
-      color-mix(in srgb, var(--ink) 65%, transparent) 75%
-    )
-    0 0 / 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ink, #f1f5f9);
+  will-change: opacity;
   animation: fx-spotlight 3.4s ease-in-out infinite alternate;
 }
 @keyframes fx-spotlight {
-  0%   { background-position: 100% 0; }
-  100% { background-position: 0% 0; }
+  0%   { opacity: 0.86; }
+  100% { opacity: 1; }
 }
 
 /* Hover Border Beam for game cards */
@@ -572,6 +565,8 @@
   --thumb: var(--surface);
   position: relative;
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1080,13 +1075,14 @@
   text-shadow:
     0 0 10px color-mix(in srgb, var(--ink-2) 70%, transparent),
     0 0 26px color-mix(in srgb, var(--ink-2) 40%, transparent);
+  will-change: opacity;
   animation: fx-eclipse-dim 5s ease-in-out infinite;
 }
 .fx-eclipse::after {
   content: "";
   position: absolute;
   top: 50%;
-  left: -1.5em;
+  left: 0;
   width: 1.3em;
   height: 1.3em;
   border-radius: 50%;
@@ -1094,19 +1090,20 @@
   box-shadow:
     0 0 10px 2px color-mix(in srgb, var(--ink-2) 85%, transparent),
     inset -4px -3px 8px rgba(0, 0, 0, 0.9);
-  transform: translateY(-50%);
   pointer-events: none;
+  will-change: transform;
+  transform: translate3d(-1.5em, -50%, 0);
   animation: fx-eclipse 5s ease-in-out infinite;
 }
 @keyframes fx-eclipse {
   0% {
-    left: -1.5em;
+    transform: translate3d(-1.5em, -50%, 0);
   }
   50% {
-    left: calc(50% - 0.65em);
+    transform: translate3d(3.2em, -50%, 0);
   }
   100% {
-    left: 100%;
+    transform: translate3d(8.6em, -50%, 0);
   }
 }
 @keyframes fx-eclipse-dim {
@@ -1114,10 +1111,10 @@
   28%,
   72%,
   100% {
-    filter: brightness(1);
+    opacity: 1;
   }
   50% {
-    filter: brightness(0.4);
+    opacity: 0.45;
   }
 }
 

@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { GameMiniPreview } from "../components/GameMiniPreview";
+
+const GameMiniPreview = lazy(() =>
+  import("../components/GameMiniPreview").then((m) => ({ default: m.GameMiniPreview }))
+);
 import {
   ArrowRight,
   ArrowUpDown,
@@ -92,72 +95,72 @@ function matchesFilter(game: GameMeta, tab: HomeFilterTab): boolean {
 const CARD_STYLES: Record<string, { borderHover: string; badge: string; tag: string }> = {
   imposter: {
     borderHover: "hover:border-indigo-500 hover:shadow-[0_10px_28px_rgba(99,102,241,0.12)]",
-    badge: "border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+    badge: "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
     tag: "Social",
   },
   "word-chain": {
     borderHover: "hover:border-emerald-500 hover:shadow-[0_10px_28px_rgba(16,185,129,0.12)]",
-    badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400",
     tag: "Words",
   },
   stopwatch: {
     borderHover: "hover:border-sky-500 hover:shadow-[0_10px_28px_rgba(14,165,233,0.12)]",
-    badge: "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    badge: "border-sky-500/30 bg-sky-500/10 text-sky-800 dark:text-sky-400",
     tag: "Precision",
   },
   "trivia-blitz": {
     borderHover: "hover:border-violet-500 hover:shadow-[0_10px_28px_rgba(139,92,246,0.12)]",
-    badge: "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    badge: "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-400",
     tag: "Quiz",
   },
   "guess-the-logo": {
     borderHover: "hover:border-amber-500 hover:shadow-[0_10px_28px_rgba(245,158,11,0.12)]",
-    badge: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    badge: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-400",
     tag: "Visual",
   },
   "emoji-decoder": {
     borderHover: "hover:border-fuchsia-500 hover:shadow-[0_10px_28px_rgba(217,70,239,0.12)]",
-    badge: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
+    badge: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-400",
     tag: "Puzzle",
   },
   "flag-frenzy": {
     borderHover: "hover:border-teal-500 hover:shadow-[0_10px_28px_rgba(20,184,166,0.12)]",
-    badge: "border-teal-500/30 bg-teal-500/10 text-teal-600 dark:text-teal-400",
+    badge: "border-teal-500/30 bg-teal-500/10 text-teal-800 dark:text-teal-400",
     tag: "World",
   },
   "spot-the-difference": {
     borderHover: "hover:border-rose-500 hover:shadow-[0_10px_28px_rgba(244,63,94,0.12)]",
-    badge: "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400",
+    badge: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-400",
     tag: "Observation",
   },
   "higher-or-lower": {
     borderHover: "hover:border-orange-500 hover:shadow-[0_10px_28px_rgba(249,115,22,0.12)]",
-    badge: "border-orange-500/30 bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    badge: "border-orange-500/30 bg-orange-500/10 text-orange-800 dark:text-orange-400",
     tag: "Stats",
   },
   "business-cities": {
     borderHover: "hover:border-blue-500 hover:shadow-[0_10px_28px_rgba(59,130,246,0.14)]",
-    badge: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
+    badge: "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-400",
     tag: "Board",
   },
   "dots-and-boxes": {
     borderHover: "hover:border-cyan-500 hover:shadow-[0_10px_28px_rgba(6,182,212,0.14)]",
-    badge: "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+    badge: "border-cyan-500/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-400",
     tag: "Strategy",
   },
   football: {
     borderHover: "hover:border-blue-600 hover:shadow-[0_10px_28px_rgba(37,99,235,0.14)]",
-    badge: "border-blue-600/30 bg-blue-600/10 text-blue-600 dark:text-blue-400",
+    badge: "border-blue-600/30 bg-blue-600/10 text-blue-700 dark:text-blue-400",
     tag: "Arena",
   },
   carrom: {
     borderHover: "hover:border-amber-600 hover:shadow-[0_10px_28px_rgba(217,119,6,0.14)]",
-    badge: "border-amber-600/30 bg-amber-600/10 text-amber-600 dark:text-amber-400",
+    badge: "border-amber-600/30 bg-amber-600/10 text-amber-800 dark:text-amber-400",
     tag: "Board",
   },
   tennis: {
     borderHover: "hover:border-sky-500 hover:shadow-[0_10px_28px_rgba(14,165,233,0.14)]",
-    badge: "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    badge: "border-sky-500/30 bg-sky-500/10 text-sky-800 dark:text-sky-400",
     tag: "3D Sport",
   },
 };
@@ -357,14 +360,19 @@ export function HomePage() {
       )}
 
       {/* Engaging Interactive Arcade Hero */}
-      <section
-        className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[#070b1a] p-5 sm:p-8"
-        style={{
-          backgroundImage: "url('/hero-ragnarok.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[#070b1a] p-5 sm:p-8">
+        <img
+          src="/hero-ragnarok.webp"
+          srcSet="/hero-ragnarok-mobile.webp 640w, /hero-ragnarok.webp 1024w"
+          sizes="(max-width: 640px) 100vw, 1100px"
+          width={1024}
+          height={576}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+        />
         {/* Subtle dark navy gradient overlay (25–40%) for text readability while preserving portal, purple clouds & emerald accents */}
         <div
           aria-hidden="true"
@@ -484,7 +492,7 @@ export function HomePage() {
 
               {publicRooms.length > 0 && (
                 <div className="pt-2 border-t border-[var(--border)] space-y-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                     Open Public Rooms ({publicRooms.length})
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -545,7 +553,7 @@ export function HomePage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${
+                  className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${
                     active
                       ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] shadow-sm"
                       : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--muted)]"
@@ -568,9 +576,9 @@ export function HomePage() {
                   setUnlockOpen(true);
                 }
               }}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${
+              className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${
                 hiddenUnlocked
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                   : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--muted)]"
               }`}
               title={hiddenUnlocked ? "Lock hidden games" : "Unlock hidden games"}
@@ -670,7 +678,9 @@ export function HomePage() {
                   >
                   <div className="space-y-4">
                     {previewGameId === game.id ? (
-                      <GameMiniPreview gameId={game.id} />
+                      <Suspense fallback={<div className="w-full h-32 rounded-xl border border-[var(--border)] bg-[var(--surface)]" />}>
+                        <GameMiniPreview gameId={game.id} />
+                      </Suspense>
                     ) : game.id === "imposter" ? (
                       <ImposterCardArt />
                     ) : game.id === "word-chain" ? (

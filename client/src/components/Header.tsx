@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@ctp/shared";
 import { useTheme } from "../context/ThemeContext";
 import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
 import { useAuth } from "../auth/AuthContext";
-import { PixelAvatarBadge } from "../auth/ProfilePage";
+import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
 import { isStandaloneApp } from "../utils/haptics";
 import { SoundToggle } from "./SoundToggle";
 
@@ -31,28 +31,31 @@ export function Header() {
           <span className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center overflow-hidden shrink-0">
             {!logoFailed ? (
               <img
-                src="/logo.jpg"
-                alt={`${SITE_CONFIG.name} logo`}
+                src="/logo-96.webp"
+                alt=""
+                aria-hidden="true"
+                width={36}
+                height={36}
+                decoding="async"
                 onError={() => setLogoFailed(true)}
                 className="w-full h-full object-cover"
               />
             ) : (
-              <Gamepad2 className="w-4 h-4" />
+              <Gamepad2 className="w-4 h-4" aria-hidden="true" />
             )}
           </span>
           <span className="fx-eclipse truncate">{SITE_CONFIG.name}</span>
         </Link>
 
-        <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="Primary navigation">
           {rejoinCode && !isAlreadyInRoomRoute && (
             <Link
               to={`/r/${rejoinCode}`}
               data-testid="header-rejoin-btn"
-              style={{ ["--bink" as string]: "#10b981", ["--bsurf" as string]: "#ffffff" }}
-              className="btn fx-50 !min-h-[40px] !px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold"
+              className="btn fx-50 !min-h-[44px] !px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold [--bink:#047857] dark:[--bink:#34d399] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
             >
               <span className="btn-label">
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Rejoin {rejoinCode}</span>
               </span>
             </Link>
@@ -60,11 +63,11 @@ export function Header() {
           {!isStandaloneApp() && (
             <Link
               to="/about#get-app"
-              style={{ ["--bink" as string]: "#0ea5e9", ["--bsurf" as string]: "#ffffff" }}
-              className="btn fx-50 !min-h-[40px] !px-2.5 sm:!px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold"
+              aria-label="Get App"
+              className="btn fx-50 !min-h-[44px] !px-2.5 sm:!px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold [--bink:#0369a1] dark:[--bink:#38bdf8] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
             >
               <span className="btn-label">
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Get App</span>
               </span>
             </Link>
