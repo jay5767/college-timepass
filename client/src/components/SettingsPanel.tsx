@@ -78,17 +78,29 @@ function SettingFieldRow({
   const [draftNum, setDraftNum] = useState<number>(externalNum);
   const [bump, setBump] = useState(false);
   const draggingRef = useRef(false);
+  const pendingTargetRef = useRef<number | null>(null);
+  const pendingTimerRef = useRef<number | null>(null);
   const bumpTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!draggingRef.current) {
-      setDraftNum(externalNum);
+    if (draggingRef.current) return;
+    if (pendingTargetRef.current !== null) {
+      if (externalNum === pendingTargetRef.current) {
+        pendingTargetRef.current = null;
+        if (pendingTimerRef.current !== null) {
+          window.clearTimeout(pendingTimerRef.current);
+          pendingTimerRef.current = null;
+        }
+      }
+      return;
     }
+    setDraftNum(externalNum);
   }, [externalNum]);
 
   useEffect(() => {
     return () => {
       if (bumpTimerRef.current !== null) window.clearTimeout(bumpTimerRef.current);
+      if (pendingTimerRef.current !== null) window.clearTimeout(pendingTimerRef.current);
     };
   }, []);
 
@@ -125,9 +137,15 @@ function SettingFieldRow({
 
   if (field.type === "number") {
     const step = field.step ?? 1;
-    const displayVal = draggingRef.current ? draftNum : externalNum;
+    const displayVal = draftNum;
     const commitVal = (next: number) => {
       const clamped = Math.min(field.max, Math.max(field.min, next));
+      pendingTargetRef.current = clamped;
+      if (pendingTimerRef.current !== null) window.clearTimeout(pendingTimerRef.current);
+      pendingTimerRef.current = window.setTimeout(() => {
+        pendingTargetRef.current = null;
+        pendingTimerRef.current = null;
+      }, 1200);
       setDraftNum(clamped);
       onChange(clamped);
       setBump(true);

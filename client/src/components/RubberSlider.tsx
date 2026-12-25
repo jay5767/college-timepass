@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface RubberSliderProps {
   min: number;
@@ -24,8 +24,24 @@ export function RubberSlider({
   const trackRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
   const lastValRef = useRef(value);
+  const snapTimerRef = useRef<number | null>(null);
   const [rubberPct, setRubberPct] = useState<number | null>(null);
   const [snap, setSnap] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current);
+    };
+  }, []);
+
+  const triggerSnap = () => {
+    setSnap(true);
+    if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = window.setTimeout(() => {
+      setSnap(false);
+      snapTimerRef.current = null;
+    }, 520);
+  };
 
   const span = Math.max(1e-6, max - min);
   const basePct = Math.min(1, Math.max(0, (value - min) / span));
@@ -70,7 +86,7 @@ export function RubberSlider({
         else if (e.key === "End") next = max;
         if (next !== null) {
           e.preventDefault();
-          setSnap(true);
+          triggerSnap();
           setRubberPct(null);
           onCommit(next);
         }
@@ -79,31 +95,41 @@ export function RubberSlider({
         if (disabled) return;
         e.currentTarget.setPointerCapture(e.pointerId);
         draggingRef.current = true;
+        lastValRef.current = value;
+        if (snapTimerRef.current !== null) {
+          window.clearTimeout(snapTimerRef.current);
+          snapTimerRef.current = null;
+        }
         setSnap(false);
         const { pct: p, val } = computeAt(e.clientX, true);
-        lastValRef.current = val;
         setRubberPct(p);
-        onDraftChange?.(val);
+        if (val !== lastValRef.current) {
+          lastValRef.current = val;
+          onDraftChange?.(val);
+        }
       }}
       onPointerMove={(e) => {
         if (!draggingRef.current || disabled) return;
         const { pct: p, val } = computeAt(e.clientX, true);
-        lastValRef.current = val;
         setRubberPct(p);
-        onDraftChange?.(val);
+        if (val !== lastValRef.current) {
+          lastValRef.current = val;
+          onDraftChange?.(val);
+        }
       }}
       onPointerUp={(e) => {
         if (!draggingRef.current) return;
         draggingRef.current = false;
         const { val } = computeAt(e.clientX, false);
-        setSnap(true);
+        lastValRef.current = val;
+        triggerSnap();
         setRubberPct(null);
         onCommit(val);
       }}
       onPointerCancel={() => {
         if (!draggingRef.current) return;
         draggingRef.current = false;
-        setSnap(true);
+        triggerSnap();
         setRubberPct(null);
         onCommit(lastValRef.current);
       }}
