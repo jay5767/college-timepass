@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Moon, Sun, Gamepad2, RotateCcw, Download } from "lucide-react";
+import { Gamepad2, RotateCcw, Download } from "lucide-react";
 import { SITE_CONFIG } from "@ctp/shared";
 import { useTheme } from "../context/ThemeContext";
 import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
@@ -74,15 +74,20 @@ export function Header() {
             About
           </Link>
           <SoundToggle />
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+          <label
+            className="switch sw-7"
             title={`Theme: ${theme === "light" ? "Light" : "Dark"}`}
-            className="ctp-btn-secondary min-h-[44px] min-w-[44px] p-0"
           >
-            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-          </button>
+            <input
+              type="checkbox"
+              checked={theme === "dark"}
+              onChange={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+            />
+            <span className="track">
+              <span className="thumb" />
+            </span>
+          </label>
           {user ? (
             <Link
               to="/profile"

@@ -24,7 +24,7 @@ export function SpringSwitch({
       title={title}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`switch ${checked ? "on" : ""} ${className}`.trim()}
+      className={`spring-switch ${checked ? "on" : ""} ${className}`.trim()}
     >
       <span className="switch-knob" aria-hidden="true" />
     </button>
