@@ -351,31 +351,41 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
               <button
                 type="button"
                 onClick={() => copyText(room.code, "code")}
-                className="ctp-btn-secondary"
+                className="btn fx-50 !min-h-[42px] !px-3.5 !py-2 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs sm:!text-sm !normal-case !tracking-normal font-medium"
               >
-                {copiedType === "code" ? (
-                  <Check className="w-4 h-4" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-                <span>Copy Code</span>
+                <span className="btn-label">
+                  {copiedType === "code" ? (
+                    <Check className="w-4 h-4" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                  <span>Copy Code</span>
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => copyText(inviteUrl, "link")}
-                className="ctp-btn-secondary"
+                className="btn fx-50 !min-h-[42px] !px-3.5 !py-2 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs sm:!text-sm !normal-case !tracking-normal font-medium"
               >
-                {copiedType === "link" ? (
-                  <Check className="w-4 h-4" />
-                ) : (
-                  <LinkIcon className="w-4 h-4" />
-                )}
-                <span>Copy Link</span>
+                <span className="btn-label">
+                  {copiedType === "link" ? (
+                    <Check className="w-4 h-4" />
+                  ) : (
+                    <LinkIcon className="w-4 h-4" />
+                  )}
+                  <span>Copy Link</span>
+                </span>
               </button>
               {canWebShare && (
-                <button type="button" onClick={handleShare} className="ctp-btn-secondary">
-                  <Share2 className="w-4 h-4" />
-                  <span>Share</span>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  className="btn fx-50 !min-h-[42px] !px-3.5 !py-2 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs sm:!text-sm !normal-case !tracking-normal font-medium"
+                >
+                  <span className="btn-label">
+                    <Share2 className="w-4 h-4" />
+                    <span>Share</span>
+                  </span>
                 </button>
               )}
             </div>
@@ -386,14 +396,22 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
           <button
             type="button"
             onClick={() => setHowToOpen(true)}
-            className="ctp-btn-secondary"
+            className="btn fx-50 !min-h-[42px] !px-3.5 !py-2 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs sm:!text-sm !normal-case !tracking-normal font-medium"
           >
-            <HelpCircle className="w-4 h-4" />
-            <span>How to Play</span>
+            <span className="btn-label">
+              <HelpCircle className="w-4 h-4" />
+              <span>How to Play</span>
+            </span>
           </button>
-          <button type="button" onClick={handleLeave} className="ctp-btn-secondary">
-            <LogOut className="w-4 h-4" />
-            <span>Leave</span>
+          <button
+            type="button"
+            onClick={handleLeave}
+            className="btn fx-50 !min-h-[42px] !px-3.5 !py-2 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs sm:!text-sm !normal-case !tracking-normal font-medium"
+          >
+            <span className="btn-label">
+              <LogOut className="w-4 h-4" />
+              <span>Leave</span>
+            </span>
           </button>
         </div>
       </div>
