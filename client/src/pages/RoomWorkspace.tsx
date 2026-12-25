@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 import {
   Check,
+  ChevronDown,
   Copy,
   HelpCircle,
   Link as LinkIcon,
@@ -61,6 +62,7 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
   const [chatInput, setChatInput] = useState("");
   const [copiedType, setCopiedType] = useState<"code" | "link" | null>(null);
   const [changeGameMode, setChangeGameMode] = useState(false);
+  const [switchGameOpen, setSwitchGameOpen] = useState(false);
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
   const [hostTransferSecs, setHostTransferSecs] = useState<number | null>(null);
 
@@ -565,28 +567,60 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
             </div>
 
             {isHost && room.availableGames.length > 1 && (
-              <div className="pt-3 border-t border-[var(--border)] space-y-1.5">
-                <label
-                  htmlFor="lobby-game-select"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"
+              <div className="pt-3 border-t border-[var(--border)]">
+                <div
+                  className={`spring-switch-card ${
+                    switchGameOpen ? "expanded" : ""
+                  } rounded-xl border border-[var(--border)] bg-[var(--bg)]`}
                 >
-                  Switch Game (Host)
-                </label>
-                <select
-                  id="lobby-game-select"
-                  value={room.selectedGameId}
-                  onChange={async (e) => {
-                    const res = await selectGame(e.target.value);
-                    if (!res.ok) showToast(res.error, "error");
-                  }}
-                  className="ctp-input w-full"
-                >
-                  {room.availableGames.map((g) => (
-                    <option key={g.id} value={g.id}>
-                      {g.name} ({g.minPlayers}-{g.maxPlayers} players)
-                    </option>
-                  ))}
-                </select>
+                  <button
+                    type="button"
+                    aria-expanded={switchGameOpen}
+                    onClick={() => setSwitchGameOpen((o) => !o)}
+                    className="w-full h-[62px] px-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+                        Switch Game (Host)
+                      </div>
+                      <div className="text-sm font-medium truncate">
+                        {currentGame.name} ({currentGame.minPlayers}-{currentGame.maxPlayers} players)
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[var(--muted)] shrink-0 transition-transform duration-300 ${
+                        switchGameOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  <div className="h-[154px] overflow-y-auto border-t border-[var(--border)] p-1.5 space-y-1">
+                    {room.availableGames.map((g) => {
+                      const active = g.id === room.selectedGameId;
+                      return (
+                        <button
+                          key={g.id}
+                          type="button"
+                          onClick={async () => {
+                            setSwitchGameOpen(false);
+                            if (g.id === room.selectedGameId) return;
+                            const res = await selectGame(g.id);
+                            if (!res.ok) showToast(res.error, "error");
+                          }}
+                          className={`w-full px-3 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors ${
+                            active
+                              ? "bg-[var(--surface)] text-[var(--text)] font-semibold"
+                              : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                          }`}
+                        >
+                          <span className="truncate">
+                            {g.name} ({g.minPlayers}-{g.maxPlayers} players)
+                          </span>
+                          {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             )}
 
