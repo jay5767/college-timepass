@@ -274,14 +274,12 @@ function buildRoundState(state: StopwatchState, now: number): StopwatchState {
       ? state.relayOrder
       : state.players.map((p) => p.id);
 
-  const windowSec = computeAttemptWindowSec(mode, targetSec);
-
   return {
     ...state,
     phase: "ATTEMPT",
     phaseStartedAt: now,
-    phaseTotalSec: windowSec,
-    phaseDeadline: now + windowSec * 1000,
+    phaseTotalSec: 0,
+    phaseDeadline: null,
     targetSec,
     roundTargetsByPlayer,
     turnOrder: participants,
@@ -1067,14 +1065,13 @@ export const stopwatchServerModule: ServerGameModule<StopwatchState, StopwatchSe
       const participants = getParticipantsForAttempt(updated);
       if (turnBased) {
         if (updated.currentTurnIdx + 1 < participants.length) {
-          const windowSec = computeAttemptWindowSec(updated.settings.mode, updated.targetSec);
           return {
             state: {
               ...updated,
               currentTurnIdx: updated.currentTurnIdx + 1,
               phaseStartedAt: now,
-              phaseTotalSec: windowSec,
-              phaseDeadline: now + windowSec * 1000,
+              phaseTotalSec: 0,
+              phaseDeadline: null,
             },
             changed: true,
           };
@@ -1240,14 +1237,13 @@ export const stopwatchServerModule: ServerGameModule<StopwatchState, StopwatchSe
           };
         }
         if (updated.currentTurnIdx + 1 < state.turnOrder.length) {
-          const windowSec = computeAttemptWindowSec(updated.settings.mode, updated.targetSec);
           return {
             state: {
               ...updated,
               currentTurnIdx: updated.currentTurnIdx + 1,
               phaseStartedAt: now,
-              phaseTotalSec: windowSec,
-              phaseDeadline: now + windowSec * 1000,
+              phaseTotalSec: 0,
+              phaseDeadline: null,
             },
             changed: true,
           };

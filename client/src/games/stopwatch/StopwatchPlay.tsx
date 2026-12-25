@@ -32,7 +32,6 @@ import { PLANNED_GAME_CATALOG } from "@ctp/shared";
 import type { GamePlayProps } from "../../registry/GameRegistry";
 import { useSocket } from "../../context/SocketContext";
 import { useSound } from "../../context/SoundContext";
-import { CountdownRing } from "../../components/CountdownRing";
 import { PlayerChip } from "../../components/PlayerChip";
 import { PlayerAvatar } from "../../components/PlayerAvatar";
 import { HowToPlayModal } from "../../components/HowToPlayModal";
@@ -647,13 +646,6 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          {view.phaseDeadline && (
-            <CountdownRing
-              deadline={view.phaseDeadline}
-              totalSeconds={view.phaseTotalSec}
-              size={64}
-            />
-          )}
           <button
             type="button"
             onClick={() => setHowToOpen(true)}
