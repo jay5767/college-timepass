@@ -376,7 +376,11 @@ export function HomePage() {
             </a>
 
             <div className="space-y-2.5">
-              <h1 className="text-[36px] sm:text-[48px] font-extrabold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+              <h1
+                data-text={SITE_CONFIG.name}
+                style={{ ["--ink" as string]: "#ffffff" }}
+                className="fx-tiltshift inline-block text-[36px] sm:text-[48px] font-extrabold leading-[1.06] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+              >
                 {SITE_CONFIG.name}
               </h1>
               <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">

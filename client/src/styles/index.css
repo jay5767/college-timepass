@@ -383,4 +383,40 @@
     animation: none;
     opacity: 0;
   }
+  .fx-tiltshift::before {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+/* 55 Tilt-Shift — a sharp focal strip travels through blurred duplicate text */
+.fx-tiltshift {
+  position: relative;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.1em;
+  color: transparent;
+  text-shadow: 0 0 3px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+.fx-tiltshift::before,
+.fx-tiltshift::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: none;
+}
+.fx-tiltshift::before {
+  color: var(--ink);
+  filter: blur(0);
+  clip-path: inset(32% 0 32% 0);
+  animation: fx-tiltshift 2.8s ease-in-out infinite alternate;
+}
+.fx-tiltshift::after {
+  color: var(--ink-3);
+  opacity: 0.35;
+  filter: blur(6px);
+}
+@keyframes fx-tiltshift {
+  0%   { clip-path: inset(0 0 64% 0); transform: translateY(-2px); }
+  100% { clip-path: inset(64% 0 0 0); transform: translateY(2px); }
 }
