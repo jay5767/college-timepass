@@ -71,14 +71,6 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const PHOTO_PARTICLES = [
-  { id: 1, x: -12, y: -14, color: "bg-sky-400", size: "w-1.5 h-1.5", delay: 0 },
-  { id: 2, x: 132, y: -10, color: "bg-violet-400", size: "w-2 h-2", delay: 0.15 },
-  { id: 3, x: -14, y: 84, color: "bg-indigo-400", size: "w-1.5 h-1.5", delay: 0.3 },
-  { id: 4, x: 136, y: 112, color: "bg-fuchsia-400", size: "w-1.5 h-1.5", delay: 0.2 },
-  { id: 5, x: 56, y: -16, color: "bg-blue-400", size: "w-1.5 h-1.5", delay: 0.1 },
-];
-
 function InteractiveProfilePhoto({
   src,
   alt,
@@ -118,34 +110,8 @@ function InteractiveProfilePhoto({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Floating purple-blue particles on hover (desktop only) */}
-      <AnimatePresence>
-        {hovered &&
-          !isTouchDevice &&
-          PHOTO_PARTICLES.map((p) => (
-            <motion.span
-              key={p.id}
-              aria-hidden="true"
-              initial={{ opacity: 0, scale: 0.4, y: 4 }}
-              animate={{
-                opacity: [0, 0.9, 0.4, 0.9],
-                scale: [0.6, 1.15, 0.85, 1.05],
-                y: [0, -10, -4, -14],
-              }}
-              exit={{ opacity: 0, scale: 0.3 }}
-              transition={{ duration: 2.2, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
-              style={{ left: p.x, top: p.y }}
-              className={`pointer-events-none absolute z-20 rounded-full ${p.color} ${p.size} shadow-[0_0_8px_rgba(139,92,246,0.9)]`}
-            />
-          ))}
-      </AnimatePresence>
-
       <motion.div
-        animate={
-          !isTouchDevice && hovered
-            ? { scale: 1.03, y: -3 }
-            : { scale: 1, y: 0 }
-        }
+        animate={!isTouchDevice && hovered ? { scale: 1.03, y: -3 } : { scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         style={{
           filter:
@@ -155,7 +121,6 @@ function InteractiveProfilePhoto({
         }}
         className="relative z-20"
       >
-        {/* Subtle blue-purple holographic glow around the border */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-purple-500 blur-md transition-opacity duration-300 ${
@@ -180,7 +145,6 @@ function InteractiveProfilePhoto({
             </div>
           )}
 
-          {/* Soft radial light reflection following the cursor */}
           {!isTouchDevice && (
             <div
               aria-hidden="true"
@@ -201,180 +165,6 @@ function InteractiveProfilePhoto({
           <Sparkles className="w-3 h-3" /> Creator
         </motion.span>
       </motion.div>
-    </div>
-  );
-}
-
-interface SmokeWisp {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  r: number;
-  life: number;
-  maxLife: number;
-  phase: number;
-  hue: "blue" | "violet" | "purple" | "pink";
-}
-
-function LucidSmokeName({ name }: { name: string }) {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const upperName = name.toUpperCase();
-
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    const isMobile = window.innerWidth < 640;
-
-    let width = 1;
-    let height = 1;
-    let dpr = 1;
-    let emitterXs: number[] = [];
-    let baselineTopY = 58;
-
-    const measureEmitters = () => {
-      const rect = wrap.getBoundingClientRect();
-      width = Math.max(100, Math.round(rect.width));
-      height = Math.max(90, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-
-      const letters = wrap.querySelectorAll<HTMLElement>("[data-smoke-letter]");
-      const xs: number[] = [];
-      let minTop = height * 0.55;
-      letters.forEach((el) => {
-        const lr = el.getBoundingClientRect();
-        if (lr.width > 2) {
-          xs.push(lr.left - rect.left + lr.width * 0.5);
-          minTop = Math.min(minTop, lr.top - rect.top + lr.height * 0.25);
-        }
-      });
-      emitterXs = xs.length > 0 ? xs : [width * 0.25, width * 0.5, width * 0.75];
-      baselineTopY = Math.max(38, minTop);
-    };
-
-    measureEmitters();
-
-    const wisps: SmokeWisp[] = [];
-    const maxWisps = isMobile ? 42 : 78;
-    const hues: SmokeWisp["hue"][] = ["blue", "violet", "purple", "pink"];
-
-    const spawnWisp = (randomInitialLife = false) => {
-      const ex = emitterXs[Math.floor(Math.random() * emitterXs.length)] ?? width * 0.5;
-      const maxLife = 1.3 + Math.random() * 1.4;
-      wisps.push({
-        x: ex + (Math.random() - 0.5) * 14,
-        y: baselineTopY + (Math.random() - 0.5) * 8,
-        vx: (Math.random() - 0.5) * 9,
-        vy: -(24 + Math.random() * 28),
-        r: (isMobile ? 8 : 11) + Math.random() * 14,
-        life: randomInitialLife ? Math.random() * maxLife : 0,
-        maxLife,
-        phase: Math.random() * Math.PI * 2,
-        hue: hues[Math.floor(Math.random() * hues.length)]!,
-      });
-    };
-
-    for (let i = 0; i < maxWisps; i++) spawnWisp(true);
-
-    const colorStopFor = (hue: SmokeWisp["hue"], alpha: number) => {
-      if (hue === "blue") return `rgba(56, 189, 248, ${alpha})`;
-      if (hue === "violet") return `rgba(124, 58, 237, ${alpha})`;
-      if (hue === "purple") return `rgba(168, 85, 247, ${alpha})`;
-      return `rgba(244, 114, 182, ${alpha * 0.75})`;
-    };
-
-    let rafId = 0;
-    let last = performance.now();
-
-    const drawFrame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "lighter";
-
-      for (let i = wisps.length - 1; i >= 0; i--) {
-        const w = wisps[i]!;
-        if (!reducedMotion) {
-          w.life += dt;
-          if (w.life >= w.maxLife) {
-            wisps.splice(i, 1);
-            spawnWisp(false);
-            continue;
-          }
-          const sway = Math.sin(w.life * 3.6 + w.phase) * 14;
-          w.x += (w.vx + sway) * dt;
-          w.y += w.vy * dt;
-        }
-
-        const t = w.life / w.maxLife;
-        const flicker = 0.85 + 0.15 * Math.sin(now * 0.008 + w.phase);
-        const alpha = Math.sin(t * Math.PI) * 0.24 * flicker;
-        const radius = w.r * (0.7 + t * 0.9);
-
-        const grad = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, radius);
-        grad.addColorStop(0, colorStopFor(w.hue, alpha));
-        grad.addColorStop(0.5, colorStopFor(w.hue, alpha * 0.45));
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(w.x, w.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalCompositeOperation = "source-over";
-      if (!reducedMotion) {
-        rafId = window.requestAnimationFrame(drawFrame);
-      }
-    };
-
-    rafId = window.requestAnimationFrame(drawFrame);
-    const ro = new ResizeObserver(measureEmitters);
-    ro.observe(wrap);
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      ro.disconnect();
-    };
-  }, [upperName]);
-
-  return (
-    <div ref={wrapRef} className="relative pt-6 pb-0.5">
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 w-full h-full"
-      />
-      <h1
-        className="relative z-10 text-3xl sm:text-[40px] font-extrabold tracking-tight leading-[1.08] select-text"
-        style={{
-          color: "#0b0f1e",
-          WebkitTextStroke: "1.2px rgba(139, 92, 246, 0.92)",
-          textShadow:
-            "0 0 12px rgba(56, 189, 248, 0.65), 0 0 22px rgba(139, 92, 246, 0.45), 0 -4px 16px rgba(244, 114, 182, 0.25)",
-        }}
-      >
-        {upperName.split("").map((ch, idx) =>
-          ch === " " ? (
-            <span key={idx} className="inline-block w-[0.3em]">
-              {" "}
-            </span>
-          ) : (
-            <span key={idx} data-smoke-letter className="inline-block">
-              {ch}
-            </span>
-          )
-        )}
-      </h1>
     </div>
   );
 }
@@ -674,7 +464,9 @@ export function AboutPage() {
                 <Code2 className="w-3.5 h-3.5 text-sky-400" />
                 Developer &amp; Game Designer
               </div>
-              <LucidSmokeName name={about.name} />
+              <h1 className="relative text-3xl sm:text-[40px] font-bold tracking-tight leading-tight">
+                {about.name}
+              </h1>
               {isPopulated(about.tagline) && (
                 <p
                   className="relative text-sm font-semibold transition-all duration-200 hover:tracking-[0.01em]"
