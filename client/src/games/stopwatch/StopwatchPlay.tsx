@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HelixLoader } from "../../components/HelixLoader";
+import { Scrubber } from "../../components/Scrubber";
 import { SpringSwitch } from "../../components/SpringSwitch";
 import {
   Activity,
@@ -1292,6 +1293,19 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
                     >
                       <Send className="w-4 h-4" /> Lock Guess
                     </button>
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-xs text-[var(--muted)] pt-1">
+                    <span>Drag to scrub guess:</span>
+                    <Scrubber
+                      value={Math.min(120, Math.max(0, Number(guessInput) || 0))}
+                      min={0}
+                      max={120}
+                      step={0.05}
+                      unit="s"
+                      pixelsPerStep={4}
+                      className="font-mono-tabular font-bold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--bg)]"
+                      onChange={(next) => setGuessInput(next.toFixed(2))}
+                    />
                   </div>
                   {errorMsg && <p className="text-sm text-rose-500">{errorMsg}</p>}
                 </form>

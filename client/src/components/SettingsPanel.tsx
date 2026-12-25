@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, Search } from "lucide-react";
 import type { GameMeta, GameSettingField } from "@ctp/shared";
 import { RubberSlider } from "./RubberSlider";
+import { Scrubber } from "./Scrubber";
 import { SpringSwitch } from "./SpringSwitch";
 
 interface SettingsPanelProps {
@@ -152,10 +153,23 @@ function SettingFieldRow({
                 </span>
               </button>
             )}
-            <span className={`step-val font-mono-tabular font-semibold min-w-[54px] text-center ${bump ? "bump" : ""}`}>
-              {displayVal}
-              {field.unit ? ` ${field.unit}` : ""}
-            </span>
+            <Scrubber
+              value={displayVal}
+              min={field.min}
+              max={field.max}
+              step={step}
+              unit={field.unit}
+              disabled={disabled}
+              className={`step-val font-mono-tabular font-semibold min-w-[54px] text-center ${bump ? "bump" : ""}`}
+              onChange={(next) => {
+                draggingRef.current = true;
+                setDraftNum(next);
+              }}
+              onCommit={(next) => {
+                draggingRef.current = false;
+                commitVal(next);
+              }}
+            />
             {!disabled && (
               <button
                 type="button"

@@ -1152,6 +1152,19 @@
   }
 }
 
+/* Horizontal Drag Scrubber */
+.value {
+  display: inline-block;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+}
+.value.scrubbing {
+  color: #ff8a00;
+  transform: scale(1.06);
+}
+
 /* Fill Up checkbox (ck-7) */
 .check {
   --primary: #7c3aed;
