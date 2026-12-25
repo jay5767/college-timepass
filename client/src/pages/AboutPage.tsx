@@ -5,7 +5,6 @@ import { FeedbackBlock } from "../feedback/FeedbackBlock";
 import {
   ArrowLeft,
   Check,
-  Code2,
   Copy,
   Download,
   Flame,
@@ -469,28 +468,31 @@ export function AboutPage() {
                   background: `radial-gradient(210px circle at ${bioGlow.x}px ${bioGlow.y}px, rgba(56,189,248,0.22), rgba(168,85,247,0.16) 45%, rgba(52,211,153,0.1) 70%, transparent 100%)`,
                 }}
               />
-              <div className="relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-[var(--border)] text-[11px] font-semibold text-[var(--muted)]">
-                <Code2 className="w-3.5 h-3.5 text-sky-400" />
-                Developer &amp; Game Designer
-              </div>
-              <h1 className="fx-glitch inline-block" data-text={about.name}>
+              <h1 className="fx-glitch block" data-text={about.name}>
                 {about.name}
               </h1>
-              {isPopulated(about.tagline) && (
-                <p
-                  className="relative text-sm font-semibold transition-all duration-200 hover:tracking-[0.01em]"
-                  style={{
-                    backgroundImage: bioGlow.active
-                      ? "linear-gradient(90deg, #38bdf8, #818cf8, #34d399)"
-                      : "linear-gradient(90deg, #38bdf8, #38bdf8)",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    color: "transparent",
-                  }}
-                >
-                  {about.tagline}
+              <div className="relative space-y-1">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                  Ideas into experiences.
+                </h2>
+                <p className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+                  Built to bring people together.
                 </p>
-              )}
+              </div>
+              <p className="relative text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+                I enjoy building interactive experiences, experimenting with technology and creating games people can enjoy together.
+              </p>
+              <div className="relative flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                <span className="rounded-full border border-violet-400/35 bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
+                  AI &amp; ML
+                </span>
+                <span className="rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300">
+                  Game Development
+                </span>
+                <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                  Creative Building
+                </span>
+              </div>
             </div>
           </div>
 
@@ -591,40 +593,6 @@ export function AboutPage() {
 
             {/* Apple-style Scroll-Driven Gradient Editorial Story inside the same box */}
             {isPopulated(about.bio) && <ScrollGradientStory text={about.bio} />}
-        </motion.section>
-
-        {/* Portfolio Highlight Section with Name at Top */}
-        <motion.section
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.04 }}
-          className="rounded-2xl border border-white/10 bg-[#080a14] p-6 sm:p-7 space-y-3 shadow-xl"
-        >
-          <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-violet-400">
-            {about.name}
-          </div>
-          <div className="space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Ideas into experiences.
-            </h2>
-            <p className="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-              Built to bring people together.
-            </p>
-          </div>
-          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-            I enjoy building interactive experiences, experimenting with technology and creating games people can enjoy together.
-          </p>
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="rounded-full border border-violet-400/35 bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
-              AI &amp; ML
-            </span>
-            <span className="rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300">
-              Game Development
-            </span>
-            <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
-              Creative Building
-            </span>
-          </div>
         </motion.section>
 
         {/* Download Apps (Windows & Android) — hidden when already running inside the installed app */}
