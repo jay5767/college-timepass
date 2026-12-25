@@ -358,7 +358,7 @@ export function createAppServer() {
   const clientIndexHtml = path.join(clientDistDir, "index.html");
   if (fs.existsSync(clientIndexHtml)) {
     const cachedTemplate = fs.readFileSync(clientIndexHtml, "utf8");
-    app.use(express.static(clientDistDir));
+    app.use(express.static(clientDistDir, { redirect: false }));
     app.get("*", (req, res, next) => {
       if (req.path.startsWith("/api") || req.path.startsWith("/socket.io")) {
         return next();
