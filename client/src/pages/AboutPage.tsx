@@ -469,6 +469,12 @@ export function AboutPage() {
       }),
     }).catch(() => {});
   };
+
+  const setDirectionEdge = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--edge-x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--edge-y", `${e.clientY - r.top}px`);
+  };
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [defaultNickname, setDefaultNickname] = useState(
     () => localStorage.getItem(LAST_NICKNAME_KEY) ?? ""
@@ -639,9 +645,12 @@ export function AboutPage() {
               href="https://t.me/GaminggClips"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn fx-19"
+              onPointerEnter={setDirectionEdge}
+              onPointerLeave={setDirectionEdge}
+              className="btn fx-19 direction-btn"
               aria-label="Telegram Channel"
             >
+              <i aria-hidden="true" />
               <span className="btn-label">
                 <Send className="w-4 h-4 text-indigo-400" />
                 <span>Telegram Channel</span>
@@ -653,9 +662,12 @@ export function AboutPage() {
                   href={about.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn fx-19"
+                  onPointerEnter={setDirectionEdge}
+                  onPointerLeave={setDirectionEdge}
+                  className="btn fx-19 direction-btn"
                   aria-label="GitHub"
                 >
+                  <i aria-hidden="true" />
                   <span className="btn-label">
                     <Github className="w-4 h-4" />
                     <span>GitHub</span>
@@ -668,9 +680,12 @@ export function AboutPage() {
                   href={about.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn fx-19"
+                  onPointerEnter={setDirectionEdge}
+                  onPointerLeave={setDirectionEdge}
+                  className="btn fx-19 direction-btn"
                   aria-label="LinkedIn"
                 >
+                  <i aria-hidden="true" />
                   <span className="btn-label">
                     <Linkedin className="w-4 h-4" />
                     <span>LinkedIn</span>
@@ -684,9 +699,12 @@ export function AboutPage() {
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(about.email)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn fx-19"
+                    onPointerEnter={setDirectionEdge}
+                    onPointerLeave={setDirectionEdge}
+                    className="btn fx-19 direction-btn"
                     aria-label={about.email}
                   >
+                    <i aria-hidden="true" />
                     <span className="btn-label">
                       <Mail className="w-4 h-4" />
                       <span>{about.email}</span>
@@ -696,11 +714,14 @@ export function AboutPage() {
                     whileTap={{ scale: 0.94 }}
                     type="button"
                     onClick={copyEmail}
+                    onPointerEnter={setDirectionEdge}
+                    onPointerLeave={setDirectionEdge}
                     aria-label="Copy email address"
-                    className={`btn fx-19 min-w-[44px] ${
+                    className={`btn fx-19 direction-btn min-w-[44px] ${
                       copiedEmail ? "!text-emerald-400" : ""
                     }`}
                   >
+                    <i aria-hidden="true" />
                     <span className="btn-label">
                       <AnimatePresence mode="wait" initial={false}>
                         {copiedEmail ? (

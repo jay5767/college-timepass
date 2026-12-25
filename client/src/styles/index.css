@@ -748,6 +748,26 @@
   transform: scaleX(1);
 }
 
+/* Directional radial hover fill (preserves fx-19 bracket bars) */
+.direction-btn {
+  --edge-x: 50%;
+  --edge-y: 50%;
+  --amber: #a855f7;
+  overflow: hidden;
+}
+.direction-btn i {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  clip-path: circle(0 at var(--edge-x) var(--edge-y));
+  transition: clip-path 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.direction-btn:is(:hover, :focus-visible, .active) i {
+  clip-path: circle(160% at var(--edge-x) var(--edge-y));
+}
+
 /* Spotlight button effect (fx-93) */
 .fx-93 {
   --spot: #38bdf8;
