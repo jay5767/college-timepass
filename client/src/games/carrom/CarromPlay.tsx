@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { HelpCircle } from "lucide-react";
+import { HowToPlayModal } from "../../components/HowToPlayModal";
 import type { GamePlayProps } from "../../registry/GameRegistry";
 import { useSocket } from "../../context/SocketContext";
 
@@ -72,6 +74,7 @@ export function CarromPlay({ room }: GamePlayProps) {
   const gameView = room.gameView as CarromView | undefined;
 
   const [paused, setPaused] = useState(false);
+  const [howToOpen, setHowToOpen] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const diagramRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -1260,6 +1263,15 @@ export function CarromPlay({ room }: GamePlayProps) {
     <div className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#071f12] text-white select-none">
       <canvas ref={canvasRef} className="block max-h-full max-w-full touch-none" />
 
+      <button
+        type="button"
+        onClick={() => setHowToOpen(true)}
+        aria-label="How to Play"
+        className="absolute top-3 right-3 z-10 inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#e8c36a]/50 bg-[#071f12]/80 text-[#f5e6b8] hover:bg-[#0d3520] backdrop-blur-sm shadow-lg transition"
+      >
+        <HelpCircle className="w-5 h-5" />
+      </button>
+
       {paused && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#061c10]/90 p-5 backdrop-blur-md">
           <div className="w-full max-w-[390px] rounded-[20px] border-2 border-[#e8c36a] bg-gradient-to-b from-[#103e25] to-[#092415] p-5 text-center shadow-2xl">
@@ -1285,6 +1297,14 @@ export function CarromPlay({ room }: GamePlayProps) {
             </button>
             <button
               type="button"
+              onClick={() => setHowToOpen(true)}
+              className="mt-2 w-full rounded-xl border border-[#e8c36a]/50 bg-black/30 py-2.5 text-base font-semibold text-[#f5e6b8]"
+              style={oswaldFont}
+            >
+              Help & Rules
+            </button>
+            <button
+              type="button"
               onClick={() => void leaveRoom()}
               className="mt-2 w-full rounded-xl border border-[#e8c36a]/50 bg-black/30 py-2.5 text-base font-semibold text-[#f5e6b8]"
               style={oswaldFont}
@@ -1294,6 +1314,22 @@ export function CarromPlay({ room }: GamePlayProps) {
           </div>
         </div>
       )}
+
+      <HowToPlayModal
+        open={howToOpen}
+        onClose={() => setHowToOpen(false)}
+        gameName="Carrom"
+        gameId="carrom"
+        info={{
+          summary:
+            "Slide the striker along your baseline, pull back like a slingshot to aim and set power, and pocket all 9 of your coins plus the Queen!",
+          steps: [
+            "Slide along the bottom baseline to position your striker before each shot.",
+            "Drag back on the striker to aim with the bounce-preview line and release to shoot.",
+            "Pocket your own coins (+1) to keep your turn; pocket the red Queen (+3) on the same shot as an own coin to claim it.",
+          ],
+        }}
+      />
     </div>
   );
 }
