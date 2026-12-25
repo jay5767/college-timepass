@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Lock, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Lock, Users } from "lucide-react";
 import {
   DEFAULT_AVATAR_ID,
   FEATURE_FLAGS,
@@ -50,6 +50,7 @@ export function CreateRoomPage() {
     }
   }, [user]);
   const [creating, setCreating] = useState(false);
+  const [gameMenuOpen, setGameMenuOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [secretUnlocked, setSecretUnlocked] = useState(() => isSecretGamesUnlocked());
   const [pwInput, setPwInput] = useState("");
@@ -150,7 +151,7 @@ export function CreateRoomPage() {
 
         <div className="ctp-card p-6 space-y-6">
           <div className="space-y-1.5">
-            <h1 className="text-2xl font-semibold tracking-tight">Create Room</h1>
+            <h1 className="fx-microchip text-xl font-semibold tracking-tight">Create Room</h1>
             <p className="text-sm text-[var(--muted)]">
               Enter your nickname to open a lobby as host.
             </p>
@@ -187,51 +188,35 @@ export function CreateRoomPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Compact Saved Identity Bar */}
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <PlayerAvatar
-                  avatarId={avatarId}
-                  initials={getInitials(nickname || "Host")}
-                  size="sm"
-                />
-                <div className="min-w-0">
-                  <div className="text-[11px] text-[var(--muted)]">Playing as</div>
-                  <div className="text-sm font-semibold truncate">{nickname.trim() || "No name set"}</div>
+            {/* Spring-expanding Saved Identity & Avatar/Name Card */}
+            <div
+              className={`spring-identity-card ${
+                showIdentityMenu ? "expanded" : ""
+              } rounded-xl border border-[var(--border)] bg-[var(--bg)]`}
+            >
+              <div className="h-[62px] px-3 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <PlayerAvatar
+                    avatarId={avatarId}
+                    initials={getInitials(nickname || "Host")}
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-[11px] text-[var(--muted)]">Playing as</div>
+                    <div className="text-sm font-semibold truncate">{nickname.trim() || "No name set"}</div>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  aria-expanded={showIdentityMenu}
+                  onClick={() => setShowIdentityMenu((v) => !v)}
+                  className="ctp-btn-secondary min-h-[34px] px-3 text-xs font-semibold shrink-0"
+                >
+                  {showIdentityMenu ? "Hide Menu" : "Change Avatar / Name"}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowIdentityMenu((v) => !v)}
-                className="ctp-btn-secondary min-h-[34px] px-3 text-xs font-semibold shrink-0"
-              >
-                {showIdentityMenu ? "Hide Menu" : "Change Avatar / Name"}
-              </button>
-            </div>
 
-            {!nickname.trim() && !showIdentityMenu && (
-              <div className="space-y-1.5">
-                <label htmlFor="create-nickname-quick" className="block text-xs font-medium text-[var(--muted)]">
-                  Enter Nickname (or set default in About / Sign in)
-                </label>
-                <input
-                  id="create-nickname-quick"
-                  type="text"
-                  value={nickname}
-                  onChange={(e) => {
-                    setNickname(e.target.value);
-                    setError(null);
-                  }}
-                  placeholder="2-16 characters"
-                  maxLength={16}
-                  required
-                  className="ctp-input w-full"
-                />
-              </div>
-            )}
-
-            {showIdentityMenu && (
-              <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">
+              <div className="h-[434px] overflow-y-auto border-t border-[var(--border)] bg-[var(--bg)]/60 p-4 space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="block text-sm font-medium">Choose Avatar</label>
@@ -270,25 +255,82 @@ export function CreateRoomPage() {
                   />
                 </div>
               </div>
+            </div>
+
+            {!nickname.trim() && !showIdentityMenu && (
+              <div className="space-y-1.5">
+                <label htmlFor="create-nickname-quick" className="block text-xs font-medium text-[var(--muted)]">
+                  Enter Nickname (or set default in About / Sign in)
+                </label>
+                <input
+                  id="create-nickname-quick"
+                  type="text"
+                  value={nickname}
+                  onChange={(e) => {
+                    setNickname(e.target.value);
+                    setError(null);
+                  }}
+                  placeholder="2-16 characters"
+                  maxLength={16}
+                  required
+                  className="ctp-input w-full"
+                />
+              </div>
             )}
 
             {games.length > 1 && (
               <div className="space-y-2">
-                <label htmlFor="create-game" className="block text-sm font-medium">
-                  Game
-                </label>
-                <select
-                  id="create-game"
-                  value={selectedGame.id}
-                  onChange={(e) => setSelectedGameId(e.target.value)}
-                  className="ctp-input w-full"
+                <div
+                  className={`spring-switch-card ${
+                    gameMenuOpen ? "expanded" : ""
+                  } rounded-xl border border-[var(--border)] bg-[var(--bg)]`}
                 >
-                  {games.map((g) => (
-                    <option key={g.id} value={g.id}>
-                      {g.name} ({g.minPlayers}-{g.maxPlayers} players)
-                    </option>
-                  ))}
-                </select>
+                  <button
+                    type="button"
+                    aria-expanded={gameMenuOpen}
+                    onClick={() => setGameMenuOpen((o) => !o)}
+                    className="w-full h-[62px] px-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+                        Game
+                      </div>
+                      <div className="text-sm font-medium truncate">
+                        {selectedGame.name} ({selectedGame.minPlayers}-{selectedGame.maxPlayers} players)
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[var(--muted)] shrink-0 transition-transform duration-300 ${
+                        gameMenuOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  <div className="h-[154px] overflow-y-auto border-t border-[var(--border)] p-1.5 space-y-1">
+                    {games.map((g) => {
+                      const active = g.id === selectedGame.id;
+                      return (
+                        <button
+                          key={g.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedGameId(g.id);
+                            setGameMenuOpen(false);
+                          }}
+                          className={`w-full px-3 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors ${
+                            active
+                              ? "bg-[var(--surface)] text-[var(--text)] font-semibold"
+                              : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                          }`}
+                        >
+                          <span className="truncate">
+                            {g.name} ({g.minPlayers}-{g.maxPlayers} players)
+                          </span>
+                          {active && <Check className="w-3.5 h-3.5 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             )}
 
