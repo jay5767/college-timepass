@@ -280,11 +280,8 @@ export function CarromPlay({ room }: GamePlayProps) {
         cur.vy = 0;
         cur.alive = true;
       } else if (localSimActiveRef.current) {
-        const drift = Math.hypot(p.x - cur.x, p.y - cur.y);
-        if (drift > 28) {
-          cur.x += (p.x - cur.x) * 0.25;
-          cur.y += (p.y - cur.y) * 0.25;
-        }
+        // Keep local 120Hz predictive physics running uninterrupted (zero rubber-banding)
+        continue;
       } else {
         cur.targetX = p.x;
         cur.targetY = p.y;
@@ -1083,7 +1080,7 @@ export function CarromPlay({ room }: GamePlayProps) {
 
       inp.activePointerId = e.pointerId;
       try { canvas.setPointerCapture(e.pointerId); } catch {}
-      if (Math.hypot(pt.x - striker.x, pt.y - striker.y) <= 64) {
+      if (Math.hypot(pt.x - striker.x, pt.y - striker.y) <= 78) {
         inp.mode = "aim";
         inp.startX = pt.x; inp.startY = pt.y;
         inp.currX = pt.x; inp.currY = pt.y;
@@ -1129,6 +1126,7 @@ export function CarromPlay({ room }: GamePlayProps) {
         applyLocalSlide(computeSlidePos(pt.x, pt.y), true);
         uiRef.current.localSlidePos = null;
       }
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
       inp.activePointerId = null;
       inp.mode = null;
     };
