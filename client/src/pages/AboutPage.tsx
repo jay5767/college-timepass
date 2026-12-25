@@ -622,7 +622,7 @@ export function AboutPage() {
                 Same live multiplayer games, zero-lag local assets, and tactile haptics.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2.5">
+            <div className="inline-flex sm:hidden items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--muted)]">
                 <Vibrate className="w-3.5 h-3.5" />
                 Haptics
@@ -720,7 +720,7 @@ export function AboutPage() {
             <span className="text-xs sm:text-sm font-semibold text-[var(--muted)]">
               Running in App Mode · Zero-lag local assets
             </span>
-            <div className="inline-flex items-center gap-2.5">
+            <div className="inline-flex sm:hidden items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--muted)]">
                 <Vibrate className="w-3.5 h-3.5" />
                 Haptics
