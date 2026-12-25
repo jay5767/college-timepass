@@ -30,7 +30,9 @@ export function getAuthConfig(): AuthConfig {
     adminPath: (process.env.ADMIN_PATH?.trim() || EPHEMERAL_ADMIN_PATH).replace(/^\/+/, ""),
     resendApiKey: (process.env.RESEND_API_KEY || "").replace(/\s+/g, ""),
     resendFrom: process.env.RESEND_FROM?.trim() || "Ragnarok <onboarding@resend.dev>",
-    googleClientId: (process.env.GOOGLE_CLIENT_ID || "").replace(/\s+/g, ""),
+    googleClientId: (process.env.GOOGLE_CLIENT_ID || "")
+      .replace(/\s+/g, "")
+      .replace(/^(\d{12})(?!-)([a-z0-9]+)/i, "$1-$2"),
     googleClientSecret: (process.env.GOOGLE_CLIENT_SECRET || "").replace(/\s+/g, ""),
     githubClientId: (process.env.GITHUB_CLIENT_ID || "").replace(/\s+/g, ""),
     githubClientSecret: (process.env.GITHUB_CLIENT_SECRET || "").replace(/\s+/g, ""),
