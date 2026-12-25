@@ -1162,20 +1162,23 @@ export function AboutPage() {
                 size="md"
               />
               <div>
-                <h2 className="text-base sm:text-lg font-bold tracking-tight">
+                <h2 className="fx-microchip text-sm sm:text-base font-bold tracking-tight">
                   Default Player Name &amp; Avatar
                 </h2>
-                <p className="text-xs text-[var(--muted)]">
+                <p className="text-xs text-[var(--muted)] mt-1">
                   Set this once here — it auto-fills whenever you create or join a game.
                 </p>
               </div>
             </div>
             <button
               type="button"
+              aria-expanded={showDefaultAvatarPicker}
               onClick={() => setShowDefaultAvatarPicker((v) => !v)}
-              className="ctp-btn-secondary min-h-[38px] px-3 text-xs font-bold"
+              className="btn fx-13 !min-h-[38px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal !border-[var(--border)] hover:!border-[var(--bink)] font-bold"
             >
-              {showDefaultAvatarPicker ? "Hide Avatars" : "Choose Avatar"}
+              <span className="btn-label">
+                {showDefaultAvatarPicker ? "Hide Avatars" : "Choose Avatar"}
+              </span>
             </button>
           </div>
 
@@ -1201,14 +1204,14 @@ export function AboutPage() {
                 playSound("success");
                 showToast("Default name & avatar saved for games!");
               }}
-              className="ctp-btn-primary text-xs px-4"
+              className="btn fx-26 !min-h-[40px] !px-4 !py-2 !rounded-xl !text-xs !normal-case !tracking-normal font-bold shrink-0"
             >
-              Save Default
+              <span className="btn-label">Save Default</span>
             </button>
           </div>
 
-          {showDefaultAvatarPicker && (
-            <div className="pt-2 border-t border-[var(--border)]">
+          <div className={`spring-avatar-drawer ${showDefaultAvatarPicker ? "expanded" : ""}`}>
+            <div className="pt-2 border-t border-[var(--border)] h-[322px] overflow-y-auto">
               <AvatarPicker
                 value={defaultAvatarId}
                 onChange={(nextId) => {
@@ -1220,7 +1223,7 @@ export function AboutPage() {
                 compact
               />
             </div>
-          )}
+          </div>
         </motion.section>
 
         <FeedbackBlock />

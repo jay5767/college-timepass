@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
+import { Check, ChevronDown, Send } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 
 const CATEGORIES = ["Bug", "Idea", "Game request", "Other"] as const;
@@ -7,6 +7,7 @@ const CATEGORIES = ["Bug", "Idea", "Game request", "Other"] as const;
 export function FeedbackBlock() {
   const { user, apiFetch } = useAuth();
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("Idea");
+  const [categoryOpen, setCategoryOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [guestName, setGuestName] = useState("");
@@ -51,8 +52,8 @@ export function FeedbackBlock() {
   return (
     <section className="ctp-card p-6 sm:p-8 space-y-4">
       <div>
-        <h2 className="text-lg font-extrabold tracking-tight">Send feedback</h2>
-        <p className="text-xs text-[var(--muted)] mt-0.5">
+        <h2 className="fx-microchip text-base sm:text-lg font-extrabold tracking-tight">Send feedback</h2>
+        <p className="text-xs text-[var(--muted)] mt-1">
           Found a bug or want a new game? Messages go directly to the admin inbox and are never shown publicly.
         </p>
       </div>
@@ -69,21 +70,52 @@ export function FeedbackBlock() {
           aria-hidden="true"
         />
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-xs font-semibold text-[var(--muted)]">
-            Category
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as (typeof CATEGORIES)[number])}
-              className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)]"
+        <div className="grid gap-3 sm:grid-cols-2 items-start">
+          <div className="space-y-1">
+            <span className="block text-xs font-semibold text-[var(--muted)]">Category</span>
+            <div
+              className={`spring-category-card ${
+                categoryOpen ? "expanded" : ""
+              } rounded-xl border border-[var(--border)] bg-[var(--bg)]`}
             >
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+              <button
+                type="button"
+                aria-expanded={categoryOpen}
+                onClick={() => setCategoryOpen((o) => !o)}
+                className="w-full h-[40px] px-3 flex items-center justify-between text-sm text-[var(--text)] cursor-pointer"
+              >
+                <span>{category}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[var(--muted)] transition-transform duration-300 ${
+                    categoryOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              <div className="border-t border-[var(--border)] p-1.5 space-y-1">
+                {CATEGORIES.map((c) => {
+                  const active = c === category;
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => {
+                        setCategory(c);
+                        setCategoryOpen(false);
+                      }}
+                      className={`w-full px-3 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors ${
+                        active
+                          ? "bg-[var(--surface)] text-[var(--text)] font-semibold"
+                          : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      <span>{c}</span>
+                      {active && <Check className="w-3.5 h-3.5" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
 
           {!user && (
             <label className="block text-xs font-semibold text-[var(--muted)]">
@@ -132,9 +164,15 @@ export function FeedbackBlock() {
         {error && <p className="text-xs text-red-400">{error}</p>}
         {sentMsg && <p className="text-xs font-semibold text-emerald-400">{sentMsg}</p>}
 
-        <button type="submit" disabled={busy} className="ctp-btn-primary text-xs">
-          <Send className="w-3.5 h-3.5" />
-          <span>{busy ? "Sending..." : "Send feedback"}</span>
+        <button
+          type="submit"
+          disabled={busy}
+          className="btn fx-26 !min-h-[44px] !px-5 !py-2 !rounded-xl !text-xs !normal-case !tracking-normal font-bold"
+        >
+          <span className="btn-label">
+            <Send className="w-3.5 h-3.5" />
+            <span>{busy ? "Sending..." : "Send feedback"}</span>
+          </span>
         </button>
       </form>
     </section>
