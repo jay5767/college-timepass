@@ -293,6 +293,71 @@ const WINDOWS_DOWNLOAD_URL =
 const ANDROID_DOWNLOAD_URL =
   "https://github.com/jay5767/ragnarok-the-realm-of-rivals/releases/latest/download/Ragnarok-Android.apk";
 
+function CursorTrail({ count = 6 }: { count?: number }) {
+  const dots = useRef<Array<HTMLSpanElement | null>>([]);
+  const pts = useRef(Array.from({ length: count }, () => ({ x: -100, y: -100 })));
+  const target = useRef({ x: -100, y: -100 });
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const finePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer) return;
+
+    let rafId = 0;
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      target.current = { x: e.clientX, y: e.clientY };
+      setActive((prev) => (prev ? prev : true));
+    };
+    const onMouseLeave = () => setActive(false);
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("mouseleave", onMouseLeave);
+
+    const tick = () => {
+      let lead = target.current;
+      pts.current.forEach((p, i) => {
+        p.x += (lead.x - p.x) * 0.35;
+        p.y += (lead.y - p.y) * 0.35;
+        const el = dots.current[i];
+        if (el) {
+          el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+        }
+        lead = p;
+      });
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("mouseleave", onMouseLeave);
+    };
+  }, [count]);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-40 transition-opacity duration-200"
+      style={{ opacity: active ? 1 : 0 }}
+    >
+      {Array.from({ length: count }).map((_, i) => (
+        <span
+          key={i}
+          ref={(el) => {
+            dots.current[i] = el;
+          }}
+          className="trail-dot"
+        />
+      ))}
+    </div>
+  );
+}
+
 export function AboutPage() {
   const { showToast } = useToast();
   const { playSound, hapticsOn, toggleHaptics } = useSound();
@@ -309,11 +374,6 @@ export function AboutPage() {
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
-  const [bioGlow, setBioGlow] = useState<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
-    active: false,
-  });
   const [defaultNickname, setDefaultNickname] = useState(
     () => localStorage.getItem(LAST_NICKNAME_KEY) ?? ""
   );
@@ -420,6 +480,7 @@ export function AboutPage() {
         className="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-emerald-500/20 blur-3xl"
       />
 
+      <CursorTrail count={6} />
       <div className="max-w-3xl mx-auto space-y-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, x: -12 }}
@@ -452,23 +513,7 @@ export function AboutPage() {
               onError={() => setImgFailed(true)}
             />
 
-            <div
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                setBioGlow({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
-              }}
-              onMouseLeave={() => setBioGlow((prev) => ({ ...prev, active: false }))}
-              className="relative space-y-3 flex-1 rounded-2xl p-2 -m-2"
-            >
-              {/* Soft reactive smoke/glow aura following the cursor */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-opacity duration-300 blur-xl"
-                style={{
-                  opacity: bioGlow.active ? 1 : 0,
-                  background: `radial-gradient(210px circle at ${bioGlow.x}px ${bioGlow.y}px, rgba(56,189,248,0.22), rgba(168,85,247,0.16) 45%, rgba(52,211,153,0.1) 70%, transparent 100%)`,
-                }}
-              />
+            <div className="relative space-y-3 flex-1 rounded-2xl p-2 -m-2">
               <h1 className="fx-glitch block" data-text={about.name}>
                 {about.name}
               </h1>
