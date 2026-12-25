@@ -404,8 +404,13 @@
   }
   .fx-eclipse,
   .fx-eclipse::after,
-  .fx-softblur {
+  .fx-softblur,
+  .fx-decoder::after {
     animation: none;
+  }
+  .fx-decoder::after {
+    content: "RAGNAROK";
+    color: var(--ink);
   }
   .fx-eclipse::after {
     display: none;
@@ -1060,6 +1065,51 @@
 }
 .star.pop {
   transform: scale(1.3);
+}
+
+/* 10 Cipher — scrambled characters decode into RAGNAROK, then re-encrypt */
+.fx-decoder {
+  --ink: var(--text);
+  display: inline-block;
+  padding: 2px 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.fx-decoder::after {
+  content: "▓#G9&R*K";
+  animation: fx-decoder 4s steps(1) infinite;
+}
+@keyframes fx-decoder {
+  0% {
+    content: "▓#G9&R*K";
+    color: var(--ink-3);
+  }
+  8% {
+    content: "R%G#A3▒K";
+  }
+  16% {
+    content: "RA☰N*R0K";
+  }
+  24% {
+    content: "RAGN£R0K";
+  }
+  32% {
+    content: "RAGNAR€K";
+  }
+  40%,
+  82% {
+    content: "RAGNAROK";
+    color: var(--ink);
+  }
+  88% {
+    content: "R3G*A€OK";
+    color: var(--ink-3);
+  }
+  94% {
+    content: "▒#GN1R&Q";
+  }
 }
 
 /* 46 Soft-Blur — a modern bloom effect that breathes between crisp and hazy */

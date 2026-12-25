@@ -44,7 +44,11 @@ export function Header() {
               <Gamepad2 className="w-4 h-4" aria-hidden="true" />
             )}
           </span>
-          <span className="fx-softblur truncate">{SITE_CONFIG.name}</span>
+          <span
+            className="fx-decoder truncate"
+            role="img"
+            aria-label={SITE_CONFIG.name}
+          />
         </Link>
 
         <nav className="flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="Primary navigation">
