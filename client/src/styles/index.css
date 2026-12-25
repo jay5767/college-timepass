@@ -773,6 +773,20 @@
   transform: translateY(-2px);
 }
 
+/* Clip Reveal button effect (fx-50) */
+.fx-50::before {
+  clip-path: inset(0 0 0 50%);
+  transform: none;
+  opacity: 0;
+}
+.fx-50:is(:hover, :focus-visible, [data-preview])::before {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+.fx-50:is(:hover, :focus-visible, [data-preview]) .btn-label {
+  color: var(--bsurf);
+}
+
 /* Gradient Slide button effect (fx-26) */
 .fx-26 {
   background: linear-gradient(90deg, var(--bink) 0 50%, var(--bsurf) 50% 100%);

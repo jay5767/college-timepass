@@ -48,30 +48,36 @@ export function Header() {
             <Link
               to={`/r/${rejoinCode}`}
               data-testid="header-rejoin-btn"
-              className="min-h-[40px] px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white inline-flex items-center gap-1.5 shadow-sm transition-colors"
+              style={{ ["--bink" as string]: "#10b981", ["--bsurf" as string]: "#ffffff" }}
+              className="btn fx-50 !min-h-[40px] !px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Rejoin {rejoinCode}</span>
+              <span className="btn-label">
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Rejoin {rejoinCode}</span>
+              </span>
             </Link>
           )}
           {!isStandaloneApp() && (
             <Link
               to="/about#get-app"
-              className="min-h-[40px] px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold border border-sky-500/40 bg-sky-500/10 text-sky-500 hover:bg-sky-500/20 inline-flex items-center gap-1.5 transition-colors"
+              style={{ ["--bink" as string]: "#0ea5e9", ["--bsurf" as string]: "#ffffff" }}
+              className="btn fx-50 !min-h-[40px] !px-2.5 sm:!px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Get App</span>
+              <span className="btn-label">
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Get App</span>
+              </span>
             </Link>
           )}
           <Link
             to="/about"
-            className={`min-h-[44px] px-3 rounded-xl text-sm font-medium border inline-flex items-center transition-colors ${
+            className={`btn fx-50 !min-h-[44px] !px-3 !py-2 !rounded-xl !text-sm !normal-case !tracking-normal font-medium ${
               location.pathname === "/about"
-                ? "border-[var(--text)] bg-[var(--surface)]"
-                : "border-transparent hover:border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)]"
+                ? "!border-[var(--bink)] bg-[var(--surface)]"
+                : "!border-transparent !text-[var(--muted)] hover:!border-[var(--bink)]"
             }`}
           >
-            About
+            <span className="btn-label">About</span>
           </Link>
           <SoundToggle />
           <label
@@ -91,18 +97,20 @@ export function Header() {
           {user ? (
             <Link
               to="/profile"
-              className="ctp-btn-secondary min-h-[44px] px-2.5 inline-flex items-center gap-2 text-xs font-bold"
+              className="btn fx-50 !min-h-[44px] !px-2.5 !py-1.5 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs !normal-case !tracking-normal font-bold"
             >
-              <PixelAvatarBadge avatarKey={user.avatarKey} size={24} />
-              <span className="hidden sm:inline max-w-[96px] truncate">{user.displayName}</span>
+              <span className="btn-label">
+                <PixelAvatarBadge avatarKey={user.avatarKey} size={24} />
+                <span className="hidden sm:inline max-w-[96px] truncate">{user.displayName}</span>
+              </span>
             </Link>
           ) : (
             <button
               type="button"
               onClick={openLoginModal}
-              className="ctp-btn-primary min-h-[44px] px-3 text-xs sm:text-sm font-bold"
+              className="btn fx-50 !min-h-[44px] !px-3.5 !py-2 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-bold"
             >
-              Sign in
+              <span className="btn-label">Sign in</span>
             </button>
           )}
         </nav>
