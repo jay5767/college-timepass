@@ -2,7 +2,6 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
-  Check,
   History,
   LogOut,
   MonitorOff,
@@ -15,6 +14,8 @@ import {
   User,
 } from "lucide-react";
 import { useAuth } from "./AuthContext";
+import { AvatarPicker } from "../components/AvatarPicker";
+import { PlayerAvatar } from "../components/PlayerAvatar";
 
 interface ProfileData {
   records: Array<{ gameType: string; recordType: string; value: number; achievedAt: string }>;
@@ -47,6 +48,10 @@ export function PixelAvatarBadge({ avatarKey, size = 32 }: { avatarKey: string; 
         className="rounded-xl border border-[var(--border)] object-cover shadow-sm"
       />
     );
+  }
+  if (!avatarKey.startsWith("pixel-")) {
+    const mappedSize = size <= 26 ? "xs" : size <= 36 ? "sm" : size <= 48 ? "md" : "lg";
+    return <PlayerAvatar avatarId={avatarKey} initials="ME" size={mappedSize} />;
   }
   const idx = Math.max(0, Number(avatarKey.replace("pixel-", "")) - 1) % PIXEL_COLORS.length;
   const color = PIXEL_COLORS[idx] ?? "#6366f1";
@@ -379,32 +384,17 @@ export function ProfilePage() {
               </button>
             </div>
             {showAvatarPicker && (
-              <div className="grid grid-cols-8 sm:grid-cols-16 gap-2 pt-2">
-                {(data?.builtinAvatars ?? []).map((av) => {
-                  const selected = avatarKey === av;
-                  return (
-                    <button
-                      key={av}
-                      type="button"
-                      onClick={() => {
-                        setAvatarKey(av);
-                        setShowAvatarPicker(false);
-                      }}
-                      className={`relative flex items-center justify-center rounded-xl p-1 transition-all ${
-                        selected
-                          ? "ring-2 ring-indigo-500 bg-indigo-500/10 scale-105"
-                          : "hover:bg-[var(--bg)] opacity-85 hover:opacity-100"
-                      }`}
-                    >
-                      <PixelAvatarBadge avatarKey={av} size={32} />
-                      {selected && (
-                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-white shadow">
-                          <Check className="h-2.5 w-2.5" />
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+              <div className="pt-2 border-t border-[var(--border)]">
+                <AvatarPicker
+                  value={avatarKey}
+                  onChange={(nextId) => {
+                    setAvatarKey(nextId);
+                    setShowAvatarPicker(false);
+                    setStatusMsg({ type: "ok", text: "Avatar selected — click Save Changes to apply." });
+                  }}
+                  initialsPreview={(displayName.trim().slice(0, 2) || "ME").toUpperCase()}
+                  compact
+                />
               </div>
             )}
           </div>

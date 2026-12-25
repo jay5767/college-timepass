@@ -243,27 +243,47 @@ function HigherLowerMini({ tick }: { tick: number }) {
 
 function BusinessMini({ tick }: { tick: number }) {
   const step = tick % 4;
-  const tiles = ["GO", "DELHI", "MUMBAI", "LUCKY"];
   return (
-    <div className="w-full space-y-1.5">
-      <div className="grid grid-cols-4 gap-1">
-        {tiles.map((t, i) => (
-          <div
-            key={t}
-            className={`relative rounded-md border px-1 py-2 text-center text-[8px] font-extrabold ${
-              step === i ? "border-amber-400 bg-amber-500/25 text-amber-200" : "border-white/15 bg-white/5 text-white/70"
-            }`}
-          >
-            {t}
-            {step === i && (
-              <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b101b]" />
-            )}
-          </div>
-        ))}
+    <div className="w-full max-w-[230px] h-[84px] rounded-lg border-2 border-sky-500/50 bg-[#0d1b2a] grid grid-cols-5 grid-rows-3 gap-0.5 p-1 text-[7px] font-extrabold">
+      {/* Top row */}
+      <div className="rounded bg-emerald-500/25 border border-emerald-400/40 flex items-center justify-center text-emerald-300">START</div>
+      <div className="relative rounded bg-white/5 border border-white/15 flex flex-col justify-between p-0.5 text-center">
+        <span>DELHI</span>
+        <span className="h-1 w-full rounded-full bg-rose-500" />
+        {step === 0 && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-black" />}
       </div>
-      <div className="text-center text-[9px] font-bold text-emerald-300">
-        {step === 1 ? "Bought DELHI • ₹400" : step === 3 ? "LUCKY: Collect ₹200!" : "Roll dice & own cities"}
+      <div className="rounded bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">LUCKY</div>
+      <div className="relative rounded bg-white/5 border border-white/15 flex flex-col justify-between p-0.5 text-center">
+        <span>MUMBAI</span>
+        <span className="h-1 w-full rounded-full bg-sky-400" />
+        {step === 1 && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-black" />}
       </div>
+      <div className="rounded bg-rose-500/25 border border-rose-400/40 flex items-center justify-center text-rose-300">JAIL</div>
+
+      {/* Middle row */}
+      <div className="rounded bg-white/5 border border-white/15 flex items-center justify-center">GOA</div>
+      <div className="col-span-3 rounded bg-sky-950/80 border border-sky-400/30 flex flex-col items-center justify-center px-1 text-center">
+        <div className="text-[8px] font-black text-amber-300 tracking-wide">INDIAN BANKROLL</div>
+        <div className="text-[7px] text-emerald-300">
+          {step === 0 ? "Bought DELHI • ₹400" : step === 1 ? "MUMBAI Rent • -₹120" : step === 2 ? "LUCKY: Collect ₹200!" : "Roll Dice • ₹1,500"}
+        </div>
+      </div>
+      <div className="relative rounded bg-white/5 border border-white/15 flex flex-col justify-between p-0.5 text-center">
+        <span>JAIPUR</span>
+        <span className="h-1 w-full rounded-full bg-emerald-400" />
+        {step === 2 && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-black" />}
+      </div>
+
+      {/* Bottom row */}
+      <div className="rounded bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300">CLUB</div>
+      <div className="rounded bg-white/5 border border-white/15 flex items-center justify-center">PUNE</div>
+      <div className="rounded bg-white/5 border border-white/15 flex items-center justify-center">KOCHI</div>
+      <div className="relative rounded bg-white/5 border border-white/15 flex flex-col justify-between p-0.5 text-center">
+        <span>SURAT</span>
+        <span className="h-1 w-full rounded-full bg-amber-400" />
+        {step === 3 && <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-black" />}
+      </div>
+      <div className="rounded bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">REST</div>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import express, { type NextFunction, type Request, type Response, type Router } from "express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { z } from "zod";
+import { AVATAR_CATALOG } from "@ctp/shared";
 import type { IDataStore, UserRecord } from "../db/types.js";
 import { emitAdminUpdate } from "../admin/events.js";
 import { BUILTIN_PIXEL_AVATARS, LEVEL_RULES, type AuthConfig } from "./config.js";
@@ -566,7 +567,7 @@ export function createAuthRouter(deps: {
     if (parsed.data.displayName) patch.displayName = parsed.data.displayName;
     if (parsed.data.avatarKey) {
       const av = parsed.data.avatarKey;
-      const isBuiltin = BUILTIN_PIXEL_AVATARS.includes(av);
+      const isBuiltin = BUILTIN_PIXEL_AVATARS.includes(av) || AVATAR_CATALOG.some((a) => a.id === av);
       const isValidDataImg = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(av) && av.length <= 1_400_000;
       if (!isBuiltin && !isValidDataImg) {
         res.status(400).json({ ok: false, error: "Invalid avatar format." });

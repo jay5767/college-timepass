@@ -91,6 +91,7 @@ export function AboutPage() {
   });
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [defaultNickname, setDefaultNickname] = useState(
     () => localStorage.getItem(LAST_NICKNAME_KEY) ?? ""
   );
@@ -264,9 +265,17 @@ export function AboutPage() {
                 <p className="text-sm font-semibold text-sky-400">{about.tagline}</p>
               )}
               {isPopulated(about.bio) && (
-                <p className="text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-                  {about.bio}
-                </p>
+                <div className="text-sm sm:text-base leading-relaxed text-[var(--muted)] whitespace-pre-line space-y-2">
+                  {about.bio.split("\n\n").map((para, i, arr) =>
+                    i === arr.length - 1 ? (
+                      <p key={i} className="font-bold text-[var(--text)]">
+                        {para}
+                      </p>
+                    ) : (
+                      <p key={i}>{para}</p>
+                    )
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -373,57 +382,73 @@ export function AboutPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <motion.a
-              whileHover={{ y: -2 }}
+          <div className="flex flex-wrap items-center gap-3">
+            <motion.button
+              whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
-              href={WINDOWS_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="download-windows-btn"
-              className="rounded-xl border border-sky-500/35 bg-gradient-to-br from-sky-500/15 to-blue-600/10 p-4 flex items-center justify-between gap-3 hover:border-sky-400 transition"
+              type="button"
+              onClick={() => setShowDownloadOptions((v) => !v)}
+              data-testid="download-app-toggle-btn"
+              className="ctp-btn-primary text-sm px-5 py-2.5 inline-flex items-center gap-2"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/35 flex items-center justify-center shrink-0">
-                  <Monitor className="w-5 h-5 text-sky-400" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-sm font-extrabold">Windows App (.exe)</div>
-                  <div className="text-[11px] text-[var(--muted)] truncate">
-                    Portable 64-bit desktop app
-                  </div>
-                </div>
-              </div>
-              <span className="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold shrink-0">
-                Download
-              </span>
-            </motion.a>
-
-            <motion.a
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              href={ANDROID_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="download-android-btn"
-              className="rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/15 to-teal-600/10 p-4 flex items-center justify-between gap-3 hover:border-emerald-400 transition"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center shrink-0">
-                  <Smartphone className="w-5 h-5 text-emerald-400" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-sm font-extrabold">Android App (.apk)</div>
-                  <div className="text-[11px] text-[var(--muted)] truncate">
-                    Native WebView + Vibration Haptics
-                  </div>
-                </div>
-              </div>
-              <span className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold shrink-0">
-                Download
-              </span>
-            </motion.a>
+              <Download className="w-4 h-4" />
+              <span>{showDownloadOptions ? "Hide Download Options" : "Download App"}</span>
+            </motion.button>
           </div>
+
+          {showDownloadOptions && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={WINDOWS_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="download-windows-btn"
+                className="rounded-xl border border-sky-500/35 bg-gradient-to-br from-sky-500/15 to-blue-600/10 p-4 flex items-center justify-between gap-3 hover:border-sky-400 transition"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/35 flex items-center justify-center shrink-0">
+                    <Monitor className="w-5 h-5 text-sky-400" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-extrabold">Download on Windows</div>
+                    <div className="text-[11px] text-[var(--muted)] truncate">
+                      Portable .exe desktop app
+                    </div>
+                  </div>
+                </div>
+                <span className="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold shrink-0">
+                  .EXE
+                </span>
+              </motion.a>
+
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={ANDROID_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="download-android-btn"
+                className="rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/15 to-teal-600/10 p-4 flex items-center justify-between gap-3 hover:border-emerald-400 transition"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center shrink-0">
+                    <Smartphone className="w-5 h-5 text-emerald-400" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-extrabold">Download on Android</div>
+                    <div className="text-[11px] text-[var(--muted)] truncate">
+                      Native .apk + Vibration Haptics
+                    </div>
+                  </div>
+                </div>
+                <span className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold shrink-0">
+                  .APK
+                </span>
+              </motion.a>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[var(--muted)]">
             <span>Prefer instant install without downloading an installer?</span>
