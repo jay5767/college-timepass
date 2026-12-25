@@ -5,8 +5,10 @@ import { getClientIp, maskIp } from "../auth/crypto.js";
 import { requireCsrf, verifyAdminFromRequest } from "../auth/routes.js";
 import type { IDataStore } from "../db/types.js";
 import type { IRoomStore } from "../store/IRoomStore.js";
+import { emitAdminUpdate, onAdminUpdate } from "./events.js";
 
 const fbStatusSchema = z.object({ status: z.enum(["new", "read", "resolved"]) }).strict();
+const banGuestSchema = z.object({ banned: z.boolean(), reason: z.string().max(200).optional() }).strict();
 
 function csvEscape(v: unknown): string {
   const s = String(v ?? "").replace(/"/g, '""');
@@ -21,9 +23,15 @@ export function createAdminRouter(deps: {
   store: IDataStore;
   roomStore: IRoomStore;
   getConfig: () => AuthConfig;
+  moderation?: {
+    kickGuestByIpHash: (ipHash: string, reason: string) => number;
+    abandonRoom: (code: string) => boolean;
+    kickPlayerFromRoom: (code: string, playerId: string) => boolean;
+    getGuestOnlineRooms: () => Map<string, string>;
+  };
 }): Router {
   const router = express.Router();
-  const { store, roomStore, getConfig } = deps;
+  const { store, roomStore, getConfig, moderation } = deps;
 
   async function requireAdmin(req: Request, res: Response, next: NextFunction) {
     const cfg = getConfig();
@@ -32,10 +40,12 @@ export function createAdminRouter(deps: {
       res.status(404).json({ error: "Not found" });
       return;
     }
-    const lim = await store.checkAndIncrementRateLimit(`admin:api:${admin.sid}`, 60, 60_000);
-    if (!lim.allowed) {
-      res.status(429).json({ error: "Too many admin requests" });
-      return;
+    if (req.path !== "/stream") {
+      const lim = await store.checkAndIncrementRateLimit(`admin:api:${admin.sid}`, 240, 60_000);
+      if (!lim.allowed) {
+        res.status(429).json({ error: "Too many admin requests" });
+        return;
+      }
     }
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
     next();
@@ -52,6 +62,33 @@ export function createAdminRouter(deps: {
 
   router.get("/api/admin/check", (_req, res) => {
     res.json({ ok: true });
+  });
+
+  router.get("/api/admin/stream", (req, res) => {
+    res.setHeader("Content-Type", "text/event-stream");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Connection", "keep-alive");
+    res.flushHeaders?.();
+    res.write(`data: ${JSON.stringify({ type: "connected" })}\n\n`);
+
+    let timer: NodeJS.Timeout | null = null;
+    const unsub = onAdminUpdate((scope) => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        timer = null;
+        res.write(`data: ${JSON.stringify({ type: "update", scope })}\n\n`);
+      }, 200);
+    });
+
+    const ping = setInterval(() => {
+      res.write(": ping\n\n");
+    }, 25_000);
+
+    req.on("close", () => {
+      unsub();
+      clearInterval(ping);
+      if (timer) clearTimeout(timer);
+    });
   });
 
   router.get("/api/admin/dashboard", async (_req, res) => {
@@ -75,9 +112,98 @@ export function createAdminRouter(deps: {
         playerCount: r.players.length,
         status: r.status,
         createdAt: new Date(r.lastActivityAt).toISOString(),
+        players: r.players.map((p) => ({
+          id: p.id,
+          nickname: p.nickname,
+          isHost: p.isHost,
+          connected: p.connected,
+        })),
       };
     });
     res.json({ rooms });
+  });
+
+  router.post("/api/admin/rooms/:code/abandon", requireCsrf, async (req, res) => {
+    const ipMasked = maskIp(getClientIp(req));
+    const code = req.params.code.toUpperCase();
+    const ok = moderation?.abandonRoom(code) ?? Boolean(roomStore.get(code) && (roomStore.delete(code), true));
+    if (!ok) {
+      res.status(404).json({ error: "Room not found" });
+      return;
+    }
+    await store.recordAdminAudit("abandon_room", `room:${code}`, ipMasked);
+    emitAdminUpdate("rooms");
+    res.json({ ok: true });
+  });
+
+  router.post("/api/admin/rooms/:code/kick/:playerId", requireCsrf, async (req, res) => {
+    const ipMasked = maskIp(getClientIp(req));
+    const code = req.params.code.toUpperCase();
+    const ok = moderation?.kickPlayerFromRoom(code, req.params.playerId) ?? false;
+    if (!ok) {
+      res.status(404).json({ error: "Player or room not found" });
+      return;
+    }
+    await store.recordAdminAudit("kick_player", `room:${code}:player:${req.params.playerId}`, ipMasked);
+    emitAdminUpdate("rooms");
+    res.json({ ok: true });
+  });
+
+  router.get("/api/admin/guests", async (req, res) => {
+    const q = typeof req.query.q === "string" ? req.query.q : undefined;
+    const guests = await store.listGuests(q);
+    const onlineRooms = moderation?.getGuestOnlineRooms() ?? new Map<string, string>();
+    res.json({
+      guests: guests.map((g) => ({
+        ...g,
+        onlineRoomCode: onlineRooms.get(g.id) ?? null,
+      })),
+    });
+  });
+
+  router.post("/api/admin/guests/:id/ban", requireCsrf, async (req, res) => {
+    const ipMasked = maskIp(getClientIp(req));
+    const parsed = banGuestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Invalid ban payload" });
+      return;
+    }
+    const updated = await store.setGuestBan(req.params.id, parsed.data.banned, parsed.data.reason ?? "Banned by admin");
+    if (!updated) {
+      res.status(404).json({ error: "Guest not found" });
+      return;
+    }
+    if (parsed.data.banned) {
+      moderation?.kickGuestByIpHash(updated.id, "You have been banned by an admin.");
+    }
+    await store.recordAdminAudit(parsed.data.banned ? "ban_guest" : "unban_guest", `guest:${updated.id}`, ipMasked);
+    emitAdminUpdate("guests");
+    res.json({ ok: true, guest: updated });
+  });
+
+  router.post("/api/admin/guests/:id/kick", requireCsrf, async (req, res) => {
+    const ipMasked = maskIp(getClientIp(req));
+    const guest = await store.getGuestById(req.params.id);
+    if (!guest) {
+      res.status(404).json({ error: "Guest not found" });
+      return;
+    }
+    const kickedCount = moderation?.kickGuestByIpHash(guest.id, "You were removed from the room by an admin.") ?? 0;
+    await store.recordAdminAudit("kick_guest", `guest:${guest.id}`, ipMasked);
+    emitAdminUpdate("all");
+    res.json({ ok: true, kickedCount });
+  });
+
+  router.delete("/api/admin/guests/:id", requireCsrf, async (req, res) => {
+    const ipMasked = maskIp(getClientIp(req));
+    const ok = await store.deleteGuest(req.params.id);
+    if (!ok) {
+      res.status(404).json({ error: "Guest not found" });
+      return;
+    }
+    await store.recordAdminAudit("delete_guest", `guest:${req.params.id}`, ipMasked);
+    emitAdminUpdate("guests");
+    res.json({ ok: true });
   });
 
   router.get("/api/admin/users", async (req, res) => {
@@ -274,6 +400,24 @@ export function createAdminRouter(deps: {
       csv = toCsv(
         ["id", "method", "result", "emailHash", "ipMasked", "reason", "createdAt"],
         logs.map((l) => [l.id, l.method, l.result, l.emailHash, l.ipMasked, l.reason, l.createdAt])
+      );
+    } else if (type === "guests") {
+      const guests = await store.listGuests();
+      csv = toCsv(
+        ["id", "guestName", "ipMasked", "matchesPlayed", "wins", "losses", "bestScore", "lastGame", "isBanned", "firstSeenAt", "lastSeenAt"],
+        guests.map((g) => [
+          g.id,
+          g.guestName,
+          g.ipMasked,
+          g.matchesPlayed,
+          g.wins,
+          g.losses,
+          g.bestScore,
+          g.lastGame,
+          g.isBanned,
+          g.firstSeenAt,
+          g.lastSeenAt,
+        ])
       );
     } else {
       res.status(404).json({ error: "Not found" });

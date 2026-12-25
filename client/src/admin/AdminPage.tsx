@@ -1,9 +1,25 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { apiUrl } from "../utils/api";
 
-type AdminTab = "joins" | "rooms" | "users" | "matches" | "logins" | "feedback" | "audit" | "exports";
+type AdminTab = "joins" | "rooms" | "guests" | "users" | "matches" | "logins" | "feedback" | "audit" | "exports";
+
+interface GuestRow {
+  id: string;
+  guestName: string;
+  ipMasked: string;
+  matchesPlayed: number;
+  wins: number;
+  losses: number;
+  bestScore: number;
+  lastGame: string;
+  isBanned: boolean;
+  banReason: string;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  onlineRoomCode: string | null;
+}
 
 interface DashboardStats {
   totalUsers: number;
@@ -19,11 +35,14 @@ export function AdminPage() {
   const navigate = useNavigate();
 
   const [authorized, setAuthorized] = useState<boolean | null>(null);
+  const [liveConnected, setLiveConnected] = useState(false);
   const [tab, setTab] = useState<AdminTab>("joins");
   const [stats, setStats] = useState<DashboardStats | null>(null);
 
   const [joins, setJoins] = useState<Array<{ id: string; guestName: string; userId: string | null; roomCode: string; gameType: string; ipMasked: string; joinedAt: string }>>([]);
-  const [rooms, setRooms] = useState<Array<{ code: string; gameType: string; hostName: string; playerCount: number; status: string; createdAt: string }>>([]);
+  const [rooms, setRooms] = useState<Array<{ code: string; gameType: string; hostName: string; playerCount: number; status: string; createdAt: string; players?: Array<{ id: string; nickname: string; isHost: boolean; connected: boolean }> }>>([]);
+  const [guests, setGuests] = useState<GuestRow[]>([]);
+  const [guestQuery, setGuestQuery] = useState("");
   const [users, setUsers] = useState<Array<{ id: string; displayName: string; hasEmail: boolean; linkedMethods: string[]; isDisabled: boolean; createdAt: string; lastSeenAt: string; matchesPlayed: number }>>([]);
   const [userQuery, setUserQuery] = useState("");
   const [revealedEmails, setRevealedEmails] = useState<Record<string, string>>({});
@@ -47,36 +66,56 @@ export function AdminPage() {
     };
   }, []);
 
-  const loadAll = async () => {
+  const filtersRef = useRef({ guestQuery, userQuery, logMethod, logResult, fbStatus, fbCategory });
+  filtersRef.current = { guestQuery, userQuery, logMethod, logResult, fbStatus, fbCategory };
+
+  const loadAll = useCallback(async () => {
     const chk = await apiFetch("/api/admin/check");
     if (!chk.ok) {
       setAuthorized(false);
       return;
     }
     setAuthorized(true);
-    const [d, j, r, u, m, l, f, a] = await Promise.all([
+    const f = filtersRef.current;
+    const [d, j, r, g, u, m, l, fb, a] = await Promise.all([
       apiFetch("/api/admin/dashboard").then((x) => x.json()),
       apiFetch("/api/admin/joins").then((x) => x.json()),
       apiFetch("/api/admin/rooms").then((x) => x.json()),
-      apiFetch(`/api/admin/users?q=${encodeURIComponent(userQuery)}`).then((x) => x.json()),
+      apiFetch(`/api/admin/guests?q=${encodeURIComponent(f.guestQuery)}`).then((x) => x.json()),
+      apiFetch(`/api/admin/users?q=${encodeURIComponent(f.userQuery)}`).then((x) => x.json()),
       apiFetch("/api/admin/matches").then((x) => x.json()),
-      apiFetch(`/api/admin/login-logs?method=${encodeURIComponent(logMethod)}&result=${encodeURIComponent(logResult)}`).then((x) => x.json()),
-      apiFetch(`/api/admin/feedback?status=${encodeURIComponent(fbStatus)}&category=${encodeURIComponent(fbCategory)}`).then((x) => x.json()),
+      apiFetch(`/api/admin/login-logs?method=${encodeURIComponent(f.logMethod)}&result=${encodeURIComponent(f.logResult)}`).then((x) => x.json()),
+      apiFetch(`/api/admin/feedback?status=${encodeURIComponent(f.fbStatus)}&category=${encodeURIComponent(f.fbCategory)}`).then((x) => x.json()),
       apiFetch("/api/admin/audit").then((x) => x.json()),
     ]);
     setStats(d);
     setJoins(j.joins ?? []);
     setRooms(r.rooms ?? []);
+    setGuests(g.guests ?? []);
     setUsers(u.users ?? []);
     setMatches(m.matches ?? []);
     setLogs(l.logs ?? []);
-    setFeedback(f.feedback ?? []);
+    setFeedback(fb.feedback ?? []);
     setAudit(a.audit ?? []);
-  };
+  }, [apiFetch]);
 
   useEffect(() => {
     void loadAll();
-  }, [userQuery, logMethod, logResult, fbStatus, fbCategory]);
+  }, [loadAll, guestQuery, userQuery, logMethod, logResult, fbStatus, fbCategory]);
+
+  useEffect(() => {
+    if (!authorized) return;
+    const es = new EventSource(apiUrl("/api/admin/stream"), { withCredentials: true });
+    es.onopen = () => setLiveConnected(true);
+    es.onmessage = () => {
+      void loadAll();
+    };
+    es.onerror = () => setLiveConnected(false);
+    return () => {
+      setLiveConnected(false);
+      es.close();
+    };
+  }, [authorized, loadAll]);
 
   if (authorized === null) {
     return <div className="ctp-container py-12 text-sm text-[var(--muted)]">Loading...</div>;
@@ -134,17 +173,56 @@ export function AdminPage() {
     void loadAll();
   };
 
+  const toggleBanGuest = async (g: GuestRow) => {
+    await apiFetch(`/api/admin/guests/${g.id}/ban`, {
+      method: "POST",
+      body: JSON.stringify({ banned: !g.isBanned }),
+    });
+    void loadAll();
+  };
+
+  const kickGuest = async (id: string) => {
+    await apiFetch(`/api/admin/guests/${id}/kick`, { method: "POST" });
+    void loadAll();
+  };
+
+  const deleteGuest = async (id: string) => {
+    if (!window.confirm("Delete this guest's record?")) return;
+    await apiFetch(`/api/admin/guests/${id}`, { method: "DELETE" });
+    void loadAll();
+  };
+
+  const abandonRoom = async (code: string) => {
+    if (!window.confirm(`Abandon and close room ${code}? All players will be removed.`)) return;
+    await apiFetch(`/api/admin/rooms/${code}/abandon`, { method: "POST" });
+    void loadAll();
+  };
+
+  const kickRoomPlayer = async (code: string, playerId: string) => {
+    await apiFetch(`/api/admin/rooms/${code}/kick/${playerId}`, { method: "POST" });
+    void loadAll();
+  };
+
   return (
     <div className="ctp-container py-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">Ragnarok Admin Console</h1>
-          <p className="text-xs text-[var(--muted)]">Authenticated admin session (8h strict cookie)</p>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl font-extrabold">Ragnarok Admin Console</h1>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
+                liveConnected
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                  : "border-amber-500/30 bg-amber-500/10 text-amber-400"
+              }`}
+            >
+              <span className={`h-2 w-2 rounded-full ${liveConnected ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`} />
+              {liveConnected ? "LIVE" : "RECONNECTING"}
+            </span>
+          </div>
+          <p className="text-xs text-[var(--muted)]">Real-time admin stream (8h strict cookie)</p>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => void loadAll()} className="ctp-btn-secondary text-xs">
-            Refresh
-          </button>
           <button type="button" onClick={() => void handleAdminLogout()} className="ctp-btn-secondary text-xs text-red-400">
             Admin Sign Out
           </button>
@@ -176,6 +254,7 @@ export function AdminPage() {
           [
             ["joins", "Live Joins"],
             ["rooms", "Active Rooms"],
+            ["guests", "Guests"],
             ["users", "Users"],
             ["matches", "Match History"],
             ["logins", "Login Logs"],
@@ -235,7 +314,8 @@ export function AdminPage() {
                 <th className="py-2 pr-3">Host</th>
                 <th className="py-2 pr-3">Players</th>
                 <th className="py-2 pr-3">Status</th>
-                <th className="py-2">Created</th>
+                <th className="py-2 pr-3">Updated</th>
+                <th className="py-2">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -244,13 +324,137 @@ export function AdminPage() {
                   <td className="py-2 pr-3 font-mono font-bold">{r.code}</td>
                   <td className="py-2 pr-3">{r.gameType}</td>
                   <td className="py-2 pr-3">{r.hostName}</td>
-                  <td className="py-2 pr-3">{r.playerCount}</td>
+                  <td className="py-2 pr-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(r.players ?? []).map((p) => (
+                        <span
+                          key={p.id}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px]"
+                        >
+                          <span>{p.nickname}{p.isHost ? " ★" : ""}</span>
+                          <button
+                            type="button"
+                            onClick={() => void kickRoomPlayer(r.code, p.id)}
+                            title="Kick player"
+                            className="text-red-400 hover:text-red-300 font-bold"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                      {(!r.players || r.players.length === 0) && <span>{r.playerCount}</span>}
+                    </div>
+                  </td>
                   <td className="py-2 pr-3">{r.status}</td>
-                  <td className="py-2">{new Date(r.createdAt).toLocaleString()}</td>
+                  <td className="py-2 pr-3">{new Date(r.createdAt).toLocaleString()}</td>
+                  <td className="py-2">
+                    <button
+                      type="button"
+                      onClick={() => void abandonRoom(r.code)}
+                      className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-400 hover:bg-red-500/20"
+                    >
+                      Abandon Room
+                    </button>
+                  </td>
                 </tr>
               ))}
+              {rooms.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="py-6 text-center text-[var(--muted)]">
+                    No active rooms right now.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
+        )}
+
+        {tab === "guests" && (
+          <div className="space-y-3">
+            <input
+              type="search"
+              value={guestQuery}
+              onChange={(e) => setGuestQuery(e.target.value)}
+              placeholder="Search guest name or masked IP..."
+              className="w-full max-w-xs rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs"
+            />
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                  <th className="py-2 pr-3">Guest</th>
+                  <th className="py-2 pr-3">Masked IP</th>
+                  <th className="py-2 pr-3">Matches (W/L)</th>
+                  <th className="py-2 pr-3">Best Score</th>
+                  <th className="py-2 pr-3">Last Game</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {guests.map((g) => (
+                  <tr key={g.id} className="border-b border-[var(--border)]/50">
+                    <td className="py-2 pr-3 font-semibold">
+                      {g.guestName}
+                      {g.onlineRoomCode && (
+                        <span className="ml-2 rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-400">
+                          IN {g.onlineRoomCode}
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2 pr-3 font-mono">{g.ipMasked}</td>
+                    <td className="py-2 pr-3">
+                      {g.matchesPlayed} ({g.wins}W / {g.losses}L)
+                    </td>
+                    <td className="py-2 pr-3 font-bold">{g.bestScore}</td>
+                    <td className="py-2 pr-3 uppercase">{g.lastGame || "—"}</td>
+                    <td className="py-2 pr-3">
+                      {g.isBanned ? (
+                        <span className="rounded-md bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-400">
+                          BANNED
+                        </span>
+                      ) : (
+                        <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+                          ACTIVE
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2 flex flex-wrap gap-2">
+                      {g.onlineRoomCode && (
+                        <button
+                          type="button"
+                          onClick={() => void kickGuest(g.id)}
+                          className="underline text-amber-400"
+                        >
+                          Abandon / Kick
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => void toggleBanGuest(g)}
+                        className={`underline ${g.isBanned ? "text-emerald-400" : "text-red-400"}`}
+                      >
+                        {g.isBanned ? "Unban" : "Ban"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void deleteGuest(g.id)}
+                        className="underline text-[var(--muted)] hover:text-red-400"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {guests.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-6 text-center text-[var(--muted)]">
+                      No guest records yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         )}
 
         {tab === "users" && (
@@ -452,7 +656,7 @@ export function AdminPage() {
           <div className="space-y-3">
             <p className="text-[var(--muted)]">Exports exclude emails by default. Exporting with emails writes an audit entry.</p>
             <div className="flex flex-wrap gap-2">
-              {(["users", "matches", "joins", "feedback", "login-logs"] as const).map((t) => (
+              {(["users", "guests", "matches", "joins", "feedback", "login-logs"] as const).map((t) => (
                 <a
                   key={t}
                   href={apiUrl(`/api/admin/export/${t}`)}

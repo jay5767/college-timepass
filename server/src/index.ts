@@ -35,6 +35,7 @@ import { getAuthConfig } from "./auth/config.js";
 import { USER_COOKIE_NAME, maskIp, sha256WithSecret } from "./auth/crypto.js";
 import { createAuthRouter, verifyAdminFromRequest } from "./auth/routes.js";
 import { createAdminRouter } from "./admin/routes.js";
+import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
   const app = express();
@@ -60,6 +61,128 @@ export function createAppServer() {
   const roomManager = new RoomManager(store, registry);
   const rateLimiter = new RateLimiter();
   const recordedMatchIds = new Set<string>();
+  const socketMeta = new Map<string, { ipHash: string; ipMasked: string; userId: string | null }>();
+  const playerMeta = new Map<string, { ipHash: string; ipMasked: string; userId: string | null }>();
+
+  function getSocketRawIp(socket: Socket): string {
+    const xff = socket.handshake.headers["x-forwarded-for"];
+    if (typeof xff === "string" && xff.trim()) {
+      return xff.split(",")[0]!.trim();
+    }
+    return socket.handshake.address || "0.0.0.0";
+  }
+
+  async function resolveSocketIdentity(socket: Socket): Promise<{ ipHash: string; ipMasked: string; userId: string | null }> {
+    const cfg = getAuthConfig();
+    const rawIp = getSocketRawIp(socket);
+    const ipMasked = maskIp(rawIp);
+    const ipHash = sha256WithSecret(rawIp, cfg.sessionSecret);
+    let userId: string | null = null;
+    const cookieHdr = socket.handshake.headers.cookie || "";
+    const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
+    if (m?.[1]) {
+      const sess = await dataStore.getSessionByTokenHash(
+        sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret)
+      );
+      if (sess) userId = sess.userId;
+    }
+    const meta = { ipHash, ipMasked, userId };
+    socketMeta.set(socket.id, meta);
+    return meta;
+  }
+
+  function kickGuestByIpHash(ipHash: string, reason: string): number {
+    let kicked = 0;
+    for (const room of store.all()) {
+      const targets = room.players.filter((p) => playerMeta.get(p.id)?.ipHash === ipHash);
+      for (const p of targets) {
+        if (p.socketId) {
+          const s = io.sockets.sockets.get(p.socketId);
+          const left = roomManager.leaveRoom(p.socketId);
+          if (s) {
+            s.leave(room.code);
+            s.emit(SOCKET_EVENTS.ROOM_KICKED, { reason });
+          }
+          if (left.room) broadcastRoom(left.room);
+          kicked++;
+        } else {
+          const idx = room.players.findIndex((x) => x.id === p.id);
+          if (idx >= 0) {
+            room.players.splice(idx, 1);
+            if (room.players.length === 0) store.delete(room.code);
+            else broadcastRoom(room);
+            kicked++;
+          }
+        }
+      }
+    }
+    for (const [sid, meta] of socketMeta.entries()) {
+      if (meta.ipHash === ipHash) {
+        const s = io.sockets.sockets.get(sid);
+        if (s) {
+          s.emit(SOCKET_EVENTS.ROOM_KICKED, { reason });
+        }
+      }
+    }
+    return kicked;
+  }
+
+  function abandonRoom(code: string): boolean {
+    const room = store.get(code);
+    if (!room) return false;
+    const playersCopy = [...room.players];
+    for (const p of playersCopy) {
+      if (p.socketId) {
+        const s = io.sockets.sockets.get(p.socketId);
+        roomManager.leaveRoom(p.socketId);
+        if (s) {
+          s.leave(code);
+          s.emit(SOCKET_EVENTS.ROOM_KICKED, { reason: "This room was closed by an admin." });
+        }
+      }
+    }
+    store.delete(code);
+    return true;
+  }
+
+  function kickPlayerFromRoom(code: string, playerId: string): boolean {
+    const room = store.get(code);
+    if (!room) return false;
+    const p = room.players.find((x) => x.id === playerId);
+    if (!p) return false;
+    if (p.socketId) {
+      const s = io.sockets.sockets.get(p.socketId);
+      const left = roomManager.leaveRoom(p.socketId);
+      if (s) {
+        s.leave(code);
+        s.emit(SOCKET_EVENTS.ROOM_KICKED, { reason: "You were removed from the room by an admin." });
+      }
+      if (left.room) broadcastRoom(left.room);
+      return true;
+    }
+    const idx = room.players.findIndex((x) => x.id === playerId);
+    if (idx >= 0) {
+      room.players.splice(idx, 1);
+      if (room.players.length === 0) store.delete(code);
+      else broadcastRoom(room);
+      return true;
+    }
+    return false;
+  }
+
+  function getGuestOnlineRooms(): Map<string, string> {
+    const map = new Map<string, string>();
+    for (const room of store.all()) {
+      for (const p of room.players) {
+        if (!p.connected) continue;
+        const meta = playerMeta.get(p.id);
+        if (meta && !meta.userId) {
+          map.set(meta.ipHash, room.code);
+        }
+      }
+    }
+    return map;
+  }
 
   app.set("trust proxy", 1);
   app.use(express.json({ limit: "2mb" }));
@@ -97,7 +220,19 @@ export function createAppServer() {
   });
 
   app.use(createAuthRouter({ store: dataStore, getConfig: getAuthConfig }));
-  app.use(createAdminRouter({ store: dataStore, roomStore: store, getConfig: getAuthConfig }));
+  app.use(
+    createAdminRouter({
+      store: dataStore,
+      roomStore: store,
+      getConfig: getAuthConfig,
+      moderation: {
+        kickGuestByIpHash,
+        abandonRoom,
+        kickPlayerFromRoom,
+        getGuestOnlineRooms,
+      },
+    })
+  );
 
   const healthPayload = () => ({
     ok: true,
@@ -169,19 +304,53 @@ export function createAppServer() {
       if (!recordedMatchIds.has(matchKey)) {
         recordedMatchIds.add(matchKey);
         const nowIso = new Date().toISOString();
-        void dataStore.recordMatch({
-          roomId: room.code,
-          gameType: room.lastResult.gameId,
-          startedAt: new Date(room.lastActivityAt).toISOString(),
-          endedAt: nowIso,
-          players: room.lastResult.rankings.map((r) => ({
-            userId: null,
+        const gameId = room.lastResult.gameId;
+        const playersForMatch = room.lastResult.rankings.map((r) => {
+          const meta = playerMeta.get(r.playerId);
+          return {
+            userId: meta?.userId ?? null,
             guestName: r.nickname,
             score: r.score,
             placement: r.rank,
             result: r.isWinner ? "win" : "loss",
-          })),
+            _meta: meta,
+            _isWinner: r.isWinner,
+          };
         });
+        void (async () => {
+          await dataStore.recordMatch({
+            roomId: room.code,
+            gameType: gameId,
+            startedAt: new Date(room.lastActivityAt).toISOString(),
+            endedAt: nowIso,
+            players: playersForMatch.map(({ userId, guestName, score, placement, result }) => ({
+              userId,
+              guestName,
+              score,
+              placement,
+              result,
+            })),
+          });
+          for (const p of playersForMatch) {
+            if (p.userId) {
+              await dataStore.upsertRecord(p.userId, gameId, "best_score", p.score, "max");
+              if (p._isWinner) {
+                const existing = await dataStore.listUserRecords(p.userId);
+                const prevWins = existing.find((x) => x.gameType === gameId && x.recordType === "wins")?.value ?? 0;
+                await dataStore.upsertRecord(p.userId, gameId, "wins", prevWins + 1, "max");
+              }
+            } else if (p._meta) {
+              await dataStore.upsertGuestActivity({
+                id: p._meta.ipHash,
+                guestName: p.guestName,
+                ipMasked: p._meta.ipMasked,
+                lastGame: gameId,
+                matchResult: { score: p.score, isWinner: p._isWinner },
+              });
+            }
+          }
+          emitAdminUpdate("all");
+        })();
       }
     }
     for (const player of room.players) {
@@ -209,11 +378,16 @@ export function createAppServer() {
       });
     });
 
-    socket.on(SOCKET_EVENTS.ROOM_CREATE, (raw, cb) => {
+    socket.on(SOCKET_EVENTS.ROOM_CREATE, async (raw, cb) => {
       if (typeof cb !== "function") return;
       if (!checkGeneralRate(socket)) return cb({ ok: false, error: "Too many requests." });
       const parsed = createRoomSchema.safeParse(raw);
       if (!parsed.success) return cb({ ok: false, error: "Invalid create room payload." });
+
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId && (await dataStore.isGuestBanned(identity.ipHash))) {
+        return cb({ ok: false, error: "You have been banned from playing." });
+      }
 
       const res = roomManager.createRoom(
         socket.id,
@@ -224,23 +398,25 @@ export function createAppServer() {
       );
       if (!res.ok) return cb({ ok: false, error: res.error });
 
+      playerMeta.set(res.player.id, identity);
       socket.join(res.room.code);
       void (async () => {
-        const cfg = getAuthConfig();
-        const cookieHdr = socket.handshake.headers.cookie || "";
-        const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
-        let userId: string | null = null;
-        if (m?.[1]) {
-          const sess = await dataStore.getSessionByTokenHash(sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret));
-          if (sess) userId = sess.userId;
-        }
         await dataStore.recordJoinEvent({
-          userId,
+          userId: identity.userId,
           guestName: res.player.nickname,
           roomCode: res.room.code,
           gameType: res.room.selectedGameId,
-          ipMasked: maskIp(socket.handshake.address),
+          ipMasked: identity.ipMasked,
         });
+        if (!identity.userId) {
+          await dataStore.upsertGuestActivity({
+            id: identity.ipHash,
+            guestName: res.player.nickname,
+            ipMasked: identity.ipMasked,
+            lastGame: res.room.selectedGameId,
+          });
+        }
+        emitAdminUpdate("all");
       })();
       const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
       cb({
@@ -252,11 +428,16 @@ export function createAppServer() {
       });
     });
 
-    socket.on(SOCKET_EVENTS.ROOM_JOIN, (raw, cb) => {
+    socket.on(SOCKET_EVENTS.ROOM_JOIN, async (raw, cb) => {
       if (typeof cb !== "function") return;
       if (!checkGeneralRate(socket)) return cb({ ok: false, error: "Too many requests." });
       const parsed = joinRoomSchema.safeParse(raw);
       if (!parsed.success) return cb({ ok: false, error: "Invalid join payload." });
+
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId && (await dataStore.isGuestBanned(identity.ipHash))) {
+        return cb({ ok: false, error: "You have been banned from playing." });
+      }
 
       const res = roomManager.joinRoom(
         socket.id,
@@ -267,23 +448,25 @@ export function createAppServer() {
       );
       if (!res.ok) return cb({ ok: false, error: res.error });
 
+      playerMeta.set(res.player.id, identity);
       socket.join(res.room.code);
       void (async () => {
-        const cfg = getAuthConfig();
-        const cookieHdr = socket.handshake.headers.cookie || "";
-        const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
-        let userId: string | null = null;
-        if (m?.[1]) {
-          const sess = await dataStore.getSessionByTokenHash(sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret));
-          if (sess) userId = sess.userId;
-        }
         await dataStore.recordJoinEvent({
-          userId,
+          userId: identity.userId,
           guestName: res.player.nickname,
           roomCode: res.room.code,
           gameType: res.room.selectedGameId,
-          ipMasked: maskIp(socket.handshake.address),
+          ipMasked: identity.ipMasked,
         });
+        if (!identity.userId) {
+          await dataStore.upsertGuestActivity({
+            id: identity.ipHash,
+            guestName: res.player.nickname,
+            ipMasked: identity.ipMasked,
+            lastGame: res.room.selectedGameId,
+          });
+        }
+        emitAdminUpdate("all");
       })();
       const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
       cb({
@@ -296,10 +479,15 @@ export function createAppServer() {
       broadcastRoom(res.room);
     });
 
-    socket.on(SOCKET_EVENTS.ROOM_RECONNECT, (raw, cb) => {
+    socket.on(SOCKET_EVENTS.ROOM_RECONNECT, async (raw, cb) => {
       if (typeof cb !== "function") return;
       const parsed = reconnectRoomSchema.safeParse(raw);
       if (!parsed.success) return cb({ ok: false, error: "Invalid reconnect payload." });
+
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId && (await dataStore.isGuestBanned(identity.ipHash))) {
+        return cb({ ok: false, error: "You have been banned from playing." });
+      }
 
       const res = roomManager.reconnectRoom(
         socket.id,
@@ -308,23 +496,25 @@ export function createAppServer() {
       );
       if (!res.ok) return cb({ ok: false, error: res.error });
 
+      playerMeta.set(res.player.id, identity);
       socket.join(res.room.code);
       void (async () => {
-        const cfg = getAuthConfig();
-        const cookieHdr = socket.handshake.headers.cookie || "";
-        const m = cookieHdr.match(new RegExp(`${USER_COOKIE_NAME}=([^;]+)`));
-        let userId: string | null = null;
-        if (m?.[1]) {
-          const sess = await dataStore.getSessionByTokenHash(sha256WithSecret(decodeURIComponent(m[1]), cfg.sessionSecret));
-          if (sess) userId = sess.userId;
-        }
         await dataStore.recordJoinEvent({
-          userId,
+          userId: identity.userId,
           guestName: res.player.nickname,
           roomCode: res.room.code,
           gameType: res.room.selectedGameId,
-          ipMasked: maskIp(socket.handshake.address),
+          ipMasked: identity.ipMasked,
         });
+        if (!identity.userId) {
+          await dataStore.upsertGuestActivity({
+            id: identity.ipHash,
+            guestName: res.player.nickname,
+            ipMasked: identity.ipMasked,
+            lastGame: res.room.selectedGameId,
+          });
+        }
+        emitAdminUpdate("all");
       })();
       const snapshot = roomManager.buildSnapshot(res.room, res.player.id);
       cb({
@@ -341,6 +531,7 @@ export function createAppServer() {
       const { room, code } = roomManager.leaveRoom(socket.id);
       if (code) socket.leave(code);
       if (room) broadcastRoom(room);
+      emitAdminUpdate("rooms");
       if (typeof cb === "function") cb({ ok: true });
     });
 
@@ -576,10 +767,12 @@ export function createAppServer() {
     });
 
     socket.on("disconnect", () => {
+      socketMeta.delete(socket.id);
       const room = roomManager.detachSocket(socket.id);
       if (room) {
         broadcastRoom(room);
       }
+      emitAdminUpdate("rooms");
     });
   });
 

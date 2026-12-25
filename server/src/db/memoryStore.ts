@@ -4,6 +4,7 @@ import type {
   AdminDashboardStats,
   FeedbackRecord,
   FeedbackStatus,
+  GuestRecord,
   IDataStore,
   JoinEventRecord,
   LoginCodeRecord,
@@ -27,6 +28,7 @@ export class MemoryDataStore implements IDataStore {
   private joinEvents: JoinEventRecord[] = [];
   private feedback = new Map<string, FeedbackRecord>();
   private adminAudit: AdminAuditRecord[] = [];
+  private guests = new Map<string, GuestRecord>();
 
   async init(): Promise<void> {}
 
@@ -372,5 +374,75 @@ export class MemoryDataStore implements IDataStore {
       (e) => (e.result === "failed" || e.result === "blocked") && Date.parse(e.createdAt) >= dayAgo
     ).length;
     return { totalUsers, newUsersToday, joins24h, feedbackWaiting, loginFailures24h };
+  }
+
+  async upsertGuestActivity(input: {
+    id: string;
+    guestName: string;
+    ipMasked: string;
+    lastGame?: string;
+    matchResult?: { score: number; isWinner: boolean };
+  }): Promise<GuestRecord> {
+    const now = new Date().toISOString();
+    const existing = this.guests.get(input.id);
+    if (!existing) {
+      const created: GuestRecord = {
+        id: input.id,
+        guestName: input.guestName,
+        ipMasked: input.ipMasked,
+        matchesPlayed: input.matchResult ? 1 : 0,
+        wins: input.matchResult?.isWinner ? 1 : 0,
+        losses: input.matchResult && !input.matchResult.isWinner ? 1 : 0,
+        bestScore: input.matchResult ? input.matchResult.score : 0,
+        lastGame: input.lastGame ?? "",
+        isBanned: false,
+        banReason: "",
+        firstSeenAt: now,
+        lastSeenAt: now,
+      };
+      this.guests.set(input.id, created);
+      return created;
+    }
+    existing.guestName = input.guestName || existing.guestName;
+    existing.ipMasked = input.ipMasked || existing.ipMasked;
+    if (input.lastGame) existing.lastGame = input.lastGame;
+    if (input.matchResult) {
+      existing.matchesPlayed += 1;
+      if (input.matchResult.isWinner) existing.wins += 1;
+      else existing.losses += 1;
+      if (input.matchResult.score > existing.bestScore) existing.bestScore = input.matchResult.score;
+    }
+    existing.lastSeenAt = now;
+    return existing;
+  }
+
+  async getGuestById(id: string): Promise<GuestRecord | null> {
+    return this.guests.get(id) ?? null;
+  }
+
+  async isGuestBanned(id: string): Promise<boolean> {
+    return Boolean(this.guests.get(id)?.isBanned);
+  }
+
+  async listGuests(search?: string): Promise<GuestRecord[]> {
+    const q = search?.trim().toLowerCase();
+    const out: GuestRecord[] = [];
+    for (const g of this.guests.values()) {
+      if (q && !g.guestName.toLowerCase().includes(q) && !g.ipMasked.toLowerCase().includes(q)) continue;
+      out.push(g);
+    }
+    return out.sort((a, b) => (a.lastSeenAt < b.lastSeenAt ? 1 : -1));
+  }
+
+  async setGuestBan(id: string, isBanned: boolean, banReason = ""): Promise<GuestRecord | null> {
+    const g = this.guests.get(id);
+    if (!g) return null;
+    g.isBanned = isBanned;
+    g.banReason = isBanned ? banReason : "";
+    return g;
+  }
+
+  async deleteGuest(id: string): Promise<boolean> {
+    return this.guests.delete(id);
   }
 }

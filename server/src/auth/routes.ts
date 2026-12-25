@@ -3,6 +3,7 @@ import express, { type NextFunction, type Request, type Response, type Router } 
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { z } from "zod";
 import type { IDataStore, UserRecord } from "../db/types.js";
+import { emitAdminUpdate } from "../admin/events.js";
 import { BUILTIN_PIXEL_AVATARS, LEVEL_RULES, type AuthConfig } from "./config.js";
 import {
   ADMIN_COOKIE_NAME,
@@ -663,6 +664,7 @@ export function createAuthRouter(deps: {
       contactEmail: parsed.data.contactEmail?.trim() || null,
       ipMasked,
     });
+    emitAdminUpdate("feedback");
     res.json({ ok: true });
   });
 

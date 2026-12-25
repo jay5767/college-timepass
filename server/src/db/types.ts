@@ -105,6 +105,21 @@ export interface AdminDashboardStats {
   loginFailures24h: number;
 }
 
+export interface GuestRecord {
+  id: string;
+  guestName: string;
+  ipMasked: string;
+  matchesPlayed: number;
+  wins: number;
+  losses: number;
+  bestScore: number;
+  lastGame: string;
+  isBanned: boolean;
+  banReason: string;
+  firstSeenAt: string;
+  lastSeenAt: string;
+}
+
 export interface IDataStore {
   init(): Promise<void>;
   pruneOldLogs(nowMs?: number): Promise<void>;
@@ -170,4 +185,18 @@ export interface IDataStore {
   recordAdminAudit(action: string, target: string, adminIpMasked: string): Promise<AdminAuditRecord>;
   listAdminAudit(): Promise<AdminAuditRecord[]>;
   getDashboardStats(nowMs?: number): Promise<AdminDashboardStats>;
+
+  // Guests
+  upsertGuestActivity(input: {
+    id: string;
+    guestName: string;
+    ipMasked: string;
+    lastGame?: string;
+    matchResult?: { score: number; isWinner: boolean };
+  }): Promise<GuestRecord>;
+  getGuestById(id: string): Promise<GuestRecord | null>;
+  isGuestBanned(id: string): Promise<boolean>;
+  listGuests(search?: string): Promise<GuestRecord[]>;
+  setGuestBan(id: string, isBanned: boolean, banReason?: string): Promise<GuestRecord | null>;
+  deleteGuest(id: string): Promise<boolean>;
 }

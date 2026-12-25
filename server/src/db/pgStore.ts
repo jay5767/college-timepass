@@ -8,6 +8,7 @@ import type {
   AdminDashboardStats,
   FeedbackRecord,
   FeedbackStatus,
+  GuestRecord,
   IDataStore,
   JoinEventRecord,
   LoginCodeRecord,
@@ -497,5 +498,86 @@ export class PgDataStore implements IDataStore {
       feedbackWaiting: fbNew.rows[0]?.c ?? 0,
       loginFailures24h: lf24.rows[0]?.c ?? 0,
     };
+  }
+
+  private mapGuest(r: Record<string, unknown>): GuestRecord {
+    return {
+      id: String(r.id),
+      guestName: String(r.guest_name),
+      ipMasked: String(r.ip_masked),
+      matchesPlayed: Number(r.matches_played ?? 0),
+      wins: Number(r.wins ?? 0),
+      losses: Number(r.losses ?? 0),
+      bestScore: Number(r.best_score ?? 0),
+      lastGame: String(r.last_game ?? ""),
+      isBanned: Boolean(r.is_banned),
+      banReason: String(r.ban_reason ?? ""),
+      firstSeenAt: new Date(String(r.first_seen_at)).toISOString(),
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+    };
+  }
+
+  async upsertGuestActivity(input: {
+    id: string;
+    guestName: string;
+    ipMasked: string;
+    lastGame?: string;
+    matchResult?: { score: number; isWinner: boolean };
+  }): Promise<GuestRecord> {
+    const mp = input.matchResult ? 1 : 0;
+    const w = input.matchResult?.isWinner ? 1 : 0;
+    const l = input.matchResult && !input.matchResult.isWinner ? 1 : 0;
+    const score = input.matchResult ? input.matchResult.score : 0;
+    const game = input.lastGame ?? "";
+    const res = await this.pool.query(
+      `INSERT INTO guests (id, guest_name, ip_masked, matches_played, wins, losses, best_score, last_game, last_seen_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+       ON CONFLICT (id) DO UPDATE SET
+         guest_name = CASE WHEN EXCLUDED.guest_name <> '' THEN EXCLUDED.guest_name ELSE guests.guest_name END,
+         ip_masked = CASE WHEN EXCLUDED.ip_masked <> '' THEN EXCLUDED.ip_masked ELSE guests.ip_masked END,
+         matches_played = guests.matches_played + $4,
+         wins = guests.wins + $5,
+         losses = guests.losses + $6,
+         best_score = GREATEST(guests.best_score, $7),
+         last_game = CASE WHEN EXCLUDED.last_game <> '' THEN EXCLUDED.last_game ELSE guests.last_game END,
+         last_seen_at = NOW()
+       RETURNING *`,
+      [input.id, input.guestName, input.ipMasked, mp, w, l, score, game]
+    );
+    return this.mapGuest(res.rows[0]);
+  }
+
+  async getGuestById(id: string): Promise<GuestRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM guests WHERE id = $1`, [id]);
+    return res.rows[0] ? this.mapGuest(res.rows[0]) : null;
+  }
+
+  async isGuestBanned(id: string): Promise<boolean> {
+    const res = await this.pool.query(`SELECT is_banned FROM guests WHERE id = $1`, [id]);
+    return Boolean(res.rows[0]?.is_banned);
+  }
+
+  async listGuests(search?: string): Promise<GuestRecord[]> {
+    const q = search?.trim();
+    const res = q
+      ? await this.pool.query(
+          `SELECT * FROM guests WHERE guest_name ILIKE $1 OR ip_masked ILIKE $1 ORDER BY last_seen_at DESC LIMIT 500`,
+          [`%${q}%`]
+        )
+      : await this.pool.query(`SELECT * FROM guests ORDER BY last_seen_at DESC LIMIT 500`);
+    return res.rows.map((r) => this.mapGuest(r));
+  }
+
+  async setGuestBan(id: string, isBanned: boolean, banReason = ""): Promise<GuestRecord | null> {
+    const res = await this.pool.query(
+      `UPDATE guests SET is_banned = $2, ban_reason = $3 WHERE id = $1 RETURNING *`,
+      [id, isBanned, isBanned ? banReason : ""]
+    );
+    return res.rows[0] ? this.mapGuest(res.rows[0]) : null;
+  }
+
+  async deleteGuest(id: string): Promise<boolean> {
+    const res = await this.pool.query(`DELETE FROM guests WHERE id = $1`, [id]);
+    return (res.rowCount ?? 0) > 0;
   }
 }
