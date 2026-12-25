@@ -191,9 +191,11 @@ export default function TriviaPlay({ room, sendAction }: GamePlayProps) {
 
   if (!view) {
     return (
-      <div className="ctp-card text-center py-14 space-y-3">
-        <Zap className="w-8 h-8 mx-auto text-violet-500 animate-pulse" />
-        <p className="text-[var(--muted)] font-medium">Loading Trivia Blitz deck…</p>
+      <div className="ctp-container py-6">
+        <div className="ctp-card text-center py-14 space-y-3">
+          <Zap className="w-8 h-8 mx-auto text-violet-500 animate-pulse" />
+          <p className="text-[var(--muted)] font-medium">Loading Trivia Blitz deck…</p>
+        </div>
       </div>
     );
   }
@@ -204,7 +206,7 @@ export default function TriviaPlay({ room, sendAction }: GamePlayProps) {
     : 1;
 
   return (
-    <div className="space-y-6">
+    <div className="ctp-container py-6 space-y-6">
       {/* Top Quiz Show Header */}
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div className="space-y-2">

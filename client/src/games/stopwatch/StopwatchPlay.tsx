@@ -540,9 +540,11 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
 
   if (!view) {
     return (
-      <div className="ctp-card text-center py-14 flex flex-col items-center gap-3">
-        <HelixLoader />
-        <p className="text-[var(--muted)] font-medium">Calibrating Stopwatch Arena…</p>
+      <div className="ctp-container py-6">
+        <div className="ctp-card text-center py-14 flex flex-col items-center gap-3">
+          <HelixLoader />
+          <p className="text-[var(--muted)] font-medium">Calibrating Stopwatch Arena…</p>
+        </div>
       </div>
     );
   }
@@ -578,7 +580,7 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
   );
 
   return (
-    <div className="space-y-5">
+    <div className="ctp-container py-6 space-y-5">
       {/* Sleek Chrono Telemetry Header */}
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div className="space-y-2">
