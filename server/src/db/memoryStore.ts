@@ -342,6 +342,7 @@ export class MemoryDataStore implements IDataStore {
   }
 
   async recordAdminAudit(action: string, target: string, adminIpMasked: string): Promise<AdminAuditRecord> {
+    const cutoff = Date.now() - 3 * 24 * 60 * 60 * 1000;
     const rec: AdminAuditRecord = {
       id: randomUUID(),
       action,
@@ -350,10 +351,13 @@ export class MemoryDataStore implements IDataStore {
       createdAt: new Date().toISOString(),
     };
     this.adminAudit.unshift(rec);
+    this.adminAudit = this.adminAudit.filter((a) => Date.parse(a.createdAt) >= cutoff);
     return rec;
   }
 
   async listAdminAudit(): Promise<AdminAuditRecord[]> {
+    const cutoff = Date.now() - 3 * 24 * 60 * 60 * 1000;
+    this.adminAudit = this.adminAudit.filter((a) => Date.parse(a.createdAt) >= cutoff);
     return this.adminAudit;
   }
 

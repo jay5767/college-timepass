@@ -630,26 +630,42 @@ export function AdminPage() {
         )}
 
         {tab === "audit" && (
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-[var(--border)] text-[var(--muted)]">
-                <th className="py-2 pr-3">Time</th>
-                <th className="py-2 pr-3">Action</th>
-                <th className="py-2 pr-3">Target</th>
-                <th className="py-2">Admin IP</th>
-              </tr>
-            </thead>
-            <tbody>
-              {audit.map((a) => (
-                <tr key={a.id} className="border-b border-[var(--border)]/50">
-                  <td className="py-2 pr-3">{new Date(a.createdAt).toLocaleString()}</td>
-                  <td className="py-2 pr-3 font-semibold">{a.action}</td>
-                  <td className="py-2 pr-3 font-mono">{a.target}</td>
-                  <td className="py-2 font-mono">{a.adminIpMasked}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
+              <span>Showing saved admin audits from the last 3 days (72 hours).</span>
+              <span className="font-mono">{audit.length} entries</span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                    <th className="py-2 pr-3">Time</th>
+                    <th className="py-2 pr-3">Action</th>
+                    <th className="py-2 pr-3">Target</th>
+                    <th className="py-2">Admin IP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {audit.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="py-6 text-center text-[var(--muted)]">
+                        No admin audit entries in the last 3 days.
+                      </td>
+                    </tr>
+                  ) : (
+                    audit.map((a) => (
+                      <tr key={a.id} className="border-b border-[var(--border)]/50">
+                        <td className="py-2 pr-3 whitespace-nowrap">{new Date(a.createdAt).toLocaleString()}</td>
+                        <td className="py-2 pr-3 font-semibold">{a.action}</td>
+                        <td className="py-2 pr-3 font-mono">{a.target}</td>
+                        <td className="py-2 font-mono">{a.adminIpMasked}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
         )}
 
         {tab === "exports" && (

@@ -43,6 +43,9 @@ export function ProfilePage() {
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [adminPassword, setAdminPassword] = useState("");
+  const [adminBusy, setAdminBusy] = useState(false);
+  const [adminError, setAdminError] = useState("");
 
   const loadProfile = async () => {
     const res = await apiFetch("/api/profile");
@@ -168,6 +171,35 @@ export function ProfilePage() {
     navigate("/");
   };
 
+  const handleEnterAdminMode = async (e: FormEvent) => {
+    e.preventDefault();
+    if (adminBusy || !adminPassword) return;
+    const pwd = adminPassword;
+    setAdminPassword("");
+    setAdminBusy(true);
+    setAdminError("");
+    try {
+      const res = await apiFetch("/api/admin/login", {
+        method: "POST",
+        body: JSON.stringify({ password: pwd }),
+      });
+      const resData = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        adminPath?: string;
+        error?: string;
+      };
+      if (!res.ok || !resData.ok || !resData.adminPath) {
+        setAdminError(resData.error || "Incorrect password.");
+      } else {
+        navigate(resData.adminPath);
+      }
+    } catch {
+      setAdminError("Incorrect password.");
+    } finally {
+      setAdminBusy(false);
+    }
+  };
+
   const linkedCount = [user.linkedMethods.email, user.linkedMethods.google, user.linkedMethods.github].filter(Boolean).length;
   const xpPct = data
     ? Math.min(100, Math.round((data.progress.currentXp / Math.max(1, data.progress.nextLevelXp)) * 100))
@@ -190,9 +222,18 @@ export function ProfilePage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Ragnarok
         </Link>
-        <button type="button" onClick={() => void logout()} className="ctp-btn-secondary min-h-[36px] px-3 text-xs">
-          <LogOut className="w-3.5 h-3.5" /> Sign out
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab("security")}
+            className="ctp-btn-secondary min-h-[36px] px-3 text-xs"
+          >
+            <Shield className="w-3.5 h-3.5 text-violet-400" /> Admin Mode
+          </button>
+          <button type="button" onClick={() => void logout()} className="ctp-btn-secondary min-h-[36px] px-3 text-xs">
+            <LogOut className="w-3.5 h-3.5" /> Sign out
+          </button>
+        </div>
       </div>
 
       {/* Hero Profile Card */}
@@ -505,6 +546,43 @@ export function ProfilePage() {
                 <MonitorOff className="h-3.5 w-3.5" /> Sign out everywhere
               </button>
             </div>
+          </div>
+
+          <div className="ctp-card p-6 space-y-4">
+            <div>
+              <h2 className="text-base font-bold flex items-center gap-2">
+                <Shield className="h-4 w-4 text-violet-400" /> Admin Mode
+              </h2>
+              <p className="text-xs text-[var(--muted)] mt-0.5">
+                Enter your admin password to open the live moderation and audit dashboard.
+              </p>
+            </div>
+            <form onSubmit={handleEnterAdminMode} className="flex flex-col sm:flex-row gap-2.5 max-w-md">
+              <input
+                type="password"
+                value={adminPassword}
+                onChange={(e) => {
+                  setAdminError("");
+                  setAdminPassword(e.target.value);
+                }}
+                placeholder="Admin password"
+                autoComplete="current-password"
+                aria-label="Admin password"
+                className="ctp-input flex-1 text-sm"
+              />
+              <button
+                type="submit"
+                disabled={adminBusy || !adminPassword}
+                className="ctp-btn-primary text-xs px-4 shrink-0"
+              >
+                {adminBusy ? "Checking..." : "Enter Admin Mode"}
+              </button>
+            </form>
+            {adminError && (
+              <p className="text-xs font-medium text-red-400" role="alert">
+                {adminError}
+              </p>
+            )}
           </div>
 
           <div className="ctp-card p-6 border-red-500/30 space-y-3">
