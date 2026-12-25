@@ -10,6 +10,7 @@ import { AuthProvider } from "./auth/AuthContext";
 import { LoginModal } from "./auth/LoginModal";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { HelixLoader } from "./components/HelixLoader";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
 import { HomePage } from "./pages/HomePage";
 import { CreateRoomPage } from "./pages/CreateRoomPage";
@@ -62,8 +63,9 @@ export function App() {
                       <Suspense
                         fallback={
                           <div className="ctp-container py-16 flex justify-center">
-                            <div className="ctp-card px-6 py-4 text-sm text-[var(--muted)]">
-                              Loading room…
+                            <div className="ctp-card px-6 py-5 flex flex-col items-center gap-3 text-sm text-[var(--muted)]">
+                              <HelixLoader />
+                              <span>Loading…</span>
                             </div>
                           </div>
                         }

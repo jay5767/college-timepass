@@ -23,6 +23,7 @@ import { PlayerChip } from "../components/PlayerChip";
 import { AvatarPicker } from "../components/AvatarPicker";
 import { Scoreboard } from "../components/Scoreboard";
 import { HowToPlayModal } from "../components/HowToPlayModal";
+import { HelixLoader } from "../components/HelixLoader";
 import { SchemaSettingsPanel } from "../components/SettingsPanel";
 import { ReactionBar } from "../components/ReactionBar";
 import { ResultsPodium } from "../components/ResultsPodium";
@@ -180,8 +181,9 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
         <Suspense
           fallback={
             <div className="ctp-container py-12">
-              <div className="ctp-card text-center text-sm text-[var(--muted)]">
-                Loading {currentGame.name}...
+              <div className="ctp-card py-8 flex flex-col items-center gap-3 text-center text-sm text-[var(--muted)]">
+                <HelixLoader />
+                <span>Loading {currentGame.name}...</span>
               </div>
             </div>
           }
@@ -217,7 +219,10 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
         {ResultsScreen ? (
           <Suspense
             fallback={
-              <div className="ctp-card text-sm text-[var(--muted)]">Loading results...</div>
+              <div className="ctp-card py-6 flex flex-col items-center gap-3 text-sm text-[var(--muted)]">
+                <HelixLoader />
+                <span>Loading results...</span>
+              </div>
             }
           >
             <ResultsScreen room={room} result={room.lastResult} />
@@ -287,8 +292,9 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
                 )}
               </div>
             ) : (
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm text-[var(--muted)]">
-                Waiting for host to hit Play Again, switch games, or return to the lobby.
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 flex items-center gap-3 text-sm text-[var(--muted)]">
+                <HelixLoader className="shrink-0 scale-75" />
+                <span>Waiting for host to hit Play Again, switch games, or return to the lobby.</span>
               </div>
             )}
             <ReactionBar />
@@ -647,9 +653,12 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
                 )}
               </div>
             ) : (
-              <p className="text-sm text-[var(--muted)] pt-2 border-t border-[var(--border)]">
-                Waiting for the host to start <strong>{currentGame.name}</strong>...
-              </p>
+              <div className="pt-2 border-t border-[var(--border)] flex items-center gap-3 text-sm text-[var(--muted)]">
+                <HelixLoader className="shrink-0 scale-75" />
+                <p>
+                  Waiting for the host to start <strong>{currentGame.name}</strong>...
+                </p>
+              </div>
             )}
           </div>
 
@@ -665,11 +674,14 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
             />
           ) : (
             <div className="ctp-card p-5 space-y-4">
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold tracking-tight">Game Settings</h3>
-                <p className="text-sm text-[var(--muted)]">
-                  Waiting for the host to set up <strong>{currentGame.name}</strong> and start the match.
-                </p>
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <h3 className="text-base font-semibold tracking-tight">Game Settings</h3>
+                  <p className="text-sm text-[var(--muted)]">
+                    Waiting for the host to set up <strong>{currentGame.name}</strong> and start the match.
+                  </p>
+                </div>
+                <HelixLoader className="shrink-0 scale-75 mt-0.5" />
               </div>
               <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--muted)] space-y-1">
                 <div>

@@ -398,6 +398,10 @@
   .fx-microchip {
     animation: none;
   }
+  .ld-helix path {
+    animation: none;
+    stroke-dasharray: none;
+  }
   .beam::before {
     animation: none;
   }
@@ -841,6 +845,27 @@
 @keyframes fx-microchip {
   to {
     background-position: 42px 0, 0 42px, 14px 0, -120% 0;
+  }
+}
+
+/* 11 Helix — infinity dash */
+.ld-helix {
+  width: 64px;
+  height: 32px;
+  color: var(--text);
+  --ink: var(--text);
+}
+.ld-helix path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 42 100;
+  animation: ld-helix-dash 1.6s linear infinite;
+}
+@keyframes ld-helix-dash {
+  to {
+    stroke-dashoffset: -142;
   }
 }
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { HelixLoader } from "../../components/HelixLoader";
 import { SpringSwitch } from "../../components/SpringSwitch";
 import {
   Activity,
@@ -538,8 +539,8 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
 
   if (!view) {
     return (
-      <div className="ctp-card text-center py-14 space-y-3">
-        <Timer className="w-8 h-8 mx-auto text-sky-500 animate-spin" />
+      <div className="ctp-card text-center py-14 flex flex-col items-center gap-3">
+        <HelixLoader />
         <p className="text-[var(--muted)] font-medium">Calibrating Stopwatch Arena…</p>
       </div>
     );
