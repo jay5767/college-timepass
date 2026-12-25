@@ -16,17 +16,21 @@ export function SpringSwitch({
   className = "",
 }: SpringSwitchProps) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={ariaLabel}
+    <label
       title={title}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-      className={`spring-switch ${checked ? "on" : ""} ${className}`.trim()}
+      className={`switch sw-11 ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`.trim()}
     >
-      <span className="switch-knob" aria-hidden="true" />
-    </button>
+      <input
+        type="checkbox"
+        tabIndex={-1}
+        checked={checked}
+        disabled={disabled}
+        aria-label={ariaLabel}
+        onChange={(e) => onChange(e.target.checked)}
+      />
+      <span className="track">
+        <span className="thumb" />
+      </span>
+    </label>
   );
 }

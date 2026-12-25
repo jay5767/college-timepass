@@ -629,6 +629,45 @@
   color: var(--secondary);
 }
 
+/* Neumorphic Switch (sw-11) */
+.sw-11 .track {
+  background: var(--surface);
+  border-color: transparent;
+  box-shadow:
+    inset 2px 2px 4px color-mix(in srgb, var(--secondary) 22%, transparent),
+    inset -2px -2px 4px #ffffff;
+}
+.sw-11 .thumb {
+  background: var(--surface);
+  box-shadow:
+    1px 1px 2px color-mix(in srgb, var(--secondary) 30%, transparent),
+    -1px -1px 2px #ffffff;
+}
+.sw-11 input:checked + .track {
+  background: var(--surface);
+}
+.sw-11 input:checked + .track .thumb {
+  background: var(--primary);
+}
+[data-theme="dark"] .sw-11 .track {
+  background: #18181b;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.75),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.07);
+}
+[data-theme="dark"] .sw-11 .thumb {
+  background: #27272a;
+  box-shadow:
+    1px 1px 3px rgba(0, 0, 0, 0.7),
+    -1px -1px 2px rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .sw-11 input:checked + .track {
+  background: #18181b;
+}
+[data-theme="dark"] .sw-11 input:checked + .track .thumb {
+  background: var(--primary);
+}
+
 /* Bracketed (fx-19) & Spotlight (fx-93) button effects */
 .btn {
   --primary: #f4ff2b;
