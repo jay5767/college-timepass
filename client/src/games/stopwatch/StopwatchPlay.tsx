@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { SpringSwitch } from "../../components/SpringSwitch";
 import {
   Activity,
   Award,
@@ -743,19 +744,18 @@ export default function StopwatchPlay({ room, sendAction }: GamePlayProps) {
                     {triggerStyle === "hold" ? "Hold & Release" : "Tap Start / Stop"}
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setRhythmPulse((v) => !v)}
+                  <div
+                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border border-[var(--border)] bg-[var(--surface)]"
                     title="Toggle a subtle 1 Hz visual heartbeat on the outer bezel"
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      rhythmPulse
-                        ? "border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
-                    }`}
                   >
-                    <Activity className="w-3.5 h-3.5" />
-                    {rhythmPulse ? "1Hz Beat ON" : "Pure Blind"}
-                  </button>
+                    <Activity className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="text-xs font-medium text-[var(--muted)]">1Hz Beat</span>
+                    <SpringSwitch
+                      checked={rhythmPulse}
+                      onChange={setRhythmPulse}
+                      ariaLabel="Toggle 1 Hz visual heartbeat"
+                    />
+                  </div>
                 </div>
               </div>
 

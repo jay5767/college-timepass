@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { FeedbackBlock } from "../feedback/FeedbackBlock";
+import { SpringSwitch } from "../components/SpringSwitch";
 import {
   ArrowLeft,
   Check,
@@ -614,18 +615,17 @@ export function AboutPage() {
                 Same live multiplayer games, zero-lag local assets, and tactile haptics.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={toggleHaptics}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
-                hapticsOn
-                  ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-400"
-                  : "bg-white/5 border-[var(--border)] text-[var(--muted)]"
-              }`}
-            >
-              <Vibrate className="w-3.5 h-3.5" />
-              <span>Haptics: {hapticsOn ? "ON" : "OFF"}</span>
-            </button>
+            <div className="inline-flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--muted)]">
+                <Vibrate className="w-3.5 h-3.5" />
+                Haptics
+              </span>
+              <SpringSwitch
+                checked={hapticsOn}
+                onChange={toggleHaptics}
+                ariaLabel="Toggle haptics"
+              />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -713,18 +713,17 @@ export function AboutPage() {
             <span className="text-xs sm:text-sm font-semibold text-[var(--muted)]">
               Running in App Mode · Zero-lag local assets
             </span>
-            <button
-              type="button"
-              onClick={toggleHaptics}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
-                hapticsOn
-                  ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-400"
-                  : "bg-white/5 border-[var(--border)] text-[var(--muted)]"
-              }`}
-            >
-              <Vibrate className="w-3.5 h-3.5" />
-              <span>Haptics: {hapticsOn ? "ON" : "OFF"}</span>
-            </button>
+            <div className="inline-flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--muted)]">
+                <Vibrate className="w-3.5 h-3.5" />
+                Haptics
+              </span>
+              <SpringSwitch
+                checked={hapticsOn}
+                onChange={toggleHaptics}
+                ariaLabel="Toggle haptics"
+              />
+            </div>
           </section>
         )}
 

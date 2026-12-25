@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Minus, Plus, Search } from "lucide-react";
 import type { GameMeta, GameSettingField } from "@ctp/shared";
+import { SpringSwitch } from "./SpringSwitch";
 
 interface SettingsPanelProps {
   meta: GameMeta;
@@ -102,20 +103,12 @@ function SettingFieldRow({
             <div className="text-xs text-[var(--muted)]">{field.description}</div>
           )}
         </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={checked}
+        <SpringSwitch
+          checked={checked}
           disabled={disabled}
-          onClick={() => onChange(!checked)}
-          className={`min-h-[44px] px-4 rounded-xl border text-xs font-mono-tabular font-semibold transition-colors ${
-            checked
-              ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
-              : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
-          } disabled:opacity-50`}
-        >
-          {checked ? "ON" : "OFF"}
-        </button>
+          ariaLabel={field.label}
+          onChange={(next) => onChange(next)}
+        />
       </div>
     );
   }
