@@ -12,6 +12,7 @@ import {
 import { LAST_AVATAR_KEY, LAST_NICKNAME_KEY, useSocket } from "../context/SocketContext";
 import { useAuth } from "../auth/AuthContext";
 import { AvatarPicker } from "../components/AvatarPicker";
+import { HoverWords } from "../components/HowToPlayModal";
 import { PlayerAvatar } from "../components/PlayerAvatar";
 import {
   LOCKED_GAME_IDS,
@@ -169,11 +170,15 @@ export function CreateRoomPage() {
             {selectedGame.howToPlay && (
               <div className="border-t border-[var(--border)] pt-2.5 space-y-1.5 text-xs">
                 <div className="font-semibold text-[var(--text)]">About &amp; Rules</div>
-                <p className="text-[var(--muted)] leading-relaxed">{selectedGame.howToPlay.summary}</p>
+                <p className="text-[var(--muted)] leading-relaxed">
+                  <HoverWords text={selectedGame.howToPlay.summary} />
+                </p>
                 {selectedGame.howToPlay.steps.length > 0 && (
                   <ol className="list-decimal list-inside space-y-0.5 text-[var(--muted)]">
                     {selectedGame.howToPlay.steps.map((step, idx) => (
-                      <li key={idx}>{step}</li>
+                      <li key={idx}>
+                        <HoverWords text={step} />
+                      </li>
                     ))}
                   </ol>
                 )}

@@ -9,6 +9,23 @@ interface HowToPlayModalProps {
   info: HowToPlayInfo;
 }
 
+export function HoverWords({ text }: { text: string }) {
+  const tokens = text.split(/(\s+)/);
+  return (
+    <>
+      {tokens.map((token, i) =>
+        /^\s+$/.test(token) ? (
+          token
+        ) : (
+          <span key={i} className="word">
+            {token}
+          </span>
+        )
+      )}
+    </>
+  );
+}
+
 export function HowToPlayModal({ open, onClose, gameName, info }: HowToPlayModalProps) {
   useEffect(() => {
     if (!open) return;
@@ -50,7 +67,9 @@ export function HowToPlayModal({ open, onClose, gameName, info }: HowToPlayModal
           </button>
         </div>
 
-        <p className="text-sm text-[var(--muted)]">{info.summary}</p>
+        <p className="text-sm text-[var(--muted)]">
+          <HoverWords text={info.summary} />
+        </p>
 
         <ol className="space-y-3 text-sm">
           {info.steps.map((step, i) => (
@@ -58,7 +77,9 @@ export function HowToPlayModal({ open, onClose, gameName, info }: HowToPlayModal
               <span className="font-mono-tabular text-xs font-semibold w-6 h-6 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center shrink-0 mt-0.5">
                 {i + 1}
               </span>
-              <span className="leading-relaxed">{step}</span>
+              <span className="leading-relaxed">
+                <HoverWords text={step} />
+              </span>
             </li>
           ))}
         </ol>
