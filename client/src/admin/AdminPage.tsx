@@ -3,7 +3,39 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { apiUrl } from "../utils/api";
 
-type AdminTab = "joins" | "rooms" | "guests" | "users" | "matches" | "logins" | "feedback" | "audit" | "exports";
+type AdminTab = "joins" | "downloads" | "rooms" | "guests" | "users" | "matches" | "logins" | "feedback" | "audit" | "exports";
+
+interface AppDownloadRow {
+  id: string;
+  userId: string | null;
+  displayName: string;
+  platform: "windows" | "android" | "pwa";
+  deviceInfo: string;
+  ipMasked: string;
+  createdAt: string;
+}
+
+function formatAdminTime(iso: string): { dateStr: string; relStr: string } {
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return { dateStr: iso, relStr: "" };
+  const d = new Date(ts);
+  const dateStr = d.toLocaleString(undefined, {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  const relStr =
+    diffSec < 60
+      ? `${diffSec}s ago`
+      : diffSec < 3600
+        ? `${Math.floor(diffSec / 60)}m ago`
+        : diffSec < 86400
+          ? `${Math.floor(diffSec / 3600)}h ago`
+          : `${Math.floor(diffSec / 86400)}d ago`;
+  return { dateStr, relStr };
+}
 
 interface GuestRow {
   id: string;
@@ -28,6 +60,7 @@ interface DashboardStats {
   joins24h: number;
   feedbackWaiting: number;
   loginFailures24h: number;
+  downloads24h: number;
 }
 
 export function AdminPage() {
@@ -55,6 +88,9 @@ export function AdminPage() {
   const [fbCategory, setFbCategory] = useState("");
   const [revealedFbEmails, setRevealedFbEmails] = useState<Record<string, string>>({});
   const [audit, setAudit] = useState<Array<{ id: string; action: string; target: string; adminIpMasked: string; createdAt: string }>>([]);
+  const [downloads, setDownloads] = useState<AppDownloadRow[]>([]);
+  const [dlPlatform, setDlPlatform] = useState<"" | "windows" | "android" | "pwa">("");
+  const [dlQuery, setDlQuery] = useState("");
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -77,7 +113,7 @@ export function AdminPage() {
     }
     setAuthorized(true);
     const f = filtersRef.current;
-    const [d, j, r, g, u, m, l, fb, a] = await Promise.all([
+    const [d, j, r, g, u, m, l, fb, a, dl] = await Promise.all([
       apiFetch("/api/admin/dashboard").then((x) => x.json()),
       apiFetch("/api/admin/joins").then((x) => x.json()),
       apiFetch("/api/admin/rooms").then((x) => x.json()),
@@ -87,6 +123,7 @@ export function AdminPage() {
       apiFetch(`/api/admin/login-logs?method=${encodeURIComponent(f.logMethod)}&result=${encodeURIComponent(f.logResult)}`).then((x) => x.json()),
       apiFetch(`/api/admin/feedback?status=${encodeURIComponent(f.fbStatus)}&category=${encodeURIComponent(f.fbCategory)}`).then((x) => x.json()),
       apiFetch("/api/admin/audit").then((x) => x.json()),
+      apiFetch("/api/admin/downloads").then((x) => x.json()),
     ]);
     setStats(d);
     setJoins(j.joins ?? []);
@@ -97,6 +134,7 @@ export function AdminPage() {
     setLogs(l.logs ?? []);
     setFeedback(fb.feedback ?? []);
     setAudit(a.audit ?? []);
+    setDownloads(dl.downloads ?? []);
   }, [apiFetch]);
 
   useEffect(() => {
@@ -231,12 +269,13 @@ export function AdminPage() {
 
       {/* Dashboard Summary Cards */}
       {stats && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {[
             ["Total Users", stats.totalUsers],
             ["New Today", stats.newUsersToday],
             ["Active Rooms", stats.activeRooms],
             ["Joins (24h)", stats.joins24h],
+            ["Downloads (24h)", stats.downloads24h ?? 0],
             ["Feedback Waiting", stats.feedbackWaiting],
             ["Login Failures (24h)", stats.loginFailures24h],
           ].map(([label, val]) => (
@@ -253,6 +292,7 @@ export function AdminPage() {
         {(
           [
             ["joins", "Live Joins"],
+            ["downloads", "App Downloads"],
             ["rooms", "Active Rooms"],
             ["guests", "Guests"],
             ["users", "Users"],
@@ -291,19 +331,135 @@ export function AdminPage() {
               </tr>
             </thead>
             <tbody>
-              {joins.map((j) => (
-                <tr key={j.id} className="border-b border-[var(--border)]/50">
-                  <td className="py-2 pr-3 font-semibold">{j.guestName}</td>
-                  <td className="py-2 pr-3">{j.userId ? "Signed-in" : "Guest"}</td>
-                  <td className="py-2 pr-3">{j.gameType}</td>
-                  <td className="py-2 pr-3 font-mono">{j.roomCode}</td>
-                  <td className="py-2 pr-3 font-mono">{j.ipMasked}</td>
-                  <td className="py-2">{new Date(j.joinedAt).toLocaleString()}</td>
-                </tr>
-              ))}
+              {joins.map((j) => {
+                const t = formatAdminTime(j.joinedAt);
+                return (
+                  <tr key={j.id} className="border-b border-[var(--border)]/50">
+                    <td className="py-2 pr-3 font-semibold">{j.guestName}</td>
+                    <td className="py-2 pr-3">{j.userId ? "Signed-in" : "Guest"}</td>
+                    <td className="py-2 pr-3">{j.gameType}</td>
+                    <td className="py-2 pr-3 font-mono">{j.roomCode}</td>
+                    <td className="py-2 pr-3 font-mono">{j.ipMasked}</td>
+                    <td className="py-2 whitespace-nowrap">
+                      <span>{t.dateStr}</span>
+                      {t.relStr && <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}
+
+        {tab === "downloads" && (() => {
+          const q = dlQuery.trim().toLowerCase();
+          const filtered = downloads.filter((d) => {
+            if (dlPlatform && d.platform !== dlPlatform) return false;
+            if (!q) return true;
+            return (
+              d.displayName.toLowerCase().includes(q) ||
+              d.deviceInfo.toLowerCase().includes(q) ||
+              d.ipMasked.toLowerCase().includes(q)
+            );
+          });
+          const winCount = downloads.filter((d) => d.platform === "windows").length;
+          const andCount = downloads.filter((d) => d.platform === "android").length;
+          const pwaCount = downloads.filter((d) => d.platform === "pwa").length;
+          return (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-semibold">
+                    Total: {downloads.length}
+                  </span>
+                  <span className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-semibold text-sky-400">
+                    Windows: {winCount}
+                  </span>
+                  <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-semibold text-emerald-400">
+                    Android: {andCount}
+                  </span>
+                  <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-400">
+                    PWA: {pwaCount}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={dlPlatform}
+                    onChange={(e) => setDlPlatform(e.target.value as "" | "windows" | "android" | "pwa")}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                    aria-label="Filter by platform"
+                  >
+                    <option value="">All Platforms</option>
+                    <option value="windows">Windows (.exe)</option>
+                    <option value="android">Android (.apk)</option>
+                    <option value="pwa">Web App (PWA)</option>
+                  </select>
+                  <input
+                    type="search"
+                    value={dlQuery}
+                    onChange={(e) => setDlQuery(e.target.value)}
+                    placeholder="Search name, device, or IP..."
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 min-w-[190px]"
+                  />
+                </div>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                      <th className="py-2 pr-3">Time</th>
+                      <th className="py-2 pr-3">Platform</th>
+                      <th className="py-2 pr-3">Who</th>
+                      <th className="py-2 pr-3">Account</th>
+                      <th className="py-2 pr-3">Device</th>
+                      <th className="py-2">Masked IP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="py-6 text-center text-[var(--muted)]">
+                          No app downloads recorded yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      filtered.map((d) => {
+                        const t = formatAdminTime(d.createdAt);
+                        return (
+                          <tr key={d.id} className="border-b border-[var(--border)]/50">
+                            <td className="py-2 pr-3 whitespace-nowrap">
+                              <span>{t.dateStr}</span>
+                              {t.relStr && (
+                                <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>
+                              )}
+                            </td>
+                            <td className="py-2 pr-3">
+                              <span
+                                className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                  d.platform === "windows"
+                                    ? "bg-sky-500/15 text-sky-400"
+                                    : d.platform === "android"
+                                      ? "bg-emerald-500/15 text-emerald-400"
+                                      : "bg-amber-500/15 text-amber-400"
+                                }`}
+                              >
+                                {d.platform}
+                              </span>
+                            </td>
+                            <td className="py-2 pr-3 font-semibold">{d.displayName}</td>
+                            <td className="py-2 pr-3">{d.userId ? "Signed-in" : "Guest"}</td>
+                            <td className="py-2 pr-3 text-[var(--muted)]">{d.deviceInfo || "—"}</td>
+                            <td className="py-2 font-mono">{d.ipMasked}</td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+        })()}
 
         {tab === "rooms" && (
           <table className="w-full text-left">
@@ -653,14 +809,22 @@ export function AdminPage() {
                       </td>
                     </tr>
                   ) : (
-                    audit.map((a) => (
-                      <tr key={a.id} className="border-b border-[var(--border)]/50">
-                        <td className="py-2 pr-3 whitespace-nowrap">{new Date(a.createdAt).toLocaleString()}</td>
-                        <td className="py-2 pr-3 font-semibold">{a.action}</td>
-                        <td className="py-2 pr-3 font-mono">{a.target}</td>
-                        <td className="py-2 font-mono">{a.adminIpMasked}</td>
-                      </tr>
-                    ))
+                    audit.map((a) => {
+                      const t = formatAdminTime(a.createdAt);
+                      return (
+                        <tr key={a.id} className="border-b border-[var(--border)]/50">
+                          <td className="py-2 pr-3 whitespace-nowrap">
+                            <span>{t.dateStr}</span>
+                            {t.relStr && (
+                              <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>
+                            )}
+                          </td>
+                          <td className="py-2 pr-3 font-semibold">{a.action}</td>
+                          <td className="py-2 pr-3 font-mono">{a.target}</td>
+                          <td className="py-2 font-mono">{a.adminIpMasked}</td>
+                        </tr>
+                      );
+                    })
                   )}
                 </tbody>
               </table>
@@ -672,7 +836,7 @@ export function AdminPage() {
           <div className="space-y-3">
             <p className="text-[var(--muted)]">Exports exclude emails by default. Exporting with emails writes an audit entry.</p>
             <div className="flex flex-wrap gap-2">
-              {(["users", "guests", "matches", "joins", "feedback", "login-logs"] as const).map((t) => (
+              {(["users", "guests", "matches", "joins", "downloads", "feedback", "login-logs"] as const).map((t) => (
                 <a
                   key={t}
                   href={apiUrl(`/api/admin/export/${t}`)}

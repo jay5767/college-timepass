@@ -34,6 +34,7 @@ import { PlayerAvatar } from "../components/PlayerAvatar";
 import { LAST_AVATAR_KEY, LAST_NICKNAME_KEY } from "../context/SocketContext";
 import { copyToClipboard } from "../utils/clipboard";
 import { apiUrl } from "../utils/api";
+import { useAuth } from "../auth/AuthContext";
 import { isStandaloneApp } from "../utils/haptics";
 
 function isPopulated(value?: string): value is string {
@@ -455,7 +456,19 @@ export function AboutPage() {
     email: "",
   });
   const [imgFailed, setImgFailed] = useState(false);
+  const { user, apiFetch } = useAuth();
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const trackAppDownload = (platform: "windows" | "android" | "pwa") => {
+    void apiFetch("/api/app-downloads", {
+      method: "POST",
+      keepalive: true,
+      body: JSON.stringify({
+        platform,
+        actorName: user?.displayName || defaultNickname.trim() || "Guest",
+      }),
+    }).catch(() => {});
+  };
   const [showDownloadOptions, setShowDownloadOptions] = useState(false);
   const [defaultNickname, setDefaultNickname] = useState(
     () => localStorage.getItem(LAST_NICKNAME_KEY) ?? ""
@@ -777,6 +790,7 @@ export function AboutPage() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href={WINDOWS_DOWNLOAD_URL}
+                onClick={() => trackAppDownload("windows")}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="download-windows-btn"
@@ -802,6 +816,7 @@ export function AboutPage() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href={ANDROID_DOWNLOAD_URL}
+                onClick={() => trackAppDownload("android")}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="download-android-btn"
@@ -829,7 +844,10 @@ export function AboutPage() {
             <span>Prefer instant install without downloading an installer?</span>
             <button
               type="button"
-              onClick={() => void handleInstallPwa()}
+              onClick={() => {
+                trackAppDownload("pwa");
+                void handleInstallPwa();
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white/5 hover:bg-white/10 text-[var(--text)] font-bold transition"
             >
               <Download className="w-3.5 h-3.5 text-amber-400" />

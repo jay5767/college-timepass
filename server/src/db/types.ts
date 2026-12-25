@@ -103,6 +103,19 @@ export interface AdminDashboardStats {
   joins24h: number;
   feedbackWaiting: number;
   loginFailures24h: number;
+  downloads24h: number;
+}
+
+export type AppDownloadPlatform = "windows" | "android" | "pwa";
+
+export interface AppDownloadRecord {
+  id: string;
+  userId: string | null;
+  displayName: string;
+  platform: AppDownloadPlatform;
+  deviceInfo: string;
+  ipMasked: string;
+  createdAt: string;
 }
 
 export interface GuestRecord {
@@ -185,6 +198,10 @@ export interface IDataStore {
   recordAdminAudit(action: string, target: string, adminIpMasked: string): Promise<AdminAuditRecord>;
   listAdminAudit(): Promise<AdminAuditRecord[]>;
   getDashboardStats(nowMs?: number): Promise<AdminDashboardStats>;
+
+  // App downloads
+  recordAppDownload(input: Omit<AppDownloadRecord, "id" | "createdAt">): Promise<AppDownloadRecord>;
+  listAppDownloads(filters?: { platform?: string }): Promise<AppDownloadRecord[]>;
 
   // Guests
   upsertGuestActivity(input: {

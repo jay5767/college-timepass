@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type {
   AdminAuditRecord,
   AdminDashboardStats,
+  AppDownloadRecord,
   FeedbackRecord,
   FeedbackStatus,
   GuestRecord,
@@ -28,6 +29,7 @@ export class MemoryDataStore implements IDataStore {
   private joinEvents: JoinEventRecord[] = [];
   private feedback = new Map<string, FeedbackRecord>();
   private adminAudit: AdminAuditRecord[] = [];
+  private appDownloads: AppDownloadRecord[] = [];
   private guests = new Map<string, GuestRecord>();
 
   async init(): Promise<void> {}
@@ -377,7 +379,29 @@ export class MemoryDataStore implements IDataStore {
     const loginFailures24h = this.loginEvents.filter(
       (e) => (e.result === "failed" || e.result === "blocked") && Date.parse(e.createdAt) >= dayAgo
     ).length;
-    return { totalUsers, newUsersToday, joins24h, feedbackWaiting, loginFailures24h };
+    const downloads24h = this.appDownloads.filter((d) => Date.parse(d.createdAt) >= dayAgo).length;
+    return { totalUsers, newUsersToday, joins24h, feedbackWaiting, loginFailures24h, downloads24h };
+  }
+
+  async recordAppDownload(input: Omit<AppDownloadRecord, "id" | "createdAt">): Promise<AppDownloadRecord> {
+    const rec: AppDownloadRecord = {
+      id: randomUUID(),
+      userId: input.userId,
+      displayName: input.displayName,
+      platform: input.platform,
+      deviceInfo: input.deviceInfo,
+      ipMasked: input.ipMasked,
+      createdAt: new Date().toISOString(),
+    };
+    this.appDownloads.unshift(rec);
+    if (this.appDownloads.length > 500) this.appDownloads.length = 500;
+    return rec;
+  }
+
+  async listAppDownloads(filters?: { platform?: string }): Promise<AppDownloadRecord[]> {
+    return filters?.platform
+      ? this.appDownloads.filter((d) => d.platform === filters.platform)
+      : this.appDownloads;
   }
 
   async upsertGuestActivity(input: {

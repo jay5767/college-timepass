@@ -669,6 +669,65 @@ export function createAuthRouter(deps: {
     res.json({ ok: true });
   });
 
+  // APP DOWNLOAD TRACKING (Windows .exe, Android .apk, PWA)
+  const appDownloadSchema = z.object({
+    platform: z.enum(["windows", "android", "pwa"]),
+    actorName: z.string().max(40).optional(),
+  });
+
+  function summarizeDevice(uaRaw: string | undefined): string {
+    const ua = uaRaw ?? "";
+    const os = /Android/i.test(ua)
+      ? "Android"
+      : /iPhone|iPad|iPod/i.test(ua)
+        ? "iOS"
+        : /Windows/i.test(ua)
+          ? "Windows"
+          : /Mac OS X/i.test(ua)
+            ? "macOS"
+            : /Linux/i.test(ua)
+              ? "Linux"
+              : "Unknown OS";
+    const browser = /Edg\//i.test(ua)
+      ? "Edge"
+      : /Chrome\//i.test(ua)
+        ? "Chrome"
+        : /Firefox\//i.test(ua)
+          ? "Firefox"
+          : /Safari\//i.test(ua)
+            ? "Safari"
+            : "Browser";
+    return `${os} · ${browser}`;
+  }
+
+  router.post("/api/app-downloads", requireCsrf, async (req, res) => {
+    const cfg = getConfig();
+    const ip = getClientIp(req);
+    const ipMasked = maskIp(ip);
+    const parsed = appDownloadSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ ok: false });
+      return;
+    }
+    const lim = await store.checkAndIncrementRateLimit(`dl:ip:${ip}`, 30, 3600_000);
+    if (!lim.allowed) {
+      res.status(429).json({ ok: false });
+      return;
+    }
+    const user = await resolveUserFromRequest(req, store, cfg);
+    const displayName =
+      user?.displayName || parsed.data.actorName?.trim().slice(0, 32) || "Guest";
+    await store.recordAppDownload({
+      userId: user?.id ?? null,
+      displayName,
+      platform: parsed.data.platform,
+      deviceInfo: summarizeDevice(req.headers["user-agent"]),
+      ipMasked,
+    });
+    emitAdminUpdate("all");
+    res.json({ ok: true });
+  });
+
   // E. ADMIN LOGIN (password only)
   router.post("/api/admin/login", requireCsrf, async (req, res) => {
     const cfg = getConfig();

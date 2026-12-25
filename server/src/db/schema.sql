@@ -124,3 +124,13 @@ CREATE TABLE IF NOT EXISTS guests (
   first_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS app_downloads (
+  id TEXT PRIMARY KEY,
+  user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  display_name TEXT NOT NULL,
+  platform TEXT NOT NULL,
+  device_info TEXT NOT NULL DEFAULT '',
+  ip_masked TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

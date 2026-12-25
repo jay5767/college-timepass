@@ -6,6 +6,8 @@ import { Pool } from "pg";
 import type {
   AdminAuditRecord,
   AdminDashboardStats,
+  AppDownloadPlatform,
+  AppDownloadRecord,
   FeedbackRecord,
   FeedbackStatus,
   GuestRecord,
@@ -487,12 +489,13 @@ export class PgDataStore implements IDataStore {
   }
 
   async getDashboardStats(): Promise<AdminDashboardStats> {
-    const [uTot, uNew, j24, fbNew, lf24] = await Promise.all([
+    const [uTot, uNew, j24, fbNew, lf24, dl24] = await Promise.all([
       this.pool.query(`SELECT COUNT(*)::int AS c FROM users`),
       this.pool.query(`SELECT COUNT(*)::int AS c FROM users WHERE created_at >= CURRENT_DATE`),
       this.pool.query(`SELECT COUNT(*)::int AS c FROM join_events WHERE joined_at >= NOW() - INTERVAL '24 hours'`),
       this.pool.query(`SELECT COUNT(*)::int AS c FROM feedback WHERE status = 'new'`),
       this.pool.query(`SELECT COUNT(*)::int AS c FROM login_events WHERE result IN ('failed','blocked') AND created_at >= NOW() - INTERVAL '24 hours'`),
+      this.pool.query(`SELECT COUNT(*)::int AS c FROM app_downloads WHERE created_at >= NOW() - INTERVAL '24 hours'`),
     ]);
     return {
       totalUsers: uTot.rows[0]?.c ?? 0,
@@ -500,7 +503,45 @@ export class PgDataStore implements IDataStore {
       joins24h: j24.rows[0]?.c ?? 0,
       feedbackWaiting: fbNew.rows[0]?.c ?? 0,
       loginFailures24h: lf24.rows[0]?.c ?? 0,
+      downloads24h: dl24.rows[0]?.c ?? 0,
     };
+  }
+
+  async recordAppDownload(input: Omit<AppDownloadRecord, "id" | "createdAt">): Promise<AppDownloadRecord> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO app_downloads (id, user_id, display_name, platform, device_info, ip_masked)
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
+      [id, input.userId, input.displayName, input.platform, input.deviceInfo, input.ipMasked]
+    );
+    const r = res.rows[0];
+    return {
+      id: String(r.id),
+      userId: r.user_id ? String(r.user_id) : null,
+      displayName: String(r.display_name),
+      platform: String(r.platform) as AppDownloadPlatform,
+      deviceInfo: String(r.device_info ?? ""),
+      ipMasked: String(r.ip_masked),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
+  }
+
+  async listAppDownloads(filters?: { platform?: string }): Promise<AppDownloadRecord[]> {
+    const res = filters?.platform
+      ? await this.pool.query(
+          `SELECT * FROM app_downloads WHERE platform = $1 ORDER BY created_at DESC LIMIT 500`,
+          [filters.platform]
+        )
+      : await this.pool.query(`SELECT * FROM app_downloads ORDER BY created_at DESC LIMIT 500`);
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      userId: r.user_id ? String(r.user_id) : null,
+      displayName: String(r.display_name),
+      platform: String(r.platform) as AppDownloadPlatform,
+      deviceInfo: String(r.device_info ?? ""),
+      ipMasked: String(r.ip_masked),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
   }
 
   private mapGuest(r: Record<string, unknown>): GuestRecord {

@@ -339,6 +339,15 @@ export function createAdminRouter(deps: {
     res.json({ audit });
   });
 
+  router.get("/api/admin/downloads", async (req, res) => {
+    const platform =
+      typeof req.query.platform === "string" && req.query.platform
+        ? req.query.platform
+        : undefined;
+    const downloads = await store.listAppDownloads({ platform });
+    res.json({ downloads });
+  });
+
   router.get("/api/admin/export/:type", async (req, res) => {
     const ipMasked = maskIp(getClientIp(req));
     const type = req.params.type;
@@ -417,6 +426,20 @@ export function createAdminRouter(deps: {
           g.isBanned,
           g.firstSeenAt,
           g.lastSeenAt,
+        ])
+      );
+    } else if (type === "downloads") {
+      const downloads = await store.listAppDownloads();
+      csv = toCsv(
+        ["id", "displayName", "userId", "platform", "deviceInfo", "ipMasked", "createdAt"],
+        downloads.map((d) => [
+          d.id,
+          d.displayName,
+          d.userId ?? "",
+          d.platform,
+          d.deviceInfo,
+          d.ipMasked,
+          d.createdAt,
         ])
       );
     } else {
