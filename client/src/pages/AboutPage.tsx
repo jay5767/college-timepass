@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { FeedbackBlock } from "../feedback/FeedbackBlock";
 import {
   ArrowLeft,
@@ -86,6 +86,11 @@ function InteractiveProfilePhoto({
   const [glare, setGlare] = useState({ x: 50, y: 50 });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rotateX = useSpring(rawX, { stiffness: 220, damping: 20 });
+  const rotateY = useSpring(rawY, { stiffness: 220, damping: 20 });
+
   useEffect(() => {
     const mq = window.matchMedia?.("(hover: none), (pointer: coarse)");
     setIsTouchDevice(Boolean(mq?.matches));
@@ -96,29 +101,30 @@ function InteractiveProfilePhoto({
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / Math.max(1, rect.width);
     const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+    rawX.set((0.5 - py) * 12);
+    rawY.set((px - 0.5) * 12);
     setGlare({ x: px * 100, y: py * 100 });
   };
 
   const handleMouseLeave = () => {
     setHovered(false);
+    rawX.set(0);
+    rawY.set(0);
   };
 
   return (
     <div
       className="relative shrink-0"
+      style={{ perspective: 900 }}
       onMouseEnter={() => !isTouchDevice && setHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       <motion.div
+        style={isTouchDevice ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
         animate={!isTouchDevice && hovered ? { scale: 1.03, y: -3 } : { scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        style={{
-          filter:
-            !isTouchDevice && hovered
-              ? "drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55))"
-              : "drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35))",
-        }}
+        style-shadow="true"
         className="relative z-20"
       >
         <div
@@ -231,35 +237,38 @@ function ScrollGradientStory({ text }: { text: string }) {
       aria-label="About RAGNAROK Story"
       className="border-t border-[var(--border)] pt-6"
     >
-      <div className="space-y-5">
+      <div className="space-y-6">
         {paragraphs.map((words, pIdx) => {
+          const isFirst = pIdx === 0;
           const isLast = pIdx === paragraphs.length - 1;
           return (
             <p
               key={pIdx}
-              className={`text-xl sm:text-2xl md:text-[26px] leading-[1.48] tracking-tight ${
+              className={`text-xl sm:text-2xl md:text-[26px] leading-[1.52] tracking-tight ${
                 isLast ? "font-bold pt-2" : "font-semibold"
               }`}
             >
               {words.map((word, wIdx) => {
                 const idx = runningIndex++;
-                const wordStart = (idx / totalWords) * 0.72;
-                const reveal = Math.max(0, Math.min(1, (progress - wordStart) / 0.28));
-                // Map word position across Deep Violet -> Electric Purple -> Magenta -> Soft Pink
+                const wordStart = (idx / totalWords) * 0.7;
+                const reveal = isFirst
+                  ? 1
+                  : Math.max(0, Math.min(1, (progress - wordStart) / 0.28));
                 const t = totalWords > 1 ? idx / (totalWords - 1) : 0;
                 const bgPos = `${Math.round(t * 100)}% 50%`;
 
                 return (
                   <span key={`${pIdx}-${wIdx}`} className="relative inline-block mr-[0.28em]">
-                    <span className="text-zinc-500/45 select-none">{word}</span>
+                    <span className="text-zinc-300/65 select-none">{word}</span>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
+                      className="pointer-events-none absolute inset-0 transition-opacity duration-150"
                       style={{
                         opacity: reveal,
-                        backgroundImage:
-                          "linear-gradient(90deg, #5b21b6 0%, #8b5cf6 35%, #d946ef 70%, #f472b6 100%)",
-                        backgroundSize: "300% 100%",
+                        backgroundImage: isFirst
+                          ? "linear-gradient(90deg, #8b5cf6 0%, #c026d3 50%, #ec4899 100%)"
+                          : "linear-gradient(90deg, #60a5fa 0%, #8b5cf6 35%, #d946ef 70%, #f472b6 100%)",
+                        backgroundSize: isFirst ? "100% 100%" : "280% 100%",
                         backgroundPosition: bgPos,
                         WebkitBackgroundClip: "text",
                         backgroundClip: "text",
@@ -435,7 +444,7 @@ export function AboutPage() {
           transition={{ duration: 0.35, ease: "easeOut" }}
           className="ctp-card p-6 sm:p-7 space-y-6 relative overflow-hidden"
         >
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-7 sm:gap-8 text-center sm:text-left">
             <InteractiveProfilePhoto
               src={about.photo}
               alt={about.name}
@@ -449,7 +458,7 @@ export function AboutPage() {
                 setBioGlow({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
               }}
               onMouseLeave={() => setBioGlow((prev) => ({ ...prev, active: false }))}
-              className="relative space-y-2.5 flex-1 rounded-2xl p-2 -m-2"
+              className="relative space-y-3 flex-1 rounded-2xl p-2 -m-2"
             >
               {/* Soft reactive smoke/glow aura following the cursor */}
               <div
@@ -538,18 +547,43 @@ export function AboutPage() {
                     <span>{about.email}</span>
                   </motion.a>
                   <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.92 }}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.94 }}
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className="ctp-btn-secondary min-w-[44px] p-0"
+                    className={`ctp-btn-secondary min-w-[44px] transition-all duration-200 ${
+                      copiedEmail
+                        ? "px-3 border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
+                        : "p-0"
+                    }`}
                   >
-                    {copiedEmail ? (
-                      <Check className="w-4 h-4 text-emerald-400" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copiedEmail ? (
+                        <motion.span
+                          key="copied"
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.85 }}
+                          transition={{ duration: 0.15 }}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold"
+                        >
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>Copied!</span>
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy"
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.85 }}
+                          transition={{ duration: 0.15 }}
+                          className="inline-flex items-center justify-center"
+                        >
+                          <Copy className="w-4 h-4" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                   </motion.button>
                 </div>
               )}
@@ -557,6 +591,40 @@ export function AboutPage() {
 
             {/* Apple-style Scroll-Driven Gradient Editorial Story inside the same box */}
             {isPopulated(about.bio) && <ScrollGradientStory text={about.bio} />}
+        </motion.section>
+
+        {/* Portfolio Highlight Section with Name at Top */}
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.04 }}
+          className="rounded-2xl border border-white/10 bg-[#080a14] p-6 sm:p-7 space-y-3 shadow-xl"
+        >
+          <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-violet-400">
+            {about.name}
+          </div>
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Ideas into experiences.
+            </h2>
+            <p className="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+              Built to bring people together.
+            </p>
+          </div>
+          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+            I enjoy building interactive experiences, experimenting with technology and creating games people can enjoy together.
+          </p>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="rounded-full border border-violet-400/35 bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
+              AI &amp; ML
+            </span>
+            <span className="rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300">
+              Game Development
+            </span>
+            <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+              Creative Building
+            </span>
+          </div>
         </motion.section>
 
         {/* Download Apps (Windows & Android) — hidden when already running inside the installed app */}
