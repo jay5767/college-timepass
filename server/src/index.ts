@@ -11,6 +11,7 @@ import {
   clockPingSchema,
   createRoomSchema,
   gameActionSchema,
+  getRouteSeoMeta,
   joinRoomSchema,
   kickPlayerSchema,
   reactionSchema,
@@ -278,9 +279,85 @@ export function createAppServer() {
     res.json(registry.listCatalog());
   });
 
+  const escapeHtmlAttr = (s: string) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  const escapeHtmlText = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const injectSeoHtml = (template: string, pathname: string) => {
+    const meta = getRouteSeoMeta(pathname);
+    const title = escapeHtmlText(meta.title);
+    const desc = escapeHtmlAttr(meta.description);
+    const canonical = escapeHtmlAttr(meta.canonical);
+    const robots = escapeHtmlAttr(meta.robots);
+    const ogType = escapeHtmlAttr(meta.ogType);
+    const ogImage = escapeHtmlAttr(meta.ogImage);
+    const jsonLd = JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c");
+
+    return {
+      meta,
+      html: template
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+        .replace(
+          /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="description" content="${desc}" />`
+        )
+        .replace(
+          /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="robots" content="${robots}" />`
+        )
+        .replace(
+          /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+          `<link rel="canonical" href="${canonical}" />`
+        )
+        .replace(
+          /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:type" content="${ogType}" />`
+        )
+        .replace(
+          /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:title" content="${escapeHtmlAttr(meta.title)}" />`
+        )
+        .replace(
+          /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:description" content="${desc}" />`
+        )
+        .replace(
+          /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:url" content="${canonical}" />`
+        )
+        .replace(
+          /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+          `<meta property="og:image" content="${ogImage}" />`
+        )
+        .replace(
+          /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />`
+        )
+        .replace(
+          /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:description" content="${desc}" />`
+        )
+        .replace(
+          /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:image" content="${ogImage}" />`
+        )
+        .replace(
+          /<script\s+id="ragnarok-ld-json"\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
+          `<script id="ragnarok-ld-json" type="application/ld+json">${jsonLd}</script>`
+        ),
+    };
+  };
+
   const clientDistDir = path.join(REPO_ROOT, "client", "dist");
   const clientIndexHtml = path.join(clientDistDir, "index.html");
   if (fs.existsSync(clientIndexHtml)) {
+    const cachedTemplate = fs.readFileSync(clientIndexHtml, "utf8");
     app.use(express.static(clientDistDir));
     app.get("*", (req, res, next) => {
       if (req.path.startsWith("/api") || req.path.startsWith("/socket.io")) {
@@ -293,8 +370,14 @@ export function createAppServer() {
           return;
         }
         res.setHeader("X-Robots-Tag", "noindex, nofollow");
+        res.sendFile(clientIndexHtml);
+        return;
       }
-      res.sendFile(clientIndexHtml);
+      const { meta, html } = injectSeoHtml(cachedTemplate, req.path);
+      if (meta.robots !== "index, follow") {
+        res.setHeader("X-Robots-Tag", meta.robots);
+      }
+      res.type("html").send(html);
     });
   }
 

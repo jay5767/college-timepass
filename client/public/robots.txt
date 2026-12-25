@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /socket.io/
+Disallow: /r/
+Disallow: /join
+Disallow: /create
+Disallow: /profile
+
+Sitemap: https://ragnarok-jay.onrender.com/sitemap.xml

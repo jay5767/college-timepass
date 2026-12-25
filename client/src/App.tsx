@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { SITE_CONFIG } from "@ctp/shared";
 import { ThemeProvider } from "./context/ThemeContext";
 import { SoundProvider } from "./context/SoundContext";
 import { ToastProvider } from "./components/Toast";
@@ -18,6 +17,9 @@ import { JoinRoomPage } from "./pages/JoinRoomPage";
 import { AboutPage } from "./pages/AboutPage";
 import { registerAllClientGames } from "./registry";
 import { apiUrl } from "./utils/api";
+import { RouteSeoSync } from "./utils/useSeoMeta";
+
+const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
 const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));
 const PrivacyPage = lazy(() => import("./auth/PrivacyPage").then((m) => ({ default: m.PrivacyPage })));
@@ -45,10 +47,6 @@ function AdminGate() {
 registerAllClientGames();
 
 export function App() {
-  useEffect(() => {
-    document.title = SITE_CONFIG.name;
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
@@ -57,6 +55,7 @@ export function App() {
             <AuthProvider>
               <SocketProvider>
                 <BrowserRouter>
+                  <RouteSeoSync />
                   <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
                     <Header />
                     <main className="flex-1">
@@ -76,6 +75,7 @@ export function App() {
                           <Route path="/join" element={<JoinRoomPage />} />
                           <Route path="/r/:code" element={<JoinRoomPage />} />
                           <Route path="/about" element={<AboutPage />} />
+                          <Route path="/games/:gameId" element={<GameDetailPage />} />
                           <Route path="/profile" element={<ProfilePage />} />
                           <Route path="/privacy" element={<PrivacyPage />} />
                           <Route path="/terms" element={<TermsPage />} />
