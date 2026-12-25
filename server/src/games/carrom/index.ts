@@ -44,6 +44,7 @@ export interface CarromState {
   settings: CarromSettings;
   seats: CarromSeat[];
   activeSeatIdx: number;
+  turnSeq: number;
   phase: "AIM" | "SIMULATING" | "AI_THINK" | "AI_SLIDE" | "GAMEOVER";
   pot: number;
   pieces: CarromPiece[];
@@ -213,6 +214,7 @@ function findNearestFreeSpot(state: CarromState, tx: number, ty: number, radius:
 }
 
 function resetStrikerForTurn(state: CarromState) {
+  state.turnSeq += 1;
   const side = state.seats[state.activeSeatIdx]?.side ?? "bottom";
   const anchor =
     side === "bottom"
@@ -500,6 +502,7 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
       settings: { ...settings },
       seats,
       activeSeatIdx: 0,
+      turnSeq: 0,
       phase: "AIM",
       pot: 50,
       pieces: setupPieces(),
@@ -635,6 +638,7 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
     const now = Date.now();
     return {
       phase: state.phase,
+      turnSeq: state.turnSeq,
       seats: state.seats,
       activeSeatIdx: state.activeSeatIdx,
       pot: state.pot,

@@ -37,6 +37,7 @@ interface LocalSimPiece extends CarromPieceView {
 
 interface CarromView {
   phase: "AIM" | "SIMULATING" | "AI_THINK" | "AI_SLIDE" | "GAMEOVER";
+  turnSeq?: number;
   seats: CarromSeatView[];
   activeSeatIdx: number;
   pot: number;
@@ -82,7 +83,8 @@ export function CarromPlay({ room }: GamePlayProps) {
 
   const simPiecesRef = useRef<Map<number, LocalSimPiece>>(new Map());
   const localSimActiveRef = useRef<boolean>(false);
-  const pendingShotUntilRef = useRef<number>(0);
+  const shotTurnSeqRef = useRef<number | null>(null);
+  const slidTurnSeqRef = useRef<number | null>(null);
 
   const uiRef = useRef({
     muted: false,
@@ -238,25 +240,38 @@ export function CarromPlay({ room }: GamePlayProps) {
     viewRef.current = gameView;
     if (!gameView) return;
 
-    const prevPhase = uiRef.current.lastPhase;
-    uiRef.current.lastPhase = gameView.phase;
+    const seq = gameView.turnSeq ?? 0;
 
-    if (gameView.phase === "SIMULATING") {
-      pendingShotUntilRef.current = 0;
+    // While server is still on the turn we already launched locally, keep local 120Hz sim uninterrupted
+    if (shotTurnSeqRef.current !== null && seq === shotTurnSeqRef.current) {
       uiRef.current.firstShotDone = true;
       uiRef.current.localSlidePos = null;
-    } else if (performance.now() < pendingShotUntilRef.current) {
-      // Ignore stale AIM snapshots arriving right after local shot launch
+      localSimActiveRef.current = true;
+      if (gameView.lastSoundEvent && gameView.lastSoundEvent.at > uiRef.current.lastSoundAt) {
+        uiRef.current.lastSoundAt = gameView.lastSoundEvent.at;
+        if (gameView.lastSoundEvent.kind !== "launch") {
+          playSound(gameView.lastSoundEvent.kind);
+        }
+      }
       return;
+    }
+
+    // Server has moved on from our shot turn (or this is a remote/AI turn)
+    if (shotTurnSeqRef.current !== null && seq !== shotTurnSeqRef.current) {
+      shotTurnSeqRef.current = null;
+      slidTurnSeqRef.current = null;
+    }
+
+    if (gameView.phase === "SIMULATING") {
+      uiRef.current.firstShotDone = true;
+      uiRef.current.localSlidePos = null;
     } else {
       localSimActiveRef.current = false;
     }
 
     if (gameView.lastSoundEvent && gameView.lastSoundEvent.at > uiRef.current.lastSoundAt) {
       uiRef.current.lastSoundAt = gameView.lastSoundEvent.at;
-      if (!(localSimActiveRef.current && gameView.lastSoundEvent.kind === "launch" && prevPhase === "SIMULATING")) {
-        playSound(gameView.lastSoundEvent.kind);
-      }
+      playSound(gameView.lastSoundEvent.kind);
     }
 
     const nextIds = new Set(gameView.pieces.map((p) => p.id));
@@ -269,7 +284,7 @@ export function CarromPlay({ room }: GamePlayProps) {
       if (!cur) {
         simPiecesRef.current.set(p.id, { ...p, vx: 0, vy: 0, targetX: p.x, targetY: p.y, mass, alive: true });
       } else if (gameView.phase !== "SIMULATING") {
-        if (p.type === "striker" && inputRef.current.mode === "slide" && uiRef.current.localSlidePos !== null) {
+        if (p.type === "striker" && slidTurnSeqRef.current !== null && seq === slidTurnSeqRef.current) {
           continue;
         }
         cur.x = p.x;
@@ -279,9 +294,6 @@ export function CarromPlay({ room }: GamePlayProps) {
         cur.vx = 0;
         cur.vy = 0;
         cur.alive = true;
-      } else if (localSimActiveRef.current) {
-        // Keep local 120Hz predictive physics running uninterrupted (zero rubber-banding)
-        continue;
       } else {
         cur.targetX = p.x;
         cur.targetY = p.y;
@@ -1034,6 +1046,7 @@ export function CarromPlay({ room }: GamePlayProps) {
 
     const applyLocalSlide = (pos: number, forceSend = false) => {
       uiRef.current.localSlidePos = pos;
+      slidTurnSeqRef.current = viewRef.current?.turnSeq ?? 0;
       const striker = getDisplayStriker();
       const side = getActiveSeat()?.side ?? "bottom";
       if (striker) {
@@ -1116,7 +1129,7 @@ export function CarromPlay({ room }: GamePlayProps) {
           // Immediate local predictive launch for 0ms latency!
           striker.vx = aim.dirX * aim.power * MAX_LAUNCH_SPEED;
           striker.vy = aim.dirY * aim.power * MAX_LAUNCH_SPEED;
-          pendingShotUntilRef.current = performance.now() + 900;
+          shotTurnSeqRef.current = viewRef.current?.turnSeq ?? 0;
           localSimActiveRef.current = true;
           playSound("launch");
           void sendActionRef.current("shoot", { dirX: aim.dirX, dirY: aim.dirY, power: aim.power });
