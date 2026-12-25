@@ -301,10 +301,12 @@ export function CreateRoomPage() {
             <button
               type="submit"
               disabled={creating || nickname.trim().length < 2}
-              className="ctp-btn-primary w-full"
+              className="btn fx-26 w-full !rounded-xl"
             >
-              <span>{creating ? "Creating room..." : "Create Room"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span className="btn-label">
+                <span>{creating ? "Creating room..." : "Create Room"}</span>
+                <ArrowRight className="w-4 h-4" />
+              </span>
             </button>
           </form>
         </div>

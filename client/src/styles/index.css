@@ -640,6 +640,21 @@
     transparent 70%
   );
 }
+
+/* Gradient Slide button effect (fx-26) */
+.fx-26 {
+  background: linear-gradient(90deg, var(--bink) 0 50%, var(--bsurf) 50% 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.45s ease, color 0.45s ease;
+}
+.fx-26::before {
+  display: none;
+}
+.fx-26:is(:hover, :focus-visible, [data-preview]) {
+  background-position: 0 0;
+  color: var(--bsurf);
+}
 .btn:focus-visible {
   outline: 2px solid var(--bink);
   outline-offset: 5px;

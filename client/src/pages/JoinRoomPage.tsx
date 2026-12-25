@@ -353,16 +353,18 @@ export function JoinRoomPage() {
             <button
               type="submit"
               disabled={joining || nickname.trim().length < 2}
-              className="ctp-btn-primary w-full"
+              className="btn fx-26 w-full !rounded-xl"
             >
-              <span>
-                {joining
-                  ? "Joining..."
-                  : isGameInProgress
-                  ? "Join as Spectator"
-                  : "Join Room"}
+              <span className="btn-label">
+                <span>
+                  {joining
+                    ? "Joining..."
+                    : isGameInProgress
+                    ? "Join as Spectator"
+                    : "Join Room"}
+                </span>
+                <ArrowRight className="w-4 h-4" />
               </span>
-              <ArrowRight className="w-4 h-4" />
             </button>
           </form>
         </div>

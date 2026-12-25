@@ -422,10 +422,12 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => navigate("/create")}
-                className="ctp-btn-primary px-5 shadow-lg shadow-indigo-950/50"
+                className="btn fx-26 !px-5 !rounded-xl shadow-lg shadow-indigo-950/50"
               >
-                <Plus className="w-4 h-4" />
-                <span>Host New Room</span>
+                <span className="btn-label">
+                  <Plus className="w-4 h-4" />
+                  <span>Host New Room</span>
+                </span>
               </button>
               <button
                 type="button"
@@ -464,9 +466,11 @@ export function HomePage() {
                   spellCheck={false}
                   className="ctp-input min-w-0 w-full sm:flex-1 font-mono-tabular text-base tracking-widest font-bold"
                 />
-                <button type="submit" className="ctp-btn-primary w-full sm:w-auto px-4 shrink-0 whitespace-nowrap">
-                  <span>Join Room</span>
-                  <ArrowRight className="w-4 h-4" />
+                <button type="submit" className="btn fx-26 w-full sm:w-auto !px-4 !rounded-xl shrink-0">
+                  <span className="btn-label">
+                    <span>Join Room</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </button>
               </div>
               <p className="text-xs text-[var(--muted)]">

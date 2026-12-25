@@ -630,10 +630,12 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
                   type="button"
                   disabled={Boolean(startDisabledReason)}
                   onClick={handleStart}
-                  className="ctp-btn-primary w-full"
+                  className="btn fx-26 w-full !rounded-xl"
                 >
-                  <Play className="w-4 h-4" />
-                  <span>Start {currentGame.name}</span>
+                  <span className="btn-label">
+                    <Play className="w-4 h-4" />
+                    <span>Start {currentGame.name}</span>
+                  </span>
                 </button>
                 {startDisabledReason && (
                   <p
