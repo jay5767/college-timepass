@@ -517,17 +517,20 @@ export function HomePage() {
               </span>
             </div>
 
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <label
+              className={`ctp-expanding-search self-start sm:self-auto ${
+                searchQuery ? "has-value" : ""
+              }`}
+            >
+              <Search className="w-4 h-4 text-[var(--muted)] shrink-0 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search games…"
                 aria-label="Search games"
-                className="h-10 pl-10 pr-3 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm focus:border-[var(--text)] focus:outline-none transition-colors"
               />
-            </div>
+            </label>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
