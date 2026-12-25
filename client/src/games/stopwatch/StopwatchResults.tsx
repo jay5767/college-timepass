@@ -298,8 +298,8 @@ export default function StopwatchResults({ room, result }: GameResultsProps) {
       {/* Ranked Leaderboard + Awards */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
-          <h3 className="text-xs font-mono-tabular font-bold uppercase tracking-wider text-[var(--muted)] inline-flex items-center gap-1.5">
-            <Timer className="w-4 h-4 text-sky-500" /> Final Rankings
+          <h3 className="text-xs font-mono-tabular font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+            <Timer className="w-4 h-4 text-amber-400" /> <span className="fx-ember">Final Rankings</span>
           </h3>
           <div className="space-y-2">
             {result.rankings.map((entry) => {

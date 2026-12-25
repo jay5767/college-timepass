@@ -651,7 +651,7 @@ export default function TriviaPlay({ room, sendAction }: GamePlayProps) {
         <aside className="lg:col-span-4 ctp-card space-y-4">
           <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
             <h2 className="text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-violet-500" /> Standings
+              <Sparkles className="w-4 h-4 text-amber-400" /> <span className="fx-ember">Standings</span>
             </h2>
             <span className="text-xs font-mono-tabular text-[var(--muted)]">
               {view.phase === "QUESTION"

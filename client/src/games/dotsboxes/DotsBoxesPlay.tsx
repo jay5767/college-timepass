@@ -504,7 +504,7 @@ export function DotsBoxesPlay({ room, sendAction }: GamePlayProps) {
 
         {/* Desktop Compact Multi-Player Scoreboard (supports up to 8 players cleanly) */}
         <aside className="hidden lg:block space-y-3" data-testid="dots-desktop-scoreboard">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+          <div className="fx-ember text-xs font-semibold uppercase tracking-wider">
             Scoreboard ({game.players.length} Players)
           </div>
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-2.5">

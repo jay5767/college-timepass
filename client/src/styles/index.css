@@ -392,6 +392,9 @@
     background: none;
     color: var(--ink);
   }
+  .fx-ember {
+    animation: none;
+  }
   .beam::before {
     animation: none;
   }
@@ -781,6 +784,34 @@
 }
 .spring-switch-card.expanded {
   height: 220px;
+}
+
+/* 12 Emberglow — letters smoulder under rising fire light */
+.fx-ember {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #b45309;
+  animation: fx-ember 1.7s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .fx-ember {
+  color: #ffd9a0;
+}
+@keyframes fx-ember {
+  0% {
+    text-shadow:
+      0 -2px 6px #ffab40,
+      0 -6px 14px #ff6d00,
+      0 -12px 28px #dd2c00,
+      0 -20px 44px rgba(213, 0, 0, 0.55);
+  }
+  100% {
+    text-shadow:
+      0 -3px 8px #ffc46b,
+      0 -9px 20px #ff8f1f,
+      0 -18px 38px #ff3d00,
+      0 -30px 60px rgba(213, 0, 0, 0.8);
+  }
 }
 
 /* Fill Up checkbox (ck-7) */

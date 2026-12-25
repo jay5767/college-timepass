@@ -23,8 +23,8 @@ export function Scoreboard({
     <div className="ctp-card space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold flex items-center gap-2">
-          <Trophy className="w-4 h-4 text-[var(--muted)]" />
-          <span>{title}</span>
+          <Trophy className="w-4 h-4 text-amber-400" />
+          <span className="fx-ember">{title}</span>
         </h3>
         <span className="text-xs text-[var(--muted)] font-mono-tabular">
           {sorted.length} {sorted.length === 1 ? "player" : "players"}
