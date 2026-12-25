@@ -771,3 +771,97 @@
 .spring-switch-card.expanded {
   height: 220px;
 }
+
+/* Fill Up checkbox (ck-7) */
+.check {
+  --primary: #a855f7;
+  --secondary: var(--text);
+  --surface: var(--bg);
+  --on: var(--secondary);
+  --mark: var(--surface);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.check .box {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 2px solid color-mix(in srgb, var(--secondary) 45%, var(--surface));
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.check .box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.check input:checked + .box {
+  background: var(--on);
+  border-color: var(--on);
+}
+.check input:checked + .box::after {
+  transform: rotate(45deg) scale(1);
+}
+.check input:focus-visible + .box {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ck-7 .box {
+  overflow: hidden;
+}
+.ck-7 .box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--on);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.ck-7 .box::after {
+  z-index: 1;
+}
+.ck-7 input:checked + .box {
+  background: transparent;
+  border-color: var(--on);
+}
+.ck-7 input:checked + .box::before {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check .box,
+  .check .box::before,
+  .check .box::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

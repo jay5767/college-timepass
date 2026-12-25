@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Minus, Plus, Search } from "lucide-react";
+import { Minus, Plus, Search } from "lucide-react";
 import type { GameMeta, GameSettingField } from "@ctp/shared";
 import { SpringSwitch } from "./SpringSwitch";
 
@@ -308,22 +308,24 @@ function SettingFieldRow({
         {filteredOptions.map((opt) => {
           const active = selectedSet.has(opt.value);
           return (
-            <button
+            <label
               key={opt.value}
-              type="button"
-              disabled={disabled}
-              onClick={() => toggleItem(opt.value)}
-              className={`btn fx-93 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal text-left ${
+              className={`check ck-7 btn fx-93 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !justify-start ${
                 active
-                  ? "!border-[var(--bink)] !text-[var(--bink)] font-semibold"
+                  ? "!border-[var(--bink)]"
                   : "!border-[var(--border)] !text-[var(--muted)] hover:!border-[var(--bink)]"
-              }`}
+              } ${disabled ? "opacity-60 pointer-events-none" : ""}`}
             >
-              <span className="btn-label w-full justify-between">
-                <span className="truncate">{opt.label}</span>
-                {active && <Check className="w-3.5 h-3.5 shrink-0" />}
-              </span>
-            </button>
+              <input
+                type="checkbox"
+                tabIndex={-1}
+                checked={active}
+                disabled={disabled}
+                onChange={() => toggleItem(opt.value)}
+              />
+              <span className="box" />
+              <span className="lbl truncate">{opt.label}</span>
+            </label>
           );
         })}
       </div>
