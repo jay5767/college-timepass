@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { FeedbackBlock } from "../feedback/FeedbackBlock";
 import {
   ArrowLeft,
@@ -69,6 +69,315 @@ interface FloatingBurst {
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+const PHOTO_PARTICLES = [
+  { id: 1, x: -12, y: -14, color: "bg-sky-400", size: "w-1.5 h-1.5", delay: 0 },
+  { id: 2, x: 132, y: -10, color: "bg-violet-400", size: "w-2 h-2", delay: 0.15 },
+  { id: 3, x: -14, y: 84, color: "bg-indigo-400", size: "w-1.5 h-1.5", delay: 0.3 },
+  { id: 4, x: 136, y: 112, color: "bg-fuchsia-400", size: "w-1.5 h-1.5", delay: 0.2 },
+  { id: 5, x: 56, y: -16, color: "bg-blue-400", size: "w-1.5 h-1.5", delay: 0.1 },
+];
+
+function InteractiveProfilePhoto({
+  src,
+  alt,
+  hasPhoto,
+  onError,
+}: {
+  src: string;
+  alt: string;
+  hasPhoto: boolean;
+  onError: () => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const [glare, setGlare] = useState({ x: 50, y: 50 });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const rotateX = useSpring(rawX, { stiffness: 240, damping: 20 });
+  const rotateY = useSpring(rawY, { stiffness: 240, damping: 20 });
+
+  useEffect(() => {
+    const mq = window.matchMedia?.("(hover: none), (pointer: coarse)");
+    setIsTouchDevice(Boolean(mq?.matches));
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isTouchDevice) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+    const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+    rawX.set((0.5 - py) * 16);
+    rawY.set((px - 0.5) * 16);
+    setGlare({ x: px * 100, y: py * 100 });
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <div
+      className="relative shrink-0"
+      style={{ perspective: 900 }}
+      onMouseEnter={() => !isTouchDevice && setHovered(true)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      {/* Floating purple-blue particles on hover (desktop only) */}
+      <AnimatePresence>
+        {hovered &&
+          !isTouchDevice &&
+          PHOTO_PARTICLES.map((p) => (
+            <motion.span
+              key={p.id}
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 0.4, y: 4 }}
+              animate={{
+                opacity: [0, 0.9, 0.4, 0.9],
+                scale: [0.6, 1.15, 0.85, 1.05],
+                y: [0, -10, -4, -14],
+              }}
+              exit={{ opacity: 0, scale: 0.3 }}
+              transition={{ duration: 2.2, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
+              style={{ left: p.x, top: p.y }}
+              className={`pointer-events-none absolute z-20 rounded-full ${p.color} ${p.size} shadow-[0_0_8px_rgba(139,92,246,0.9)]`}
+            />
+          ))}
+      </AnimatePresence>
+
+      <motion.div
+        style={isTouchDevice ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        animate={!isTouchDevice && hovered ? { scale: 1.035 } : { scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        className="relative"
+      >
+        {/* Subtle blue-purple holographic glow around the border */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-purple-500 blur-md transition-opacity duration-300 ${
+            hovered && !isTouchDevice ? "opacity-85" : "opacity-35"
+          }`}
+        />
+
+        <div className="relative rounded-2xl overflow-hidden">
+          {hasPhoto ? (
+            <img
+              src={src}
+              alt={alt}
+              onError={onError}
+              className="relative w-32 h-40 rounded-2xl object-cover object-top border-2 border-white/25 shadow-xl block"
+            />
+          ) : (
+            <div
+              aria-label="AP monogram"
+              className="relative w-28 h-28 rounded-2xl border border-[var(--text)] bg-[var(--bg)] flex items-center justify-center text-3xl font-bold font-mono-tabular"
+            >
+              AP
+            </div>
+          )}
+
+          {/* Soft radial light reflection following the cursor */}
+          {!isTouchDevice && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-200"
+              style={{
+                opacity: hovered ? 1 : 0,
+                background: `radial-gradient(circle 95px at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.26), rgba(139,92,246,0.12) 45%, transparent 75%)`,
+              }}
+            />
+          )}
+        </div>
+
+        <motion.span
+          animate={isTouchDevice ? undefined : { y: [0, -3, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-slate-950 border border-amber-400/60 text-amber-300 text-[10px] font-extrabold shadow-lg flex items-center gap-1"
+        >
+          <Sparkles className="w-3 h-3" /> Creator
+        </motion.span>
+      </motion.div>
+    </div>
+  );
+}
+
+interface SmokeWisp {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  life: number;
+  maxLife: number;
+  phase: number;
+  hue: "blue" | "violet" | "purple" | "pink";
+}
+
+function LucidSmokeName({ name }: { name: string }) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const upperName = name.toUpperCase();
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const isMobile = window.innerWidth < 640;
+
+    let width = 1;
+    let height = 1;
+    let dpr = 1;
+    let emitterXs: number[] = [];
+    let baselineTopY = 58;
+
+    const measureEmitters = () => {
+      const rect = wrap.getBoundingClientRect();
+      width = Math.max(100, Math.round(rect.width));
+      height = Math.max(90, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+
+      const letters = wrap.querySelectorAll<HTMLElement>("[data-smoke-letter]");
+      const xs: number[] = [];
+      let minTop = height * 0.55;
+      letters.forEach((el) => {
+        const lr = el.getBoundingClientRect();
+        if (lr.width > 2) {
+          xs.push(lr.left - rect.left + lr.width * 0.5);
+          minTop = Math.min(minTop, lr.top - rect.top + lr.height * 0.25);
+        }
+      });
+      emitterXs = xs.length > 0 ? xs : [width * 0.25, width * 0.5, width * 0.75];
+      baselineTopY = Math.max(38, minTop);
+    };
+
+    measureEmitters();
+
+    const wisps: SmokeWisp[] = [];
+    const maxWisps = isMobile ? 42 : 78;
+    const hues: SmokeWisp["hue"][] = ["blue", "violet", "purple", "pink"];
+
+    const spawnWisp = (randomInitialLife = false) => {
+      const ex = emitterXs[Math.floor(Math.random() * emitterXs.length)] ?? width * 0.5;
+      const maxLife = 1.3 + Math.random() * 1.4;
+      wisps.push({
+        x: ex + (Math.random() - 0.5) * 14,
+        y: baselineTopY + (Math.random() - 0.5) * 8,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -(24 + Math.random() * 28),
+        r: (isMobile ? 8 : 11) + Math.random() * 14,
+        life: randomInitialLife ? Math.random() * maxLife : 0,
+        maxLife,
+        phase: Math.random() * Math.PI * 2,
+        hue: hues[Math.floor(Math.random() * hues.length)]!,
+      });
+    };
+
+    for (let i = 0; i < maxWisps; i++) spawnWisp(true);
+
+    const colorStopFor = (hue: SmokeWisp["hue"], alpha: number) => {
+      if (hue === "blue") return `rgba(56, 189, 248, ${alpha})`;
+      if (hue === "violet") return `rgba(124, 58, 237, ${alpha})`;
+      if (hue === "purple") return `rgba(168, 85, 247, ${alpha})`;
+      return `rgba(244, 114, 182, ${alpha * 0.75})`;
+    };
+
+    let rafId = 0;
+    let last = performance.now();
+
+    const drawFrame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "lighter";
+
+      for (let i = wisps.length - 1; i >= 0; i--) {
+        const w = wisps[i]!;
+        if (!reducedMotion) {
+          w.life += dt;
+          if (w.life >= w.maxLife) {
+            wisps.splice(i, 1);
+            spawnWisp(false);
+            continue;
+          }
+          const sway = Math.sin(w.life * 3.6 + w.phase) * 14;
+          w.x += (w.vx + sway) * dt;
+          w.y += w.vy * dt;
+        }
+
+        const t = w.life / w.maxLife;
+        const flicker = 0.85 + 0.15 * Math.sin(now * 0.008 + w.phase);
+        const alpha = Math.sin(t * Math.PI) * 0.24 * flicker;
+        const radius = w.r * (0.7 + t * 0.9);
+
+        const grad = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, radius);
+        grad.addColorStop(0, colorStopFor(w.hue, alpha));
+        grad.addColorStop(0.5, colorStopFor(w.hue, alpha * 0.45));
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = "source-over";
+      if (!reducedMotion) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(drawFrame);
+    const ro = new ResizeObserver(measureEmitters);
+    ro.observe(wrap);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [upperName]);
+
+  return (
+    <div ref={wrapRef} className="relative pt-10 sm:pt-12 pb-1">
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full"
+      />
+      <h1
+        className="relative z-10 text-3xl sm:text-[42px] font-black tracking-[0.05em] leading-[1.08] select-text"
+        style={{
+          color: "#0b0f1e",
+          WebkitTextStroke: "1.4px rgba(139, 92, 246, 0.92)",
+          textShadow:
+            "0 0 12px rgba(56, 189, 248, 0.65), 0 0 24px rgba(139, 92, 246, 0.45), 0 -4px 18px rgba(244, 114, 182, 0.28)",
+        }}
+      >
+        {upperName.split("").map((ch, idx) =>
+          ch === " " ? (
+            <span key={idx} className="inline-block w-[0.3em]">
+              {" "}
+            </span>
+          ) : (
+            <span key={idx} data-smoke-letter className="inline-block">
+              {ch}
+            </span>
+          )
+        )}
+      </h1>
+    </div>
+  );
 }
 
 function ScrollGradientStory({ text }: { text: string }) {
@@ -338,35 +647,12 @@ export function AboutPage() {
           className="ctp-card p-6 sm:p-7 space-y-6 relative overflow-hidden"
         >
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-            <motion.div
-              whileHover={{ scale: 1.04, rotate: 1.5 }}
-              transition={{ type: "spring", stiffness: 280, damping: 18 }}
-              className="relative shrink-0 group"
-            >
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-sky-500 via-emerald-400 to-amber-400 opacity-50 blur-sm group-hover:opacity-85 transition duration-300" />
-              {hasPhoto ? (
-                <img
-                  src={about.photo}
-                  alt={about.name}
-                  onError={() => setImgFailed(true)}
-                  className="relative w-32 h-40 rounded-2xl object-cover object-top border-2 border-white/25 shadow-xl"
-                />
-              ) : (
-                <div
-                  aria-label="AP monogram"
-                  className="relative w-28 h-28 rounded-2xl border border-[var(--text)] bg-[var(--bg)] flex items-center justify-center text-3xl font-bold font-mono-tabular"
-                >
-                  AP
-                </div>
-              )}
-              <motion.span
-                animate={{ y: [0, -3, 0] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-slate-950 border border-amber-400/60 text-amber-300 text-[10px] font-extrabold shadow-lg flex items-center gap-1"
-              >
-                <Sparkles className="w-3 h-3" /> Creator
-              </motion.span>
-            </motion.div>
+            <InteractiveProfilePhoto
+              src={about.photo}
+              alt={about.name}
+              hasPhoto={hasPhoto}
+              onError={() => setImgFailed(true)}
+            />
 
             <div
               onMouseMove={(e) => {
@@ -374,7 +660,7 @@ export function AboutPage() {
                 setBioGlow({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
               }}
               onMouseLeave={() => setBioGlow((prev) => ({ ...prev, active: false }))}
-              className="relative space-y-2.5 flex-1 rounded-2xl p-2 -m-2 overflow-hidden"
+              className="relative space-y-2.5 flex-1 rounded-2xl p-2 -m-2"
             >
               {/* Soft reactive smoke/glow aura following the cursor */}
               <div
@@ -389,23 +675,7 @@ export function AboutPage() {
                 <Code2 className="w-3.5 h-3.5 text-sky-400" />
                 Developer &amp; Game Designer
               </div>
-              <h1
-                className="relative text-3xl sm:text-[40px] font-bold tracking-tight leading-tight transition-all duration-150"
-                style={
-                  bioGlow.active
-                    ? {
-                        backgroundImage:
-                          "linear-gradient(95deg, #ffffff 0%, #38bdf8 30%, #a855f7 65%, #34d399 100%)",
-                        WebkitBackgroundClip: "text",
-                        backgroundClip: "text",
-                        color: "transparent",
-                        filter: "drop-shadow(0 0 14px rgba(56,189,248,0.28))",
-                      }
-                    : undefined
-                }
-              >
-                {about.name}
-              </h1>
+              <LucidSmokeName name={about.name} />
               {isPopulated(about.tagline) && (
                 <p
                   className="relative text-sm font-semibold transition-all duration-200 hover:tracking-[0.01em]"
