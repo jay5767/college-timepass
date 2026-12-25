@@ -473,24 +473,24 @@ export function AboutPage() {
                 {about.name}
               </h1>
               <div className="relative space-y-1">
-                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text)]">
                   Ideas into experiences.
                 </h2>
-                <p className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+                <p className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 dark:from-violet-400 dark:via-fuchsia-400 dark:to-pink-400 bg-clip-text text-transparent">
                   Built to bring people together.
                 </p>
               </div>
-              <p className="relative text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+              <p className="relative text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-xl">
                 I enjoy building interactive experiences, experimenting with technology and creating games people can enjoy together.
               </p>
               <div className="relative flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-                <span className="rounded-full border border-violet-400/35 bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
+                <span className="rounded-full border border-violet-500/35 bg-violet-500/12 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300">
                   AI &amp; ML
                 </span>
-                <span className="rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-300">
+                <span className="rounded-full border border-sky-500/35 bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
                   Game Development
                 </span>
-                <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                <span className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                   Creative Building
                 </span>
               </div>
