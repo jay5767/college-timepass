@@ -393,7 +393,10 @@ export function HomePage() {
               >
                 {SITE_CONFIG.name}
               </h1>
-              <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+              <p
+                style={{ ["--ink" as string]: "#f1f5f9" }}
+                className="fx-spotlight text-sm sm:text-base font-semibold max-w-xl leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]"
+              >
                 {SITE_CONFIG.tagline} Jump straight into Monopoly-style Business, social deduction, word chains, trivia & arcade battles with friends across phones and PCs.
               </p>
             </div>

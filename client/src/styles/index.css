@@ -387,6 +387,11 @@
   .fx-grunge::before {
     animation: none;
   }
+  .fx-spotlight {
+    animation: none;
+    background: none;
+    color: var(--ink);
+  }
   .beam::before {
     animation: none;
   }
@@ -435,6 +440,26 @@
   33%  { transform: translate(-2px, 3px); animation-timing-function: steps(1, end); }
   66%  { transform: translate(2px, -2px); animation-timing-function: steps(1, end); }
   100% { transform: translate(3px, 2px); }
+}
+
+/* 22 Limelight — a spotlight sweeps across otherwise unlit letters */
+.fx-spotlight {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+  background: radial-gradient(
+      3.5ch 100% at 50% 50%,
+      var(--ink) 20%,
+      color-mix(in srgb, var(--ink) 14%, transparent) 75%
+    )
+    0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-spotlight 3.4s ease-in-out infinite alternate;
+}
+@keyframes fx-spotlight {
+  0%   { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
 }
 
 /* Hover Border Beam for game cards */
