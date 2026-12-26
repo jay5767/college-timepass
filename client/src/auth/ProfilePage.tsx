@@ -126,6 +126,7 @@ export function ProfilePage() {
         body: JSON.stringify({ displayName, avatarKey }),
       });
       if (res.ok) {
+        setDisplayName(displayName.trim());
         setStatusMsg({ type: "ok", text: "Profile updated." });
         await refreshAuth();
       } else {
@@ -435,11 +436,13 @@ export function ProfilePage() {
             )}
           </div>
 
-          <div className="flex items-center justify-end border-t border-[var(--border)] pt-4">
-            <button type="submit" disabled={saving} className="ctp-btn-primary text-xs px-5">
-              {saving ? "Saving..." : "Save Changes"}
-            </button>
-          </div>
+          {(displayName.trim() !== user.displayName || avatarKey !== user.avatarKey || saving) && (
+            <div className="flex items-center justify-end border-t border-[var(--border)] pt-4">
+              <button type="submit" disabled={saving} className="ctp-btn-primary text-xs px-5">
+                {saving ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          )}
         </form>
       )}
 
