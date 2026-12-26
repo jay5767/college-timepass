@@ -1458,6 +1458,23 @@ export class MemoryDataStore implements IDataStore {
     });
   }
 
+  async touchVoiceChannelActivity(channelId: string): Promise<void> {
+    const ch = this.voiceChannels.get(channelId);
+    if (ch) ch.updatedAt = new Date().toISOString();
+  }
+
+  async pruneInactiveVoiceChannels(cutoffIso: string, activeChannelIds: string[]): Promise<number> {
+    const activeSet = new Set(activeChannelIds);
+    let count = 0;
+    for (const [id, ch] of this.voiceChannels.entries()) {
+      if (!activeSet.has(id) && ch.updatedAt < cutoffIso) {
+        await this.deleteVoiceChannel(id);
+        count += 1;
+      }
+    }
+    return count;
+  }
+
   async listServerChannels(serverId: string): Promise<ServerChannelRecord[]> {
     return Array.from(this.serverChannels.values())
       .filter((c) => c.serverId === serverId)

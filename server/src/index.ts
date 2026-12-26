@@ -329,6 +329,20 @@ export function createAppServer() {
     })
   );
 
+  // Destroy abandoned standalone voice channels if empty for 10 minutes
+  const voicePruneTimer = setInterval(() => {
+    const cutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    void dataStore
+      .pruneInactiveVoiceChannels(cutoff, voicePresence.activeChannelIds())
+      .then((count) => {
+        if (count > 0) {
+          emitVoiceUpdated();
+        }
+      })
+      .catch(() => {});
+  }, 60_000);
+  voicePruneTimer.unref?.();
+
   // Abandon servers after 15 minutes of unresponsiveness
   const serverPruneTimer = setInterval(() => {
     const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
@@ -741,6 +755,9 @@ export function createAppServer() {
         }
       }
       voicePresence.join(channelId, user, socket.id);
+      if (standalone) {
+        void dataStore.touchVoiceChannelActivity(channelId).catch(() => {});
+      }
       emitVoiceUpdated(channelId);
       cb?.({ ok: true });
     });
@@ -754,6 +771,7 @@ export function createAppServer() {
       if (!channelId) return;
       const identity = await resolveSocketIdentity(socket);
       if (identity.userId && voicePresence.leave(channelId, identity.userId, socket.id)) {
+        void dataStore.touchVoiceChannelActivity(channelId).catch(() => {});
         emitVoiceUpdated(channelId);
       }
     });
@@ -1159,6 +1177,7 @@ export function createAppServer() {
       socketMeta.delete(socket.id);
       const affectedVoice = voicePresence.leaveAllForSocket(socket.id);
       for (const cid of affectedVoice) {
+        void dataStore.touchVoiceChannelActivity(cid).catch(() => {});
         emitVoiceUpdated(cid);
       }
       const room = roomManager.detachSocket(socket.id);

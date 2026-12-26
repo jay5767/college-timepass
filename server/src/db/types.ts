@@ -543,6 +543,8 @@ export interface IDataStore {
   addVoiceChannelMember(channelId: string, userId: string, role?: GroupRole): Promise<boolean>;
   removeVoiceChannelMember(channelId: string, userId: string): Promise<boolean>;
   listVoiceChannelMembers(channelId: string): Promise<GroupMemberViewRecord[]>;
+  touchVoiceChannelActivity(channelId: string): Promise<void>;
+  pruneInactiveVoiceChannels(cutoffIso: string, activeChannelIds: string[]): Promise<number>;
 
   // Server Channels (Discord-style Voice & Text channels per server)
   listServerChannels(serverId: string): Promise<ServerChannelRecord[]>;

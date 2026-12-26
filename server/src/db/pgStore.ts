@@ -1825,6 +1825,25 @@ export class PgDataStore implements IDataStore {
     }));
   }
 
+  async touchVoiceChannelActivity(channelId: string): Promise<void> {
+    await this.pool.query(`UPDATE voice_channels SET updated_at = NOW() WHERE id = $1`, [channelId]);
+  }
+
+  async pruneInactiveVoiceChannels(cutoffIso: string, activeChannelIds: string[]): Promise<number> {
+    if (activeChannelIds.length === 0) {
+      const res = await this.pool.query(
+        `DELETE FROM voice_channels WHERE updated_at < $1`,
+        [cutoffIso]
+      );
+      return res.rowCount ?? 0;
+    }
+    const res = await this.pool.query(
+      `DELETE FROM voice_channels WHERE updated_at < $1 AND NOT (id = ANY($2::text[]))`,
+      [cutoffIso, activeChannelIds]
+    );
+    return res.rowCount ?? 0;
+  }
+
   private mapServerChannel(r: Record<string, unknown>): ServerChannelRecord {
     return {
       id: String(r.id),

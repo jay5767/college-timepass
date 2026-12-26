@@ -106,6 +106,14 @@ export class VoicePresenceRegistry {
   count(channelId: string): number {
     return this.channels.get(channelId)?.size ?? 0;
   }
+
+  activeChannelIds(): string[] {
+    const ids: string[] = [];
+    for (const [channelId, room] of this.channels.entries()) {
+      if (room.size > 0) ids.push(channelId);
+    }
+    return ids;
+  }
 }
 
 export function readLiveKitConfigFromEnv(): LiveKitConfig | null {
@@ -440,6 +448,7 @@ export function createVoiceRouter(opts: {
           standalone.ownerId === user.id ? "owner" : "member"
         );
       }
+      await store.touchVoiceChannelActivity(standalone.id);
       channelSummary = await summarizeChannel(standalone, user.id);
     } else {
       if (serverCh!.type !== "voice") {
@@ -515,6 +524,7 @@ export function createVoiceRouter(opts: {
     const user = await requireUser(req, res);
     if (!user) return;
     if (presence.leave(req.params.id, user.id)) {
+      await store.touchVoiceChannelActivity(req.params.id);
       emitVoiceUpdated?.(req.params.id);
     }
     return res.json({ ok: true });

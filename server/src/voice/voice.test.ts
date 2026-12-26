@@ -344,4 +344,38 @@ describe("Voice Channels API & LiveKit Token Security", () => {
     });
     expect(msgRes.status).toBe(201);
   });
+
+  it("destroys empty standalone voice channels after 10 minutes while keeping occupied ones", async () => {
+    const emptyCh = await store.createVoiceChannel({
+      name: "Abandoned Lounge",
+      description: "",
+      iconKey: "mic",
+      visibility: "public",
+      maxParticipants: 8,
+      ownerId: hostId,
+    });
+    const occupiedCh = await store.createVoiceChannel({
+      name: "Active Lounge",
+      description: "",
+      iconKey: "mic",
+      visibility: "public",
+      maxParticipants: 8,
+      ownerId: hostId,
+    });
+
+    // Backdate both channels by 11 minutes
+    const elevenMinAgo = new Date(Date.now() - 11 * 60 * 1000).toISOString();
+    emptyCh.updatedAt = elevenMinAgo;
+    occupiedCh.updatedAt = elevenMinAgo;
+
+    const u1 = await store.getUserById(hostId);
+    presence.join(occupiedCh.id, u1!, "sock-active");
+
+    const cutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const pruned = await store.pruneInactiveVoiceChannels(cutoff, presence.activeChannelIds());
+
+    expect(pruned).toBe(1);
+    expect(await store.getVoiceChannelById(emptyCh.id)).toBeNull();
+    expect(await store.getVoiceChannelById(occupiedCh.id)).not.toBeNull();
+  });
 });
