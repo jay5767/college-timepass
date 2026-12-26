@@ -11,9 +11,11 @@ import {
   Link as LinkIcon,
   Lock,
   LogOut,
+  MessageSquare,
   Play,
   Plus,
   Search,
+  Send,
   Server as ServerIcon,
   Trash2,
   UserMinus,
@@ -23,6 +25,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
 import { GROUP_ICON_OPTIONS, GroupIconBadge } from "../components/GroupIconBadge";
+import { HelixLoader } from "../components/HelixLoader";
 import { useToast } from "../components/Toast";
 import { useSocket } from "../context/SocketContext";
 import { copyToClipboard } from "../utils/clipboard";
@@ -64,10 +67,21 @@ interface ServerMemberItem {
   joinedAt: string;
 }
 
+interface ServerChatMessage {
+  id: string;
+  serverId: string;
+  senderId: string;
+  senderDisplayName: string;
+  senderAvatarKey: string;
+  senderRole: "owner" | "member";
+  content: string;
+  createdAt: string;
+}
+
 export function ServersPage() {
   const { user, apiFetch, openLoginModal } = useAuth();
   const { showToast } = useToast();
-  const { subscribeServersUpdated, createRoom } = useSocket();
+  const { subscribeServersUpdated, subscribeServerChat, createRoom } = useSocket();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -115,6 +129,9 @@ export function ServersPage() {
   const [ePassword, setEPassword] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [chatMessages, setChatMessages] = useState<ServerChatMessage[]>([]);
+  const [chatInput, setChatInput] = useState("");
+  const [sendingChat, setSendingChat] = useState(false);
 
   const loadServers = useCallback(async () => {
     setLoading(true);
@@ -148,8 +165,62 @@ export function ServersPage() {
   useEffect(() => {
     return subscribeServersUpdated(() => {
       void loadServers();
+      if (activeServer) {
+        void openServerDetail(activeServer.id);
+      }
     });
-  }, [loadServers, subscribeServersUpdated]);
+  }, [activeServer, loadServers, subscribeServersUpdated]);
+
+  useEffect(() => {
+    if (!activeServer) {
+      setChatMessages([]);
+      setChatInput("");
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      const res = await apiFetch(`/api/servers/${activeServer.id}/messages`);
+      if (!cancelled && res.ok) {
+        const data = (await res.json()) as { messages?: ServerChatMessage[] };
+        setChatMessages(data.messages ?? []);
+      }
+    })();
+    const unsub = subscribeServerChat(activeServer.id, (raw) => {
+      const msg = raw as ServerChatMessage;
+      if (!msg || msg.serverId !== activeServer.id) return;
+      setChatMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
+    });
+    return () => {
+      cancelled = true;
+      unsub();
+    };
+  }, [activeServer?.id, apiFetch, subscribeServerChat]);
+
+  const handleSendServerChat = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!activeServer || sendingChat) return;
+    const content = chatInput.trim();
+    if (!content) return;
+    setSendingChat(true);
+    try {
+      const res = await apiFetch(`/api/servers/${activeServer.id}/messages`, {
+        method: "POST",
+        body: JSON.stringify({ content }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        message?: ServerChatMessage;
+        error?: string;
+      };
+      if (!res.ok || !data.message) {
+        showToast(data.error || "Could not send message.", "error");
+        return;
+      }
+      setChatInput("");
+      setChatMessages((prev) => (prev.some((m) => m.id === data.message!.id) ? prev : [...prev, data.message!]));
+    } finally {
+      setSendingChat(false);
+    }
+  };
 
   const openServerDetail = useCallback(
     async (srvId: string, inviteCode?: string) => {
@@ -474,30 +545,40 @@ export function ServersPage() {
             <div className="flex items-center gap-2">
               {s.isMember ? (
                 <>
-                  <button
-                    type="button"
-                    disabled={busyId === `play:${s.id}`}
-                    onClick={() => void handlePlayServerGame(s)}
-                    className="btn fx-26 flex-1 !min-h-[38px] !rounded-full !text-xs"
-                  >
-                    <span className="btn-label">
-                      <Play className="w-3.5 h-3.5" />
-                      <span>
-                        {busyId === `play:${s.id}`
-                          ? "Launching..."
-                          : s.activeRoomCode
-                            ? `Join ${s.gameName} (${s.activeRoomCode})`
-                            : `Play ${s.gameName}`}
+                  {s.activeRoomCode || s.isOwner ? (
+                    <button
+                      type="button"
+                      disabled={busyId === `play:${s.id}`}
+                      onClick={() => void handlePlayServerGame(s)}
+                      className="btn fx-26 flex-1 !min-h-[38px] !rounded-full !text-xs"
+                    >
+                      <span className="btn-label">
+                        <Play className="w-3.5 h-3.5" />
+                        <span>
+                          {busyId === `play:${s.id}`
+                            ? "Starting..."
+                            : s.activeRoomCode
+                              ? `Join ${s.gameName} (${s.activeRoomCode})`
+                              : `Start ${s.gameName}`}
+                        </span>
                       </span>
-                    </span>
-                  </button>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void openServerDetail(s.id)}
+                      className="btn fx-50 flex-1 !min-h-[38px] !rounded-full !border-amber-400/40 !text-amber-200 !text-xs"
+                    >
+                      <span className="btn-label">Waiting for Host</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => void openServerDetail(s.id)}
                     className="btn fx-50 !min-h-[38px] !px-3.5 !rounded-full !border-violet-400/50 !text-xs"
                   >
                     <span className="btn-label">
-                      {s.isOwner ? "Manage" : "View"}
+                      {s.isOwner ? "Manage" : "Open"}
                     </span>
                   </button>
                 </>
@@ -1008,23 +1089,30 @@ export function ServersPage() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={busyId === `play:${activeServer.id}`}
-                    onClick={() => void handlePlayServerGame(activeServer)}
-                    className="btn fx-26 !min-h-[36px] !rounded-full !px-4 !text-xs"
-                  >
-                    <span className="btn-label">
-                      <Play className="w-3.5 h-3.5" />
-                      <span>
-                        {busyId === `play:${activeServer.id}`
-                          ? "Launching..."
-                          : activeServer.activeRoomCode
-                            ? `Join ${activeServer.gameName} (${activeServer.activeRoomCode})`
-                            : `Play ${activeServer.gameName}`}
+                  {activeServer.activeRoomCode || activeServer.isOwner ? (
+                    <button
+                      type="button"
+                      disabled={busyId === `play:${activeServer.id}`}
+                      onClick={() => void handlePlayServerGame(activeServer)}
+                      className="btn fx-26 !min-h-[36px] !rounded-full !px-4 !text-xs"
+                    >
+                      <span className="btn-label">
+                        <Play className="w-3.5 h-3.5" />
+                        <span>
+                          {busyId === `play:${activeServer.id}`
+                            ? "Starting..."
+                            : activeServer.activeRoomCode
+                              ? `Join ${activeServer.gameName} (${activeServer.activeRoomCode})`
+                              : `Start ${activeServer.gameName} Match`}
+                        </span>
                       </span>
-                    </span>
-                  </button>
+                    </button>
+                  ) : (
+                    <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-400/35 bg-amber-500/10 px-3.5 py-1.5 text-xs text-amber-200">
+                      <HelixLoader className="w-7 h-3.5" />
+                      <span>Waiting for host ({activeServer.ownerDisplayName}) to start {activeServer.gameName}...</span>
+                    </div>
+                  )}
 
                   {activeServer.inviteCode && (
                     <button
@@ -1061,6 +1149,65 @@ export function ServersPage() {
                       </span>
                     </button>
                   )}
+                </div>
+
+                {/* Dedicated Server Chat */}
+                <div className="space-y-2.5 pt-3 border-t border-violet-500/20">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-300">
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Server Chat</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-violet-300/65">
+                      Closes after 15m idle
+                    </span>
+                  </div>
+
+                  <div className="h-44 overflow-y-auto rounded-2xl border border-violet-500/20 bg-[#090612] p-3 space-y-2">
+                    {chatMessages.length === 0 ? (
+                      <p className="text-xs text-violet-200/60 text-center py-8">
+                        No messages yet — chat with the server while waiting for the host!
+                      </p>
+                    ) : (
+                      chatMessages.map((m) => (
+                        <div key={m.id} className="flex items-start gap-2.5 text-xs">
+                          <PixelAvatarBadge avatarKey={m.senderAvatarKey} size={26} animated={false} />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-bold text-violet-200">{m.senderDisplayName}</span>
+                              {m.senderRole === "owner" && (
+                                <Crown className="w-3 h-3 text-amber-400 shrink-0" />
+                              )}
+                              <span className="font-mono text-[10px] text-violet-300/55">
+                                {new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                              </span>
+                            </div>
+                            <p className="text-violet-100/90 break-words">{m.content}</p>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  <form onSubmit={handleSendServerChat} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      maxLength={1000}
+                      value={chatInput}
+                      onChange={(e) => setChatInput(e.target.value)}
+                      placeholder="Message server..."
+                      className="flex-1 rounded-full border border-violet-500/30 bg-[#090612] px-3.5 py-2 text-xs text-white placeholder:text-violet-300/45 focus:outline-none focus:border-violet-400/70"
+                    />
+                    <button
+                      type="submit"
+                      disabled={sendingChat || !chatInput.trim()}
+                      className="btn fx-26 !min-h-[34px] !rounded-full !px-4 !text-xs shrink-0"
+                    >
+                      <span className="btn-label">
+                        <Send className="w-3 h-3" /> Send
+                      </span>
+                    </button>
+                  </form>
                 </div>
 
                 {/* Members */}

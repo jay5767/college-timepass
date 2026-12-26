@@ -179,4 +179,56 @@ describe("Game Servers API", () => {
     const delRes = await api(`/api/servers/${priv.id}`, ownerCookie, { method: "DELETE" });
     expect(delRes.status).toBe(200);
   });
+
+  it("enforces host-only match start, supports server chat, and prunes servers idle >15m", async () => {
+    const res = await api("/api/servers", ownerCookie, {
+      method: "POST",
+      body: JSON.stringify({
+        name: "HostOnly Room",
+        gameId: "imposter",
+        visibility: "public",
+        maxPlayers: 8,
+        region: "Global",
+      }),
+    });
+    const { server: srv } = (await res.json()) as { server: { id: string } };
+    await api(`/api/servers/${srv.id}/join`, friendCookie, { method: "POST", body: "{}" });
+
+    // Non-host cannot start match
+    const nonHostStart = await api(`/api/servers/${srv.id}/active-room`, friendCookie, {
+      method: "POST",
+      body: JSON.stringify({ roomCode: "ABC12" }),
+    });
+    expect(nonHostStart.status).toBe(403);
+
+    // Host CAN start match
+    const hostStart = await api(`/api/servers/${srv.id}/active-room`, ownerCookie, {
+      method: "POST",
+      body: JSON.stringify({ roomCode: "ABC12" }),
+    });
+    expect(hostStart.status).toBe(200);
+
+    // Non-member blocked from server chat; member can chat
+    const badChat = await api(`/api/servers/${srv.id}/messages`, strangerCookie, {
+      method: "POST",
+      body: JSON.stringify({ content: "Intruder" }),
+    });
+    expect(badChat.status).toBe(403);
+
+    const goodChat = await api(`/api/servers/${srv.id}/messages`, friendCookie, {
+      method: "POST",
+      body: JSON.stringify({ content: "Waiting for host!" }),
+    });
+    expect(goodChat.status).toBe(201);
+
+    const listChat = (await (await api(`/api/servers/${srv.id}/messages`, ownerCookie)).json()) as {
+      messages: Array<{ content: string }>;
+    };
+    expect(listChat.messages[0]?.content).toBe("Waiting for host!");
+
+    // Prune servers older than cutoff (15m idle abandon)
+    const futureCutoff = new Date(Date.now() + 60_000).toISOString();
+    const pruned = await store.pruneInactiveGameServers(futureCutoff);
+    expect(pruned).toBeGreaterThanOrEqual(1);
+  });
 });

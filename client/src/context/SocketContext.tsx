@@ -77,6 +77,7 @@ interface SocketContextValue {
     }
   ) => () => void;
   subscribeServersUpdated: (cb: () => void) => () => void;
+  subscribeServerChat: (serverId: string, onMessage: (msg: unknown) => void) => () => void;
 }
 
 const SocketContext = createContext<SocketContextValue | null>(null);
@@ -466,6 +467,26 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     return () => sock.off("servers:updated", cb);
   }, []);
 
+  const subscribeServerChat = useCallback((serverId: string, onMessage: (msg: unknown) => void) => {
+    const sock = socketRef.current as unknown as {
+      connected: boolean;
+      emit: (ev: string, data: unknown) => void;
+      on: (ev: string, fn: (data: never) => void) => void;
+      off: (ev: string, fn: (data: never) => void) => void;
+    } | null;
+    if (!sock) return () => {};
+    const join = () => sock.emit("server_chat:join", { serverId });
+    if (sock.connected) join();
+    const onMsg = (d: never) => onMessage(d);
+    sock.on("connect", join);
+    sock.on("server_chat:message", onMsg);
+    return () => {
+      sock.emit("server_chat:leave", { serverId });
+      sock.off("connect", join);
+      sock.off("server_chat:message", onMsg);
+    };
+  }, []);
+
   const value = useMemo(
     () => ({
       connected,
@@ -493,6 +514,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       clearRoomState,
       subscribeGroupChat,
       subscribeServersUpdated,
+      subscribeServerChat,
     }),
     [
       connected,
@@ -520,6 +542,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       clearRoomState,
       subscribeGroupChat,
       subscribeServersUpdated,
+      subscribeServerChat,
     ]
   );
 

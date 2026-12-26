@@ -279,6 +279,17 @@ export interface GameServerMemberViewRecord {
   joinedAt: string;
 }
 
+export interface ServerMessageViewRecord {
+  id: string;
+  serverId: string;
+  senderId: string;
+  senderDisplayName: string;
+  senderAvatarKey: string;
+  senderRole: GroupRole;
+  content: string;
+  createdAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -465,6 +476,10 @@ export interface IDataStore {
   isGameServerMember(serverId: string, userId: string): Promise<boolean>;
   addGameServerMember(serverId: string, userId: string, role?: GroupRole): Promise<boolean>;
   removeGameServerMember(serverId: string, userId: string): Promise<boolean>;
+  touchGameServerActivity(serverId: string): Promise<void>;
+  pruneInactiveGameServers(cutoffIso: string): Promise<number>;
+  listGameServerMessages(serverId: string, limit?: number): Promise<ServerMessageViewRecord[]>;
+  createGameServerMessage(serverId: string, senderId: string, content: string): Promise<ServerMessageViewRecord>;
 
   // Guests
   upsertGuestActivity(input: {

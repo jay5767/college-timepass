@@ -48,8 +48,9 @@ export function createServersRouter(opts: {
   isUserOnline?: (userId: string) => boolean;
   isRoomActive?: (roomCode: string) => boolean;
   emitServersUpdated?: () => void;
+  emitServerChatEvent?: (serverId: string, event: string, payload: unknown) => void;
 }): Router {
-  const { store, getConfig, isUserOnline, isRoomActive, emitServersUpdated } = opts;
+  const { store, getConfig, isUserOnline, isRoomActive, emitServersUpdated, emitServerChatEvent } = opts;
   const router = express.Router();
 
   const gameNameMap = new Map(PUBLIC_GAME_CATALOG.map((g) => [g.id, g.name]));
@@ -107,6 +108,9 @@ export function createServersRouter(opts: {
   }
 
   router.get("/api/servers", async (req, res) => {
+    const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+    await store.pruneInactiveGameServers(cutoff).catch(() => 0);
+
     const cfg = getConfig();
     const viewer = await resolveUserFromRequest(req, store, cfg);
 
@@ -355,6 +359,7 @@ export function createServersRouter(opts: {
     }
 
     await store.addGameServerMember(server.id, user.id, "member");
+    await store.touchGameServerActivity(server.id);
     emitServersUpdated?.();
     res.json({ ok: true });
   });
@@ -421,8 +426,8 @@ export function createServersRouter(opts: {
       res.status(404).json({ ok: false, error: "Server not found." });
       return;
     }
-    if (!(await store.isGameServerMember(server.id, user.id))) {
-      res.status(403).json({ ok: false, error: "Only server members can launch or link a match." });
+    if (server.ownerId !== user.id) {
+      res.status(403).json({ ok: false, error: "Only the server host can start the match." });
       return;
     }
 
@@ -434,6 +439,59 @@ export function createServersRouter(opts: {
     await store.updateGameServer(server.id, { activeRoomCode: rawCode || null });
     emitServersUpdated?.();
     res.json({ ok: true, activeRoomCode: rawCode || null });
+  });
+
+  router.get("/api/servers/:id/messages", async (req, res) => {
+    const user = await requireUser(req, res);
+    if (!user) return;
+
+    const serverId = String(req.params.id ?? "");
+    const server = await store.getGameServerById(serverId);
+    if (!server) {
+      res.status(404).json({ ok: false, error: "Server not found." });
+      return;
+    }
+    if (!(await store.isGameServerMember(serverId, user.id))) {
+      res.status(403).json({ ok: false, error: "Only server members can read server chat." });
+      return;
+    }
+
+    const messages = await store.listGameServerMessages(serverId, 60);
+    res.json({ messages });
+  });
+
+  router.post("/api/servers/:id/messages", requireCsrf, async (req, res) => {
+    const user = await requireUser(req, res);
+    if (!user) return;
+
+    const serverId = String(req.params.id ?? "");
+    const server = await store.getGameServerById(serverId);
+    if (!server) {
+      res.status(404).json({ ok: false, error: "Server not found." });
+      return;
+    }
+    if (!(await store.isGameServerMember(serverId, user.id))) {
+      res.status(403).json({ ok: false, error: "Only server members can chat in this server." });
+      return;
+    }
+
+    const lim = await store.checkAndIncrementRateLimit(`schat:send:${user.id}`, 30, 30_000);
+    if (!lim.allowed) {
+      res.status(429).json({ ok: false, error: "Sending too fast. Slow down a moment." });
+      return;
+    }
+
+    const content = typeof (req.body as { content?: unknown })?.content === "string"
+      ? (req.body as { content: string }).content.trim()
+      : "";
+    if (!content || content.length > 1000) {
+      res.status(400).json({ ok: false, error: "Message must be 1–1000 characters." });
+      return;
+    }
+
+    const message = await store.createGameServerMessage(serverId, user.id, content);
+    emitServerChatEvent?.(serverId, "server_chat:message", message);
+    res.status(201).json({ ok: true, message });
   });
 
   return router;

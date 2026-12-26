@@ -261,3 +261,14 @@ CREATE TABLE IF NOT EXISTS server_members (
   PRIMARY KEY (server_id, user_id),
   CHECK (role IN ('owner', 'member'))
 );
+
+CREATE TABLE IF NOT EXISTS server_messages (
+  id TEXT PRIMARY KEY,
+  server_id TEXT NOT NULL REFERENCES game_servers(id) ON DELETE CASCADE,
+  sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_server_messages_server_created
+  ON server_messages (server_id, created_at DESC);

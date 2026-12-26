@@ -27,6 +27,7 @@ import type {
   LoginEventRecord,
   MatchRecord,
   ServerVisibility,
+  ServerMessageViewRecord,
   SessionRecord,
   UserRecord,
   UserRecordStat,
@@ -69,6 +70,13 @@ export class MemoryDataStore implements IDataStore {
   private groupMessageReactions = new Map<string, Set<string>>(); // messageId -> Set<"userId::emoji">
   private gameServers = new Map<string, GameServerRecord>();
   private gameServerMembers = new Map<string, { serverId: string; userId: string; role: GroupRole; joinedAt: string }>();
+  private gameServerMessages: Array<{
+    id: string;
+    serverId: string;
+    senderId: string;
+    content: string;
+    createdAt: string;
+  }> = [];
 
   async init(): Promise<void> {}
 
@@ -1249,5 +1257,71 @@ export class MemoryDataStore implements IDataStore {
 
   async removeGameServerMember(serverId: string, userId: string): Promise<boolean> {
     return this.gameServerMembers.delete(this.serverMemberKey(serverId, userId));
+  }
+
+  async touchGameServerActivity(serverId: string): Promise<void> {
+    const s = this.gameServers.get(serverId);
+    if (s) s.updatedAt = new Date().toISOString();
+  }
+
+  async pruneInactiveGameServers(cutoffIso: string): Promise<number> {
+    let count = 0;
+    for (const [id, s] of this.gameServers.entries()) {
+      if (s.updatedAt < cutoffIso) {
+        await this.deleteGameServer(id);
+        this.gameServerMessages = this.gameServerMessages.filter((m) => m.serverId !== id);
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  async listGameServerMessages(serverId: string, limit = 50): Promise<ServerMessageViewRecord[]> {
+    const lim = Math.min(Math.max(limit, 1), 100);
+    return this.gameServerMessages
+      .filter((m) => m.serverId === serverId)
+      .slice(-lim)
+      .map((m) => {
+        const u = this.users.get(m.senderId);
+        const mem = this.gameServerMembers.get(this.serverMemberKey(serverId, m.senderId));
+        return {
+          id: m.id,
+          serverId: m.serverId,
+          senderId: m.senderId,
+          senderDisplayName: u?.displayName ?? "Player",
+          senderAvatarKey: u?.avatarKey ?? "pixel-1",
+          senderRole: mem?.role ?? "member",
+          content: m.content,
+          createdAt: m.createdAt,
+        };
+      });
+  }
+
+  async createGameServerMessage(
+    serverId: string,
+    senderId: string,
+    content: string
+  ): Promise<ServerMessageViewRecord> {
+    const rec = {
+      id: randomUUID(),
+      serverId,
+      senderId,
+      content,
+      createdAt: new Date().toISOString(),
+    };
+    this.gameServerMessages.push(rec);
+    await this.touchGameServerActivity(serverId);
+    const u = this.users.get(senderId);
+    const mem = this.gameServerMembers.get(this.serverMemberKey(serverId, senderId));
+    return {
+      id: rec.id,
+      serverId: rec.serverId,
+      senderId: rec.senderId,
+      senderDisplayName: u?.displayName ?? "Player",
+      senderAvatarKey: u?.avatarKey ?? "pixel-1",
+      senderRole: mem?.role ?? "member",
+      content: rec.content,
+      createdAt: rec.createdAt,
+    };
   }
 }

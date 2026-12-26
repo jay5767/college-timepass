@@ -34,6 +34,7 @@ import type {
   LoginEventRecord,
   MatchRecord,
   ServerVisibility,
+  ServerMessageViewRecord,
   SessionRecord,
   UserRecord,
   UserRecordStat,
@@ -1607,5 +1608,77 @@ export class PgDataStore implements IDataStore {
       [serverId, userId]
     );
     return (res.rowCount ?? 0) > 0;
+  }
+
+  async touchGameServerActivity(serverId: string): Promise<void> {
+    await this.pool.query(`UPDATE game_servers SET updated_at = NOW() WHERE id = $1`, [serverId]);
+  }
+
+  async pruneInactiveGameServers(cutoffIso: string): Promise<number> {
+    const res = await this.pool.query(
+      `DELETE FROM game_servers WHERE updated_at < $1`,
+      [cutoffIso]
+    );
+    return res.rowCount ?? 0;
+  }
+
+  async listGameServerMessages(serverId: string, limit = 50): Promise<ServerMessageViewRecord[]> {
+    const lim = Math.min(Math.max(limit, 1), 100);
+    const res = await this.pool.query(
+      `SELECT m.id, m.server_id, m.sender_id, m.content, m.created_at,
+              u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              COALESCE(sm.role, 'member') AS sender_role
+       FROM server_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN server_members sm ON sm.server_id = m.server_id AND sm.user_id = m.sender_id
+       WHERE m.server_id = $1
+       ORDER BY m.created_at DESC
+       LIMIT $2`,
+      [serverId, lim]
+    );
+    return res.rows.reverse().map((r) => ({
+      id: String(r.id),
+      serverId: String(r.server_id),
+      senderId: String(r.sender_id),
+      senderDisplayName: String(r.sender_display_name),
+      senderAvatarKey: String(r.sender_avatar_key ?? "pixel-1"),
+      senderRole: (String(r.sender_role) === "owner" ? "owner" : "member") as GroupRole,
+      content: String(r.content),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async createGameServerMessage(
+    serverId: string,
+    senderId: string,
+    content: string
+  ): Promise<ServerMessageViewRecord> {
+    const id = randomUUID();
+    await this.pool.query(
+      `INSERT INTO server_messages (id, server_id, sender_id, content) VALUES ($1, $2, $3, $4)`,
+      [id, serverId, senderId, content]
+    );
+    await this.touchGameServerActivity(serverId);
+    const res = await this.pool.query(
+      `SELECT m.id, m.server_id, m.sender_id, m.content, m.created_at,
+              u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              COALESCE(sm.role, 'member') AS sender_role
+       FROM server_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN server_members sm ON sm.server_id = m.server_id AND sm.user_id = m.sender_id
+       WHERE m.id = $1`,
+      [id]
+    );
+    const r = res.rows[0];
+    return {
+      id: String(r.id),
+      serverId: String(r.server_id),
+      senderId: String(r.sender_id),
+      senderDisplayName: String(r.sender_display_name),
+      senderAvatarKey: String(r.sender_avatar_key ?? "pixel-1"),
+      senderRole: (String(r.sender_role) === "owner" ? "owner" : "member") as GroupRole,
+      content: String(r.content),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
   }
 }

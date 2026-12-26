@@ -297,8 +297,30 @@ export function createAppServer() {
           at: Date.now(),
         });
       },
+      emitServerChatEvent: (serverId, event, payload) => {
+        (io.to(`server:${serverId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+          event,
+          payload
+        );
+      },
     })
   );
+
+  // Abandon servers after 15 minutes of unresponsiveness
+  const serverPruneTimer = setInterval(() => {
+    const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+    void dataStore
+      .pruneInactiveGameServers(cutoff)
+      .then((count) => {
+        if (count > 0) {
+          (io as unknown as { emit: (ev: string, data: unknown) => void }).emit("servers:updated", {
+            at: Date.now(),
+          });
+        }
+      })
+      .catch(() => {});
+  }, 60_000);
+  serverPruneTimer.unref?.();
   app.use(
     createAdminRouter({
       store: dataStore,
@@ -466,6 +488,18 @@ export function createAppServer() {
   const clientIndexHtml = path.join(clientDistDir, "index.html");
   if (fs.existsSync(clientIndexHtml)) {
     const cachedTemplate = fs.readFileSync(clientIndexHtml, "utf8");
+    app.get("/sitemap.xml", (_req, res, next) => {
+      const f = path.join(clientDistDir, "sitemap.xml");
+      if (!fs.existsSync(f)) return next();
+      res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+      res.type("application/xml").sendFile(f);
+    });
+    app.get("/robots.txt", (_req, res, next) => {
+      const f = path.join(clientDistDir, "robots.txt");
+      if (!fs.existsSync(f)) return next();
+      res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+      res.type("text/plain; charset=utf-8").sendFile(f);
+    });
     app.use(express.static(clientDistDir, { redirect: false }));
     app.get("*", (req, res, next) => {
       if (req.path.startsWith("/api") || req.path.startsWith("/socket.io")) {
@@ -602,6 +636,41 @@ export function createAppServer() {
       const groupId = typeof (raw as { groupId?: unknown })?.groupId === "string" ? (raw as { groupId: string }).groupId.trim() : "";
       if (groupId) {
         void socket.leave(`group:${groupId}`);
+      }
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown, cb?: (res: unknown) => void) => void) => void;
+      }
+    ).on("server_chat:join", async (raw, cb) => {
+      const serverId = typeof (raw as { serverId?: unknown })?.serverId === "string" ? (raw as { serverId: string }).serverId.trim() : "";
+      if (!serverId) {
+        cb?.({ ok: false });
+        return;
+      }
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId) {
+        cb?.({ ok: false });
+        return;
+      }
+      const ok = await dataStore.isGameServerMember(serverId, identity.userId);
+      if (!ok) {
+        cb?.({ ok: false });
+        return;
+      }
+      await socket.join(`server:${serverId}`);
+      cb?.({ ok: true });
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown) => void) => void;
+      }
+    ).on("server_chat:leave", (raw) => {
+      const serverId = typeof (raw as { serverId?: unknown })?.serverId === "string" ? (raw as { serverId: string }).serverId.trim() : "";
+      if (serverId) {
+        void socket.leave(`server:${serverId}`);
       }
     });
 
