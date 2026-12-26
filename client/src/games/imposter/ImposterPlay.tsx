@@ -218,13 +218,18 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
     setMicrophoneEnabled,
   ]);
 
-  // Play custom victory sound once per round when crewmates win
+  // Play custom victory sound once per round when crewmates or imposters win
   useEffect(() => {
-    if (!view || view.phase !== "ROUND_RESULT" || view.roundWinner !== "crew") return;
+    if (!view || view.phase !== "ROUND_RESULT") return;
+    if (view.roundWinner !== "crew" && view.roundWinner !== "imposters") return;
     if (crewWinPlayedRoundRef.current === view.round) return;
     crewWinPlayedRoundRef.current = view.round;
     try {
-      const audio = new Audio("/sounds/imposter-crew-win.mp3");
+      const src =
+        view.roundWinner === "crew"
+          ? "/sounds/imposter-crew-win.mp3"
+          : "/sounds/imposter-imposter-win.mp3";
+      const audio = new Audio(src);
       audio.volume = 0.55;
       void audio.play().catch(() => {});
     } catch {
