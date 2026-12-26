@@ -1497,6 +1497,20 @@ html[data-performance-mode="true"] .fx-eclipse {
   text-shadow: none !important;
 }
 
+html[data-reduced-motion="true"] .beam::before,
 html[data-performance-mode="true"] .beam::before {
   display: none !important;
+}
+
+html[data-reduced-motion="true"] .ctp-game-card:hover,
+html[data-reduced-motion="true"] .beam:hover .ctp-game-card,
+html[data-reduced-motion="true"] .beam:focus-within .ctp-game-card,
+html[data-reduced-motion="true"] .group:hover .group-hover\:scale-105,
+html[data-reduced-motion="true"] .group:hover .group-hover\:translate-x-2,
+html[data-performance-mode="true"] .ctp-game-card:hover,
+html[data-performance-mode="true"] .beam:hover .ctp-game-card,
+html[data-performance-mode="true"] .beam:focus-within .ctp-game-card,
+html[data-performance-mode="true"] .group:hover .group-hover\:scale-105,
+html[data-performance-mode="true"] .group:hover .group-hover\:translate-x-2 {
+  transform: none !important;
 }

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useTheme } from "../context/ThemeContext";
 import { TwemojiText } from "./TwemojiText";
 
 export function ImposterCardArt() {
@@ -69,13 +70,16 @@ export function WordChainCardArt() {
 }
 
 export function ImposterRoleArt({ isImposter }: { isImposter: boolean }) {
+  const { reducedMotion, performanceMode } = useTheme();
+  const stopAnimations = reducedMotion || performanceMode;
+
   if (isImposter) {
     return (
       <motion.svg
         viewBox="0 0 96 72"
         className="w-24 h-16"
-        animate={{ scale: [1, 1.05, 1] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        animate={stopAnimations ? undefined : { scale: [1, 1.05, 1] }}
+        transition={stopAnimations ? undefined : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       >
         <circle cx="48" cy="36" r="30" fill="rgba(244, 63, 94, 0.16)" stroke="#f43f5e" strokeWidth="2" />
@@ -93,8 +97,8 @@ export function ImposterRoleArt({ isImposter }: { isImposter: boolean }) {
     <motion.svg
       viewBox="0 0 96 72"
       className="w-24 h-16"
-      animate={{ y: [0, -3, 0] }}
-      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      animate={stopAnimations ? undefined : { y: [0, -3, 0] }}
+      transition={stopAnimations ? undefined : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
       aria-hidden="true"
     >
       <circle cx="48" cy="36" r="30" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" strokeWidth="2" />
@@ -105,13 +109,16 @@ export function ImposterRoleArt({ isImposter }: { isImposter: boolean }) {
 }
 
 export function WordChainReactorArt({ letter }: { letter: string }) {
+  const { reducedMotion, performanceMode } = useTheme();
+  const stopAnimations = reducedMotion || performanceMode;
+
   return (
     <div className="relative w-32 h-32 flex items-center justify-center shrink-0">
       <motion.svg
         viewBox="0 0 120 120"
         className="absolute inset-0 w-full h-full"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        animate={stopAnimations ? undefined : { rotate: 360 }}
+        transition={stopAnimations ? undefined : { duration: 18, repeat: Infinity, ease: "linear" }}
         aria-hidden="true"
       >
         <circle
@@ -128,8 +135,8 @@ export function WordChainReactorArt({ letter }: { letter: string }) {
       <motion.svg
         viewBox="0 0 120 120"
         className="absolute inset-0 w-full h-full"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        animate={stopAnimations ? undefined : { rotate: -360 }}
+        transition={stopAnimations ? undefined : { duration: 12, repeat: Infinity, ease: "linear" }}
         aria-hidden="true"
       >
         <circle
@@ -159,6 +166,9 @@ export function WordChainReactorArt({ letter }: { letter: string }) {
 }
 
 export function StopwatchCardArt() {
+  const { reducedMotion, performanceMode } = useTheme();
+  const stopAnimations = reducedMotion || performanceMode;
+
   return (
     <div className="relative w-full h-32 rounded-xl overflow-hidden border border-sky-500/25 bg-gradient-to-br from-sky-500/15 via-cyan-500/10 to-amber-500/15 flex items-center justify-center">
       <svg viewBox="0 0 240 110" className="w-full h-full" aria-hidden="true">
@@ -167,7 +177,9 @@ export function StopwatchCardArt() {
         <line x1="120" y1="18" x2="120" y2="25" stroke="#0ea5e9" strokeWidth="4" />
         {/* Pulsing chrono rings strictly centered at (120, 60) */}
         <circle cx="120" cy="60" r="35" fill="rgba(14, 165, 233, 0.1)" stroke="#0ea5e9" strokeWidth="2.5">
-          <animate attributeName="r" values="34;36.5;34" dur="2.2s" repeatCount="indefinite" />
+          {!stopAnimations && (
+            <animate attributeName="r" values="34;36.5;34" dur="2.2s" repeatCount="indefinite" />
+          )}
         </circle>
         <circle
           cx="120"
@@ -181,14 +193,16 @@ export function StopwatchCardArt() {
         />
         {/* Sweeping hand pivoted cleanly around SVG viewBox center (120, 60) */}
         <g>
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            from="0 120 60"
-            to="360 120 60"
-            dur="4s"
-            repeatCount="indefinite"
-          />
+          {!stopAnimations && (
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 120 60"
+              to="360 120 60"
+              dur="4s"
+              repeatCount="indefinite"
+            />
+          )}
           <line x1="120" y1="60" x2="120" y2="33" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
           <circle cx="120" cy="33" r="3.5" fill="#f59e0b" />
         </g>

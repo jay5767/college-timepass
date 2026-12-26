@@ -1,45 +1,52 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 export function GameMiniPreview({ gameId }: { gameId: string }) {
-  const [tick, setTick] = useState(0);
+  const { reducedMotion, performanceMode } = useTheme();
+  const stopAnimations = reducedMotion || performanceMode;
+  const [tick, setTick] = useState(2);
 
   useEffect(() => {
+    if (stopAnimations) {
+      setTick(2);
+      return;
+    }
     const id = window.setInterval(() => setTick((t) => t + 1), 650);
     return () => window.clearInterval(id);
-  }, [gameId]);
+  }, [gameId, stopAnimations]);
 
   return (
     <div className="relative w-full h-32 rounded-xl border border-indigo-500/50 bg-[#0b101b] text-white overflow-hidden p-2.5 flex flex-col justify-between select-none shadow-inner">
       <div className="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-indigo-300">
         <span className="inline-flex items-center gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className={`h-1.5 w-1.5 rounded-full bg-emerald-400 ${stopAnimations ? "" : "animate-pulse"}`} />
           Gameplay Preview
         </span>
-        <span className="text-white/50">Live Demo</span>
+        <span className="text-white/50">{stopAnimations ? "Static Preview" : "Live Demo"}</span>
       </div>
 
       <div className="flex-1 flex items-center justify-center">
-        {gameId === "imposter" && <ImposterMini tick={tick} />}
-        {gameId === "word-chain" && <WordChainMini tick={tick} />}
-        {gameId === "stopwatch" && <StopwatchMini />}
+        {gameId === "imposter" && <ImposterMini tick={tick} stopAnimations={stopAnimations} />}
+        {gameId === "word-chain" && <WordChainMini tick={tick} stopAnimations={stopAnimations} />}
+        {gameId === "stopwatch" && <StopwatchMini stopAnimations={stopAnimations} />}
         {gameId === "trivia-blitz" && <TriviaMini tick={tick} />}
-        {gameId === "guess-the-logo" && <LogoMini tick={tick} />}
+        {gameId === "guess-the-logo" && <LogoMini tick={tick} stopAnimations={stopAnimations} />}
         {gameId === "emoji-decoder" && <EmojiMini tick={tick} />}
         {gameId === "flag-frenzy" && <FlagMini tick={tick} />}
-        {gameId === "spot-the-difference" && <SpotMini tick={tick} />}
+        {gameId === "spot-the-difference" && <SpotMini tick={tick} stopAnimations={stopAnimations} />}
         {gameId === "higher-or-lower" && <HigherLowerMini tick={tick} />}
         {gameId === "business-cities" && <BusinessMini tick={tick} />}
         {gameId === "dots-and-boxes" && <DotsMini tick={tick} />}
-        {gameId === "football" && <FootballMini />}
-        {gameId === "carrom" && <CarromMini />}
-        {gameId === "tennis" && <TennisMini />}
+        {gameId === "football" && <FootballMini stopAnimations={stopAnimations} />}
+        {gameId === "carrom" && <CarromMini stopAnimations={stopAnimations} />}
+        {gameId === "tennis" && <TennisMini stopAnimations={stopAnimations} />}
       </div>
     </div>
   );
 }
 
-function ImposterMini({ tick }: { tick: number }) {
+function ImposterMini({ tick, stopAnimations }: { tick: number; stopAnimations: boolean }) {
   const step = tick % 4;
   const roles = ["PIZZA", "PIZZA", "IMPOSTER", "PIZZA"];
   return (
@@ -50,7 +57,7 @@ function ImposterMini({ tick }: { tick: number }) {
         return (
           <motion.div
             key={i}
-            animate={{ scale: highlighted ? 1.06 : 1 }}
+            animate={stopAnimations ? undefined : { scale: highlighted ? 1.06 : 1 }}
             className={`rounded-lg border px-1 py-2 text-[9px] font-bold ${
               highlighted
                 ? "border-rose-400 bg-rose-500/25 text-rose-200"
@@ -66,7 +73,7 @@ function ImposterMini({ tick }: { tick: number }) {
   );
 }
 
-function WordChainMini({ tick }: { tick: number }) {
+function WordChainMini({ tick, stopAnimations }: { tick: number; stopAnimations: boolean }) {
   const words = ["APPLE", "EAGLE", "EARTH", "HERO"];
   const visible = (tick % 4) + 1;
   return (
@@ -74,8 +81,8 @@ function WordChainMini({ tick }: { tick: number }) {
       {words.slice(0, visible).map((w, i) => (
         <motion.span
           key={w}
-          initial={{ scale: 0.7, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={stopAnimations ? false : { scale: 0.7, opacity: 0 }}
+          animate={stopAnimations ? undefined : { scale: 1, opacity: 1 }}
           className="rounded-md border border-emerald-400/40 bg-emerald-500/15 px-1.5 py-1 text-[10px] font-extrabold tracking-wide"
         >
           <span className="text-emerald-300">{w[0]}</span>
@@ -88,15 +95,19 @@ function WordChainMini({ tick }: { tick: number }) {
   );
 }
 
-function StopwatchMini() {
-  const [ms, setMs] = useState(0);
+function StopwatchMini({ stopAnimations }: { stopAnimations: boolean }) {
+  const [ms, setMs] = useState(4980);
   useEffect(() => {
+    if (stopAnimations) {
+      setMs(4980);
+      return;
+    }
     const id = window.setInterval(() => {
       setMs((m) => (m >= 5400 ? 0 : m + 90));
     }, 50);
     return () => window.clearInterval(id);
-  }, []);
-  const stopped = ms >= 4950;
+  }, [stopAnimations]);
+  const stopped = stopAnimations || ms >= 4950;
   const display = (stopped ? 4.98 : ms / 1000).toFixed(2);
   return (
     <div className="flex items-center gap-3">
@@ -140,12 +151,12 @@ function TriviaMini({ tick }: { tick: number }) {
   );
 }
 
-function LogoMini({ tick }: { tick: number }) {
+function LogoMini({ tick, stopAnimations }: { tick: number; stopAnimations: boolean }) {
   const revealed = tick % 3 >= 1;
   return (
     <div className="flex items-center gap-3">
       <motion.div
-        animate={{ filter: revealed ? "blur(0px)" : "blur(4px)" }}
+        animate={stopAnimations ? undefined : { filter: revealed ? "blur(0px)" : "blur(4px)" }}
         className="h-12 w-12 rounded-xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center font-black text-lg text-amber-300"
       >
         ✓
@@ -199,7 +210,7 @@ function FlagMini({ tick }: { tick: number }) {
   );
 }
 
-function SpotMini({ tick }: { tick: number }) {
+function SpotMini({ tick, stopAnimations }: { tick: number; stopAnimations: boolean }) {
   const found = tick % 3 >= 1;
   return (
     <div className="flex items-center gap-2">
@@ -212,8 +223,8 @@ function SpotMini({ tick }: { tick: number }) {
         <span className="text-base">🏡</span>
         {found && (
           <motion.span
-            initial={{ scale: 0.5 }}
-            animate={{ scale: 1.15 }}
+            initial={stopAnimations ? false : { scale: 0.5 }}
+            animate={stopAnimations ? undefined : { scale: 1.15 }}
             className="absolute right-2.5 top-2.5 h-6 w-6 rounded-full border-2 border-emerald-400"
           />
         )}
@@ -310,27 +321,27 @@ function DotsMini({ tick }: { tick: number }) {
   );
 }
 
-function FootballMini() {
+function FootballMini({ stopAnimations }: { stopAnimations: boolean }) {
   return (
     <div className="relative w-44 h-16 rounded-lg border border-emerald-400/50 bg-emerald-900/50 overflow-hidden">
       <div className="absolute inset-y-0 left-1/2 w-px bg-white/30" />
       <div className="absolute left-0 top-4 bottom-4 w-1.5 border border-white/60" />
       <div className="absolute right-0 top-4 bottom-4 w-1.5 border border-sky-400" />
       <motion.div
-        animate={{ x: [28, 70, 28] }}
-        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+        animate={stopAnimations ? { x: 48 } : { x: [28, 70, 28] }}
+        transition={stopAnimations ? undefined : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
         className="absolute top-6 h-4 w-4 rounded-full bg-sky-500 border border-white"
       />
       <motion.div
-        animate={{ x: [48, 152, 48], y: [26, 20, 26] }}
-        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+        animate={stopAnimations ? { x: 96, y: 24 } : { x: [48, 152, 48], y: [26, 20, 26] }}
+        transition={stopAnimations ? undefined : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
         className="absolute h-3 w-3 rounded-full bg-white shadow"
       />
     </div>
   );
 }
 
-function CarromMini() {
+function CarromMini({ stopAnimations }: { stopAnimations: boolean }) {
   return (
     <div className="relative h-16 w-16 rounded-lg border-4 border-[#5c3419] bg-[#c98f4e]">
       <span className="absolute top-0.5 left-0.5 h-2 w-2 rounded-full bg-black" />
@@ -338,26 +349,26 @@ function CarromMini() {
       <span className="absolute bottom-0.5 left-0.5 h-2 w-2 rounded-full bg-black" />
       <span className="absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full bg-black" />
       <motion.span
-        animate={{ x: [24, 42, 24], y: [22, 4, 22] }}
-        transition={{ repeat: Infinity, duration: 1.5, ease: "easeOut" }}
+        animate={stopAnimations ? { x: 24, y: 22 } : { x: [24, 42, 24], y: [22, 4, 22] }}
+        transition={stopAnimations ? undefined : { repeat: Infinity, duration: 1.5, ease: "easeOut" }}
         className="absolute h-2.5 w-2.5 rounded-full bg-[#f4efe0] border border-black/40"
       />
       <motion.span
-        animate={{ y: [46, 24, 46] }}
-        transition={{ repeat: Infinity, duration: 1.5, ease: "easeOut" }}
+        animate={stopAnimations ? { y: 46 } : { y: [46, 24, 46] }}
+        transition={stopAnimations ? undefined : { repeat: Infinity, duration: 1.5, ease: "easeOut" }}
         className="absolute left-6 h-3 w-3 rounded-full bg-[#f0d47a] border border-black/60"
       />
     </div>
   );
 }
 
-function TennisMini() {
+function TennisMini({ stopAnimations }: { stopAnimations: boolean }) {
   return (
     <div className="relative w-44 h-16 rounded-lg border border-white/40 bg-[#1f6fb8]/80 overflow-hidden">
       <div className="absolute inset-y-0 left-1/2 w-0.5 bg-white/80" />
       <motion.div
-        animate={{ x: [14, 152, 14], y: [18, 42, 18] }}
-        transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+        animate={stopAnimations ? { x: 82, y: 28 } : { x: [14, 152, 14], y: [18, 42, 18] }}
+        transition={stopAnimations ? undefined : { repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
         className="absolute h-3 w-3 rounded-full bg-[#ccff00] shadow"
       />
     </div>
