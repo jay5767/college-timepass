@@ -145,6 +145,7 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
   const [guessError, setGuessError] = useState<string | null>(null);
   const [howToOpen, setHowToOpen] = useState(false);
   const [revealedVotesCount, setRevealedVotesCount] = useState(0);
+  const crewWinPlayedRoundRef = useRef<number | null>(null);
 
   const typingTimerRef = useRef<number | null>(null);
   const self = room.players.find((p) => p.id === room.selfId);
@@ -216,6 +217,20 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
     isInRoomVoice,
     setMicrophoneEnabled,
   ]);
+
+  // Play custom victory sound once per round when crewmates win
+  useEffect(() => {
+    if (!view || view.phase !== "ROUND_RESULT" || view.roundWinner !== "crew") return;
+    if (crewWinPlayedRoundRef.current === view.round) return;
+    crewWinPlayedRoundRef.current = view.round;
+    try {
+      const audio = new Audio("/sounds/imposter-crew-win.mp3");
+      audio.volume = 0.55;
+      void audio.play().catch(() => {});
+    } catch {
+      // ignore
+    }
+  }, [view?.phase, view?.roundWinner, view?.round]);
 
   const suspectCounts = useMemo(() => {
     const map: Record<string, number> = {};
