@@ -103,8 +103,13 @@ function formatKeyCombo(e: KeyboardEvent): string {
   if (e.ctrlKey) parts.push("Ctrl");
   if (e.altKey) parts.push("Alt");
   if (e.shiftKey) parts.push("Shift");
-  const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
   if (!["Control", "Alt", "Shift", "Meta"].includes(e.key)) {
+    let key = e.key === " " ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    if (e.code?.startsWith("Key") && e.code.length === 4) {
+      key = e.code.slice(3).toUpperCase();
+    } else if (e.code?.startsWith("Digit") && e.code.length === 6) {
+      key = e.code.slice(5);
+    }
     parts.push(key);
   }
   return parts.join("+");

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Headphones, Keyboard, Mic, Volume2, X } from "lucide-react";
 import { useVoice } from "../context/VoiceContext";
 
-function captureCombo(e: React.KeyboardEvent<HTMLButtonElement>): string | null {
+function captureCombo(e: KeyboardEvent): string | null {
   e.preventDefault();
   e.stopPropagation();
   if (["Control", "Alt", "Shift", "Meta"].includes(e.key)) return null;
@@ -10,7 +10,12 @@ function captureCombo(e: React.KeyboardEvent<HTMLButtonElement>): string | null 
   if (e.ctrlKey) parts.push("Ctrl");
   if (e.altKey) parts.push("Alt");
   if (e.shiftKey) parts.push("Shift");
-  const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+  let key = e.key === " " ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+  if (e.code?.startsWith("Key") && e.code.length === 4) {
+    key = e.code.slice(3).toUpperCase();
+  } else if (e.code?.startsWith("Digit") && e.code.length === 6) {
+    key = e.code.slice(5);
+  }
   parts.push(key);
   return parts.join("+");
 }
@@ -45,6 +50,25 @@ export function VoiceSettingsModal() {
       setRecordingKey(null);
     }
   }, [settingsOpen, refreshDevices, stopMicTest]);
+
+  useEffect(() => {
+    if (!recordingKey) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        setRecordingKey(null);
+        return;
+      }
+      const combo = captureCombo(e);
+      if (combo) {
+        updateShortcuts({ [recordingKey]: combo });
+        setRecordingKey(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    return () => window.removeEventListener("keydown", onKeyDown, { capture: true });
+  }, [recordingKey, updateShortcuts]);
 
   if (!settingsOpen) return null;
 
@@ -171,22 +195,14 @@ export function VoiceSettingsModal() {
                 <span className="text-xs font-semibold text-[var(--text)]">{item.label}</span>
                 <button
                   type="button"
-                  onClick={() => setRecordingKey(item.field)}
-                  onKeyDown={(e) => {
-                    if (recordingKey !== item.field) return;
-                    const combo = captureCombo(e);
-                    if (combo) {
-                      updateShortcuts({ [item.field]: combo });
-                      setRecordingKey(null);
-                    }
-                  }}
+                  onClick={() => setRecordingKey((cur) => (cur === item.field ? null : item.field))}
                   className={`px-3 py-1 rounded-lg font-mono text-xs border transition ${
                     recordingKey === item.field
                       ? "border-amber-400 bg-amber-500/20 text-amber-200 animate-pulse"
                       : "border-purple-400/35 bg-purple-500/15 text-purple-200 hover:bg-purple-500/25"
                   }`}
                 >
-                  {recordingKey === item.field ? "Press key combo…" : shortcuts[item.field]}
+                  {recordingKey === item.field ? "Press key combo… (Esc to cancel)" : shortcuts[item.field]}
                 </button>
               </div>
             ))}
