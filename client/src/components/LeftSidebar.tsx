@@ -32,6 +32,7 @@ type NavItemId =
   | "servers"
   | "voice"
   | "leaderboard"
+  | "achievements"
   | "profile"
   | "about"
   | "settings";
@@ -146,8 +147,10 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
             ? "voice"
             : location.pathname.startsWith("/leaderboard")
               ? "leaderboard"
-              : location.pathname.startsWith("/profile")
-                ? "profile"
+              : location.pathname.startsWith("/achievements")
+                ? "achievements"
+                : location.pathname.startsWith("/profile")
+                  ? "profile"
           : location.pathname.startsWith("/about")
             ? "about"
             : null;
@@ -201,6 +204,10 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       navigate("/leaderboard");
       return;
     }
+    if (id === "achievements") {
+      navigate("/achievements");
+      return;
+    }
     if (id === "settings") {
       showToast("Theme & Sound controls are in the top bar; profile settings are in Profile.", "info");
     }
@@ -219,6 +226,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
     { id: "servers", label: "Servers", Icon: Server },
     { id: "voice", label: "Voice Channels", Icon: Mic },
     { id: "leaderboard", label: "Leaderboard", Icon: Trophy },
+    { id: "achievements", label: "Achievements", Icon: Trophy },
     { id: "profile", label: "Profile", Icon: User },
     { id: "about", label: "About", Icon: Info },
     { id: "settings", label: "Settings", Icon: Settings },
