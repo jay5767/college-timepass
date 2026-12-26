@@ -598,10 +598,10 @@ export function MessagesPage() {
       <div className="ctp-container py-12">
         <div className="friends-banner rounded-3xl border border-purple-500/35 p-8 text-center space-y-4 max-w-xl mx-auto">
           <MessageSquare className="w-12 h-12 text-purple-400 mx-auto" />
-          <h1 className="text-2xl font-black text-white">
+          <h1 className="text-2xl font-black text-[var(--text)] dark:text-white">
             <span className="fx-microchip !p-0 !border-0 !text-2xl">Direct Messages</span>
           </h1>
-          <p className="text-sm text-white/75">
+          <p className="text-sm text-[var(--muted)] dark:text-[var(--text)] dark:text-white/75">
             Sign in to message your RAGNAROK friends privately in real time.
           </p>
           <button
@@ -625,16 +625,16 @@ export function MessagesPage() {
   }
 
   return (
-    <div className="h-[calc(100vh-4rem)] min-h-[580px] flex bg-[#07050e] text-white overflow-hidden">
+    <div className="h-[calc(100vh-4rem)] min-h-[580px] flex bg-[var(--bg)] dark:bg-[var(--bg)] dark:bg-[#07050e] text-[var(--text)] dark:text-[var(--text)] dark:text-white overflow-hidden">
       {/* LEFT PANEL — CONVERSATIONS INBOX */}
       <aside
         className={`${
           selectedConvId ? "hidden md:flex" : "flex"
-        } flex-col w-full md:w-80 shrink-0 bg-[#0c0817] border-r border-purple-500/20 min-h-0`}
+        } flex-col w-full md:w-80 shrink-0 bg-[var(--surface)] dark:bg-[#0c0817] border-r border-purple-500/20 min-h-0`}
       >
         <div className="p-4 border-b border-purple-500/20 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="text-lg font-black text-white">
+            <h1 className="text-lg font-black text-[var(--text)] dark:text-white">
               <span className="fx-microchip !p-0 !border-0 !text-lg">Messages</span>
             </h1>
             <button
@@ -658,7 +658,7 @@ export function MessagesPage() {
           </div>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[var(--muted)] dark:text-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -677,8 +677,8 @@ export function MessagesPage() {
           ) : filteredConversations.length === 0 ? (
             <div className="text-center py-12 px-4 space-y-3">
               <MessageSquare className="w-9 h-9 text-purple-400/70 mx-auto" />
-              <div className="text-sm font-bold text-white">No conversations yet</div>
-              <p className="text-xs text-white/55">
+              <div className="text-sm font-bold text-[var(--text)] dark:text-white">No conversations yet</div>
+              <p className="text-xs text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55">
                 Start a private chat with any of your RAGNAROK friends.
               </p>
               <button
@@ -711,7 +711,7 @@ export function MessagesPage() {
                   className={`direction-btn relative w-full text-left p-2.5 rounded-2xl border flex items-center gap-3 transition-all ${
                     active
                       ? "border-purple-400/65 bg-purple-600/25 shadow-[0_0_20px_rgba(139,92,246,0.22)]"
-                      : "border-transparent hover:border-purple-500/30 hover:bg-white/[0.04]"
+                      : "border-transparent hover:border-purple-500/30 hover:bg-[var(--bg)] dark:bg-white/[0.04]"
                   }`}
                 >
                   <div className="relative shrink-0">
@@ -725,17 +725,17 @@ export function MessagesPage() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-white truncate">
+                      <span className="text-xs font-extrabold text-[var(--text)] dark:text-white truncate">
                         {c.peerDisplayName}
                       </span>
-                      <span className="text-[10px] font-mono text-white/45 shrink-0">
+                      <span className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/45 shrink-0">
                         {formatShortTime(c.lastMessageAt)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2 mt-0.5">
-                      <p className="text-[11px] text-white/60 truncate">{c.lastMessagePreview}</p>
+                      <p className="text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/60 truncate">{c.lastMessagePreview}</p>
                       {c.unreadCount > 0 && (
-                        <span className="px-1.5 py-0.5 rounded-full bg-purple-500 text-white text-[10px] font-mono font-bold shrink-0">
+                        <span className="px-1.5 py-0.5 rounded-full bg-purple-500 text-[var(--text)] dark:text-white text-[10px] font-mono font-bold shrink-0">
                           {c.unreadCount}
                         </span>
                       )}
@@ -757,7 +757,7 @@ export function MessagesPage() {
         {activeConv ? (
           <>
             {/* Chat Header */}
-            <header className="px-4 py-3 border-b border-purple-500/20 bg-[#0b0715]/90 flex items-center justify-between gap-3">
+            <header className="px-4 py-3 border-b border-purple-500/20 bg-[var(--surface)] dark:bg-[#0b0715]/90 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
@@ -765,7 +765,7 @@ export function MessagesPage() {
                     setSelectedConvId(null);
                     navigate("/messages", { replace: true });
                   }}
-                  className="md:hidden p-1.5 rounded-xl border border-white/10 hover:bg-white/10"
+                  className="md:hidden p-1.5 rounded-xl border border-[var(--border)] dark:border-white/10 hover:bg-white/10"
                   aria-label="Back to inbox"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -779,8 +779,8 @@ export function MessagesPage() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-black text-white truncate">{activeConv.peerDisplayName}</div>
-                  <div className="text-[11px] text-white/55">
+                  <div className="text-sm font-black text-[var(--text)] dark:text-white truncate">{activeConv.peerDisplayName}</div>
+                  <div className="text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55">
                     {peerTyping
                       ? "Typing…"
                       : activeConv.peerOnline
@@ -798,7 +798,7 @@ export function MessagesPage() {
                   className={`p-2 rounded-xl border transition ${
                     detailsOpen
                       ? "border-purple-400 bg-purple-500/25 text-white"
-                      : "border-white/10 bg-white/5 text-white/75 hover:text-white"
+                      : "border-[var(--border)] dark:border-white/10 bg-white/5 text-[var(--muted)] dark:text-white/75 hover:text-white"
                   }`}
                   title="Profile & safety details"
                   aria-label="Profile details"
@@ -816,7 +816,7 @@ export function MessagesPage() {
                     type="button"
                     disabled={loadingOlder}
                     onClick={() => void loadOlderMessages()}
-                    className="px-3.5 py-1.5 rounded-xl border border-purple-500/35 bg-purple-500/10 text-xs font-bold text-purple-200 hover:bg-purple-500/20"
+                    className="px-3.5 py-1.5 rounded-xl border border-purple-500/35 bg-purple-500/10 text-xs font-bold text-purple-700 dark:text-purple-200 hover:bg-purple-500/20"
                   >
                     {loadingOlder ? "Loading…" : "Load older messages"}
                   </button>
@@ -828,9 +828,9 @@ export function MessagesPage() {
                   <HelixLoader />
                 </div>
               ) : messages.length === 0 ? (
-                <div className="text-center py-16 space-y-2 text-white/55">
+                <div className="text-center py-16 space-y-2 text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55">
                   <PixelAvatarBadge avatarKey={activeConv.peerAvatarKey} size={56} />
-                  <p className="text-sm font-bold text-white pt-2">
+                  <p className="text-sm font-bold text-[var(--text)] dark:text-white pt-2">
                     Say hello to {activeConv.peerDisplayName}!
                   </p>
                   <p className="text-xs">This is the start of your private conversation.</p>
@@ -850,15 +850,15 @@ export function MessagesPage() {
                       </div>
 
                       <div className={`max-w-[78%] sm:max-w-[68%] space-y-1 ${isMine ? "items-end" : "items-start"} flex flex-col`}>
-                        <div className={`flex items-center gap-2 text-[10px] text-white/45 ${isMine ? "flex-row-reverse" : ""}`}>
-                          <span className="font-bold text-white/80">{m.senderDisplayName}</span>
+                        <div className={`flex items-center gap-2 text-[10px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/45 ${isMine ? "flex-row-reverse" : ""}`}>
+                          <span className="font-bold text-[var(--text)] dark:text-[var(--text)] dark:text-white/80">{m.senderDisplayName}</span>
                           <span className="font-mono">{formatShortTime(m.createdAt)}</span>
                           {m.editedAt && !isDeleted && <span>(edited)</span>}
                         </div>
 
                         {m.replyTo && !isDeleted && (
-                          <div className="rounded-xl border-l-2 border-purple-400 bg-white/[0.04] px-2.5 py-1 text-left text-[11px] text-white/65 max-w-full">
-                            <span className="font-bold text-purple-300">{m.replyTo.senderDisplayName}: </span>
+                          <div className="rounded-xl border-l-2 border-purple-400 bg-[var(--bg)] dark:bg-white/[0.04] px-2.5 py-1 text-left text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/65 max-w-full">
+                            <span className="font-bold text-purple-700 dark:text-purple-300">{m.replyTo.senderDisplayName}: </span>
                             <span className="truncate">{m.replyTo.content || "Image"}</span>
                           </div>
                         )}
@@ -866,10 +866,10 @@ export function MessagesPage() {
                         <div
                           className={`relative rounded-2xl px-3.5 py-2.5 text-sm text-left break-words border ${
                             isDeleted
-                              ? "border-white/10 bg-white/[0.02] italic text-white/45"
+                              ? "border-[var(--border)] dark:border-white/10 bg-white/[0.02] italic text-[var(--muted)] dark:text-white/45"
                               : isMine
                                 ? "border-purple-400/45 bg-purple-600/25 text-white"
-                                : "border-white/10 bg-white/[0.05] text-white/90"
+                                : "border-[var(--border)] dark:border-white/10 bg-[var(--bg)] dark:bg-white/[0.05] text-[var(--text)] dark:text-white/90"
                           }`}
                         >
                           {isDeleted ? (
@@ -880,7 +880,7 @@ export function MessagesPage() {
                                 <button
                                   type="button"
                                   onClick={() => setLightboxImage(m.imageData)}
-                                  className="block mb-2 rounded-xl overflow-hidden border border-white/15"
+                                  className="block mb-2 rounded-xl overflow-hidden border border-[var(--border)] dark:border-white/15"
                                 >
                                   <img
                                     src={m.imageData}
@@ -905,7 +905,7 @@ export function MessagesPage() {
                                 className={`px-2 py-0.5 rounded-full text-[11px] border transition ${
                                   r.reactedByMe
                                     ? "border-purple-400 bg-purple-500/25 text-white"
-                                    : "border-white/10 bg-white/5 text-white/75"
+                                    : "border-[var(--border)] dark:border-white/10 bg-white/5 text-[var(--muted)] dark:text-white/75"
                                 }`}
                               >
                                 {r.emoji} {r.count}
@@ -920,7 +920,7 @@ export function MessagesPage() {
                             <button
                               type="button"
                               onClick={() => setReactPickerMsgId((id) => (id === m.id ? null : m.id))}
-                              className="p-1 rounded-lg hover:bg-white/10 text-white/55 hover:text-white"
+                              className="p-1 rounded-lg hover:bg-white/10 text-[var(--muted)] dark:text-white/55 hover:text-white"
                               title="React"
                             >
                               <Smile className="w-3.5 h-3.5" />
@@ -931,7 +931,7 @@ export function MessagesPage() {
                                 setReplyTarget(m);
                                 setEditingMsg(null);
                               }}
-                              className="p-1 rounded-lg hover:bg-white/10 text-white/55 hover:text-white"
+                              className="p-1 rounded-lg hover:bg-white/10 text-[var(--muted)] dark:text-white/55 hover:text-white"
                               title="Reply"
                             >
                               <CornerUpLeft className="w-3.5 h-3.5" />
@@ -945,7 +945,7 @@ export function MessagesPage() {
                                     setInputText(m.content);
                                     setReplyTarget(null);
                                   }}
-                                  className="p-1 rounded-lg hover:bg-white/10 text-white/55 hover:text-white"
+                                  className="p-1 rounded-lg hover:bg-white/10 text-[var(--muted)] dark:text-white/55 hover:text-white"
                                   title="Edit"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
@@ -953,7 +953,7 @@ export function MessagesPage() {
                                 <button
                                   type="button"
                                   onClick={() => void handleDeleteMsg(m.id)}
-                                  className="p-1 rounded-lg hover:bg-white/10 text-white/55 hover:text-red-400"
+                                  className="p-1 rounded-lg hover:bg-white/10 text-[var(--muted)] dark:text-white/55 hover:text-red-400"
                                   title="Delete"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -966,7 +966,7 @@ export function MessagesPage() {
                                   setReportMessageId(m.id);
                                   setReportOpen(true);
                                 }}
-                                className="p-1 rounded-lg hover:bg-white/10 text-white/55 hover:text-amber-400"
+                                className="p-1 rounded-lg hover:bg-white/10 text-[var(--muted)] dark:text-white/55 hover:text-amber-400"
                                 title="Report message"
                               >
                                 <Flag className="w-3.5 h-3.5" />
@@ -992,7 +992,7 @@ export function MessagesPage() {
 
                         {/* Read Receipt */}
                         {isMine && lastReadOwnMessageId === m.id && (
-                          <div className="flex items-center gap-1 text-[10px] font-mono text-purple-300">
+                          <div className="flex items-center gap-1 text-[10px] font-mono text-purple-700 dark:text-purple-300">
                             <CheckCheck className="w-3 h-3" />
                             <span>Seen</span>
                           </div>
@@ -1003,7 +1003,7 @@ export function MessagesPage() {
                 })
               )}
               {peerTyping && (
-                <div className="text-xs font-mono text-purple-300/80 animate-pulse">
+                <div className="text-xs font-mono text-purple-700 dark:text-purple-300/80 animate-pulse">
                   {activeConv.peerDisplayName} is typing…
                 </div>
               )}
@@ -1030,10 +1030,10 @@ export function MessagesPage() {
                 )}
               </div>
             ) : (
-              <form onSubmit={handleSend} className="p-3.5 border-t border-purple-500/20 bg-[#0b0715] space-y-2">
+              <form onSubmit={handleSend} className="p-3.5 border-t border-purple-500/20 bg-[var(--surface)] dark:bg-[#0b0715] space-y-2">
                 {(replyTarget || editingMsg) && (
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 px-3 py-1.5 text-xs">
-                    <span className="truncate text-purple-200">
+                    <span className="truncate text-purple-700 dark:text-purple-200">
                       {editingMsg
                         ? `Editing message`
                         : `Replying to ${replyTarget?.senderDisplayName}: ${replyTarget?.content || "Image"}`}
@@ -1045,7 +1045,7 @@ export function MessagesPage() {
                         setEditingMsg(null);
                         if (editingMsg) setInputText("");
                       }}
-                      className="p-0.5 text-white/60 hover:text-white"
+                      className="p-0.5 text-[var(--muted)] dark:text-white/60 hover:text-white"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1077,7 +1077,7 @@ export function MessagesPage() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:border-purple-400/50 text-white/75 hover:text-white transition"
+                      className="p-2.5 rounded-xl border border-[var(--border)] dark:border-white/10 bg-white/5 hover:border-purple-400/50 text-[var(--muted)] dark:text-white/75 hover:text-white transition"
                       title="Attach image"
                       aria-label="Attach image"
                     >
@@ -1119,8 +1119,8 @@ export function MessagesPage() {
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
             <MessageSquare className="w-12 h-12 text-purple-400/75" />
-            <h2 className="text-xl font-black text-white">Select a Conversation</h2>
-            <p className="text-sm text-white/60 max-w-md">
+            <h2 className="text-xl font-black text-[var(--text)] dark:text-white">Select a Conversation</h2>
+            <p className="text-sm text-[var(--muted)] dark:text-[var(--text)] dark:text-white/60 max-w-md">
               Choose a friend from your inbox or start a new private message.
             </p>
             <button
@@ -1147,15 +1147,15 @@ export function MessagesPage() {
 
       {/* RIGHT PANEL — OPTIONAL PROFILE & SAFETY DETAILS */}
       {activeConv && detailsOpen && (
-        <aside className="hidden lg:flex flex-col w-72 shrink-0 bg-[#0c0817] border-l border-purple-500/20 p-5 space-y-5">
+        <aside className="hidden lg:flex flex-col w-72 shrink-0 bg-[var(--surface)] dark:bg-[#0c0817] border-l border-purple-500/20 p-5 space-y-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-purple-300/80">
+            <span className="text-xs font-mono uppercase tracking-widest text-purple-700 dark:text-purple-300/80">
               Player Details
             </span>
             <button
               type="button"
               onClick={() => setDetailsOpen(false)}
-              className="p-1 rounded-lg hover:bg-white/10 text-white/60"
+              className="p-1 rounded-lg hover:bg-white/10 text-[var(--muted)] dark:text-white/60"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1165,9 +1165,9 @@ export function MessagesPage() {
             <div className="flex justify-center">
               <PixelAvatarBadge avatarKey={activeConv.peerAvatarKey} size={64} />
             </div>
-            <div className="font-black text-base text-white">{activeConv.peerDisplayName}</div>
-            <div className="text-xs font-mono text-purple-300">#{activeConv.peerPlayerId}</div>
-            <div className="inline-flex items-center gap-1.5 text-xs text-white/65">
+            <div className="font-black text-base text-[var(--text)] dark:text-white">{activeConv.peerDisplayName}</div>
+            <div className="text-xs font-mono text-purple-700 dark:text-purple-300">#{activeConv.peerPlayerId}</div>
+            <div className="inline-flex items-center gap-1.5 text-xs text-[var(--muted)] dark:text-[var(--text)] dark:text-white/65">
               <span
                 className={`w-2 h-2 rounded-full ${
                   activeConv.peerOnline ? "bg-emerald-400" : "bg-zinc-500"
@@ -1180,7 +1180,7 @@ export function MessagesPage() {
           <div className="space-y-2">
             <Link
               to="/friends"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 bg-white/5 hover:border-purple-400/50 text-xs font-bold flex items-center gap-2 transition"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] dark:border-white/10 bg-white/5 hover:border-purple-400/50 text-xs font-bold flex items-center gap-2 transition"
             >
               <UserCheck className="w-4 h-4 text-purple-400" />
               View Friends List
@@ -1219,8 +1219,8 @@ export function MessagesPage() {
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="ctp-card w-full max-w-md p-6 space-y-4 border border-purple-500/40 shadow-[0_0_50px_rgba(139,92,246,0.28)]">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-black text-white">Start New Conversation</h2>
-              <button type="button" onClick={() => setNewDmOpen(false)} className="p-1 text-white/60">
+              <h2 className="text-lg font-black text-[var(--text)] dark:text-white">Start New Conversation</h2>
+              <button type="button" onClick={() => setNewDmOpen(false)} className="p-1 text-[var(--muted)] dark:text-white/60">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1233,7 +1233,7 @@ export function MessagesPage() {
             />
             <div className="max-h-64 overflow-y-auto space-y-1.5">
               {filteredFriends.length === 0 ? (
-                <div className="text-center py-6 text-xs text-white/55">
+                <div className="text-center py-6 text-xs text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55">
                   No friends found. Add friends in Friends &amp; Community first.
                 </div>
               ) : (
@@ -1242,13 +1242,13 @@ export function MessagesPage() {
                     key={f.userId}
                     type="button"
                     onClick={() => void startConversationWith(f.userId)}
-                    className="w-full p-2.5 rounded-xl border border-white/10 hover:border-purple-400/50 bg-white/[0.03] flex items-center justify-between gap-3 transition"
+                    className="w-full p-2.5 rounded-xl border border-[var(--border)] dark:border-white/10 hover:border-purple-400/50 bg-[var(--bg)] dark:bg-white/[0.03] flex items-center justify-between gap-3 transition"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <PixelAvatarBadge avatarKey={f.avatarKey} size={34} />
                       <div className="text-left min-w-0">
-                        <div className="text-xs font-bold text-white truncate">{f.displayName}</div>
-                        <div className="text-[10px] font-mono text-white/50">#{f.playerId}</div>
+                        <div className="text-xs font-bold text-[var(--text)] dark:text-white truncate">{f.displayName}</div>
+                        <div className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/50">#{f.playerId}</div>
                       </div>
                     </div>
                     <span className={`text-[10px] font-mono ${f.online ? "text-emerald-400" : "text-zinc-500"}`}>
@@ -1267,13 +1267,13 @@ export function MessagesPage() {
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="ctp-card w-full max-w-md p-6 space-y-4 border border-amber-500/40">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-black text-white">Report Inappropriate Content</h2>
-              <button type="button" onClick={() => setReportOpen(false)} className="p-1 text-white/60">
+              <h2 className="text-lg font-black text-[var(--text)] dark:text-white">Report Inappropriate Content</h2>
+              <button type="button" onClick={() => setReportOpen(false)} className="p-1 text-[var(--muted)] dark:text-white/60">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSubmitReport} className="space-y-3">
-              <p className="text-xs text-white/65">
+              <p className="text-xs text-[var(--muted)] dark:text-[var(--text)] dark:text-white/65">
                 Reporting {activeConv.peerDisplayName}
                 {reportMessageId ? " for a specific message." : "."}
               </p>
@@ -1291,7 +1291,7 @@ export function MessagesPage() {
                 <button
                   type="button"
                   onClick={() => setReportOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-white/15 text-xs font-bold"
+                  className="px-4 py-2 rounded-xl border border-[var(--border)] dark:border-white/15 text-xs font-bold"
                 >
                   Cancel
                 </button>

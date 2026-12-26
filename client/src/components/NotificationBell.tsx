@@ -133,24 +133,24 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-purple-500/40 bg-[#0d0819]/98 backdrop-blur-xl shadow-[0_14px_45px_rgba(0,0,0,0.75)] overflow-hidden z-50">
-          <div className="px-4 py-3 border-b border-purple-500/25 flex items-center justify-between gap-2">
-            <span className="text-xs font-black uppercase tracking-wider text-white">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-purple-400/40 bg-[var(--surface)]/98 dark:bg-[#0d0819]/98 backdrop-blur-xl shadow-[0_14px_45px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.75)] overflow-hidden z-50">
+          <div className="px-4 py-3 border-b border-[var(--border)] dark:border-purple-500/25 flex items-center justify-between gap-2">
+            <span className="text-xs font-black uppercase tracking-wider text-[var(--text)]">
               Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}
             </span>
             <button
               type="button"
               onClick={() => void handleMarkAllRead()}
-              className="text-[11px] font-bold text-purple-300 hover:text-white inline-flex items-center gap-1"
+              className="text-[11px] font-bold text-purple-600 dark:text-purple-300 hover:text-purple-800 dark:hover:text-white inline-flex items-center gap-1"
             >
               <CheckCheck className="w-3.5 h-3.5" />
               Mark all read
             </button>
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-white/5">
+          <div className="max-h-80 overflow-y-auto divide-y divide-[var(--border)] dark:divide-white/5">
             {recent.length === 0 ? (
-              <div className="py-10 px-4 text-center text-xs text-white/55">
+              <div className="py-10 px-4 text-center text-xs text-[var(--muted)]">
                 You&apos;re all caught up — no notifications yet.
               </div>
             ) : (
@@ -169,18 +169,18 @@ export function NotificationBell() {
                       {n.actorAvatarKey ? (
                         <PixelAvatarBadge avatarKey={n.actorAvatarKey} size={32} />
                       ) : (
-                        <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-400/35 flex items-center justify-center">
-                          <Icon className="w-4 h-4 text-purple-300" />
+                        <div className="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center">
+                          <Icon className="w-4 h-4 text-purple-600 dark:text-purple-300" />
                         </div>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-white truncate">{n.title}</span>
-                        {!n.isRead && <span className="w-2 h-2 rounded-full bg-purple-400 shrink-0" />}
+                        <span className="text-xs font-bold text-[var(--text)] truncate">{n.title}</span>
+                        {!n.isRead && <span className="w-2 h-2 rounded-full bg-purple-500 shrink-0" />}
                       </div>
-                      <p className="text-[11px] text-white/65 line-clamp-2 mt-0.5">{n.body}</p>
-                      <span className="text-[10px] font-mono text-white/40 mt-1 block">
+                      <p className="text-[11px] text-[var(--muted)] line-clamp-2 mt-0.5">{n.body}</p>
+                      <span className="text-[10px] font-mono text-[var(--muted)]/80 mt-1 block">
                         {new Date(n.createdAt).toLocaleString([], {
                           month: "short",
                           day: "numeric",
@@ -201,7 +201,7 @@ export function NotificationBell() {
               setOpen(false);
               navigate("/notifications");
             }}
-            className="w-full py-2.5 text-center text-xs font-bold text-purple-200 hover:text-white bg-purple-600/20 hover:bg-purple-600/35 border-t border-purple-500/25 transition"
+            className="w-full py-2.5 text-center text-xs font-bold text-purple-700 dark:text-purple-200 hover:text-purple-900 dark:hover:text-white bg-purple-500/10 hover:bg-purple-500/20 border-t border-[var(--border)] dark:border-purple-500/25 transition"
           >
             View all notifications
           </button>

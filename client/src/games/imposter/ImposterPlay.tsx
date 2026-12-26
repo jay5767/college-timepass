@@ -373,21 +373,21 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
 
       {/* Voice Mode Bar */}
       {view.voiceMode && (
-        <div className="rounded-2xl border border-purple-500/35 bg-[linear-gradient(145deg,rgba(24,14,44,0.75),rgba(10,7,20,0.9))] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl border border-purple-300 dark:border-purple-500/35 bg-purple-50 dark:bg-[linear-gradient(145deg,rgba(24,14,44,0.75),rgba(10,7,20,0.9))] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center shrink-0">
-              <Radio className={`w-4 h-4 ${isInRoomVoice ? "text-emerald-400 animate-pulse" : "text-purple-300"}`} />
+            <div className="w-9 h-9 rounded-xl bg-purple-500/15 dark:bg-purple-500/20 border border-purple-400/40 flex items-center justify-center shrink-0">
+              <Radio className={`w-4 h-4 ${isInRoomVoice ? "text-emerald-500 dark:text-emerald-400 animate-pulse" : "text-purple-600 dark:text-purple-300"}`} />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-extrabold text-white flex items-center gap-2 flex-wrap">
+              <div className="text-xs font-extrabold text-[var(--text)] flex items-center gap-2 flex-wrap">
                 <span>Oral Voice Mode Active</span>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border border-purple-400/35 bg-purple-500/15 text-purple-200">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border border-purple-400/40 bg-purple-500/15 text-purple-700 dark:text-purple-200">
                   {view.voiceSpeakScope === "discussion_only"
                     ? "Discussion Round + Turn Speaker"
                     : "Full Round Open Mic"}
                 </span>
               </div>
-              <p className="text-[11px] text-white/65 truncate">
+              <p className="text-[11px] text-[var(--muted)] truncate">
                 {view.voiceSpeakScope === "discussion_only"
                   ? "Only the active turn speaker unmutes during clues; everyone speaks in Discussion."
                   : "All players hear each other throughout the entire round."}

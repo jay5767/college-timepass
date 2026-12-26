@@ -211,10 +211,10 @@ export function NotificationsPage() {
       <div className="ctp-container py-12">
         <div className="friends-banner rounded-3xl border border-purple-500/35 p-8 text-center space-y-4 max-w-xl mx-auto">
           <Bell className="w-12 h-12 text-purple-400 mx-auto" />
-          <h1 className="text-2xl font-black text-white">
+          <h1 className="text-2xl font-black text-[var(--text)] dark:text-white">
             <span className="fx-microchip !p-0 !border-0 !text-2xl">Notifications Center</span>
           </h1>
-          <p className="text-sm text-white/75">
+          <p className="text-sm text-[var(--muted)] dark:text-[var(--text)] dark:text-white/75">
             Sign in to view friend requests, direct messages, group invites, server updates, and voice invites.
           </p>
           <button
@@ -242,13 +242,13 @@ export function NotificationsPage() {
       {/* Header Banner */}
       <section className="friends-banner rounded-3xl border border-purple-500/30 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-purple-300/80">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-purple-700 dark:text-purple-300/80">
             Activity Inbox · {unreadCount} unread
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white">
+          <h1 className="text-2xl sm:text-3xl font-black text-[var(--text)] dark:text-white">
             <span className="fx-microchip !p-0 !border-0 !text-2xl sm:!text-3xl">Notifications</span>
           </h1>
-          <p className="text-sm text-white/75">
+          <p className="text-sm text-[var(--muted)] dark:text-[var(--text)] dark:text-white/75">
             Stay synced across friends, private messages, groups, servers, and voice channels.
           </p>
         </div>
@@ -413,11 +413,11 @@ export function NotificationsPage() {
                       <PixelAvatarBadge avatarKey={n.actorAvatarKey} size={40} />
                     ) : (
                       <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/35 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-purple-300" />
+                        <Icon className="w-5 h-5 text-purple-700 dark:text-purple-300" />
                       </div>
                     )}
                     <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-lg bg-[#120b24] border border-purple-500/40 flex items-center justify-center">
-                      <Icon className="w-3 h-3 text-purple-300" />
+                      <Icon className="w-3 h-3 text-purple-700 dark:text-purple-300" />
                     </span>
                   </div>
 
@@ -425,7 +425,7 @@ export function NotificationsPage() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-extrabold text-sm text-[var(--text)]">{n.title}</span>
                       {!n.isRead && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/45 text-[10px] font-mono uppercase text-purple-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/45 text-[10px] font-mono uppercase text-purple-700 dark:text-purple-200">
                           New
                         </span>
                       )}
@@ -442,7 +442,7 @@ export function NotificationsPage() {
                     <button
                       type="button"
                       onClick={() => void handleMarkRead(n.id)}
-                      className="p-2 rounded-xl border border-[var(--border)] hover:border-purple-400/50 text-[var(--muted)] hover:text-purple-300 transition"
+                      className="p-2 rounded-xl border border-[var(--border)] hover:border-purple-400/50 text-[var(--muted)] hover:text-purple-700 dark:text-purple-300 transition"
                       title="Mark as read"
                       aria-label="Mark as read"
                     >

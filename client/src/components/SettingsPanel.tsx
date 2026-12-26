@@ -71,8 +71,8 @@ export function SchemaSettingsPanel({
                 key={field.key}
                 className={`rounded-2xl border p-3.5 transition-all duration-300 ${
                   voiceActive
-                    ? "border-purple-400/55 bg-[linear-gradient(145deg,rgba(32,16,58,0.6),rgba(12,8,24,0.85))] shadow-[0_0_24px_rgba(139,92,246,0.22)]"
-                    : "border-purple-500/25 bg-purple-500/[0.04]"
+                    ? "border-purple-400/70 bg-purple-50/90 dark:border-purple-400/55 dark:bg-[linear-gradient(145deg,rgba(32,16,58,0.6),rgba(12,8,24,0.85))] shadow-[0_0_24px_rgba(139,92,246,0.18)]"
+                    : "border-purple-300/60 bg-purple-50/40 dark:border-purple-500/25 dark:bg-purple-500/[0.04]"
                 }`}
               >
                 {row}

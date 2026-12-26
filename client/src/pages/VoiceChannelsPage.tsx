@@ -502,18 +502,18 @@ export function VoiceChannelsPage() {
           : "Disconnected";
 
   return (
-    <div className="h-[calc(100vh-4rem)] min-h-[580px] flex flex-col bg-[#080510] text-white overflow-hidden">
+    <div className="h-[calc(100vh-4rem)] min-h-[580px] flex flex-col bg-[var(--bg)] dark:bg-[var(--bg)] dark:bg-[#080510] text-[var(--text)] dark:text-[var(--text)] dark:text-white overflow-hidden">
       {/* Mobile Drawer Bar */}
-      <div className="lg:hidden flex items-center justify-between gap-2 px-3 py-2 border-b border-purple-500/25 bg-[#0e081b]">
+      <div className="lg:hidden flex items-center justify-between gap-2 px-3 py-2 border-b border-purple-500/25 bg-[var(--surface)] dark:bg-[#0e081b]">
         <button
           type="button"
           onClick={() => setMobilePanel((p) => (p === "servers" ? "main" : "servers"))}
           className="px-3 py-1.5 rounded-xl border border-purple-500/35 bg-purple-500/15 text-xs font-bold inline-flex items-center gap-1.5"
         >
-          <Menu className="w-4 h-4 text-purple-300" />
+          <Menu className="w-4 h-4 text-purple-700 dark:text-purple-300" />
           Servers
         </button>
-        <div className="text-xs font-extrabold truncate text-purple-200">
+        <div className="text-xs font-extrabold truncate text-purple-700 dark:text-purple-200">
           {selectedServer ? selectedServer.name : "Voice Lounges"}
         </div>
         <button
@@ -521,7 +521,7 @@ export function VoiceChannelsPage() {
           onClick={() => setMobilePanel((p) => (p === "channels" ? "main" : "channels"))}
           className="px-3 py-1.5 rounded-xl border border-purple-500/35 bg-purple-500/15 text-xs font-bold inline-flex items-center gap-1.5"
         >
-          <Hash className="w-4 h-4 text-purple-300" />
+          <Hash className="w-4 h-4 text-purple-700 dark:text-purple-300" />
           Channels
         </button>
       </div>
@@ -532,7 +532,7 @@ export function VoiceChannelsPage() {
         <aside
           className={`${
             mobilePanel === "servers" ? "flex absolute inset-y-0 left-0 z-40" : "hidden"
-          } lg:flex flex-col items-center w-[72px] shrink-0 py-3 gap-2.5 bg-[#0b0716] border-r border-purple-500/20 overflow-y-auto`}
+          } lg:flex flex-col items-center w-[72px] shrink-0 py-3 gap-2.5 bg-[var(--surface)] dark:bg-[#0b0716] border-r border-purple-500/20 overflow-y-auto`}
           aria-label="Server navigation"
         >
           {/* Public Voice Lounges */}
@@ -546,7 +546,7 @@ export function VoiceChannelsPage() {
             className={`relative w-12 h-12 rounded-2xl flex items-center justify-center transition-all border ${
               selectedServerId === "lounges"
                 ? "bg-purple-600/35 border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.45)] text-white"
-                : "bg-white/[0.04] border-white/10 text-purple-300 hover:border-purple-400/50 hover:rounded-xl"
+                : "bg-[var(--bg)] dark:bg-white/[0.04] border-[var(--border)] dark:border-white/10 text-purple-700 dark:text-purple-300 hover:border-purple-400/50 hover:rounded-xl"
             }`}
             title="Public Voice Lounges"
             aria-label="Public Voice Lounges"
@@ -575,7 +575,7 @@ export function VoiceChannelsPage() {
                 className={`relative w-12 h-12 rounded-2xl flex items-center justify-center transition-all border ${
                   isSelected
                     ? "border-purple-400 bg-purple-500/25 shadow-[0_0_22px_rgba(168,85,247,0.45)]"
-                    : "border-white/10 bg-white/[0.04] hover:border-purple-400/50"
+                    : "border-[var(--border)] dark:border-white/10 bg-[var(--bg)] dark:bg-white/[0.04] hover:border-purple-400/50"
                 }`}
                 title={`${srv.name} (${srv.onlineCount} online)`}
                 aria-label={srv.name}
@@ -598,7 +598,7 @@ export function VoiceChannelsPage() {
             <button
               type="button"
               onClick={() => navigate("/servers")}
-              className="w-11 h-11 rounded-2xl border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/25 text-purple-300 flex items-center justify-center transition"
+              className="w-11 h-11 rounded-2xl border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/25 text-purple-700 dark:text-purple-300 flex items-center justify-center transition"
               title="Discover Servers"
               aria-label="Discover Servers"
             >
@@ -620,15 +620,15 @@ export function VoiceChannelsPage() {
         <aside
           className={`${
             mobilePanel === "channels" ? "flex absolute inset-y-0 left-0 right-0 sm:right-auto sm:w-72 z-30" : "hidden"
-          } lg:flex flex-col w-72 shrink-0 bg-[#0e091b] border-r border-purple-500/20 min-h-0`}
+          } lg:flex flex-col w-72 shrink-0 bg-[var(--surface)] dark:bg-[#0e091b] border-r border-purple-500/20 min-h-0`}
         >
           {/* Server / Hub Header */}
           <div className="px-4 py-3.5 border-b border-purple-500/20 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="text-sm font-black tracking-tight text-white truncate">
+              <h2 className="text-sm font-black tracking-tight text-[var(--text)] dark:text-white truncate">
                 {selectedServer ? selectedServer.name : "Voice Lounges"}
               </h2>
-              <p className="text-[11px] text-white/55 truncate">
+              <p className="text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55 truncate">
                 {selectedServer
                   ? `${selectedServer.memberCount} members · ${selectedServer.gameName}`
                   : "Public & private voice rooms"}
@@ -638,7 +638,7 @@ export function VoiceChannelsPage() {
               <button
                 type="button"
                 onClick={() => setCreateChOpen(true)}
-                className="p-1.5 rounded-lg border border-purple-400/35 bg-purple-500/15 hover:bg-purple-500/30 text-purple-200 transition"
+                className="p-1.5 rounded-lg border border-purple-400/35 bg-purple-500/15 hover:bg-purple-500/30 text-purple-700 dark:text-purple-200 transition"
                 title="Create Channel"
                 aria-label="Create Channel"
               >
@@ -655,7 +655,7 @@ export function VoiceChannelsPage() {
                   }
                   setCreateLoungeOpen(true);
                 }}
-                className="p-1.5 rounded-lg border border-purple-400/35 bg-purple-500/15 hover:bg-purple-500/30 text-purple-200 transition"
+                className="p-1.5 rounded-lg border border-purple-400/35 bg-purple-500/15 hover:bg-purple-500/30 text-purple-700 dark:text-purple-200 transition"
                 title="Create Voice Lounge"
                 aria-label="Create Voice Lounge"
               >
@@ -670,7 +670,7 @@ export function VoiceChannelsPage() {
               <>
                 {/* VOICE CHANNELS */}
                 <div className="space-y-1">
-                  <div className="px-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-purple-300/75">
+                  <div className="px-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-purple-700 dark:text-purple-300/75">
                     <span>Voice Channels</span>
                     <span>{voiceServerChannels.length}</span>
                   </div>
@@ -682,7 +682,7 @@ export function VoiceChannelsPage() {
                           className={`group flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl transition ${
                             isHere
                               ? "bg-purple-600/30 border border-purple-400/45 text-white"
-                              : "hover:bg-white/[0.05] text-white/75 hover:text-white border border-transparent"
+                              : "hover:bg-[var(--bg)] dark:bg-white/[0.05] text-[var(--muted)] dark:text-white/75 hover:text-[var(--text)] dark:text-white border border-transparent"
                           }`}
                         >
                           {renamingId === ch.id ? (
@@ -704,7 +704,7 @@ export function VoiceChannelsPage() {
                               <button
                                 type="button"
                                 onClick={() => setRenamingId(null)}
-                                className="p-1 text-white/50"
+                                className="p-1 text-[var(--muted)] dark:text-white/50"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -737,7 +737,7 @@ export function VoiceChannelsPage() {
                                 <span className="text-xs font-bold truncate">{ch.name}</span>
                               </button>
                               <div className="flex items-center gap-1 shrink-0">
-                                <span className="text-[10px] font-mono text-white/50">
+                                <span className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/50">
                                   {ch.activeCount}/{ch.maxParticipants}
                                 </span>
                                 {serverIsOwner && (
@@ -748,7 +748,7 @@ export function VoiceChannelsPage() {
                                         setRenamingId(ch.id);
                                         setRenameValue(ch.name);
                                       }}
-                                      className="p-1 text-white/55 hover:text-white"
+                                      className="p-1 text-[var(--muted)] dark:text-white/55 hover:text-white"
                                       title="Rename channel"
                                     >
                                       <Edit3 className="w-3 h-3" />
@@ -765,7 +765,7 @@ export function VoiceChannelsPage() {
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(ch.id)}
-                                        className="p-1 text-white/55 hover:text-red-400"
+                                        className="p-1 text-[var(--muted)] dark:text-white/55 hover:text-red-400"
                                         title="Delete channel"
                                       >
                                         <Trash2 className="w-3 h-3" />
@@ -784,7 +784,7 @@ export function VoiceChannelsPage() {
                             {ch.activeParticipants.map((p) => (
                               <div
                                 key={p.userId}
-                                className="flex items-center gap-2 py-0.5 text-[11px] text-white/75"
+                                className="flex items-center gap-2 py-0.5 text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/75"
                               >
                                 <PixelAvatarBadge avatarKey={p.avatarKey} size={18} />
                                 <span className="truncate">{p.displayName}</span>
@@ -799,7 +799,7 @@ export function VoiceChannelsPage() {
 
                 {/* TEXT CHANNELS */}
                 <div className="space-y-1">
-                  <div className="px-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-purple-300/75">
+                  <div className="px-2 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-purple-700 dark:text-purple-300/75">
                     <span>Text Channels</span>
                     <span>{textServerChannels.length}</span>
                   </div>
@@ -811,7 +811,7 @@ export function VoiceChannelsPage() {
                         className={`group flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl transition ${
                           isOpen
                             ? "bg-purple-600/30 border border-purple-400/45 text-white"
-                            : "hover:bg-white/[0.05] text-white/75 hover:text-white border border-transparent"
+                            : "hover:bg-[var(--bg)] dark:bg-white/[0.05] text-[var(--muted)] dark:text-white/75 hover:text-[var(--text)] dark:text-white border border-transparent"
                         }`}
                       >
                         {renamingId === ch.id ? (
@@ -833,7 +833,7 @@ export function VoiceChannelsPage() {
                             <button
                               type="button"
                               onClick={() => setRenamingId(null)}
-                              className="p-1 text-white/50"
+                              className="p-1 text-[var(--muted)] dark:text-white/50"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -859,7 +859,7 @@ export function VoiceChannelsPage() {
                                     setRenamingId(ch.id);
                                     setRenameValue(ch.name);
                                   }}
-                                  className="p-1 text-white/55 hover:text-white"
+                                  className="p-1 text-[var(--muted)] dark:text-white/55 hover:text-white"
                                   title="Rename channel"
                                 >
                                   <Edit3 className="w-3 h-3" />
@@ -876,7 +876,7 @@ export function VoiceChannelsPage() {
                                   <button
                                     type="button"
                                     onClick={() => setConfirmDeleteId(ch.id)}
-                                    className="p-1 text-white/55 hover:text-red-400"
+                                    className="p-1 text-[var(--muted)] dark:text-white/55 hover:text-red-400"
                                     title="Delete channel"
                                   >
                                     <Trash2 className="w-3 h-3" />
@@ -895,7 +895,7 @@ export function VoiceChannelsPage() {
               /* Standalone Voice Lounges Sidebar List */
               <div className="space-y-2">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-white/40 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[var(--muted)] dark:text-white/40 absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
                     value={loungeQuery}
@@ -904,7 +904,7 @@ export function VoiceChannelsPage() {
                     className="ctp-input !pl-8 !py-1.5 text-xs w-full"
                   />
                 </div>
-                <div className="px-2 text-[10px] font-mono uppercase tracking-widest text-purple-300/75">
+                <div className="px-2 text-[10px] font-mono uppercase tracking-widest text-purple-700 dark:text-purple-300/75">
                   Voice Lounges ({filteredLounges.length})
                 </div>
                 {filteredLounges.map((ch) => {
@@ -915,7 +915,7 @@ export function VoiceChannelsPage() {
                         className={`group flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl transition ${
                           isHere
                             ? "bg-purple-600/30 border border-purple-400/45 text-white"
-                            : "hover:bg-white/[0.05] text-white/75 hover:text-white border border-transparent"
+                            : "hover:bg-[var(--bg)] dark:bg-white/[0.05] text-[var(--muted)] dark:text-white/75 hover:text-[var(--text)] dark:text-white border border-transparent"
                         }`}
                       >
                         <button
@@ -940,7 +940,7 @@ export function VoiceChannelsPage() {
                           <span className="text-xs font-bold truncate">{ch.name}</span>
                           {ch.visibility === "private" && <Lock className="w-3 h-3 text-amber-400 shrink-0" />}
                         </button>
-                        <span className="text-[10px] font-mono text-white/50 shrink-0">
+                        <span className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/50 shrink-0">
                           {ch.activeCount}/{ch.maxParticipants}
                         </span>
                       </div>
@@ -950,7 +950,7 @@ export function VoiceChannelsPage() {
                           {ch.activeParticipants.map((p) => (
                             <div
                               key={p.userId}
-                              className="flex items-center gap-2 py-0.5 text-[11px] text-white/75"
+                              className="flex items-center gap-2 py-0.5 text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/75"
                             >
                               <PixelAvatarBadge avatarKey={p.avatarKey} size={18} />
                               <span className="truncate">{p.displayName}</span>
@@ -966,7 +966,7 @@ export function VoiceChannelsPage() {
           </div>
 
           {/* PERSISTENT BOTTOM-LEFT USER CONTROL PANEL */}
-          <div className="p-3 border-t border-purple-500/25 bg-[#090612] flex items-center justify-between gap-2">
+          <div className="p-3 border-t border-purple-500/25 bg-[var(--bg)] dark:bg-[#090612] flex items-center justify-between gap-2">
             {user ? (
               <>
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -975,8 +975,8 @@ export function VoiceChannelsPage() {
                     <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#090612]" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-extrabold text-white truncate">{user.displayName}</div>
-                    <div className="text-[10px] font-mono text-white/55 truncate">
+                    <div className="text-xs font-extrabold text-[var(--text)] dark:text-white truncate">{user.displayName}</div>
+                    <div className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55 truncate">
                       {activeChannel ? statusText : `#${user.playerId}`}
                     </div>
                   </div>
@@ -988,7 +988,7 @@ export function VoiceChannelsPage() {
                     disabled={!activeChannel}
                     onClick={() => void toggleMute()}
                     className={`p-1.5 rounded-lg transition disabled:opacity-40 ${
-                      muted ? "bg-red-500/20 text-red-300" : "hover:bg-white/10 text-white/80"
+                      muted ? "bg-red-500/20 text-red-300" : "hover:bg-white/10 text-[var(--text)] dark:text-white/80"
                     }`}
                     title={muted ? "Unmute" : "Mute"}
                   >
@@ -999,7 +999,7 @@ export function VoiceChannelsPage() {
                     disabled={!activeChannel}
                     onClick={() => void toggleDeafen()}
                     className={`p-1.5 rounded-lg transition disabled:opacity-40 ${
-                      deafened ? "bg-amber-500/20 text-amber-300" : "hover:bg-white/10 text-white/80"
+                      deafened ? "bg-amber-500/20 text-amber-300" : "hover:bg-white/10 text-[var(--text)] dark:text-white/80"
                     }`}
                     title={deafened ? "Undeafen" : "Deafen"}
                   >
@@ -1008,7 +1008,7 @@ export function VoiceChannelsPage() {
                   <button
                     type="button"
                     onClick={() => setSettingsOpen(true)}
-                    className="p-1.5 rounded-lg hover:bg-white/10 text-white/80 transition"
+                    className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--text)] dark:text-white/80 transition"
                     title="Voice & Audio Settings"
                   >
                     <Settings className="w-4 h-4" />
@@ -1055,8 +1055,8 @@ export function VoiceChannelsPage() {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Hash className="w-5 h-5 text-purple-400 shrink-0" />
                   <div className="min-w-0">
-                    <h1 className="text-base font-black text-white truncate">{selectedTextChannel.name}</h1>
-                    <p className="text-xs text-white/55 truncate">
+                    <h1 className="text-base font-black text-[var(--text)] dark:text-white truncate">{selectedTextChannel.name}</h1>
+                    <p className="text-xs text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55 truncate">
                       {selectedTextChannel.description || "Server text channel"}
                     </p>
                   </div>
@@ -1069,7 +1069,7 @@ export function VoiceChannelsPage() {
                     <HelixLoader />
                   </div>
                 ) : messages.length === 0 ? (
-                  <div className="text-center py-16 text-sm text-white/50">
+                  <div className="text-center py-16 text-sm text-[var(--muted)] dark:text-[var(--text)] dark:text-white/50">
                     No messages in #{selectedTextChannel.name} yet. Start the conversation!
                   </div>
                 ) : (
@@ -1078,17 +1078,17 @@ export function VoiceChannelsPage() {
                       <PixelAvatarBadge avatarKey={m.senderAvatarKey} size={36} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-extrabold text-white">{m.senderDisplayName}</span>
+                          <span className="text-xs font-extrabold text-[var(--text)] dark:text-white">{m.senderDisplayName}</span>
                           {m.senderRole === "owner" && (
                             <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                               Host
                             </span>
                           )}
-                          <span className="text-[10px] font-mono text-white/40">
+                          <span className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/40">
                             {new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                           </span>
                         </div>
-                        <p className="text-sm text-white/85 break-words mt-0.5">{m.content}</p>
+                        <p className="text-sm text-[var(--text)] dark:text-[var(--text)] dark:text-white/85 break-words mt-0.5">{m.content}</p>
                       </div>
                     </div>
                   ))
@@ -1122,14 +1122,14 @@ export function VoiceChannelsPage() {
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <Volume2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                    <h1 className="text-xl sm:text-2xl font-black text-white truncate">
+                    <h1 className="text-xl sm:text-2xl font-black text-[var(--text)] dark:text-white truncate">
                       {activeChannel.name}
                     </h1>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono border border-emerald-500/35 bg-emerald-500/15 text-emerald-300">
                       {statusText}
                     </span>
                   </div>
-                  <p className="text-xs text-white/60">
+                  <p className="text-xs text-[var(--muted)] dark:text-[var(--text)] dark:text-white/60">
                     {activeChannel.serverName ? `${activeChannel.serverName} · ` : ""}
                     {activeChannel.description || "Isolated LiveKit WebRTC voice channel"} ·{" "}
                     {liveParticipants.length}/{activeChannel.maxParticipants} connected
@@ -1143,7 +1143,7 @@ export function VoiceChannelsPage() {
                     className={`px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
                       muted
                         ? "border-red-400/50 bg-red-500/20 text-red-200"
-                        : "border-white/15 bg-white/5 text-white hover:bg-white/10"
+                        : "border-[var(--border)] dark:border-white/15 bg-white/5 text-white hover:bg-white/10"
                     }`}
                   >
                     {muted ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-emerald-400" />}
@@ -1156,7 +1156,7 @@ export function VoiceChannelsPage() {
                     className={`px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
                       deafened
                         ? "border-amber-400/50 bg-amber-500/20 text-amber-200"
-                        : "border-white/15 bg-white/5 text-white hover:bg-white/10"
+                        : "border-[var(--border)] dark:border-white/15 bg-white/5 text-white hover:bg-white/10"
                     }`}
                   >
                     {deafened ? <HeadphoneOff className="w-4 h-4" /> : <Headphones className="w-4 h-4" />}
@@ -1173,7 +1173,7 @@ export function VoiceChannelsPage() {
                         await copyToClipboard(url);
                         showToast("Invite link copied!", "success");
                       }}
-                      className="px-3.5 py-2 rounded-xl border border-purple-400/40 bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 text-xs font-bold inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-xl border border-purple-400/40 bg-purple-500/15 hover:bg-purple-500/25 text-purple-700 dark:text-purple-200 text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <LinkIcon className="w-3.5 h-3.5" />
                       Invite
@@ -1202,7 +1202,7 @@ export function VoiceChannelsPage() {
                       className={`rounded-2xl border p-4 space-y-3 transition-all ${
                         p.isSpeaking
                           ? "border-emerald-400/75 bg-emerald-500/10 shadow-[0_0_26px_rgba(16,185,129,0.22)]"
-                          : "border-purple-500/20 bg-white/[0.03]"
+                          : "border-purple-500/20 bg-[var(--bg)] dark:bg-white/[0.03]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3">
@@ -1215,9 +1215,9 @@ export function VoiceChannelsPage() {
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-extrabold text-sm text-white truncate">{p.displayName}</span>
+                              <span className="font-extrabold text-sm text-[var(--text)] dark:text-white truncate">{p.displayName}</span>
                               {p.isLocal && (
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200">
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-700 dark:text-purple-200">
                                   You
                                 </span>
                               )}
@@ -1225,7 +1225,7 @@ export function VoiceChannelsPage() {
                                 <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                               )}
                             </div>
-                            <div className="text-[11px] text-white/55 mt-0.5">
+                            <div className="text-[11px] text-[var(--muted)] dark:text-[var(--text)] dark:text-white/55 mt-0.5">
                               {p.isSpeaking ? "Speaking" : p.isMicEnabled ? "Mic On" : "Muted"}
                               {p.playerId ? ` · #${p.playerId}` : ""}
                             </div>
@@ -1243,7 +1243,7 @@ export function VoiceChannelsPage() {
                           <div
                             className={`w-8 h-8 rounded-xl flex items-center justify-center border ${
                               p.isMicEnabled
-                                ? "border-white/10 bg-white/5 text-emerald-400"
+                                ? "border-[var(--border)] dark:border-white/10 bg-white/5 text-emerald-400"
                                 : "border-red-500/35 bg-red-500/15 text-red-300"
                             }`}
                           >
@@ -1253,14 +1253,14 @@ export function VoiceChannelsPage() {
                       </div>
 
                       {!p.isLocal && (
-                        <div className="pt-2 border-t border-white/10 flex items-center gap-2.5">
+                        <div className="pt-2 border-t border-[var(--border)] dark:border-white/10 flex items-center gap-2.5">
                           <button
                             type="button"
                             onClick={() => toggleLocalMute(p.identity)}
                             className={`px-2 py-1 rounded-lg text-[10px] font-bold border inline-flex items-center gap-1 shrink-0 ${
                               isLocalMuted
                                 ? "border-red-400/50 bg-red-500/20 text-red-200"
-                                : "border-white/15 bg-white/5 text-white/70 hover:text-white"
+                                : "border-[var(--border)] dark:border-white/15 bg-white/5 text-white/70 hover:text-white"
                             }`}
                             title="Local Mute (affects only your audio)"
                           >
@@ -1276,7 +1276,7 @@ export function VoiceChannelsPage() {
                             className="flex-1 accent-purple-500 h-1.5"
                             aria-label={`Volume for ${p.displayName}`}
                           />
-                          <span className="text-[10px] font-mono text-white/65 w-8 text-right">{vol}%</span>
+                          <span className="text-[10px] font-mono text-[var(--muted)] dark:text-[var(--text)] dark:text-white/65 w-8 text-right">{vol}%</span>
                         </div>
                       )}
                     </div>
@@ -1289,10 +1289,10 @@ export function VoiceChannelsPage() {
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
               <div className="friends-banner rounded-3xl border border-purple-500/30 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <h1 className="text-2xl sm:text-3xl font-black text-white">
+                  <h1 className="text-2xl sm:text-3xl font-black text-[var(--text)] dark:text-white">
                     <span className="fx-microchip !p-0 !border-0 !text-2xl sm:!text-3xl">Voice Channels</span>
                   </h1>
-                  <p className="text-sm text-white/75">
+                  <p className="text-sm text-[var(--muted)] dark:text-[var(--text)] dark:text-white/75">
                     Select a server on the left or join any public Voice Lounge below. Your voice stays connected while you play any RAGNAROK game.
                   </p>
                 </div>
@@ -1344,7 +1344,7 @@ export function VoiceChannelsPage() {
                                 <p className="text-xs text-[var(--muted)] truncate">Host: {ch.ownerDisplayName}</p>
                               </div>
                             </div>
-                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
+                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300">
                               {ch.visibility}
                             </span>
                           </div>
@@ -1417,17 +1417,17 @@ export function VoiceChannelsPage() {
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-80" />
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-300/80 block mb-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-700 dark:text-purple-300/80 block mb-0.5">
                   RAGNAROK · VOICE LOUNGE
                 </span>
-                <h2 className="text-xl font-black text-white">
+                <h2 className="text-xl font-black text-[var(--text)] dark:text-white">
                   <span className="fx-microchip !p-0 !border-0 !text-xl">Create Voice Lounge</span>
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setCreateLoungeOpen(false)}
-                className="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition"
+                className="p-2 rounded-xl border border-[var(--border)] dark:border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -1436,7 +1436,7 @@ export function VoiceChannelsPage() {
 
             <form onSubmit={handleCreateLounge} className="space-y-4">
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                   Channel Name *
                 </label>
                 <input
@@ -1452,7 +1452,7 @@ export function VoiceChannelsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                   Description
                 </label>
                 <textarea
@@ -1467,7 +1467,7 @@ export function VoiceChannelsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                     Visibility
                   </label>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -1486,7 +1486,7 @@ export function VoiceChannelsPage() {
                           className={`py-2 px-2.5 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all ${
                             active
                               ? "border-purple-400 bg-purple-600/30 text-white shadow-[0_0_18px_rgba(168,85,247,0.3)]"
-                              : "border-white/10 bg-black/30 text-white/60 hover:text-white hover:border-purple-500/40"
+                              : "border-[var(--border)] dark:border-white/10 bg-black/30 text-[var(--muted)] dark:text-white/60 hover:text-white hover:border-purple-500/40"
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -1498,7 +1498,7 @@ export function VoiceChannelsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                     Max Players
                   </label>
                   <div className="flex items-center justify-between rounded-xl border border-purple-500/30 bg-black/40 px-2 py-1">
@@ -1510,7 +1510,7 @@ export function VoiceChannelsPage() {
                     >
                       −
                     </button>
-                    <span className={`step-val font-mono text-sm font-black text-white ${lMaxBump ? "bump text-purple-300" : ""}`}>
+                    <span className={`step-val font-mono text-sm font-black text-[var(--text)] dark:text-white ${lMaxBump ? "bump text-purple-700 dark:text-purple-300" : ""}`}>
                       {lMax}
                     </span>
                     <button
@@ -1526,7 +1526,7 @@ export function VoiceChannelsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                   Channel Emblem
                 </label>
                 <div className="grid grid-cols-4 gap-2">
@@ -1538,7 +1538,7 @@ export function VoiceChannelsPage() {
                       className={`p-2 rounded-xl border flex items-center justify-center transition-all ${
                         lIcon === opt.key
                           ? "border-purple-400 bg-purple-500/25 scale-[1.04] shadow-[0_0_18px_rgba(168,85,247,0.35)]"
-                          : "border-white/10 bg-black/30 opacity-70 hover:opacity-100 hover:border-purple-500/40"
+                          : "border-[var(--border)] dark:border-white/10 bg-black/30 opacity-70 hover:opacity-100 hover:border-purple-500/40"
                       }`}
                       title={opt.label}
                     >
@@ -1548,7 +1548,7 @@ export function VoiceChannelsPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-2 border-t border-white/10">
+              <div className="flex justify-end gap-2.5 pt-2 border-t border-[var(--border)] dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => setCreateLoungeOpen(false)}
@@ -1591,17 +1591,17 @@ export function VoiceChannelsPage() {
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-80" />
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-300/80 block mb-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-700 dark:text-purple-300/80 block mb-0.5">
                   {selectedServer.name}
                 </span>
-                <h2 className="text-xl font-black text-white">
+                <h2 className="text-xl font-black text-[var(--text)] dark:text-white">
                   <span className="fx-microchip !p-0 !border-0 !text-xl">Create Server Channel</span>
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setCreateChOpen(false)}
-                className="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition"
+                className="p-2 rounded-xl border border-[var(--border)] dark:border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -1610,7 +1610,7 @@ export function VoiceChannelsPage() {
 
             <form onSubmit={handleCreateServerChannel} className="space-y-4">
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                   Channel Type
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -1627,7 +1627,7 @@ export function VoiceChannelsPage() {
                       className={`py-2.5 px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-2 transition-all ${
                         chType === id
                           ? "border-purple-400 bg-purple-600/30 text-white shadow-[0_0_18px_rgba(168,85,247,0.3)]"
-                          : "border-white/10 bg-black/30 text-white/60 hover:text-white"
+                          : "border-[var(--border)] dark:border-white/10 bg-black/30 text-[var(--muted)] dark:text-white/60 hover:text-white"
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -1638,7 +1638,7 @@ export function VoiceChannelsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                   Channel Name *
                 </label>
                 <input
@@ -1654,7 +1654,7 @@ export function VoiceChannelsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                   Description
                 </label>
                 <input
@@ -1669,7 +1669,7 @@ export function VoiceChannelsPage() {
 
               {chType === "voice" && (
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-700 dark:text-purple-200/75 mb-1.5">
                     Max Participants
                   </label>
                   <div className="flex items-center justify-between rounded-xl border border-purple-500/30 bg-black/40 px-3 py-1.5">
@@ -1681,7 +1681,7 @@ export function VoiceChannelsPage() {
                     >
                       −
                     </button>
-                    <span className={`step-val font-mono text-sm font-black text-white ${chMaxBump ? "bump text-purple-300" : ""}`}>
+                    <span className={`step-val font-mono text-sm font-black text-[var(--text)] dark:text-white ${chMaxBump ? "bump text-purple-700 dark:text-purple-300" : ""}`}>
                       {chMax}
                     </span>
                     <button
@@ -1696,7 +1696,7 @@ export function VoiceChannelsPage() {
                 </div>
               )}
 
-              <div className="flex justify-end gap-2.5 pt-2 border-t border-white/10">
+              <div className="flex justify-end gap-2.5 pt-2 border-t border-[var(--border)] dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => setCreateChOpen(false)}

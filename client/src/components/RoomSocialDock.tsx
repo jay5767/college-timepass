@@ -300,28 +300,28 @@ export function RoomSocialDock({
             <div className="p-5 max-h-[70vh] overflow-y-auto space-y-4">
               {panel === "voice" ? (
                 <div className="space-y-4 py-1">
-                  <div className="relative rounded-2xl border border-purple-500/35 bg-[linear-gradient(150deg,rgba(28,15,52,0.75),rgba(10,7,20,0.9))] p-5 text-center space-y-3 overflow-hidden shadow-[0_0_35px_rgba(139,92,246,0.18)]">
+                  <div className="relative rounded-2xl border border-purple-300 dark:border-purple-500/35 bg-purple-50/90 dark:bg-[linear-gradient(150deg,rgba(28,15,52,0.75),rgba(10,7,20,0.9))] p-5 text-center space-y-3 overflow-hidden shadow-[0_0_35px_rgba(139,92,246,0.14)]">
                     <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-80" />
-                    <div className="mx-auto w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/45 flex items-center justify-center text-purple-200 shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+                    <div className="mx-auto w-14 h-14 rounded-2xl bg-purple-500/15 dark:bg-purple-500/20 border border-purple-400/45 flex items-center justify-center text-purple-700 dark:text-purple-200 shadow-[0_0_24px_rgba(168,85,247,0.25)]">
                       {isInRoomVoice ? (
-                        <Radio className="w-7 h-7 text-emerald-400 animate-pulse" />
+                        <Radio className="w-7 h-7 text-emerald-500 dark:text-emerald-400 animate-pulse" />
                       ) : (
                         <Headphones className="w-7 h-7" />
                       )}
                     </div>
 
                     <div className="space-y-1">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/20 border border-purple-400/40 px-3 py-0.5 text-[10px] font-mono uppercase tracking-widest text-purple-200">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/15 dark:bg-purple-500/20 border border-purple-400/40 px-3 py-0.5 text-[10px] font-mono uppercase tracking-widest text-purple-700 dark:text-purple-200">
                         {isInRoomVoice
                           ? `${connState === ConnectionState.Connected ? "Connected" : "Connecting"} · ${connectionQuality}`
                           : "LiveKit WebRTC · Squad Audio"}
                       </span>
-                      <h3 className="text-lg font-black text-white">
+                      <h3 className="text-lg font-black text-[var(--text)]">
                         <span className="fx-microchip !p-0 !border-0 !text-lg">
                           Room {roomCode} Voice Chat
                         </span>
                       </h3>
-                      <p className="text-xs text-white/70 max-w-md mx-auto">
+                      <p className="text-xs text-[var(--muted)] max-w-md mx-auto">
                         Talk live with your squad while playing {gameName}. Voice stays connected across rounds and pages.
                       </p>
                     </div>
