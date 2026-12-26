@@ -46,9 +46,10 @@ export function createServersRouter(opts: {
   store: IDataStore;
   getConfig: () => AuthConfig;
   isUserOnline?: (userId: string) => boolean;
+  isRoomActive?: (roomCode: string) => boolean;
   emitServersUpdated?: () => void;
 }): Router {
-  const { store, getConfig, isUserOnline, emitServersUpdated } = opts;
+  const { store, getConfig, isUserOnline, isRoomActive, emitServersUpdated } = opts;
   const router = express.Router();
 
   const gameNameMap = new Map(PUBLIC_GAME_CATALOG.map((g) => [g.id, g.name]));
@@ -77,6 +78,11 @@ export function createServersRouter(opts: {
     const isMember = viewerId ? members.some((m) => m.userId === viewerId) : false;
     const isOwner = viewerId ? s.ownerId === viewerId : false;
 
+    const activeRoomCode =
+      s.activeRoomCode && (!isRoomActive || isRoomActive(s.activeRoomCode))
+        ? s.activeRoomCode
+        : null;
+
     return {
       id: s.id,
       name: s.name,
@@ -90,6 +96,7 @@ export function createServersRouter(opts: {
       onlineCount,
       region: s.region,
       hasPassword: Boolean(s.passwordHash),
+      activeRoomCode,
       ownerId: s.ownerId,
       ownerDisplayName: owner?.displayName ?? "Host",
       isMember,
@@ -403,6 +410,30 @@ export function createServersRouter(opts: {
 
     emitServersUpdated?.();
     res.json({ ok: true });
+  });
+
+  router.post("/api/servers/:id/active-room", requireCsrf, async (req, res) => {
+    const user = await requireUser(req, res);
+    if (!user) return;
+
+    const server = await store.getGameServerById(String(req.params.id ?? ""));
+    if (!server) {
+      res.status(404).json({ ok: false, error: "Server not found." });
+      return;
+    }
+    if (!(await store.isGameServerMember(server.id, user.id))) {
+      res.status(403).json({ ok: false, error: "Only server members can launch or link a match." });
+      return;
+    }
+
+    const rawCode =
+      typeof (req.body as { roomCode?: unknown })?.roomCode === "string"
+        ? (req.body as { roomCode: string }).roomCode.trim().toUpperCase()
+        : null;
+
+    await store.updateGameServer(server.id, { activeRoomCode: rawCode || null });
+    emitServersUpdated?.();
+    res.json({ ok: true, activeRoomCode: rawCode || null });
   });
 
   return router;

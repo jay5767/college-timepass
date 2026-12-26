@@ -244,11 +244,14 @@ CREATE TABLE IF NOT EXISTS game_servers (
   region TEXT NOT NULL DEFAULT 'Global',
   password_hash TEXT,
   invite_code TEXT NOT NULL UNIQUE,
+  active_room_code TEXT,
   owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CHECK (visibility IN ('public', 'private', 'friends_only'))
 );
+
+ALTER TABLE game_servers ADD COLUMN IF NOT EXISTS active_room_code TEXT;
 
 CREATE TABLE IF NOT EXISTS server_members (
   server_id TEXT NOT NULL REFERENCES game_servers(id) ON DELETE CASCADE,

@@ -1159,6 +1159,7 @@ export class MemoryDataStore implements IDataStore {
       region: input.region,
       passwordHash: input.passwordHash,
       inviteCode: randomBytes(6).toString("hex"),
+      activeRoomCode: null,
       ownerId: input.ownerId,
       createdAt: now,
       updatedAt: now,
@@ -1180,7 +1181,7 @@ export class MemoryDataStore implements IDataStore {
   async updateGameServer(
     serverId: string,
     patch: Partial<
-      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash">
+      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash" | "activeRoomCode">
     >
   ): Promise<GameServerRecord | null> {
     const s = this.gameServers.get(serverId);

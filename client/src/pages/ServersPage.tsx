@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { PUBLIC_GAME_CATALOG } from "@ctp/shared";
 import {
   Check,
@@ -11,6 +11,7 @@ import {
   Link as LinkIcon,
   Lock,
   LogOut,
+  Play,
   Plus,
   Search,
   Server as ServerIcon,
@@ -44,6 +45,7 @@ interface ServerSummary {
   onlineCount: number;
   region: string;
   hasPassword: boolean;
+  activeRoomCode: string | null;
   ownerId: string;
   ownerDisplayName: string;
   isMember: boolean;
@@ -65,8 +67,9 @@ interface ServerMemberItem {
 export function ServersPage() {
   const { user, apiFetch, openLoginModal } = useAuth();
   const { showToast } = useToast();
-  const { subscribeServersUpdated } = useSocket();
+  const { subscribeServersUpdated, createRoom } = useSocket();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const [tab, setTab] = useState<ServersTab>("discover");
   const [discoverServers, setDiscoverServers] = useState<ServerSummary[]>([]);
@@ -376,6 +379,32 @@ export function ServersPage() {
     }
   };
 
+  const handlePlayServerGame = async (srv: ServerSummary) => {
+    if (!user) {
+      openLoginModal();
+      return;
+    }
+    if (srv.activeRoomCode) {
+      navigate(`/r/${srv.activeRoomCode}`);
+      return;
+    }
+    setBusyId(`play:${srv.id}`);
+    try {
+      const res = await createRoom(user.displayName, srv.gameId, user.avatarKey);
+      if (!res.ok) {
+        showToast(res.error || "Could not launch game room.", "error");
+        return;
+      }
+      await apiFetch(`/api/servers/${srv.id}/active-room`, {
+        method: "POST",
+        body: JSON.stringify({ roomCode: res.code }),
+      }).catch(() => {});
+      navigate(`/r/${res.code}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const renderServerCard = (s: ServerSummary) => {
     const full = s.memberCount >= s.maxPlayers;
     const pct = Math.min(100, Math.round((s.memberCount / Math.max(1, s.maxPlayers)) * 100));
@@ -444,15 +473,34 @@ export function ServersPage() {
 
             <div className="flex items-center gap-2">
               {s.isMember ? (
-                <button
-                  type="button"
-                  onClick={() => void openServerDetail(s.id)}
-                  className="btn fx-50 flex-1 !min-h-[38px] !rounded-full !border-violet-400/50 !text-xs"
-                >
-                  <span className="btn-label">
-                    {s.isOwner ? "Manage Server" : "View Server"}
-                  </span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    disabled={busyId === `play:${s.id}`}
+                    onClick={() => void handlePlayServerGame(s)}
+                    className="btn fx-26 flex-1 !min-h-[38px] !rounded-full !text-xs"
+                  >
+                    <span className="btn-label">
+                      <Play className="w-3.5 h-3.5" />
+                      <span>
+                        {busyId === `play:${s.id}`
+                          ? "Launching..."
+                          : s.activeRoomCode
+                            ? `Join ${s.gameName} (${s.activeRoomCode})`
+                            : `Play ${s.gameName}`}
+                      </span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void openServerDetail(s.id)}
+                    className="btn fx-50 !min-h-[38px] !px-3.5 !rounded-full !border-violet-400/50 !text-xs"
+                  >
+                    <span className="btn-label">
+                      {s.isOwner ? "Manage" : "View"}
+                    </span>
+                  </button>
+                </>
               ) : full ? (
                 <span className="inline-flex flex-1 justify-center rounded-full border border-rose-500/35 bg-rose-500/10 py-2 text-xs font-bold text-rose-300">
                   Server Full
@@ -960,6 +1008,24 @@ export function ServersPage() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={busyId === `play:${activeServer.id}`}
+                    onClick={() => void handlePlayServerGame(activeServer)}
+                    className="btn fx-26 !min-h-[36px] !rounded-full !px-4 !text-xs"
+                  >
+                    <span className="btn-label">
+                      <Play className="w-3.5 h-3.5" />
+                      <span>
+                        {busyId === `play:${activeServer.id}`
+                          ? "Launching..."
+                          : activeServer.activeRoomCode
+                            ? `Join ${activeServer.gameName} (${activeServer.activeRoomCode})`
+                            : `Play ${activeServer.gameName}`}
+                      </span>
+                    </span>
+                  </button>
+
                   {activeServer.inviteCode && (
                     <button
                       type="button"

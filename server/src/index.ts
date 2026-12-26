@@ -291,6 +291,7 @@ export function createAppServer() {
         }
         return false;
       },
+      isRoomActive: (code) => Boolean(roomManager.getRoom(code)),
       emitServersUpdated: () => {
         (io as unknown as { emit: (ev: string, data: unknown) => void }).emit("servers:updated", {
           at: Date.now(),

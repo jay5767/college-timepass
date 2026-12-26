@@ -263,6 +263,7 @@ export interface GameServerRecord {
   region: string;
   passwordHash: string | null;
   inviteCode: string;
+  activeRoomCode: string | null;
   ownerId: string;
   createdAt: string;
   updatedAt: string;
@@ -454,7 +455,7 @@ export interface IDataStore {
   updateGameServer(
     serverId: string,
     patch: Partial<
-      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash">
+      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash" | "activeRoomCode">
     >
   ): Promise<GameServerRecord | null>;
   deleteGameServer(serverId: string): Promise<boolean>;

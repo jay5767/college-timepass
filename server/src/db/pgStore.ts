@@ -1466,6 +1466,7 @@ export class PgDataStore implements IDataStore {
       region: String(r.region ?? "Global"),
       passwordHash: r.password_hash ? String(r.password_hash) : null,
       inviteCode: String(r.invite_code),
+      activeRoomCode: r.active_room_code ? String(r.active_room_code) : null,
       ownerId: String(r.owner_id),
       createdAt: new Date(String(r.created_at)).toISOString(),
       updatedAt: new Date(String(r.updated_at)).toISOString(),
@@ -1527,7 +1528,7 @@ export class PgDataStore implements IDataStore {
   async updateGameServer(
     serverId: string,
     patch: Partial<
-      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash">
+      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash" | "activeRoomCode">
     >
   ): Promise<GameServerRecord | null> {
     const current = await this.getGameServerById(serverId);
@@ -1535,9 +1536,9 @@ export class PgDataStore implements IDataStore {
     const m = { ...current, ...patch };
     const res = await this.pool.query(
       `UPDATE game_servers
-       SET name=$2, description=$3, game_id=$4, icon_key=$5, visibility=$6, max_players=$7, region=$8, password_hash=$9, updated_at=NOW()
+       SET name=$2, description=$3, game_id=$4, icon_key=$5, visibility=$6, max_players=$7, region=$8, password_hash=$9, active_room_code=$10, updated_at=NOW()
        WHERE id=$1 RETURNING *`,
-      [serverId, m.name, m.description, m.gameId, m.iconKey, m.visibility, m.maxPlayers, m.region, m.passwordHash]
+      [serverId, m.name, m.description, m.gameId, m.iconKey, m.visibility, m.maxPlayers, m.region, m.passwordHash, m.activeRoomCode]
     );
     return res.rows[0] ? this.mapGameServer(res.rows[0]) : null;
   }
