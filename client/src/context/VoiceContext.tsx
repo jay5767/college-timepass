@@ -140,6 +140,7 @@ interface VoiceContextValue {
   joinChannel: (channel: ActiveVoiceChannelInfo, inviteCode?: string) => Promise<boolean>;
   leaveChannel: () => Promise<void>;
   toggleMute: () => Promise<void>;
+  setMicrophoneEnabled: (enabled: boolean) => Promise<void>;
   toggleDeafen: () => Promise<void>;
   // Devices & testing
   inputDevices: MediaDeviceInfo[];
@@ -523,6 +524,25 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     ]
   );
 
+  const setMicrophoneEnabled = useCallback(
+    async (enabled: boolean) => {
+      const room = roomRef.current;
+      if (!room || room.state !== ConnectionState.Connected) return;
+      if (enabled && deafenedRef.current) return;
+      const nextMuted = !enabled;
+      if (mutedRef.current === nextMuted) return;
+      try {
+        await room.localParticipant.setMicrophoneEnabled(enabled);
+        setMuted(nextMuted);
+        mutedRef.current = nextMuted;
+        syncParticipantsFromRoom(room);
+      } catch {
+        // ignore transient mic lock
+      }
+    },
+    [syncParticipantsFromRoom]
+  );
+
   const toggleMute = useCallback(async () => {
     const room = roomRef.current;
     if (!room) return;
@@ -774,6 +794,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       joinChannel,
       leaveChannel,
       toggleMute,
+      setMicrophoneEnabled,
       toggleDeafen,
       inputDevices,
       outputDevices,
@@ -809,6 +830,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       joinChannel,
       leaveChannel,
       toggleMute,
+      setMicrophoneEnabled,
       toggleDeafen,
       inputDevices,
       outputDevices,

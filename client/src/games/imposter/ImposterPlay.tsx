@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import { ConnectionState } from "livekit-client";
 import {
   AlertTriangle,
   Check,
@@ -7,14 +8,19 @@ import {
   HelpCircle,
   Lock,
   LogOut,
+  Mic,
+  MicOff,
   Pin,
+  Radio,
   ShieldCheck,
+  SkipForward,
   Sparkles,
   UserX,
   Vote,
 } from "lucide-react";
 import type { GamePlayProps } from "../../registry/GameRegistry";
 import { useSocket } from "../../context/SocketContext";
+import { useVoice } from "../../context/VoiceContext";
 import { useToast } from "../../components/Toast";
 import { CountdownRing } from "../../components/CountdownRing";
 import { PlayerAvatar } from "../../components/PlayerAvatar";
@@ -42,6 +48,8 @@ interface ImposterClientView {
   round: number;
   totalRounds: number;
   clueStyle: "one_word" | "sentence";
+  voiceMode: boolean;
+  voiceSpeakScope: "full_round" | "discussion_only";
   phase:
     | "ROLE_REVEAL"
     | "CLUES"
@@ -114,7 +122,19 @@ const PLAYER_ACCENTS = [
 export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
   const { leaveRoom, getServerNow } = useSocket();
   const { showToast } = useToast();
+  const {
+    activeChannel,
+    connState,
+    muted: voiceMuted,
+    joiningId: voiceJoiningId,
+    liveParticipants,
+    joinChannel: joinVoiceChannel,
+    toggleMute: toggleVoiceMute,
+    setMicrophoneEnabled,
+  } = useVoice();
   const view = room.gameView as ImposterClientView | null;
+  const roomVoiceId = `room:${room.code.toUpperCase()}`;
+  const isInRoomVoice = activeChannel?.id === roomVoiceId && connState === ConnectionState.Connected;
 
   const [tapRevealed, setTapRevealed] = useState(false);
   const [clueInput, setClueInput] = useState("");
@@ -169,6 +189,33 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
     const id = window.setInterval(update, 150);
     return () => window.clearInterval(id);
   }, [view?.phase, view?.voteRevealStartedAt, view?.voteRevealEntries.length, getServerNow]);
+
+  // Automatic turn & discussion microphone gating when Voice Mode uses "discussion_only"
+  useEffect(() => {
+    if (!view?.voiceMode || !isInRoomVoice) return;
+    if (view.voiceSpeakScope !== "discussion_only") return;
+    if (!view.isAlive) {
+      void setMicrophoneEnabled(false);
+      return;
+    }
+    if (view.phase === "CLUES") {
+      const shouldSpeak = view.activePlayerId === room.selfId;
+      void setMicrophoneEnabled(shouldSpeak);
+    } else if (view.phase === "DISCUSSION") {
+      void setMicrophoneEnabled(true);
+    } else {
+      void setMicrophoneEnabled(false);
+    }
+  }, [
+    view?.voiceMode,
+    view?.voiceSpeakScope,
+    view?.phase,
+    view?.activePlayerId,
+    view?.isAlive,
+    room.selfId,
+    isInRoomVoice,
+    setMicrophoneEnabled,
+  ]);
 
   const suspectCounts = useMemo(() => {
     const map: Record<string, number> = {};
@@ -256,7 +303,7 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
               Round {view.round} of {view.totalRounds}
             </span>
             <span className="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]">
-              {isSentenceMode ? "Sentence Mode" : "One-Word Mode"}
+              {view.voiceMode ? "Voice Mode" : isSentenceMode ? "Sentence Mode" : "One-Word Mode"}
             </span>
             {view.phase === "CLUES" && (
               <span className="text-[var(--muted)]">
@@ -303,6 +350,76 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
           </button>
         </div>
       </div>
+
+      {/* Voice Mode Bar */}
+      {view.voiceMode && (
+        <div className="rounded-2xl border border-purple-500/35 bg-[linear-gradient(145deg,rgba(24,14,44,0.75),rgba(10,7,20,0.9))] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center shrink-0">
+              <Radio className={`w-4 h-4 ${isInRoomVoice ? "text-emerald-400 animate-pulse" : "text-purple-300"}`} />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-extrabold text-white flex items-center gap-2 flex-wrap">
+                <span>Oral Voice Mode Active</span>
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border border-purple-400/35 bg-purple-500/15 text-purple-200">
+                  {view.voiceSpeakScope === "discussion_only"
+                    ? "Discussion Round + Turn Speaker"
+                    : "Full Round Open Mic"}
+                </span>
+              </div>
+              <p className="text-[11px] text-white/65 truncate">
+                {view.voiceSpeakScope === "discussion_only"
+                  ? "Only the active turn speaker unmutes during clues; everyone speaks in Discussion."
+                  : "All players hear each other throughout the entire round."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {!isInRoomVoice ? (
+              <button
+                type="button"
+                disabled={voiceJoiningId === roomVoiceId}
+                onClick={() =>
+                  void joinVoiceChannel({
+                    id: roomVoiceId,
+                    name: `Room ${room.code} Voice`,
+                    description: "Imposter Oral Voice Mode",
+                    maxParticipants: 24,
+                  })
+                }
+                className="btn fx-26 !py-2 !px-4 !rounded-xl !text-xs font-bold"
+                style={
+                  {
+                    "--bink": "#8b5cf6",
+                    "--bsurf": "#130d24",
+                    color: "#ffffff",
+                    borderColor: "rgba(168,85,247,0.6)",
+                  } as React.CSSProperties
+                }
+              >
+                <span className="btn-label inline-flex items-center gap-1.5">
+                  <Mic className="w-3.5 h-3.5" />
+                  {voiceJoiningId === roomVoiceId ? "Connecting…" : "Connect Mic"}
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void toggleVoiceMute()}
+                className={`px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                  voiceMuted
+                    ? "border-red-400/50 bg-red-500/20 text-red-200"
+                    : "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
+                }`}
+              >
+                {voiceMuted ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                {voiceMuted ? "Mic Muted" : "Mic Live"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Centered Focal Workspace */}
       <main className="min-h-[360px] flex flex-col justify-center">
@@ -485,7 +602,74 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
           <div className="space-y-6">
             {/* Active Detective Spotlight */}
             <div className="ctp-card border-indigo-500/30 space-y-3">
-              {isMyClueTurn ? (
+              {view.voiceMode ? (
+                isMyClueTurn ? (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-emerald-300 flex items-center gap-2">
+                        <Mic className="w-4 h-4 animate-pulse" />
+                        Your Turn — Say Your Clue Orally!
+                      </span>
+                      <span className="text-xs font-mono-tabular px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+                        {view.role === "crew" && view.secretWord
+                          ? `Secret: ${view.secretWord}`
+                          : "Role: Imposter"}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-500/35 bg-purple-500/10 p-3.5">
+                      <p className="text-xs text-white/80">
+                        Speak your clue aloud into your mic, then click <strong>Pass Turn</strong> when finished.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => sendAction("pass_turn")}
+                        className="btn fx-26 !py-2.5 !px-5 !rounded-xl !text-xs font-bold shrink-0"
+                        style={
+                          {
+                            "--bink": "#8b5cf6",
+                            "--bsurf": "#130d24",
+                            color: "#ffffff",
+                            borderColor: "rgba(192,132,252,0.7)",
+                          } as React.CSSProperties
+                        }
+                      >
+                        <span className="btn-label inline-flex items-center gap-2">
+                          <SkipForward className="w-4 h-4" />
+                          Finished Speaking · Pass Turn
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-3 py-1">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center">
+                        <Mic className="w-5 h-5 text-purple-300 animate-pulse" />
+                      </div>
+                      <div>
+                        <div className="text-xs uppercase tracking-wider text-[var(--muted)]">
+                          Speaking Orally
+                        </div>
+                        <div className="text-xl font-semibold flex items-center gap-2">
+                          <span>{activePlayer?.nickname ?? "Player"}</span>
+                          {liveParticipants.some(
+                            (lp) => lp.displayName === activePlayer?.nickname && lp.isSpeaking
+                          ) && (
+                            <span className="inline-flex items-end gap-0.5 h-4">
+                              <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_0.55s_infinite]" style={{ height: "65%" }} />
+                              <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_0.45s_infinite_0.1s]" style={{ height: "100%" }} />
+                              <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_0.6s_infinite_0.2s]" style={{ height: "75%" }} />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-xs font-mono-tabular text-[var(--muted)]">
+                      Pass {view.currentPass} / {view.totalPasses}
+                    </div>
+                  </div>
+                )
+              ) : isMyClueTurn ? (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold">

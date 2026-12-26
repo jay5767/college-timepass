@@ -74,6 +74,8 @@ export interface ImposterSettings {
   discussionTimerSec: number;
   rounds: number;
   allowDuplicateClues: boolean;
+  voiceMode: boolean;
+  voiceSpeakScope: "full_round" | "discussion_only";
 }
 
 export interface ImposterState {
@@ -142,6 +144,8 @@ export const imposterSettingsSchema = z.object({
   discussionTimerSec: z.coerce.number().int().min(0).max(300),
   rounds: z.coerce.number().int().min(1).max(10),
   allowDuplicateClues: z.boolean(),
+  voiceMode: z.boolean(),
+  voiceSpeakScope: z.enum(["full_round", "discussion_only"]),
 });
 
 function buildImposterMeta(): GameMeta {
@@ -186,6 +190,8 @@ function buildImposterMeta(): GameMeta {
       discussionTimerSec: 0,
       rounds: 3,
       allowDuplicateClues: false,
+      voiceMode: false,
+      voiceSpeakScope: "full_round",
     },
     settingsSchema: [
       {
@@ -278,6 +284,21 @@ function buildImposterMeta(): GameMeta {
         key: "allowDuplicateClues",
         label: "Allow Duplicate Clues",
         type: "boolean",
+      },
+      {
+        key: "voiceMode",
+        label: "Voice Mode (Oral Clues)",
+        type: "boolean",
+        description: "Players say their clue orally on their timed turn and pass the turn instead of typing.",
+      },
+      {
+        key: "voiceSpeakScope",
+        label: "Voice Speaking Rules",
+        type: "select",
+        options: [
+          { value: "full_round", label: "Full Round (Everyone hears & speaks)" },
+          { value: "discussion_only", label: "Discussion Round Only (+ Turn Speaker)" },
+        ],
       },
     ],
   };
@@ -972,6 +993,31 @@ export const imposterServerModule: ServerGameModule<ImposterState, ImposterSetti
       return { state: nextState, changed: true };
     }
 
+    if (eventType === "pass_turn") {
+      if (!state.settings.voiceMode) {
+        return { state, changed: false, error: "Voice Mode is not enabled." };
+      }
+      if (state.phase !== "CLUES" || !isAlive) {
+        return { state, changed: false, error: "Not in clue phase." };
+      }
+      if (state.turnOrder[state.currentTurnIdx] !== playerId) {
+        return { state, changed: false, error: "Not your turn." };
+      }
+      const entry: ImposterClueEntry = {
+        id: `${state.currentPass}-${state.currentTurnIdx}-${playerId}`,
+        playerId,
+        nickname: player.nickname,
+        pass: state.currentPass,
+        word: "🎤 Spoke orally",
+        timedOut: false,
+      };
+      const nextState = advanceTurnOrDiscussion(
+        { ...state, clues: [...state.clues, entry], typingPlayerId: null },
+        now
+      );
+      return { state: nextState, changed: true };
+    }
+
     if (eventType === "toggle_suspect") {
       if (state.phase !== "DISCUSSION" || !isAlive) return { state, changed: false };
       const targetId = (payload as { targetId?: string | null })?.targetId ?? null;
@@ -1233,6 +1279,8 @@ export const imposterServerModule: ServerGameModule<ImposterState, ImposterSetti
       round: state.round,
       totalRounds: state.totalRounds,
       clueStyle: state.settings.clueStyle,
+      voiceMode: Boolean(state.settings.voiceMode),
+      voiceSpeakScope: state.settings.voiceSpeakScope ?? "full_round",
       phase: state.phase,
       phaseDeadline: state.phaseDeadline,
       phaseTotalSec: state.phaseTotalSec,
