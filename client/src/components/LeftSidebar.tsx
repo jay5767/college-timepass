@@ -144,8 +144,10 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
           ? "servers"
           : location.pathname.startsWith("/voice")
             ? "voice"
-            : location.pathname.startsWith("/profile")
-              ? "profile"
+            : location.pathname.startsWith("/leaderboard")
+              ? "leaderboard"
+              : location.pathname.startsWith("/profile")
+                ? "profile"
           : location.pathname.startsWith("/about")
             ? "about"
             : null;
@@ -196,7 +198,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       return;
     }
     if (id === "leaderboard") {
-      showToast("Global Leaderboard is coming soon!", "info");
+      navigate("/leaderboard");
       return;
     }
     if (id === "settings") {
@@ -216,7 +218,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
     },
     { id: "servers", label: "Servers", Icon: Server },
     { id: "voice", label: "Voice Channels", Icon: Mic },
-    { id: "leaderboard", label: "Leaderboard", Icon: Trophy, badge: "Soon" },
+    { id: "leaderboard", label: "Leaderboard", Icon: Trophy },
     { id: "profile", label: "Profile", Icon: User },
     { id: "about", label: "About", Icon: Info },
     { id: "settings", label: "Settings", Icon: Settings },

@@ -30,6 +30,8 @@ const ServersPage = lazy(() => import("./pages/ServersPage").then((m) => ({ defa
 const MessagesPage = lazy(() => import("./pages/MessagesPage").then((m) => ({ default: m.MessagesPage })));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage").then((m) => ({ default: m.NotificationsPage })));
 const VoiceChannelsPage = lazy(() => import("./pages/VoiceChannelsPage").then((m) => ({ default: m.VoiceChannelsPage })));
+const LeaderboardPage = lazy(() => import("./pages/LeaderboardPage").then((m) => ({ default: m.LeaderboardPage })));
+const PublicProfilePage = lazy(() => import("./pages/PublicProfilePage").then((m) => ({ default: m.PublicProfilePage })));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
 const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));
@@ -100,10 +102,12 @@ function AppShell() {
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/servers" element={<ServersPage />} />
               <Route path="/voice" element={<VoiceChannelsPage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/groups" element={<Navigate to="/friends?tab=groups" replace />} />
               <Route path="/groups/:groupId" element={<GroupDetailPage />} />
               <Route path="/games/:gameId" element={<GameDetailPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/profile/:userId" element={<PublicProfilePage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/:adminSlug" element={<AdminGate />} />

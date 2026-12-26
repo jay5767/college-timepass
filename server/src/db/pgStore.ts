@@ -34,12 +34,17 @@ import type {
   GuestRecord,
   IDataStore,
   JoinEventRecord,
+  LeaderboardEntry,
+  LeaderboardPeriod,
+  LeaderboardResult,
   LoginCodeRecord,
   LoginEventRecord,
   MatchRecord,
   NotificationCategory,
   NotificationPreferencesRecord,
   NotificationRecord,
+  PublicPlayerGameStat,
+  PublicPlayerProfile,
   ServerVisibility,
   ServerMessageViewRecord,
   ServerChannelMessageViewRecord,
@@ -2556,6 +2561,279 @@ export class PgDataStore implements IDataStore {
       voiceInvites: Boolean(r.voice_invites),
       systemAnnouncements: Boolean(r.system_announcements),
       updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  private buildPeriodWhere(period: LeaderboardPeriod): string {
+    if (period === "daily") return `AND m.ended_at >= NOW() - INTERVAL '24 hours'`;
+    if (period === "weekly") return `AND m.ended_at >= NOW() - INTERVAL '7 days'`;
+    if (period === "monthly") return `AND m.ended_at >= NOW() - INTERVAL '30 days'`;
+    return "";
+  }
+
+  async getLeaderboard(opts: {
+    gameType?: string;
+    period?: LeaderboardPeriod;
+    page?: number;
+    limit?: number;
+    search?: string;
+    viewerUserId?: string | null;
+  }): Promise<LeaderboardResult> {
+    const period = opts.period ?? "all";
+    const page = Math.max(1, opts.page ?? 1);
+    const limit = Math.min(50, Math.max(1, opts.limit ?? 20));
+    const offset = (page - 1) * limit;
+    const gameFilter = opts.gameType && opts.gameType !== "all" ? opts.gameType : null;
+    const periodClause = this.buildPeriodWhere(period);
+
+    const params: unknown[] = [];
+    let gameClause = "";
+    if (gameFilter) {
+      params.push(gameFilter);
+      gameClause = `AND m.game_type = $${params.length}`;
+    }
+
+    const searchQ = opts.search?.trim().toLowerCase() ?? "";
+    let searchClause = "";
+    const pagedParams = [...params];
+    if (searchQ) {
+      pagedParams.push(`%${searchQ}%`);
+      searchClause = `WHERE (LOWER(r.display_name) LIKE $${pagedParams.length} OR LOWER(r.player_id) LIKE $${pagedParams.length})`;
+    }
+    pagedParams.push(limit, offset);
+    const limitIdx = pagedParams.length - 1;
+    const offsetIdx = pagedParams.length;
+
+    const cte = `
+      WITH agg AS (
+        SELECT
+          u.id AS user_id,
+          u.player_id,
+          u.display_name,
+          u.avatar_key,
+          COUNT(*)::int AS games_played,
+          SUM(CASE WHEN mp.result = 'win' THEN 1 ELSE 0 END)::int AS wins,
+          SUM(CASE WHEN mp.result = 'loss' THEN 1 ELSE 0 END)::int AS losses,
+          COALESCE(SUM(mp.score), 0)::bigint AS total_score,
+          COALESCE(MAX(mp.score), 0)::int AS best_score,
+          MAX(m.ended_at) AS last_played_at
+        FROM match_players mp
+        JOIN matches m ON m.id = mp.match_id
+        JOIN users u ON u.id = mp.user_id
+        WHERE mp.user_id IS NOT NULL
+          AND u.is_disabled = FALSE
+          ${gameClause}
+          ${periodClause}
+        GROUP BY u.id, u.player_id, u.display_name, u.avatar_key
+      ),
+      ranked AS (
+        SELECT
+          *,
+          ROUND((wins::numeric / GREATEST(games_played, 1)) * 100)::int AS win_rate,
+          ROW_NUMBER() OVER (
+            ORDER BY wins DESC, (wins::float / GREATEST(games_played, 1)) DESC, total_score DESC, games_played DESC, last_played_at DESC
+          )::int AS rank
+        FROM agg
+      )
+    `;
+
+    const listRes = await this.pool.query(
+      `${cte}
+       SELECT r.*, COUNT(*) OVER()::int AS total_players
+       FROM ranked r
+       ${searchClause}
+       ORDER BY r.rank ASC
+       LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
+      pagedParams
+    );
+
+    const totalPlayers = listRes.rows[0]?.total_players ? Number(listRes.rows[0].total_players) : 0;
+    const totalPages = Math.max(1, Math.ceil(totalPlayers / limit));
+    const entries: LeaderboardEntry[] = listRes.rows.map((r) => ({
+      rank: Number(r.rank),
+      userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key),
+      gamesPlayed: Number(r.games_played),
+      wins: Number(r.wins),
+      losses: Number(r.losses),
+      winRate: Number(r.win_rate),
+      totalScore: Number(r.total_score),
+      bestScore: Number(r.best_score),
+      lastPlayedAt: new Date(String(r.last_played_at)).toISOString(),
+    }));
+
+    const gamesRes = await this.pool.query(
+      `SELECT m.game_type, COUNT(DISTINCT m.id)::int AS match_count
+       FROM matches m
+       JOIN match_players mp ON mp.match_id = m.id
+       WHERE mp.user_id IS NOT NULL
+       GROUP BY m.game_type
+       ORDER BY match_count DESC`
+    );
+    const availableGames = gamesRes.rows.map((g) => ({
+      gameType: String(g.game_type),
+      matchCount: Number(g.match_count),
+    }));
+
+    let myRank: LeaderboardResult["myRank"] = null;
+    if (opts.viewerUserId) {
+      const myParams = [...params, opts.viewerUserId];
+      const myRes = await this.pool.query(
+        `${cte} SELECT * FROM ranked WHERE user_id = $${myParams.length}`,
+        myParams
+      );
+      const distinctGamesRes = await this.pool.query(
+        `SELECT COUNT(DISTINCT m.game_type)::int AS cnt
+         FROM match_players mp
+         JOIN matches m ON m.id = mp.match_id
+         WHERE mp.user_id = $1`,
+        [opts.viewerUserId]
+      );
+      const row = myRes.rows[0];
+      let rankDelta: number | null = null;
+      if (row) {
+        const latestRes = await this.pool.query(
+          `SELECT m.id FROM matches m
+           JOIN match_players mp ON mp.match_id = m.id
+           WHERE mp.user_id = $1 ${gameClause ? gameClause.replace(/\$1/g, "$2") : ""} ${periodClause}
+           ORDER BY m.ended_at DESC LIMIT 1`,
+          gameFilter ? [opts.viewerUserId, gameFilter] : [opts.viewerUserId]
+        );
+        const latestMatchId = latestRes.rows[0]?.id ? String(latestRes.rows[0].id) : null;
+        if (latestMatchId) {
+          const prevParams: unknown[] = [];
+          let prevGameClause = "";
+          if (gameFilter) {
+            prevParams.push(gameFilter);
+            prevGameClause = `AND m.game_type = $${prevParams.length}`;
+          }
+          prevParams.push(latestMatchId, opts.viewerUserId);
+          const prevRes = await this.pool.query(
+            `WITH agg AS (
+               SELECT
+                 u.id AS user_id,
+                 COUNT(*)::int AS games_played,
+                 SUM(CASE WHEN mp.result = 'win' THEN 1 ELSE 0 END)::int AS wins,
+                 COALESCE(SUM(mp.score), 0)::bigint AS total_score,
+                 MAX(m.ended_at) AS last_played_at
+               FROM match_players mp
+               JOIN matches m ON m.id = mp.match_id
+               JOIN users u ON u.id = mp.user_id
+               WHERE mp.user_id IS NOT NULL
+                 AND u.is_disabled = FALSE
+                 AND m.id <> $${prevParams.length - 1}
+                 ${prevGameClause}
+                 ${periodClause}
+               GROUP BY u.id
+             ),
+             ranked AS (
+               SELECT user_id, ROW_NUMBER() OVER (
+                 ORDER BY wins DESC, (wins::float / GREATEST(games_played, 1)) DESC, total_score DESC, games_played DESC, last_played_at DESC
+               )::int AS rank FROM agg
+             )
+             SELECT rank FROM ranked WHERE user_id = $${prevParams.length}`,
+            prevParams
+          );
+          if (prevRes.rows[0]) {
+            rankDelta = Number(prevRes.rows[0].rank) - Number(row.rank);
+          }
+        }
+      }
+      myRank = {
+        rank: row ? Number(row.rank) : null,
+        gamesPlayed: row ? Number(row.games_played) : 0,
+        wins: row ? Number(row.wins) : 0,
+        losses: row ? Number(row.losses) : 0,
+        winRate: row ? Number(row.win_rate) : 0,
+        totalScore: row ? Number(row.total_score) : 0,
+        bestScore: row ? Number(row.best_score) : 0,
+        gamesRankedIn: Number(distinctGamesRes.rows[0]?.cnt ?? 0),
+        rankDelta,
+      };
+    }
+
+    return { entries, totalPlayers, page, totalPages, availableGames, myRank };
+  }
+
+  async getPublicPlayerProfile(userId: string): Promise<PublicPlayerProfile | null> {
+    const userRes = await this.pool.query(
+      `SELECT id, player_id, display_name, avatar_key, created_at, last_seen_at
+       FROM users WHERE id = $1 AND is_disabled = FALSE`,
+      [userId]
+    );
+    const u = userRes.rows[0];
+    if (!u) return null;
+
+    const lb = await this.getLeaderboard({ gameType: "all", period: "all", page: 1, limit: 1, viewerUserId: userId });
+    const my = lb.myRank;
+
+    const gameStatsRes = await this.pool.query(
+      `SELECT
+         m.game_type,
+         COUNT(*)::int AS games_played,
+         SUM(CASE WHEN mp.result = 'win' THEN 1 ELSE 0 END)::int AS wins,
+         SUM(CASE WHEN mp.result = 'loss' THEN 1 ELSE 0 END)::int AS losses,
+         COALESCE(SUM(mp.score), 0)::bigint AS total_score,
+         COALESCE(MAX(mp.score), 0)::int AS best_score
+       FROM match_players mp
+       JOIN matches m ON m.id = mp.match_id
+       WHERE mp.user_id = $1
+       GROUP BY m.game_type
+       ORDER BY wins DESC, games_played DESC`,
+      [userId]
+    );
+
+    const gameStats: PublicPlayerGameStat[] = gameStatsRes.rows.map((g) => {
+      const gp = Number(g.games_played);
+      const w = Number(g.wins);
+      return {
+        gameType: String(g.game_type),
+        gamesPlayed: gp,
+        wins: w,
+        losses: Number(g.losses),
+        winRate: Math.round((w / Math.max(1, gp)) * 100),
+        totalScore: Number(g.total_score),
+        bestScore: Number(g.best_score),
+      };
+    });
+
+    const records = await this.listUserRecords(userId);
+    const matches = await this.listMatches(userId);
+    const recentMatches = matches.slice(0, 15).map((m) => {
+      const self = m.players.find((p) => p.userId === userId);
+      return {
+        id: m.id,
+        gameType: m.gameType,
+        endedAt: m.endedAt,
+        score: self?.score ?? 0,
+        placement: self?.placement ?? 1,
+        result: self?.result ?? "loss",
+        playerCount: m.players.length,
+      };
+    });
+
+    return {
+      user: {
+        id: String(u.id),
+        playerId: String(u.player_id ?? ""),
+        displayName: String(u.display_name),
+        avatarKey: String(u.avatar_key),
+        createdAt: new Date(String(u.created_at)).toISOString(),
+        lastSeenAt: new Date(String(u.last_seen_at)).toISOString(),
+      },
+      totals: {
+        gamesPlayed: my?.gamesPlayed ?? 0,
+        wins: my?.wins ?? 0,
+        losses: my?.losses ?? 0,
+        winRate: my?.winRate ?? 0,
+        totalScore: my?.totalScore ?? 0,
+        globalRank: my?.rank ?? null,
+      },
+      gameStats,
+      records,
+      recentMatches,
     };
   }
 }

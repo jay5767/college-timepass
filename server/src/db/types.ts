@@ -737,4 +737,93 @@ export interface IDataStore {
   listGuests(search?: string): Promise<GuestRecord[]>;
   setGuestBan(id: string, isBanned: boolean, banReason?: string): Promise<GuestRecord | null>;
   deleteGuest(id: string): Promise<boolean>;
+
+  // Leaderboard & Public Profiles
+  getLeaderboard(opts: {
+    gameType?: string;
+    period?: LeaderboardPeriod;
+    page?: number;
+    limit?: number;
+    search?: string;
+    viewerUserId?: string | null;
+  }): Promise<LeaderboardResult>;
+  getPublicPlayerProfile(userId: string): Promise<PublicPlayerProfile | null>;
+}
+
+export type LeaderboardPeriod = "daily" | "weekly" | "monthly" | "all";
+
+export interface LeaderboardEntry {
+  rank: number;
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  gamesPlayed: number;
+  wins: number;
+  losses: number;
+  winRate: number;
+  totalScore: number;
+  bestScore: number;
+  lastPlayedAt: string;
+}
+
+export interface MyLeaderboardSummary {
+  rank: number | null;
+  gamesPlayed: number;
+  wins: number;
+  losses: number;
+  winRate: number;
+  totalScore: number;
+  bestScore: number;
+  gamesRankedIn: number;
+  rankDelta: number | null;
+}
+
+export interface LeaderboardResult {
+  entries: LeaderboardEntry[];
+  totalPlayers: number;
+  page: number;
+  totalPages: number;
+  availableGames: Array<{ gameType: string; matchCount: number }>;
+  myRank: MyLeaderboardSummary | null;
+}
+
+export interface PublicPlayerGameStat {
+  gameType: string;
+  gamesPlayed: number;
+  wins: number;
+  losses: number;
+  winRate: number;
+  totalScore: number;
+  bestScore: number;
+}
+
+export interface PublicPlayerProfile {
+  user: {
+    id: string;
+    playerId: string;
+    displayName: string;
+    avatarKey: string;
+    createdAt: string;
+    lastSeenAt: string;
+  };
+  totals: {
+    gamesPlayed: number;
+    wins: number;
+    losses: number;
+    winRate: number;
+    totalScore: number;
+    globalRank: number | null;
+  };
+  gameStats: PublicPlayerGameStat[];
+  records: UserRecordStat[];
+  recentMatches: Array<{
+    id: string;
+    gameType: string;
+    endedAt: string;
+    score: number;
+    placement: number;
+    result: string;
+    playerCount: number;
+  }>;
 }

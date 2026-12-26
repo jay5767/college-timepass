@@ -32,6 +32,7 @@ import { registerAllServerGames } from "./games/index.js";
 import { MemoryRoomStore } from "./store/MemoryRoomStore.js";
 import type { RoomRecord } from "./store/IRoomStore.js";
 import { createDataStore } from "./db/index.js";
+import { createLeaderboardRouter } from "./leaderboard/routes.js";
 import { getAuthConfig } from "./auth/config.js";
 import { USER_COOKIE_NAME, maskIp, sha256WithSecret } from "./auth/crypto.js";
 import { createAuthRouter, verifyAdminFromRequest } from "./auth/routes.js";
@@ -415,6 +416,7 @@ export function createAppServer() {
       .catch(() => {});
   }, 60_000);
   serverPruneTimer.unref?.();
+  app.use(createLeaderboardRouter({ store: dataStore, getConfig: getAuthConfig }));
   app.use(
     createAdminRouter({
       store: dataStore,

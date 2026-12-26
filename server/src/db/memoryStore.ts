@@ -27,12 +27,17 @@ import type {
   GuestRecord,
   IDataStore,
   JoinEventRecord,
+  LeaderboardEntry,
+  LeaderboardPeriod,
+  LeaderboardResult,
   LoginCodeRecord,
   LoginEventRecord,
   MatchRecord,
   NotificationCategory,
   NotificationPreferencesRecord,
   NotificationRecord,
+  PublicPlayerGameStat,
+  PublicPlayerProfile,
   ServerVisibility,
   ServerMessageViewRecord,
   ServerChannelMessageViewRecord,
@@ -2034,5 +2039,224 @@ export class MemoryDataStore implements IDataStore {
     };
     this.notificationPrefs.set(userId, next);
     return next;
+  }
+
+  private computeMemoryRanked(
+    gameType?: string,
+    period: LeaderboardPeriod = "all",
+    excludeMatchId?: string
+  ): LeaderboardEntry[] {
+    const now = Date.now();
+    const cutoffMs =
+      period === "daily"
+        ? now - 24 * 60 * 60 * 1000
+        : period === "weekly"
+          ? now - 7 * 24 * 60 * 60 * 1000
+          : period === "monthly"
+            ? now - 30 * 24 * 60 * 60 * 1000
+            : 0;
+
+    const byUser = new Map<
+      string,
+      {
+        user: UserRecord;
+        gamesPlayed: number;
+        wins: number;
+        losses: number;
+        totalScore: number;
+        bestScore: number;
+        lastPlayedAt: string;
+      }
+    >();
+
+    for (const m of this.matches) {
+      if (excludeMatchId && m.id === excludeMatchId) continue;
+      if (gameType && gameType !== "all" && m.gameType !== gameType) continue;
+      const endedMs = Date.parse(m.endedAt);
+      if (cutoffMs > 0 && endedMs < cutoffMs) continue;
+
+      for (const mp of m.players) {
+        if (!mp.userId) continue;
+        const user = this.users.get(mp.userId);
+        if (!user || user.isDisabled) continue;
+        const cur = byUser.get(user.id) ?? {
+          user,
+          gamesPlayed: 0,
+          wins: 0,
+          losses: 0,
+          totalScore: 0,
+          bestScore: 0,
+          lastPlayedAt: m.endedAt,
+        };
+        cur.gamesPlayed += 1;
+        if (mp.result === "win") cur.wins += 1;
+        else if (mp.result === "loss") cur.losses += 1;
+        cur.totalScore += mp.score;
+        if (mp.score > cur.bestScore) cur.bestScore = mp.score;
+        if (Date.parse(m.endedAt) > Date.parse(cur.lastPlayedAt)) cur.lastPlayedAt = m.endedAt;
+        byUser.set(user.id, cur);
+      }
+    }
+
+    const sorted = Array.from(byUser.values())
+      .map((s) => ({
+        userId: s.user.id,
+        playerId: s.user.playerId,
+        displayName: s.user.displayName,
+        avatarKey: s.user.avatarKey,
+        gamesPlayed: s.gamesPlayed,
+        wins: s.wins,
+        losses: s.losses,
+        winRate: Math.round((s.wins / Math.max(1, s.gamesPlayed)) * 100),
+        totalScore: s.totalScore,
+        bestScore: s.bestScore,
+        lastPlayedAt: s.lastPlayedAt,
+      }))
+      .sort(
+        (a, b) =>
+          b.wins - a.wins ||
+          b.winRate - a.winRate ||
+          b.totalScore - a.totalScore ||
+          b.gamesPlayed - a.gamesPlayed ||
+          Date.parse(b.lastPlayedAt) - Date.parse(a.lastPlayedAt)
+      );
+
+    return sorted.map((item, idx) => ({ ...item, rank: idx + 1 }));
+  }
+
+  async getLeaderboard(opts: {
+    gameType?: string;
+    period?: LeaderboardPeriod;
+    page?: number;
+    limit?: number;
+    search?: string;
+    viewerUserId?: string | null;
+  }): Promise<LeaderboardResult> {
+    const period = opts.period ?? "all";
+    const page = Math.max(1, opts.page ?? 1);
+    const limit = Math.min(50, Math.max(1, opts.limit ?? 20));
+    const allRanked = this.computeMemoryRanked(opts.gameType, period);
+
+    const gameCounts = new Map<string, number>();
+    for (const m of this.matches) {
+      if (m.players.some((p) => p.userId)) {
+        gameCounts.set(m.gameType, (gameCounts.get(m.gameType) ?? 0) + 1);
+      }
+    }
+    const availableGames = Array.from(gameCounts.entries())
+      .map(([gameType, matchCount]) => ({ gameType, matchCount }))
+      .sort((a, b) => b.matchCount - a.matchCount);
+
+    const q = opts.search?.trim().toLowerCase() ?? "";
+    const filtered = q
+      ? allRanked.filter(
+          (e) =>
+            e.displayName.toLowerCase().includes(q) ||
+            e.playerId.toLowerCase().includes(q)
+        )
+      : allRanked;
+
+    const totalPlayers = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalPlayers / limit));
+    const offset = (page - 1) * limit;
+    const entries = filtered.slice(offset, offset + limit);
+
+    let myRank: LeaderboardResult["myRank"] = null;
+    if (opts.viewerUserId) {
+      const mine = allRanked.find((e) => e.userId === opts.viewerUserId) ?? null;
+      const viewerGames = new Set<string>();
+      let latestMatchId: string | undefined;
+      for (const m of this.matches) {
+        if (m.players.some((p) => p.userId === opts.viewerUserId)) {
+          viewerGames.add(m.gameType);
+          if (!latestMatchId) latestMatchId = m.id;
+        }
+      }
+      let rankDelta: number | null = null;
+      if (mine && latestMatchId) {
+        const prevRanked = this.computeMemoryRanked(opts.gameType, period, latestMatchId);
+        const prevMine = prevRanked.find((e) => e.userId === opts.viewerUserId);
+        if (prevMine) rankDelta = prevMine.rank - mine.rank;
+      }
+      myRank = {
+        rank: mine?.rank ?? null,
+        gamesPlayed: mine?.gamesPlayed ?? 0,
+        wins: mine?.wins ?? 0,
+        losses: mine?.losses ?? 0,
+        winRate: mine?.winRate ?? 0,
+        totalScore: mine?.totalScore ?? 0,
+        bestScore: mine?.bestScore ?? 0,
+        gamesRankedIn: viewerGames.size,
+        rankDelta,
+      };
+    }
+
+    return { entries, totalPlayers, page, totalPages, availableGames, myRank };
+  }
+
+  async getPublicPlayerProfile(userId: string): Promise<PublicPlayerProfile | null> {
+    const user = this.users.get(userId);
+    if (!user || user.isDisabled) return null;
+
+    const allGlobal = this.computeMemoryRanked("all", "all");
+    const globalEntry = allGlobal.find((e) => e.userId === userId) ?? null;
+
+    const byGame = new Map<string, PublicPlayerGameStat>();
+    const recentMatches: PublicPlayerProfile["recentMatches"] = [];
+
+    for (const m of this.matches) {
+      const self = m.players.find((p) => p.userId === userId);
+      if (!self) continue;
+      if (recentMatches.length < 15) {
+        recentMatches.push({
+          id: m.id,
+          gameType: m.gameType,
+          endedAt: m.endedAt,
+          score: self.score,
+          placement: self.placement,
+          result: self.result,
+          playerCount: m.players.length,
+        });
+      }
+      const cur = byGame.get(m.gameType) ?? {
+        gameType: m.gameType,
+        gamesPlayed: 0,
+        wins: 0,
+        losses: 0,
+        winRate: 0,
+        totalScore: 0,
+        bestScore: 0,
+      };
+      cur.gamesPlayed += 1;
+      if (self.result === "win") cur.wins += 1;
+      else if (self.result === "loss") cur.losses += 1;
+      cur.totalScore += self.score;
+      if (self.score > cur.bestScore) cur.bestScore = self.score;
+      cur.winRate = Math.round((cur.wins / Math.max(1, cur.gamesPlayed)) * 100);
+      byGame.set(m.gameType, cur);
+    }
+
+    const records = await this.listUserRecords(userId);
+    return {
+      user: {
+        id: user.id,
+        playerId: user.playerId,
+        displayName: user.displayName,
+        avatarKey: user.avatarKey,
+        createdAt: user.createdAt,
+        lastSeenAt: user.lastSeenAt,
+      },
+      totals: {
+        gamesPlayed: globalEntry?.gamesPlayed ?? 0,
+        wins: globalEntry?.wins ?? 0,
+        losses: globalEntry?.losses ?? 0,
+        winRate: globalEntry?.winRate ?? 0,
+        totalScore: globalEntry?.totalScore ?? 0,
+        globalRank: globalEntry?.rank ?? null,
+      },
+      gameStats: Array.from(byGame.values()).sort((a, b) => b.wins - a.wins || b.gamesPlayed - a.gamesPlayed),
+      records,
+      recentMatches,
+    };
   }
 }
