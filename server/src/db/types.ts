@@ -290,6 +290,21 @@ export interface ServerMessageViewRecord {
   createdAt: string;
 }
 
+export type VoiceChannelVisibility = "public" | "private";
+
+export interface VoiceChannelRecord {
+  id: string;
+  name: string;
+  description: string;
+  iconKey: string;
+  visibility: VoiceChannelVisibility;
+  maxParticipants: number;
+  inviteCode: string;
+  ownerId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -480,6 +495,29 @@ export interface IDataStore {
   pruneInactiveGameServers(cutoffIso: string): Promise<number>;
   listGameServerMessages(serverId: string, limit?: number): Promise<ServerMessageViewRecord[]>;
   createGameServerMessage(serverId: string, senderId: string, content: string): Promise<ServerMessageViewRecord>;
+
+  // Voice Channels
+  createVoiceChannel(input: {
+    name: string;
+    description: string;
+    iconKey: string;
+    visibility: VoiceChannelVisibility;
+    maxParticipants: number;
+    ownerId: string;
+  }): Promise<VoiceChannelRecord>;
+  getVoiceChannelById(channelId: string): Promise<VoiceChannelRecord | null>;
+  getVoiceChannelByInviteCode(inviteCode: string): Promise<VoiceChannelRecord | null>;
+  updateVoiceChannel(
+    channelId: string,
+    patch: Partial<Pick<VoiceChannelRecord, "name" | "description" | "iconKey" | "visibility" | "maxParticipants">>
+  ): Promise<VoiceChannelRecord | null>;
+  deleteVoiceChannel(channelId: string): Promise<boolean>;
+  listAllVoiceChannels(): Promise<VoiceChannelRecord[]>;
+  listVoiceChannelsForUser(userId: string): Promise<VoiceChannelRecord[]>;
+  isVoiceChannelMember(channelId: string, userId: string): Promise<boolean>;
+  addVoiceChannelMember(channelId: string, userId: string, role?: GroupRole): Promise<boolean>;
+  removeVoiceChannelMember(channelId: string, userId: string): Promise<boolean>;
+  listVoiceChannelMembers(channelId: string): Promise<GroupMemberViewRecord[]>;
 
   // Guests
   upsertGuestActivity(input: {

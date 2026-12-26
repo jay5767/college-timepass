@@ -19,6 +19,7 @@
     "@twemoji/api": "^17.0.3",
     "d3-geo": "^3.1.2",
     "framer-motion": "^12.6.2",
+    "livekit-client": "^2.26.3",
     "lucide-react": "^0.487.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.0.0",

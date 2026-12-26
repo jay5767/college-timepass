@@ -24,6 +24,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage").then((m) => ({ default:
 const FriendsPage = lazy(() => import("./pages/FriendsPage").then((m) => ({ default: m.FriendsPage })));
 const GroupDetailPage = lazy(() => import("./pages/GroupDetailPage").then((m) => ({ default: m.GroupDetailPage })));
 const ServersPage = lazy(() => import("./pages/ServersPage").then((m) => ({ default: m.ServersPage })));
+const VoiceChannelsPage = lazy(() => import("./pages/VoiceChannelsPage").then((m) => ({ default: m.VoiceChannelsPage })));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
 const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));
@@ -90,6 +91,7 @@ function AppShell() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/friends" element={<FriendsPage />} />
               <Route path="/servers" element={<ServersPage />} />
+              <Route path="/voice" element={<VoiceChannelsPage />} />
               <Route path="/groups" element={<Navigate to="/friends?tab=groups" replace />} />
               <Route path="/groups/:groupId" element={<GroupDetailPage />} />
               <Route path="/games/:gameId" element={<GameDetailPage />} />

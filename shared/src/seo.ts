@@ -355,6 +355,8 @@ export function getRouteSeoMeta(rawPathname: string): RouteSeoMeta {
     pathname === "/friends" ||
     pathname === "/servers" ||
     pathname.startsWith("/servers/") ||
+    pathname === "/voice" ||
+    pathname.startsWith("/voice/") ||
     pathname === "/groups" ||
     pathname.startsWith("/groups/") ||
     pathname.startsWith("/r/")

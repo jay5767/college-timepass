@@ -78,6 +78,9 @@ interface SocketContextValue {
   ) => () => void;
   subscribeServersUpdated: (cb: () => void) => () => void;
   subscribeServerChat: (serverId: string, onMessage: (msg: unknown) => void) => () => void;
+  subscribeVoiceUpdated: (cb: () => void) => () => void;
+  emitVoiceJoin: (channelId: string) => void;
+  emitVoiceLeave: (channelId: string) => void;
 }
 
 const SocketContext = createContext<SocketContextValue | null>(null);
@@ -487,6 +490,36 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const subscribeVoiceUpdated = useCallback((cb: () => void) => {
+    const sock = socketRef.current as unknown as {
+      on: (ev: string, fn: () => void) => void;
+      off: (ev: string, fn: () => void) => void;
+    } | null;
+    if (!sock) return () => {};
+    sock.on("voice:updated", cb);
+    return () => sock.off("voice:updated", cb);
+  }, []);
+
+  const emitVoiceJoin = useCallback((channelId: string) => {
+    const sock = socketRef.current as unknown as {
+      connected: boolean;
+      emit: (ev: string, data: unknown) => void;
+    } | null;
+    if (sock?.connected) {
+      sock.emit("voice:join", { channelId });
+    }
+  }, []);
+
+  const emitVoiceLeave = useCallback((channelId: string) => {
+    const sock = socketRef.current as unknown as {
+      connected: boolean;
+      emit: (ev: string, data: unknown) => void;
+    } | null;
+    if (sock?.connected) {
+      sock.emit("voice:leave", { channelId });
+    }
+  }, []);
+
   const value = useMemo(
     () => ({
       connected,
@@ -515,6 +548,9 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       subscribeGroupChat,
       subscribeServersUpdated,
       subscribeServerChat,
+      subscribeVoiceUpdated,
+      emitVoiceJoin,
+      emitVoiceLeave,
     }),
     [
       connected,
@@ -543,6 +579,9 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       subscribeGroupChat,
       subscribeServersUpdated,
       subscribeServerChat,
+      subscribeVoiceUpdated,
+      emitVoiceJoin,
+      emitVoiceLeave,
     ]
   );
 

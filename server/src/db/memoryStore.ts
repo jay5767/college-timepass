@@ -31,6 +31,8 @@ import type {
   SessionRecord,
   UserRecord,
   UserRecordStat,
+  VoiceChannelRecord,
+  VoiceChannelVisibility,
 } from "./types.js";
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
@@ -77,6 +79,8 @@ export class MemoryDataStore implements IDataStore {
     content: string;
     createdAt: string;
   }> = [];
+  private voiceChannels = new Map<string, VoiceChannelRecord>();
+  private voiceChannelMembers = new Map<string, { channelId: string; userId: string; role: GroupRole; joinedAt: string }>();
 
   async init(): Promise<void> {}
 
@@ -1323,5 +1327,122 @@ export class MemoryDataStore implements IDataStore {
       content: rec.content,
       createdAt: rec.createdAt,
     };
+  }
+
+  private voiceMemberKey(channelId: string, userId: string): string {
+    return `${channelId}::${userId}`;
+  }
+
+  async createVoiceChannel(input: {
+    name: string;
+    description: string;
+    iconKey: string;
+    visibility: VoiceChannelVisibility;
+    maxParticipants: number;
+    ownerId: string;
+  }): Promise<VoiceChannelRecord> {
+    const now = new Date().toISOString();
+    const channel: VoiceChannelRecord = {
+      id: randomUUID(),
+      name: input.name,
+      description: input.description,
+      iconKey: input.iconKey,
+      visibility: input.visibility,
+      maxParticipants: input.maxParticipants,
+      inviteCode: randomBytes(6).toString("hex"),
+      ownerId: input.ownerId,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.voiceChannels.set(channel.id, channel);
+    this.voiceChannelMembers.set(this.voiceMemberKey(channel.id, input.ownerId), {
+      channelId: channel.id,
+      userId: input.ownerId,
+      role: "owner",
+      joinedAt: now,
+    });
+    return channel;
+  }
+
+  async getVoiceChannelById(channelId: string): Promise<VoiceChannelRecord | null> {
+    return this.voiceChannels.get(channelId) ?? null;
+  }
+
+  async getVoiceChannelByInviteCode(inviteCode: string): Promise<VoiceChannelRecord | null> {
+    const target = inviteCode.trim();
+    for (const c of this.voiceChannels.values()) {
+      if (c.inviteCode === target) return c;
+    }
+    return null;
+  }
+
+  async updateVoiceChannel(
+    channelId: string,
+    patch: Partial<Pick<VoiceChannelRecord, "name" | "description" | "iconKey" | "visibility" | "maxParticipants">>
+  ): Promise<VoiceChannelRecord | null> {
+    const c = this.voiceChannels.get(channelId);
+    if (!c) return null;
+    Object.assign(c, patch, { updatedAt: new Date().toISOString() });
+    return c;
+  }
+
+  async deleteVoiceChannel(channelId: string): Promise<boolean> {
+    const deleted = this.voiceChannels.delete(channelId);
+    if (!deleted) return false;
+    for (const [k, m] of this.voiceChannelMembers.entries()) {
+      if (m.channelId === channelId) this.voiceChannelMembers.delete(k);
+    }
+    return true;
+  }
+
+  async listAllVoiceChannels(): Promise<VoiceChannelRecord[]> {
+    return Array.from(this.voiceChannels.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+
+  async listVoiceChannelsForUser(userId: string): Promise<VoiceChannelRecord[]> {
+    const ids = new Set<string>();
+    for (const m of this.voiceChannelMembers.values()) {
+      if (m.userId === userId) ids.add(m.channelId);
+    }
+    return Array.from(this.voiceChannels.values())
+      .filter((c) => ids.has(c.id))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+
+  async isVoiceChannelMember(channelId: string, userId: string): Promise<boolean> {
+    return this.voiceChannelMembers.has(this.voiceMemberKey(channelId, userId));
+  }
+
+  async addVoiceChannelMember(channelId: string, userId: string, role: GroupRole = "member"): Promise<boolean> {
+    const key = this.voiceMemberKey(channelId, userId);
+    if (this.voiceChannelMembers.has(key)) return false;
+    this.voiceChannelMembers.set(key, { channelId, userId, role, joinedAt: new Date().toISOString() });
+    return true;
+  }
+
+  async removeVoiceChannelMember(channelId: string, userId: string): Promise<boolean> {
+    return this.voiceChannelMembers.delete(this.voiceMemberKey(channelId, userId));
+  }
+
+  async listVoiceChannelMembers(channelId: string): Promise<GroupMemberViewRecord[]> {
+    const out: GroupMemberViewRecord[] = [];
+    for (const m of this.voiceChannelMembers.values()) {
+      if (m.channelId !== channelId) continue;
+      const u = this.users.get(m.userId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        userId: u.id,
+        playerId: u.playerId,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        role: m.role,
+        lastSeenAt: u.lastSeenAt,
+        joinedAt: m.joinedAt,
+      });
+    }
+    return out.sort((a, b) => {
+      if (a.role !== b.role) return a.role === "owner" ? -1 : 1;
+      return a.displayName.localeCompare(b.displayName);
+    });
   }
 }

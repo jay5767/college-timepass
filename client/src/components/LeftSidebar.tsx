@@ -99,8 +99,10 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
         ? "community"
         : location.pathname.startsWith("/servers")
           ? "servers"
-          : location.pathname.startsWith("/profile")
-          ? "profile"
+          : location.pathname.startsWith("/voice")
+            ? "voice"
+            : location.pathname.startsWith("/profile")
+              ? "profile"
           : location.pathname.startsWith("/about")
             ? "about"
             : null;
@@ -143,7 +145,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       return;
     }
     if (id === "voice") {
-      showToast("Voice Channels are coming in a future update!", "info");
+      navigate("/voice");
       return;
     }
     if (id === "leaderboard") {
@@ -160,7 +162,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
     { id: "discover", label: "Discover Games", Icon: Compass },
     { id: "community", label: "Friends & Community", Icon: Users },
     { id: "servers", label: "Servers", Icon: Server },
-    { id: "voice", label: "Voice Channels", Icon: Mic, badge: "Soon" },
+    { id: "voice", label: "Voice Channels", Icon: Mic },
     { id: "leaderboard", label: "Leaderboard", Icon: Trophy, badge: "Soon" },
     { id: "profile", label: "Profile", Icon: User },
     { id: "about", label: "About", Icon: Info },

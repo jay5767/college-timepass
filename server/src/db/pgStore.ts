@@ -38,6 +38,8 @@ import type {
   SessionRecord,
   UserRecord,
   UserRecordStat,
+  VoiceChannelRecord,
+  VoiceChannelVisibility,
 } from "./types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1680,5 +1682,143 @@ export class PgDataStore implements IDataStore {
       content: String(r.content),
       createdAt: new Date(String(r.created_at)).toISOString(),
     };
+  }
+
+  private mapVoiceChannel(r: Record<string, unknown>): VoiceChannelRecord {
+    return {
+      id: String(r.id),
+      name: String(r.name),
+      description: String(r.description ?? ""),
+      iconKey: String(r.icon_key ?? "mic"),
+      visibility: (String(r.visibility) === "private" ? "private" : "public") as VoiceChannelVisibility,
+      maxParticipants: Number(r.max_participants ?? 8),
+      inviteCode: String(r.invite_code),
+      ownerId: String(r.owner_id),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async createVoiceChannel(input: {
+    name: string;
+    description: string;
+    iconKey: string;
+    visibility: VoiceChannelVisibility;
+    maxParticipants: number;
+    ownerId: string;
+  }): Promise<VoiceChannelRecord> {
+    const id = randomUUID();
+    const inviteCode = randomBytes(6).toString("hex");
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const res = await client.query(
+        `INSERT INTO voice_channels (id, name, description, icon_key, visibility, max_participants, invite_code, owner_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
+        [id, input.name, input.description, input.iconKey, input.visibility, input.maxParticipants, inviteCode, input.ownerId]
+      );
+      await client.query(
+        `INSERT INTO voice_channel_members (channel_id, user_id, role) VALUES ($1, $2, 'owner')`,
+        [id, input.ownerId]
+      );
+      await client.query("COMMIT");
+      return this.mapVoiceChannel(res.rows[0]);
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async getVoiceChannelById(channelId: string): Promise<VoiceChannelRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM voice_channels WHERE id = $1`, [channelId]);
+    return res.rows[0] ? this.mapVoiceChannel(res.rows[0]) : null;
+  }
+
+  async getVoiceChannelByInviteCode(inviteCode: string): Promise<VoiceChannelRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM voice_channels WHERE invite_code = $1`, [inviteCode.trim()]);
+    return res.rows[0] ? this.mapVoiceChannel(res.rows[0]) : null;
+  }
+
+  async updateVoiceChannel(
+    channelId: string,
+    patch: Partial<Pick<VoiceChannelRecord, "name" | "description" | "iconKey" | "visibility" | "maxParticipants">>
+  ): Promise<VoiceChannelRecord | null> {
+    const current = await this.getVoiceChannelById(channelId);
+    if (!current) return null;
+    const merged = { ...current, ...patch };
+    const res = await this.pool.query(
+      `UPDATE voice_channels
+       SET name=$2, description=$3, icon_key=$4, visibility=$5, max_participants=$6, updated_at=NOW()
+       WHERE id=$1 RETURNING *`,
+      [channelId, merged.name, merged.description, merged.iconKey, merged.visibility, merged.maxParticipants]
+    );
+    return res.rows[0] ? this.mapVoiceChannel(res.rows[0]) : null;
+  }
+
+  async deleteVoiceChannel(channelId: string): Promise<boolean> {
+    const res = await this.pool.query(`DELETE FROM voice_channels WHERE id = $1`, [channelId]);
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async listAllVoiceChannels(): Promise<VoiceChannelRecord[]> {
+    const res = await this.pool.query(`SELECT * FROM voice_channels ORDER BY created_at DESC`);
+    return res.rows.map((r) => this.mapVoiceChannel(r));
+  }
+
+  async listVoiceChannelsForUser(userId: string): Promise<VoiceChannelRecord[]> {
+    const res = await this.pool.query(
+      `SELECT vc.* FROM voice_channels vc
+       JOIN voice_channel_members vcm ON vcm.channel_id = vc.id
+       WHERE vcm.user_id = $1
+       ORDER BY vc.created_at DESC`,
+      [userId]
+    );
+    return res.rows.map((r) => this.mapVoiceChannel(r));
+  }
+
+  async isVoiceChannelMember(channelId: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `SELECT 1 FROM voice_channel_members WHERE channel_id = $1 AND user_id = $2 LIMIT 1`,
+      [channelId, userId]
+    );
+    return res.rows.length > 0;
+  }
+
+  async addVoiceChannelMember(channelId: string, userId: string, role: GroupRole = "member"): Promise<boolean> {
+    const res = await this.pool.query(
+      `INSERT INTO voice_channel_members (channel_id, user_id, role) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+      [channelId, userId, role]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async removeVoiceChannelMember(channelId: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `DELETE FROM voice_channel_members WHERE channel_id = $1 AND user_id = $2`,
+      [channelId, userId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async listVoiceChannelMembers(channelId: string): Promise<GroupMemberViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT u.id AS user_id, u.player_id, u.display_name, u.avatar_key, vcm.role, u.last_seen_at, vcm.joined_at
+       FROM voice_channel_members vcm
+       JOIN users u ON u.id = vcm.user_id
+       WHERE vcm.channel_id = $1 AND u.is_disabled = FALSE
+       ORDER BY (CASE WHEN vcm.role = 'owner' THEN 0 ELSE 1 END), u.display_name ASC`,
+      [channelId]
+    );
+    return res.rows.map((r) => ({
+      userId: String(r.user_id),
+      playerId: String(r.player_id),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      role: (String(r.role) === "owner" ? "owner" : "member") as GroupRole,
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      joinedAt: new Date(String(r.joined_at)).toISOString(),
+    }));
   }
 }

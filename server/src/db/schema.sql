@@ -272,3 +272,26 @@ CREATE TABLE IF NOT EXISTS server_messages (
 
 CREATE INDEX IF NOT EXISTS idx_server_messages_server_created
   ON server_messages (server_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS voice_channels (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  icon_key TEXT NOT NULL DEFAULT 'mic',
+  visibility TEXT NOT NULL DEFAULT 'public',
+  max_participants INTEGER NOT NULL DEFAULT 8,
+  invite_code TEXT NOT NULL UNIQUE,
+  owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (visibility IN ('public', 'private'))
+);
+
+CREATE TABLE IF NOT EXISTS voice_channel_members (
+  channel_id TEXT NOT NULL REFERENCES voice_channels(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL DEFAULT 'member',
+  joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (channel_id, user_id),
+  CHECK (role IN ('owner', 'member'))
+);

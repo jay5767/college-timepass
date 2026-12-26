@@ -40,6 +40,7 @@ import { createFriendsRouter } from "./friends/routes.js";
 import { createGroupsRouter } from "./groups/routes.js";
 import { createGroupChatRouter } from "./groups/chatRoutes.js";
 import { createServersRouter } from "./servers/routes.js";
+import { createVoiceRouter, VoicePresenceRegistry } from "./voice/routes.js";
 import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
@@ -303,6 +304,22 @@ export function createAppServer() {
           payload
         );
       },
+    })
+  );
+
+  const voicePresence = new VoicePresenceRegistry();
+  const emitVoiceUpdated = (channelId?: string) => {
+    (io as unknown as { emit: (ev: string, data: unknown) => void }).emit("voice:updated", {
+      channelId: channelId ?? null,
+      at: Date.now(),
+    });
+  };
+  app.use(
+    createVoiceRouter({
+      store: dataStore,
+      getConfig: getAuthConfig,
+      presence: voicePresence,
+      emitVoiceUpdated,
     })
   );
 
@@ -671,6 +688,54 @@ export function createAppServer() {
       const serverId = typeof (raw as { serverId?: unknown })?.serverId === "string" ? (raw as { serverId: string }).serverId.trim() : "";
       if (serverId) {
         void socket.leave(`server:${serverId}`);
+      }
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown, cb?: (res: unknown) => void) => void) => void;
+      }
+    ).on("voice:join", async (raw, cb) => {
+      const channelId = typeof (raw as { channelId?: unknown })?.channelId === "string" ? (raw as { channelId: string }).channelId.trim() : "";
+      if (!channelId) {
+        cb?.({ ok: false });
+        return;
+      }
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId) {
+        cb?.({ ok: false });
+        return;
+      }
+      const [user, channel] = await Promise.all([
+        dataStore.getUserById(identity.userId),
+        dataStore.getVoiceChannelById(channelId),
+      ]);
+      if (!user || user.isDisabled || !channel) {
+        cb?.({ ok: false });
+        return;
+      }
+      if (channel.visibility === "private" && channel.ownerId !== user.id) {
+        const isMember = await dataStore.isVoiceChannelMember(channel.id, user.id);
+        if (!isMember) {
+          cb?.({ ok: false });
+          return;
+        }
+      }
+      voicePresence.join(channel.id, user, socket.id);
+      emitVoiceUpdated(channel.id);
+      cb?.({ ok: true });
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown) => void) => void;
+      }
+    ).on("voice:leave", async (raw) => {
+      const channelId = typeof (raw as { channelId?: unknown })?.channelId === "string" ? (raw as { channelId: string }).channelId.trim() : "";
+      if (!channelId) return;
+      const identity = await resolveSocketIdentity(socket);
+      if (identity.userId && voicePresence.leave(channelId, identity.userId, socket.id)) {
+        emitVoiceUpdated(channelId);
       }
     });
 
@@ -1073,6 +1138,10 @@ export function createAppServer() {
 
     socket.on("disconnect", () => {
       socketMeta.delete(socket.id);
+      const affectedVoice = voicePresence.leaveAllForSocket(socket.id);
+      for (const cid of affectedVoice) {
+        emitVoiceUpdated(cid);
+      }
       const room = roomManager.detachSocket(socket.id);
       if (room) {
         broadcastRoom(room);
