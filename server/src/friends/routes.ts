@@ -7,6 +7,7 @@ import type { IDataStore, UserRecord } from "../db/types.js";
 const requestBodySchema = z
   .object({
     targetUserId: z.string().min(1).max(100).optional(),
+    playerId: z.string().trim().min(6).max(16).optional(),
     username: z.string().trim().min(2).max(16).optional(),
   })
   .strict();
@@ -48,6 +49,7 @@ export function createFriendsRouter(opts: {
     res.json({
       friends: friends.map((f) => ({
         userId: f.userId,
+        playerId: f.playerId,
         displayName: f.displayName,
         avatarKey: f.avatarKey,
         online: checkOnline(f.userId, f.lastSeenAt),
@@ -56,6 +58,7 @@ export function createFriendsRouter(opts: {
       incoming: incoming.map((r) => ({
         id: r.id,
         userId: r.userId,
+        playerId: r.playerId,
         displayName: r.displayName,
         avatarKey: r.avatarKey,
         online: checkOnline(r.userId, r.lastSeenAt),
@@ -64,6 +67,7 @@ export function createFriendsRouter(opts: {
       outgoing: outgoing.map((r) => ({
         id: r.id,
         userId: r.userId,
+        playerId: r.playerId,
         displayName: r.displayName,
         avatarKey: r.avatarKey,
         online: checkOnline(r.userId, r.lastSeenAt),
@@ -76,48 +80,65 @@ export function createFriendsRouter(opts: {
     const user = await requireUser(req, res);
     if (!user) return;
 
-    const raw = typeof req.query.username === "string" ? req.query.username.trim() : "";
-    if (raw.length < 2 || raw.length > 16 || !/^[a-zA-Z0-9 ]+$/.test(raw)) {
-      res.status(400).json({ ok: false, error: "Enter an exact username (2–16 letters, numbers, or spaces)." });
+    const rawParam =
+      typeof req.query.q === "string"
+        ? req.query.q
+        : typeof req.query.username === "string"
+          ? req.query.username
+          : "";
+    const raw = rawParam.trim();
+    const strippedId = raw.replace(/^(#|id:)/i, "").trim();
+    const isIdQuery = /^\d{6,12}$/.test(strippedId);
+
+    if (!isIdQuery && (raw.length < 2 || raw.length > 16 || !/^[a-zA-Z0-9 ]+$/.test(raw))) {
+      res.status(400).json({
+        ok: false,
+        error: "Enter a Player ID (e.g. 54829103) or exact username (2–16 letters, numbers, or spaces).",
+      });
       return;
     }
 
-    const found = await store.findUserByExactUsername(raw);
-    if (!found) {
+    const matches = await store.findUsersByQuery(raw);
+    if (matches.length === 0) {
       res.json({ results: [] });
       return;
     }
-    if (found.id === user.id) {
+
+    const others = matches.filter((m) => m.id !== user.id);
+    if (others.length === 0) {
       res.json({ results: [], selfMatch: true });
       return;
     }
 
-    const alreadyFriends = await store.areFriends(user.id, found.id);
-    let relationStatus: "none" | "friends" | "outgoing_pending" | "incoming_pending" = "none";
-    let requestId: string | null = null;
+    const results = await Promise.all(
+      others.map(async (found) => {
+        const alreadyFriends = await store.areFriends(user.id, found.id);
+        let relationStatus: "none" | "friends" | "outgoing_pending" | "incoming_pending" = "none";
+        let requestId: string | null = null;
 
-    if (alreadyFriends) {
-      relationStatus = "friends";
-    } else {
-      const pending = await store.getPendingFriendRequestBetween(user.id, found.id);
-      if (pending) {
-        requestId = pending.id;
-        relationStatus = pending.senderId === user.id ? "outgoing_pending" : "incoming_pending";
-      }
-    }
+        if (alreadyFriends) {
+          relationStatus = "friends";
+        } else {
+          const pending = await store.getPendingFriendRequestBetween(user.id, found.id);
+          if (pending) {
+            requestId = pending.id;
+            relationStatus = pending.senderId === user.id ? "outgoing_pending" : "incoming_pending";
+          }
+        }
 
-    res.json({
-      results: [
-        {
+        return {
           userId: found.id,
+          playerId: found.playerId,
           displayName: found.displayName,
           avatarKey: found.avatarKey,
           online: checkOnline(found.id, found.lastSeenAt),
           relationStatus,
           requestId,
-        },
-      ],
-    });
+        };
+      })
+    );
+
+    res.json({ results });
   });
 
   router.post("/api/friends/request", requireCsrf, async (req, res) => {
@@ -125,14 +146,16 @@ export function createFriendsRouter(opts: {
     if (!user) return;
 
     const parsed = requestBodySchema.safeParse(req.body);
-    if (!parsed.success || (!parsed.data.targetUserId && !parsed.data.username)) {
-      res.status(400).json({ ok: false, error: "Target username or user ID is required." });
+    if (!parsed.success || (!parsed.data.targetUserId && !parsed.data.playerId && !parsed.data.username)) {
+      res.status(400).json({ ok: false, error: "Target Player ID, username, or user ID is required." });
       return;
     }
 
     const target = parsed.data.targetUserId
       ? await store.getUserById(parsed.data.targetUserId)
-      : await store.findUserByExactUsername(parsed.data.username ?? "");
+      : parsed.data.playerId
+        ? await store.getUserByPlayerId(parsed.data.playerId)
+        : await store.findUserByExactUsername(parsed.data.username ?? "");
 
     if (!target || target.isDisabled) {
       res.status(404).json({ ok: false, error: "User not found." });

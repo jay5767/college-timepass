@@ -3,6 +3,7 @@ import { apiUrl } from "../utils/api";
 
 export interface AuthUser {
   id: string;
+  playerId: string;
   displayName: string;
   avatarKey: string;
   linkedMethods: {

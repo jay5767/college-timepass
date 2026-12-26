@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import {
   Check,
   Clock,
+  Copy,
   Search,
   UserCheck,
   UserMinus,
@@ -16,6 +17,7 @@ type FriendsTab = "all" | "add" | "requests";
 
 interface FriendItem {
   userId: string;
+  playerId: string;
   displayName: string;
   avatarKey: string;
   online: boolean;
@@ -25,6 +27,7 @@ interface FriendItem {
 interface FriendRequestItem {
   id: string;
   userId: string;
+  playerId: string;
   displayName: string;
   avatarKey: string;
   online: boolean;
@@ -33,6 +36,7 @@ interface FriendRequestItem {
 
 interface SearchResultItem {
   userId: string;
+  playerId: string;
   displayName: string;
   avatarKey: string;
   online: boolean;
@@ -66,6 +70,18 @@ export function FriendsPage() {
   const [searchError, setSearchError] = useState<string | null>(null);
   const [searchResults, setSearchResults] = useState<SearchResultItem[] | null>(null);
   const [selfMatch, setSelfMatch] = useState(false);
+  const [copiedMyId, setCopiedMyId] = useState(false);
+
+  const handleCopyMyId = async () => {
+    if (!user?.playerId) return;
+    try {
+      await navigator.clipboard.writeText(user.playerId);
+      setCopiedMyId(true);
+      setTimeout(() => setCopiedMyId(false), 1800);
+    } catch {
+      // ignore clipboard error
+    }
+  };
 
   const loadFriends = useCallback(async () => {
     if (!user) return;
@@ -102,9 +118,11 @@ export function FriendsPage() {
   const onlineCount = useMemo(() => friends.filter((f) => f.online).length, [friends]);
 
   const filteredFriends = useMemo(() => {
-    const q = friendSearch.trim().toLowerCase();
+    const q = friendSearch.trim().toLowerCase().replace(/^#/, "");
     if (!q) return friends;
-    return friends.filter((f) => f.displayName.toLowerCase().includes(q));
+    return friends.filter(
+      (f) => f.displayName.toLowerCase().includes(q) || (f.playerId || "").toLowerCase().includes(q)
+    );
   }, [friends, friendSearch]);
 
   const handleSearchUser = async (e: FormEvent) => {
@@ -114,12 +132,12 @@ export function FriendsPage() {
     setActionMsg(null);
     const q = usernameQuery.trim();
     if (q.length < 2) {
-      setSearchError("Enter at least 2 characters for an exact username search.");
+      setSearchError("Enter a Player ID (e.g. 54829103) or exact username.");
       return;
     }
     setSearching(true);
     try {
-      const res = await apiFetch(`/api/friends/search?username=${encodeURIComponent(q)}`);
+      const res = await apiFetch(`/api/friends/search?q=${encodeURIComponent(q)}`);
       const data = (await res.json().catch(() => ({}))) as {
         results?: SearchResultItem[];
         selfMatch?: boolean;
@@ -298,8 +316,26 @@ export function FriendsPage() {
               Friends
             </h1>
             <p className="text-sm text-[var(--muted)]">
-              Connect and play with your friends.
+              Connect and play with your friends using unique Player IDs.
             </p>
+            {user.playerId && (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => void handleCopyMyId()}
+                  className="inline-flex items-center gap-2 rounded-lg border border-violet-500/35 bg-violet-500/10 px-3 py-1 font-mono text-xs font-bold text-violet-200 hover:bg-violet-500/20 transition-colors"
+                >
+                  <span>Your Player ID: {user.playerId}</span>
+                  {copiedMyId ? (
+                    <span className="inline-flex items-center gap-1 text-emerald-400">
+                      <Check className="w-3.5 h-3.5" /> Copied
+                    </span>
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 opacity-80" />
+                  )}
+                </button>
+              </div>
+            )}
           </div>
 
           <button
@@ -403,8 +439,8 @@ export function FriendsPage() {
                 type="search"
                 value={friendSearch}
                 onChange={(e) => setFriendSearch(e.target.value)}
-                placeholder="Search friends..."
-                aria-label="Search friends"
+                placeholder="Search by name or Player ID..."
+                aria-label="Search friends by name or Player ID"
                 className="ctp-input w-full pl-9 text-sm"
               />
             </label>
@@ -451,7 +487,14 @@ export function FriendsPage() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <div className="font-bold text-sm truncate">{f.displayName}</div>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-bold text-sm truncate">{f.displayName}</span>
+                          {f.playerId && (
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                              ID: {f.playerId}
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[11px] flex items-center gap-2 text-[var(--muted)]">
                           <span className={f.online ? "text-emerald-600 dark:text-emerald-400 font-semibold" : ""}>
                             {f.online ? "Online" : "Offline"}
@@ -509,9 +552,9 @@ export function FriendsPage() {
       {tab === "add" && (
         <div className="ctp-card p-5 sm:p-6 space-y-5">
           <div>
-            <h2 className="text-lg font-bold">Find a Player by Username</h2>
+            <h2 className="text-lg font-bold">Find a Player by ID or Username</h2>
             <p className="text-xs text-[var(--muted)] mt-0.5">
-              Enter their exact RAGNAROK display name to send a friend request.
+              Enter their unique 8-digit Player ID (e.g. 54829103) or exact RAGNAROK username to send a friend request.
             </p>
           </div>
 
@@ -523,8 +566,8 @@ export function FriendsPage() {
                 setSearchError(null);
                 setUsernameQuery(e.target.value);
               }}
-              placeholder="Exact username (e.g. jay)"
-              aria-label="Exact username"
+              placeholder="Player ID (e.g. 54829103) or exact username"
+              aria-label="Player ID or exact username"
               className="ctp-input flex-1 text-sm"
             />
             <button
@@ -553,7 +596,7 @@ export function FriendsPage() {
 
           {searchResults !== null && !selfMatch && searchResults.length === 0 && (
             <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-xs text-[var(--muted)]">
-              No registered player found with the exact username "{usernameQuery.trim()}".
+              No registered player found matching "{usernameQuery.trim()}".
             </div>
           )}
 
@@ -565,7 +608,14 @@ export function FriendsPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <PixelAvatarBadge avatarKey={r.avatarKey} size={44} />
                       <div className="min-w-0">
-                        <div className="font-bold text-sm truncate">{r.displayName}</div>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-bold text-sm truncate">{r.displayName}</span>
+                          {r.playerId && (
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                              ID: {r.playerId}
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[11px] text-[var(--muted)] flex items-center gap-1.5">
                           <span
                             className={`w-2 h-2 rounded-full ${
@@ -640,7 +690,14 @@ export function FriendsPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <PixelAvatarBadge avatarKey={r.avatarKey} size={40} />
                       <div className="min-w-0">
-                        <div className="font-bold text-sm truncate">{r.displayName}</div>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-bold text-sm truncate">{r.displayName}</span>
+                          {r.playerId && (
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                              ID: {r.playerId}
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[11px] text-[var(--muted)]">
                           Sent {new Date(r.createdAt).toLocaleDateString()}
                         </div>
@@ -692,7 +749,14 @@ export function FriendsPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <PixelAvatarBadge avatarKey={r.avatarKey} size={40} />
                       <div className="min-w-0">
-                        <div className="font-bold text-sm truncate">{r.displayName}</div>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-bold text-sm truncate">{r.displayName}</span>
+                          {r.playerId && (
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                              ID: {r.playerId}
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
                           Pending
                         </div>

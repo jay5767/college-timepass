@@ -1,5 +1,6 @@
 export interface UserRecord {
   id: string;
+  playerId: string;
   email: string | null;
   displayName: string;
   avatarKey: string;
@@ -122,6 +123,7 @@ export type FriendRequestStatus = "pending" | "accepted" | "declined" | "cancell
 
 export interface FriendProfileRecord {
   userId: string;
+  playerId: string;
   displayName: string;
   avatarKey: string;
   lastSeenAt: string;
@@ -140,6 +142,7 @@ export interface FriendRequestRecord {
 export interface FriendRequestViewRecord {
   id: string;
   userId: string;
+  playerId: string;
   displayName: string;
   avatarKey: string;
   lastSeenAt: string;
@@ -232,7 +235,9 @@ export interface IDataStore {
   listAppDownloads(filters?: { platform?: string }): Promise<AppDownloadRecord[]>;
 
   // Friends & Friend Requests
+  getUserByPlayerId(playerId: string): Promise<UserRecord | null>;
   findUserByExactUsername(username: string): Promise<UserRecord | null>;
+  findUsersByQuery(query: string): Promise<UserRecord[]>;
   areFriends(userA: string, userB: string): Promise<boolean>;
   listFriends(userId: string): Promise<FriendProfileRecord[]>;
   removeFriendship(userA: string, userB: string): Promise<boolean>;

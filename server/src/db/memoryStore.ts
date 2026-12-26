@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import type {
   AdminAuditRecord,
   AdminDashboardStats,
@@ -87,6 +87,21 @@ export class MemoryDataStore implements IDataStore {
     return null;
   }
 
+  private allocatePlayerId(): string {
+    for (let i = 0; i < 50; i++) {
+      const candidate = String(randomInt(10_000_000, 100_000_000));
+      let used = false;
+      for (const u of this.users.values()) {
+        if (u.playerId === candidate) {
+          used = true;
+          break;
+        }
+      }
+      if (!used) return candidate;
+    }
+    return String(randomInt(10_000_000, 100_000_000));
+  }
+
   async createUser(input: {
     email: string | null;
     displayName: string;
@@ -97,6 +112,7 @@ export class MemoryDataStore implements IDataStore {
     const now = new Date().toISOString();
     const user: UserRecord = {
       id: randomUUID(),
+      playerId: this.allocatePlayerId(),
       email: input.email ? input.email.toLowerCase() : null,
       displayName: input.displayName,
       avatarKey: input.avatarKey ?? "pixel-1",
@@ -473,6 +489,15 @@ export class MemoryDataStore implements IDataStore {
     return this.guests.delete(id);
   }
 
+  async getUserByPlayerId(playerId: string): Promise<UserRecord | null> {
+    const clean = playerId.trim().replace(/^(#|id:)/i, "").trim();
+    if (!/^\d{6,12}$/.test(clean)) return null;
+    for (const u of this.users.values()) {
+      if (!u.isDisabled && u.playerId === clean) return u;
+    }
+    return null;
+  }
+
   async findUserByExactUsername(username: string): Promise<UserRecord | null> {
     const target = username.trim().toLowerCase();
     if (!target) return null;
@@ -482,6 +507,24 @@ export class MemoryDataStore implements IDataStore {
       }
     }
     return null;
+  }
+
+  async findUsersByQuery(query: string): Promise<UserRecord[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    const strippedId = trimmed.replace(/^(#|id:)/i, "").trim();
+    if (/^\d{6,12}$/.test(strippedId)) {
+      const byId = await this.getUserByPlayerId(strippedId);
+      if (byId) return [byId];
+    }
+    const target = trimmed.toLowerCase();
+    const matches: UserRecord[] = [];
+    for (const u of this.users.values()) {
+      if (!u.isDisabled && u.displayName.toLowerCase() === target) {
+        matches.push(u);
+      }
+    }
+    return matches.slice(0, 20);
   }
 
   private friendshipKey(userA: string, userB: string): string {
@@ -500,6 +543,7 @@ export class MemoryDataStore implements IDataStore {
       if (!u || u.isDisabled) continue;
       out.push({
         userId: u.id,
+        playerId: u.playerId,
         displayName: u.displayName,
         avatarKey: u.avatarKey,
         lastSeenAt: u.lastSeenAt,
@@ -551,6 +595,7 @@ export class MemoryDataStore implements IDataStore {
       out.push({
         id: r.id,
         userId: u.id,
+        playerId: u.playerId,
         displayName: u.displayName,
         avatarKey: u.avatarKey,
         lastSeenAt: u.lastSeenAt,
@@ -569,6 +614,7 @@ export class MemoryDataStore implements IDataStore {
       out.push({
         id: r.id,
         userId: u.id,
+        playerId: u.playerId,
         displayName: u.displayName,
         avatarKey: u.avatarKey,
         lastSeenAt: u.lastSeenAt,

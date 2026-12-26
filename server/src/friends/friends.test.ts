@@ -197,4 +197,24 @@ describe("Friends API", () => {
     const bobList = (await (await api("/api/friends", bobCookie)).json()) as { friends: unknown[] };
     expect(bobList.friends).toHaveLength(0);
   });
+
+  it("assigns unique 8-digit playerIds and finds users by playerId even when usernames match", async () => {
+    const dupA = await store.createUser({ email: "jay1@example.com", displayName: "SameName" });
+    const dupB = await store.createUser({ email: "jay2@example.com", displayName: "SameName" });
+    expect(dupA.playerId).toMatch(/^\d{8}$/);
+    expect(dupB.playerId).toMatch(/^\d{8}$/);
+    expect(dupA.playerId).not.toBe(dupB.playerId);
+
+    const byName = await api("/api/friends/search?q=SameName", aliceCookie);
+    expect(byName.status).toBe(200);
+    const byNameData = (await byName.json()) as { results: Array<{ userId: string; playerId: string }> };
+    expect(byNameData.results).toHaveLength(2);
+
+    const byId = await api(`/api/friends/search?q=${encodeURIComponent(`#${dupB.playerId}`)}`, aliceCookie);
+    expect(byId.status).toBe(200);
+    const byIdData = (await byId.json()) as { results: Array<{ userId: string; playerId: string }> };
+    expect(byIdData.results).toHaveLength(1);
+    expect(byIdData.results[0]!.userId).toBe(dupB.id);
+    expect(byIdData.results[0]!.playerId).toBe(dupB.playerId);
+  });
 });

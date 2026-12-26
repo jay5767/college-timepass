@@ -2,6 +2,8 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  Check,
+  Copy,
   History,
   LogOut,
   MonitorOff,
@@ -46,6 +48,18 @@ export function ProfilePage() {
   const [adminPassword, setAdminPassword] = useState("");
   const [adminBusy, setAdminBusy] = useState(false);
   const [adminError, setAdminError] = useState("");
+  const [copiedPlayerId, setCopiedPlayerId] = useState(false);
+
+  const handleCopyPlayerId = async () => {
+    if (!user?.playerId) return;
+    try {
+      await navigator.clipboard.writeText(user.playerId);
+      setCopiedPlayerId(true);
+      setTimeout(() => setCopiedPlayerId(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const loadProfile = async () => {
     const res = await apiFetch("/api/profile");
@@ -255,6 +269,21 @@ export function ProfilePage() {
                 <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 px-2.5 py-0.5 text-[11px] font-bold text-indigo-400">
                   <Sparkles className="h-3 w-3" /> Player
                 </span>
+                {user.playerId && (
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyPlayerId()}
+                    title="Copy your unique Player ID"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 border border-violet-400/35 px-2.5 py-0.5 font-mono text-[11px] font-bold text-violet-200 hover:bg-violet-500/25 transition-colors"
+                  >
+                    <span>ID: {user.playerId}</span>
+                    {copiedPlayerId ? (
+                      <Check className="h-3 w-3 text-emerald-400" />
+                    ) : (
+                      <Copy className="h-3 w-3 opacity-80" />
+                    )}
+                  </button>
+                )}
               </div>
 
               {data && (

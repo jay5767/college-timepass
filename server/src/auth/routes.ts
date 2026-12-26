@@ -146,6 +146,7 @@ async function createUserSession(
 function publicUserDto(user: UserRecord) {
   return {
     id: user.id,
+    playerId: user.playerId,
     displayName: user.displayName,
     avatarKey: user.avatarKey,
     linkedMethods: {

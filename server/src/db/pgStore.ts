@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,9 +27,14 @@ import type {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+function generatePlayerId(): string {
+  return String(randomInt(10_000_000, 100_000_000));
+}
+
 function mapUser(r: Record<string, unknown>): UserRecord {
   return {
     id: String(r.id),
+    playerId: String(r.player_id ?? ""),
     email: r.email ? String(r.email) : null,
     displayName: String(r.display_name),
     avatarKey: String(r.avatar_key ?? "pixel-1"),
@@ -55,6 +60,24 @@ export class PgDataStore implements IDataStore {
     const schemaPath = path.join(__dirname, "schema.sql");
     const sql = fs.readFileSync(schemaPath, "utf8");
     await this.pool.query(sql);
+
+    // Backfill unique 8-digit PUBG-style player_id for any legacy users
+    const missing = await this.pool.query(`SELECT id FROM users WHERE player_id IS NULL OR player_id = ''`);
+    for (const row of missing.rows as Array<{ id: string }>) {
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const candidate = generatePlayerId();
+        try {
+          await this.pool.query(
+            `UPDATE users SET player_id = $2 WHERE id = $1 AND (player_id IS NULL OR player_id = '')`,
+            [row.id, candidate]
+          );
+          break;
+        } catch (err) {
+          const code = (err as { code?: string }).code;
+          if (code !== "23505") throw err;
+        }
+      }
+    }
   }
 
   async pruneOldLogs(): Promise<void> {
@@ -112,19 +135,33 @@ export class PgDataStore implements IDataStore {
     githubId?: string | null;
   }): Promise<UserRecord> {
     const id = randomUUID();
-    const res = await this.pool.query(
-      `INSERT INTO users (id, email, display_name, avatar_key, google_sub, github_id)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
-      [
-        id,
-        input.email ? input.email.toLowerCase() : null,
-        input.displayName,
-        input.avatarKey ?? "pixel-1",
-        input.googleSub ?? null,
-        input.githubId ?? null,
-      ]
-    );
-    return mapUser(res.rows[0]);
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const playerId = generatePlayerId();
+      try {
+        const res = await this.pool.query(
+          `INSERT INTO users (id, player_id, email, display_name, avatar_key, google_sub, github_id)
+           VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+          [
+            id,
+            playerId,
+            input.email ? input.email.toLowerCase() : null,
+            input.displayName,
+            input.avatarKey ?? "pixel-1",
+            input.googleSub ?? null,
+            input.githubId ?? null,
+          ]
+        );
+        return mapUser(res.rows[0]);
+      } catch (err) {
+        const code = (err as { code?: string; constraint?: string }).code;
+        const constraint = (err as { constraint?: string }).constraint ?? "";
+        if (code === "23505" && constraint.includes("player_id") && attempt < 14) {
+          continue;
+        }
+        throw err;
+      }
+    }
+    throw new Error("Failed to allocate unique player ID");
   }
 
   async updateUser(
@@ -627,6 +664,13 @@ export class PgDataStore implements IDataStore {
     return (res.rowCount ?? 0) > 0;
   }
 
+  async getUserByPlayerId(playerId: string): Promise<UserRecord | null> {
+    const clean = playerId.trim().replace(/^(#|id:)/i, "").trim();
+    if (!/^\d{6,12}$/.test(clean)) return null;
+    const res = await this.pool.query(`SELECT * FROM users WHERE player_id = $1 AND is_disabled = FALSE LIMIT 1`, [clean]);
+    return res.rows[0] ? mapUser(res.rows[0]) : null;
+  }
+
   async findUserByExactUsername(username: string): Promise<UserRecord | null> {
     const trimmed = username.trim();
     if (!trimmed) return null;
@@ -635,6 +679,24 @@ export class PgDataStore implements IDataStore {
       [trimmed]
     );
     return res.rows[0] ? mapUser(res.rows[0]) : null;
+  }
+
+  async findUsersByQuery(query: string): Promise<UserRecord[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    const strippedId = trimmed.replace(/^(#|id:)/i, "").trim();
+    if (/^\d{6,12}$/.test(strippedId)) {
+      const byId = await this.pool.query(
+        `SELECT * FROM users WHERE player_id = $1 AND is_disabled = FALSE LIMIT 1`,
+        [strippedId]
+      );
+      if (byId.rows[0]) return [mapUser(byId.rows[0])];
+    }
+    const res = await this.pool.query(
+      `SELECT * FROM users WHERE LOWER(display_name) = LOWER($1) AND is_disabled = FALSE ORDER BY created_at ASC LIMIT 20`,
+      [trimmed]
+    );
+    return res.rows.map(mapUser);
   }
 
   async areFriends(userA: string, userB: string): Promise<boolean> {
@@ -647,7 +709,7 @@ export class PgDataStore implements IDataStore {
 
   async listFriends(userId: string): Promise<FriendProfileRecord[]> {
     const res = await this.pool.query(
-      `SELECT u.id AS user_id, u.display_name, u.avatar_key, u.last_seen_at, f.created_at AS friends_since
+      `SELECT u.id AS user_id, u.player_id, u.display_name, u.avatar_key, u.last_seen_at, f.created_at AS friends_since
        FROM friendships f
        JOIN users u ON u.id = f.friend_id
        WHERE f.user_id = $1 AND u.is_disabled = FALSE
@@ -656,6 +718,7 @@ export class PgDataStore implements IDataStore {
     );
     return res.rows.map((r) => ({
       userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
       displayName: String(r.display_name),
       avatarKey: String(r.avatar_key ?? "pixel-1"),
       lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
@@ -704,7 +767,7 @@ export class PgDataStore implements IDataStore {
 
   async listIncomingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]> {
     const res = await this.pool.query(
-      `SELECT fr.id, fr.created_at, u.id AS user_id, u.display_name, u.avatar_key, u.last_seen_at
+      `SELECT fr.id, fr.created_at, u.id AS user_id, u.player_id, u.display_name, u.avatar_key, u.last_seen_at
        FROM friend_requests fr
        JOIN users u ON u.id = fr.sender_id
        WHERE fr.receiver_id = $1 AND fr.status = 'pending' AND u.is_disabled = FALSE
@@ -714,6 +777,7 @@ export class PgDataStore implements IDataStore {
     return res.rows.map((r) => ({
       id: String(r.id),
       userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
       displayName: String(r.display_name),
       avatarKey: String(r.avatar_key ?? "pixel-1"),
       lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
@@ -723,7 +787,7 @@ export class PgDataStore implements IDataStore {
 
   async listOutgoingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]> {
     const res = await this.pool.query(
-      `SELECT fr.id, fr.created_at, u.id AS user_id, u.display_name, u.avatar_key, u.last_seen_at
+      `SELECT fr.id, fr.created_at, u.id AS user_id, u.player_id, u.display_name, u.avatar_key, u.last_seen_at
        FROM friend_requests fr
        JOIN users u ON u.id = fr.receiver_id
        WHERE fr.sender_id = $1 AND fr.status = 'pending' AND u.is_disabled = FALSE
@@ -733,6 +797,7 @@ export class PgDataStore implements IDataStore {
     return res.rows.map((r) => ({
       id: String(r.id),
       userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
       displayName: String(r.display_name),
       avatarKey: String(r.avatar_key ?? "pixel-1"),
       lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
