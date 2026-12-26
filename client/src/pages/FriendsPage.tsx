@@ -450,19 +450,6 @@ export function FriendsPage() {
                 );
               })}
             </div>
-
-            {communityTab === "friends" && (
-              <button
-                type="button"
-                onClick={() => setTab("add")}
-                className="btn fx-50 !min-h-[40px] !rounded-full !px-4 !border-violet-400/65 bg-[#120b24]/85 !text-white shadow-[0_0_24px_rgba(139,92,246,0.38)] hover:!border-violet-300"
-              >
-                <span className="btn-label">
-                  <UserPlus className="w-4 h-4 text-violet-300" />
-                  <span>Add Friend</span>
-                </span>
-              </button>
-            )}
           </div>
         </div>
       </div>
