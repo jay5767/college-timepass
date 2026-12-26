@@ -369,7 +369,7 @@ export function GroupChatPanel({
   return (
     <section
       aria-label="Group Chat"
-      className="flex flex-col rounded-3xl border border-violet-500/30 bg-[#0b0716] shadow-[0_0_32px_rgba(139,92,246,0.12)] overflow-hidden h-[560px] sm:h-[620px]"
+      className="flex flex-col rounded-3xl border border-violet-500/30 bg-[#0b0716] overflow-hidden h-[560px] sm:h-[620px]"
     >
       {/* Chat Header */}
       <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-violet-500/20 bg-[#0f0a1e]">
@@ -459,10 +459,10 @@ export function GroupChatPanel({
             return (
               <div
                 key={m.id}
-                className={`group flex items-start gap-3 ${isMine ? "flex-row-reverse" : ""}`}
+                className={`group flex items-start gap-3 [content-visibility:auto] [contain-intrinsic-size:72px] ${isMine ? "flex-row-reverse" : ""}`}
               >
                 <div className="shrink-0 pt-0.5">
-                  <PixelAvatarBadge avatarKey={m.senderAvatarKey} size={34} />
+                  <PixelAvatarBadge avatarKey={m.senderAvatarKey} size={34} animated={false} />
                 </div>
 
                 <div className={`max-w-[82%] sm:max-w-[74%] space-y-1 ${isMine ? "items-end flex flex-col" : ""}`}>

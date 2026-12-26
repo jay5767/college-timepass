@@ -7,7 +7,15 @@ const PIXEL_COLORS = [
   "#0ea5e9", "#a855f7", "#eab308", "#10b981",
 ];
 
-export function PixelAvatarBadge({ avatarKey, size = 32 }: { avatarKey: string; size?: number }) {
+export function PixelAvatarBadge({
+  avatarKey,
+  size = 32,
+  animated = true,
+}: {
+  avatarKey: string;
+  size?: number;
+  animated?: boolean;
+}) {
   if (avatarKey.startsWith("data:image/")) {
     return (
       <img
@@ -23,7 +31,7 @@ export function PixelAvatarBadge({ avatarKey, size = 32 }: { avatarKey: string; 
   }
   if (!avatarKey.startsWith("pixel-")) {
     const mappedSize = size <= 26 ? "xs" : size <= 36 ? "sm" : size <= 48 ? "md" : "lg";
-    return <PlayerAvatar avatarId={avatarKey} initials="ME" size={mappedSize} />;
+    return <PlayerAvatar avatarId={avatarKey} initials="ME" size={mappedSize} animated={animated} />;
   }
   const idx = Math.max(0, Number(avatarKey.replace("pixel-", "")) - 1) % PIXEL_COLORS.length;
   const color = PIXEL_COLORS[idx] ?? "#6366f1";

@@ -250,6 +250,34 @@ export interface GroupMessageViewRecord {
   createdAt: string;
 }
 
+export type ServerVisibility = "public" | "private" | "friends_only";
+
+export interface GameServerRecord {
+  id: string;
+  name: string;
+  description: string;
+  gameId: string;
+  iconKey: string;
+  visibility: ServerVisibility;
+  maxPlayers: number;
+  region: string;
+  passwordHash: string | null;
+  inviteCode: string;
+  ownerId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GameServerMemberViewRecord {
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  role: GroupRole;
+  lastSeenAt: string;
+  joinedAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -409,6 +437,33 @@ export interface IDataStore {
     userId: string,
     emoji: string
   ): Promise<GroupMessageReactionSummary[] | null>;
+
+  // Game Servers
+  createGameServer(input: {
+    name: string;
+    description: string;
+    gameId: string;
+    iconKey: string;
+    visibility: ServerVisibility;
+    maxPlayers: number;
+    region: string;
+    passwordHash: string | null;
+    ownerId: string;
+  }): Promise<GameServerRecord>;
+  getGameServerById(serverId: string): Promise<GameServerRecord | null>;
+  updateGameServer(
+    serverId: string,
+    patch: Partial<
+      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash">
+    >
+  ): Promise<GameServerRecord | null>;
+  deleteGameServer(serverId: string): Promise<boolean>;
+  listAllGameServers(): Promise<GameServerRecord[]>;
+  listGameServersForUser(userId: string): Promise<GameServerRecord[]>;
+  listGameServerMembers(serverId: string): Promise<GameServerMemberViewRecord[]>;
+  isGameServerMember(serverId: string, userId: string): Promise<boolean>;
+  addGameServerMember(serverId: string, userId: string, role?: GroupRole): Promise<boolean>;
+  removeGameServerMember(serverId: string, userId: string): Promise<boolean>;
 
   // Guests
   upsertGuestActivity(input: {

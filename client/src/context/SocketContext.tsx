@@ -76,6 +76,7 @@ interface SocketContextValue {
       onReconnectSync?: () => void;
     }
   ) => () => void;
+  subscribeServersUpdated: (cb: () => void) => () => void;
 }
 
 const SocketContext = createContext<SocketContextValue | null>(null);
@@ -455,6 +456,16 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const subscribeServersUpdated = useCallback((cb: () => void) => {
+    const sock = socketRef.current as unknown as {
+      on: (ev: string, fn: () => void) => void;
+      off: (ev: string, fn: () => void) => void;
+    } | null;
+    if (!sock) return () => {};
+    sock.on("servers:updated", cb);
+    return () => sock.off("servers:updated", cb);
+  }, []);
+
   const value = useMemo(
     () => ({
       connected,
@@ -481,6 +492,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       sendGameAction,
       clearRoomState,
       subscribeGroupChat,
+      subscribeServersUpdated,
     }),
     [
       connected,
@@ -507,6 +519,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       sendGameAction,
       clearRoomState,
       subscribeGroupChat,
+      subscribeServersUpdated,
     ]
   );
 

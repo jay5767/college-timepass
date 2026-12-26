@@ -8,6 +8,8 @@ import type {
   FriendProfileRecord,
   FriendRequestRecord,
   FriendRequestViewRecord,
+  GameServerMemberViewRecord,
+  GameServerRecord,
   GroupInvitationRecord,
   GroupInvitationViewRecord,
   GroupJoinRequestRecord,
@@ -24,6 +26,7 @@ import type {
   LoginCodeRecord,
   LoginEventRecord,
   MatchRecord,
+  ServerVisibility,
   SessionRecord,
   UserRecord,
   UserRecordStat,
@@ -64,6 +67,8 @@ export class MemoryDataStore implements IDataStore {
     }
   >();
   private groupMessageReactions = new Map<string, Set<string>>(); // messageId -> Set<"userId::emoji">
+  private gameServers = new Map<string, GameServerRecord>();
+  private gameServerMembers = new Map<string, { serverId: string; userId: string; role: GroupRole; joinedAt: string }>();
 
   async init(): Promise<void> {}
 
@@ -1125,5 +1130,123 @@ export class MemoryDataStore implements IDataStore {
     else set.add(key);
     this.groupMessageReactions.set(messageId, set);
     return this.buildReactionSummaries(messageId, userId);
+  }
+
+  private serverMemberKey(serverId: string, userId: string): string {
+    return `${serverId}::${userId}`;
+  }
+
+  async createGameServer(input: {
+    name: string;
+    description: string;
+    gameId: string;
+    iconKey: string;
+    visibility: ServerVisibility;
+    maxPlayers: number;
+    region: string;
+    passwordHash: string | null;
+    ownerId: string;
+  }): Promise<GameServerRecord> {
+    const now = new Date().toISOString();
+    const rec: GameServerRecord = {
+      id: randomUUID(),
+      name: input.name,
+      description: input.description,
+      gameId: input.gameId,
+      iconKey: input.iconKey,
+      visibility: input.visibility,
+      maxPlayers: input.maxPlayers,
+      region: input.region,
+      passwordHash: input.passwordHash,
+      inviteCode: randomBytes(6).toString("hex"),
+      ownerId: input.ownerId,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.gameServers.set(rec.id, rec);
+    this.gameServerMembers.set(this.serverMemberKey(rec.id, input.ownerId), {
+      serverId: rec.id,
+      userId: input.ownerId,
+      role: "owner",
+      joinedAt: now,
+    });
+    return rec;
+  }
+
+  async getGameServerById(serverId: string): Promise<GameServerRecord | null> {
+    return this.gameServers.get(serverId) ?? null;
+  }
+
+  async updateGameServer(
+    serverId: string,
+    patch: Partial<
+      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash">
+    >
+  ): Promise<GameServerRecord | null> {
+    const s = this.gameServers.get(serverId);
+    if (!s) return null;
+    Object.assign(s, patch, { updatedAt: new Date().toISOString() });
+    return s;
+  }
+
+  async deleteGameServer(serverId: string): Promise<boolean> {
+    const deleted = this.gameServers.delete(serverId);
+    if (!deleted) return false;
+    for (const [k, m] of this.gameServerMembers.entries()) {
+      if (m.serverId === serverId) this.gameServerMembers.delete(k);
+    }
+    return true;
+  }
+
+  async listAllGameServers(): Promise<GameServerRecord[]> {
+    return Array.from(this.gameServers.values()).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async listGameServersForUser(userId: string): Promise<GameServerRecord[]> {
+    const ids = new Set<string>();
+    for (const m of this.gameServerMembers.values()) {
+      if (m.userId === userId) ids.add(m.serverId);
+    }
+    return Array.from(ids)
+      .map((id) => this.gameServers.get(id))
+      .filter((s): s is GameServerRecord => Boolean(s))
+      .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+  }
+
+  async listGameServerMembers(serverId: string): Promise<GameServerMemberViewRecord[]> {
+    const out: GameServerMemberViewRecord[] = [];
+    for (const m of this.gameServerMembers.values()) {
+      if (m.serverId !== serverId) continue;
+      const u = this.users.get(m.userId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        userId: u.id,
+        playerId: u.playerId,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        role: m.role,
+        lastSeenAt: u.lastSeenAt,
+        joinedAt: m.joinedAt,
+      });
+    }
+    return out.sort((a, b) => {
+      if (a.role !== b.role) return a.role === "owner" ? -1 : 1;
+      return a.displayName.localeCompare(b.displayName);
+    });
+  }
+
+  async isGameServerMember(serverId: string, userId: string): Promise<boolean> {
+    return this.gameServerMembers.has(this.serverMemberKey(serverId, userId));
+  }
+
+  async addGameServerMember(serverId: string, userId: string, role: GroupRole = "member"): Promise<boolean> {
+    const key = this.serverMemberKey(serverId, userId);
+    if (this.gameServerMembers.has(key)) return false;
+    this.gameServerMembers.set(key, { serverId, userId, role, joinedAt: new Date().toISOString() });
+    return true;
+  }
+
+  async removeGameServerMember(serverId: string, userId: string): Promise<boolean> {
+    return this.gameServerMembers.delete(this.serverMemberKey(serverId, userId));
   }
 }

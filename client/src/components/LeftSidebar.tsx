@@ -7,6 +7,7 @@ import {
   Mic,
   PanelLeftClose,
   PanelLeftOpen,
+  Server,
   Settings,
   Trophy,
   User,
@@ -24,6 +25,7 @@ type NavItemId =
   | "home"
   | "discover"
   | "community"
+  | "servers"
   | "voice"
   | "leaderboard"
   | "profile"
@@ -95,7 +97,9 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
         : "home"
       : location.pathname.startsWith("/friends") || location.pathname.startsWith("/groups")
         ? "community"
-        : location.pathname.startsWith("/profile")
+        : location.pathname.startsWith("/servers")
+          ? "servers"
+          : location.pathname.startsWith("/profile")
           ? "profile"
           : location.pathname.startsWith("/about")
             ? "about"
@@ -134,6 +138,10 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       navigate("/friends");
       return;
     }
+    if (id === "servers") {
+      navigate("/servers");
+      return;
+    }
     if (id === "voice") {
       showToast("Voice Channels are coming in a future update!", "info");
       return;
@@ -151,6 +159,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
     { id: "home", label: "Home", Icon: Home },
     { id: "discover", label: "Discover Games", Icon: Compass },
     { id: "community", label: "Friends & Community", Icon: Users },
+    { id: "servers", label: "Servers", Icon: Server },
     { id: "voice", label: "Voice Channels", Icon: Mic, badge: "Soon" },
     { id: "leaderboard", label: "Leaderboard", Icon: Trophy, badge: "Soon" },
     { id: "profile", label: "Profile", Icon: User },

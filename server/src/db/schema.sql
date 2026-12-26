@@ -232,3 +232,29 @@ CREATE TABLE IF NOT EXISTS group_message_reactions (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (message_id, user_id, emoji)
 );
+
+CREATE TABLE IF NOT EXISTS game_servers (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  game_id TEXT NOT NULL,
+  icon_key TEXT NOT NULL DEFAULT 'shield',
+  visibility TEXT NOT NULL DEFAULT 'public',
+  max_players INTEGER NOT NULL DEFAULT 16,
+  region TEXT NOT NULL DEFAULT 'Global',
+  password_hash TEXT,
+  invite_code TEXT NOT NULL UNIQUE,
+  owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (visibility IN ('public', 'private', 'friends_only'))
+);
+
+CREATE TABLE IF NOT EXISTS server_members (
+  server_id TEXT NOT NULL REFERENCES game_servers(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL DEFAULT 'member',
+  joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (server_id, user_id),
+  CHECK (role IN ('owner', 'member'))
+);

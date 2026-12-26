@@ -106,6 +106,7 @@ export function LiveGameChat({ room }: LiveGameChatProps) {
                       avatarId={sender.avatarId}
                       initials={sender.initials}
                       size="xs"
+                      animated={false}
                       className="mt-0.5"
                     />
                   )}

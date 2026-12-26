@@ -39,6 +39,7 @@ import { createAdminRouter } from "./admin/routes.js";
 import { createFriendsRouter } from "./friends/routes.js";
 import { createGroupsRouter } from "./groups/routes.js";
 import { createGroupChatRouter } from "./groups/chatRoutes.js";
+import { createServersRouter } from "./servers/routes.js";
 import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
@@ -277,6 +278,23 @@ export function createAppServer() {
           event,
           payload
         );
+      },
+    })
+  );
+  app.use(
+    createServersRouter({
+      store: dataStore,
+      getConfig: getAuthConfig,
+      isUserOnline: (uid) => {
+        for (const meta of socketMeta.values()) {
+          if (meta.userId === uid) return true;
+        }
+        return false;
+      },
+      emitServersUpdated: () => {
+        (io as unknown as { emit: (ev: string, data: unknown) => void }).emit("servers:updated", {
+          at: Date.now(),
+        });
       },
     })
   );

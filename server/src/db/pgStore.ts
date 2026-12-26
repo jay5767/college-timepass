@@ -14,6 +14,8 @@ import type {
   FriendRequestRecord,
   FriendRequestStatus,
   FriendRequestViewRecord,
+  GameServerMemberViewRecord,
+  GameServerRecord,
   GroupInvitationRecord,
   GroupInvitationViewRecord,
   GroupInviteStatus,
@@ -31,6 +33,7 @@ import type {
   LoginCodeRecord,
   LoginEventRecord,
   MatchRecord,
+  ServerVisibility,
   SessionRecord,
   UserRecord,
   UserRecordStat,
@@ -1448,5 +1451,160 @@ export class PgDataStore implements IDataStore {
     }
     const reactMap = await this.getMessageReactionsMap([messageId], userId);
     return reactMap.get(messageId) ?? [];
+  }
+
+  private mapGameServer(r: Record<string, unknown>): GameServerRecord {
+    const vis = String(r.visibility);
+    return {
+      id: String(r.id),
+      name: String(r.name),
+      description: String(r.description ?? ""),
+      gameId: String(r.game_id),
+      iconKey: String(r.icon_key ?? "shield"),
+      visibility: (vis === "private" || vis === "friends_only" ? vis : "public") as ServerVisibility,
+      maxPlayers: Number(r.max_players ?? 16),
+      region: String(r.region ?? "Global"),
+      passwordHash: r.password_hash ? String(r.password_hash) : null,
+      inviteCode: String(r.invite_code),
+      ownerId: String(r.owner_id),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async createGameServer(input: {
+    name: string;
+    description: string;
+    gameId: string;
+    iconKey: string;
+    visibility: ServerVisibility;
+    maxPlayers: number;
+    region: string;
+    passwordHash: string | null;
+    ownerId: string;
+  }): Promise<GameServerRecord> {
+    const id = randomUUID();
+    const inviteCode = randomBytes(6).toString("hex");
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const res = await client.query(
+        `INSERT INTO game_servers (id, name, description, game_id, icon_key, visibility, max_players, region, password_hash, invite_code, owner_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *`,
+        [
+          id,
+          input.name,
+          input.description,
+          input.gameId,
+          input.iconKey,
+          input.visibility,
+          input.maxPlayers,
+          input.region,
+          input.passwordHash,
+          inviteCode,
+          input.ownerId,
+        ]
+      );
+      await client.query(
+        `INSERT INTO server_members (server_id, user_id, role) VALUES ($1, $2, 'owner')`,
+        [id, input.ownerId]
+      );
+      await client.query("COMMIT");
+      return this.mapGameServer(res.rows[0]);
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async getGameServerById(serverId: string): Promise<GameServerRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM game_servers WHERE id = $1`, [serverId]);
+    return res.rows[0] ? this.mapGameServer(res.rows[0]) : null;
+  }
+
+  async updateGameServer(
+    serverId: string,
+    patch: Partial<
+      Pick<GameServerRecord, "name" | "description" | "gameId" | "iconKey" | "visibility" | "maxPlayers" | "region" | "passwordHash">
+    >
+  ): Promise<GameServerRecord | null> {
+    const current = await this.getGameServerById(serverId);
+    if (!current) return null;
+    const m = { ...current, ...patch };
+    const res = await this.pool.query(
+      `UPDATE game_servers
+       SET name=$2, description=$3, game_id=$4, icon_key=$5, visibility=$6, max_players=$7, region=$8, password_hash=$9, updated_at=NOW()
+       WHERE id=$1 RETURNING *`,
+      [serverId, m.name, m.description, m.gameId, m.iconKey, m.visibility, m.maxPlayers, m.region, m.passwordHash]
+    );
+    return res.rows[0] ? this.mapGameServer(res.rows[0]) : null;
+  }
+
+  async deleteGameServer(serverId: string): Promise<boolean> {
+    const res = await this.pool.query(`DELETE FROM game_servers WHERE id = $1`, [serverId]);
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async listAllGameServers(): Promise<GameServerRecord[]> {
+    const res = await this.pool.query(`SELECT * FROM game_servers ORDER BY created_at DESC LIMIT 100`);
+    return res.rows.map((r) => this.mapGameServer(r));
+  }
+
+  async listGameServersForUser(userId: string): Promise<GameServerRecord[]> {
+    const res = await this.pool.query(
+      `SELECT gs.*
+       FROM game_servers gs
+       JOIN server_members sm ON sm.server_id = gs.id
+       WHERE sm.user_id = $1
+       ORDER BY gs.updated_at DESC, gs.name ASC`,
+      [userId]
+    );
+    return res.rows.map((r) => this.mapGameServer(r));
+  }
+
+  async listGameServerMembers(serverId: string): Promise<GameServerMemberViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT u.id AS user_id, u.player_id, u.display_name, u.avatar_key, u.last_seen_at, sm.role, sm.joined_at
+       FROM server_members sm
+       JOIN users u ON u.id = sm.user_id
+       WHERE sm.server_id = $1 AND u.is_disabled = FALSE
+       ORDER BY CASE WHEN sm.role = 'owner' THEN 0 ELSE 1 END, u.display_name ASC`,
+      [serverId]
+    );
+    return res.rows.map((r) => ({
+      userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      role: (String(r.role) === "owner" ? "owner" : "member") as GroupRole,
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      joinedAt: new Date(String(r.joined_at)).toISOString(),
+    }));
+  }
+
+  async isGameServerMember(serverId: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `SELECT 1 FROM server_members WHERE server_id = $1 AND user_id = $2 LIMIT 1`,
+      [serverId, userId]
+    );
+    return res.rows.length > 0;
+  }
+
+  async addGameServerMember(serverId: string, userId: string, role: GroupRole = "member"): Promise<boolean> {
+    const res = await this.pool.query(
+      `INSERT INTO server_members (server_id, user_id, role) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+      [serverId, userId, role]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async removeGameServerMember(serverId: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `DELETE FROM server_members WHERE server_id = $1 AND user_id = $2`,
+      [serverId, userId]
+    );
+    return (res.rowCount ?? 0) > 0;
   }
 }
