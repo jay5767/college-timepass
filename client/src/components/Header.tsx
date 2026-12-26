@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Gamepad2, RotateCcw, Download } from "lucide-react";
+import { Gamepad2, RotateCcw, Download, Menu } from "lucide-react";
 import { SITE_CONFIG } from "@ctp/shared";
 import { useTheme } from "../context/ThemeContext";
 import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
@@ -9,7 +9,7 @@ import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
 import { isStandaloneApp } from "../utils/haptics";
 import { SoundToggle } from "./SoundToggle";
 
-export function Header() {
+export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
   const { theme, toggleTheme } = useTheme();
   const { room } = useSocket();
   const { user, openLoginModal } = useAuth();
@@ -22,12 +22,23 @@ export function Header() {
     : false;
 
   return (
-    <header className="border-b border-[var(--border)] bg-[var(--bg)]">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md">
       <div className="ctp-container !px-3 sm:!px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
-        <Link
-          to="/"
-          className="flex items-center gap-1.5 sm:gap-2.5 font-bold text-xs sm:text-base tracking-tight shrink-0 min-h-[44px]"
-        >
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {onOpenSidebar && (
+            <button
+              type="button"
+              onClick={onOpenSidebar}
+              aria-label="Open navigation menu"
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--border-hover)] transition shrink-0"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+          )}
+          <Link
+            to="/"
+            className="flex items-center gap-1.5 sm:gap-2.5 font-bold text-xs sm:text-base tracking-tight shrink-0 min-h-[44px]"
+          >
           <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center overflow-hidden shrink-0">
             {!logoFailed ? (
               <img
@@ -49,7 +60,8 @@ export function Header() {
             role="img"
             aria-label={SITE_CONFIG.name}
           />
-        </Link>
+          </Link>
+        </div>
 
         <nav className="flex items-center gap-1 sm:gap-2 min-w-0" aria-label="Primary navigation">
           {rejoinCode && !isAlreadyInRoomRoute && (

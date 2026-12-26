@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
 import { SoundProvider } from "./context/SoundContext";
@@ -8,6 +8,7 @@ import { SocketProvider } from "./context/SocketContext";
 import { AuthProvider } from "./auth/AuthContext";
 import { LoginModal } from "./auth/LoginModal";
 import { Header } from "./components/Header";
+import { LeftSidebar } from "./components/LeftSidebar";
 import { Footer } from "./components/Footer";
 import { HelixLoader } from "./components/HelixLoader";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
@@ -46,6 +47,60 @@ function AdminGate() {
 
 registerAllClientGames();
 
+function AppShell() {
+  const location = useLocation();
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const hideSidebar =
+    location.pathname.startsWith("/r/") || location.pathname.startsWith("/join");
+
+  useEffect(() => {
+    setMobileSidebarOpen(false);
+  }, [location.pathname]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+      <Header onOpenSidebar={hideSidebar ? undefined : () => setMobileSidebarOpen(true)} />
+      <div className="flex-1 flex min-w-0">
+        {!hideSidebar && (
+          <LeftSidebar
+            mobileOpen={mobileSidebarOpen}
+            onCloseMobile={() => setMobileSidebarOpen(false)}
+          />
+        )}
+        <main className="flex-1 min-w-0">
+          <Suspense
+            fallback={
+              <div className="ctp-container py-16 flex justify-center">
+                <div className="ctp-card px-6 py-5 flex flex-col items-center gap-3 text-sm text-[var(--muted)]">
+                  <HelixLoader />
+                  <span>Loading…</span>
+                </div>
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/create" element={<CreateRoomPage />} />
+              <Route path="/join" element={<JoinRoomPage />} />
+              <Route path="/r/:code" element={<JoinRoomPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/games/:gameId" element={<GameDetailPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/:adminSlug" element={<AdminGate />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </main>
+      </div>
+      <Footer />
+      <ReactionStageOverlay />
+      <LoginModal />
+    </div>
+  );
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -56,38 +111,7 @@ export function App() {
               <SocketProvider>
                 <BrowserRouter>
                   <RouteSeoSync />
-                  <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
-                    <Header />
-                    <main className="flex-1">
-                      <Suspense
-                        fallback={
-                          <div className="ctp-container py-16 flex justify-center">
-                            <div className="ctp-card px-6 py-5 flex flex-col items-center gap-3 text-sm text-[var(--muted)]">
-                              <HelixLoader />
-                              <span>Loading…</span>
-                            </div>
-                          </div>
-                        }
-                      >
-                        <Routes>
-                          <Route path="/" element={<HomePage />} />
-                          <Route path="/create" element={<CreateRoomPage />} />
-                          <Route path="/join" element={<JoinRoomPage />} />
-                          <Route path="/r/:code" element={<JoinRoomPage />} />
-                          <Route path="/about" element={<AboutPage />} />
-                          <Route path="/games/:gameId" element={<GameDetailPage />} />
-                          <Route path="/profile" element={<ProfilePage />} />
-                          <Route path="/privacy" element={<PrivacyPage />} />
-                          <Route path="/terms" element={<TermsPage />} />
-                          <Route path="/:adminSlug" element={<AdminGate />} />
-                          <Route path="*" element={<Navigate to="/" replace />} />
-                        </Routes>
-                      </Suspense>
-                    </main>
-                    <Footer />
-                    <ReactionStageOverlay />
-                    <LoginModal />
-                  </div>
+                  <AppShell />
                 </BrowserRouter>
               </SocketProvider>
             </AuthProvider>

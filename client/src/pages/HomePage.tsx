@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const GameMiniPreview = lazy(() =>
   import("../components/GameMiniPreview").then((m) => ({ default: m.GameMiniPreview }))
@@ -185,7 +185,19 @@ function BorderBeam({ children }: { children: ReactNode }) {
 
 export function HomePage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { room } = useSocket();
+
+  useEffect(() => {
+    if (location.hash === "#discover-games") {
+      const el = document.getElementById("discover-games");
+      if (el) {
+        window.requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+  }, [location.hash]);
 
   const [games, setGames] = useState<GameMeta[]>(DEFAULT_ENABLED_GAMES);
   const [publicRooms, setPublicRooms] = useState<PublicRoomSummary[]>([]);
@@ -360,7 +372,10 @@ export function HomePage() {
       )}
 
       {/* Engaging Interactive Arcade Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[#070b1a] p-5 sm:p-8">
+      <section
+        id="hero-section"
+        className="scroll-mt-20 relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[#070b1a] px-5 py-8 sm:px-10 sm:py-12 lg:min-h-[calc(100vh-8rem)] flex flex-col justify-center"
+      >
         <img
           src="/hero-ragnarok.webp"
           srcSet="/hero-ragnarok-mobile.webp 640w, /hero-ragnarok.webp 1024w"
@@ -393,11 +408,11 @@ export function HomePage() {
               <span>Developed by Ashutosh Pandey</span>
             </a>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <h1
                 data-text={SITE_CONFIG.name}
                 style={{ ["--ink" as string]: "#ffffff" }}
-                className="fx-grunge inline-block text-[36px] sm:text-[48px] font-extrabold leading-[1.06]"
+                className="fx-grunge inline-block text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold leading-[1.04]"
               >
                 {SITE_CONFIG.name}
               </h1>
@@ -444,6 +459,18 @@ export function HomePage() {
               >
                 <Dices className="w-4 h-4 text-indigo-400" />
                 <span>Surprise Me</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById("discover-games")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  })
+                }
+                className="ctp-btn-secondary px-4 bg-violet-600/25 text-violet-100 border-violet-400/35 hover:bg-violet-600/40 backdrop-blur-sm"
+              >
+                <span>Discover Games ↓</span>
               </button>
             </div>
           </div>
@@ -518,8 +545,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Interactive Filter + Search + Game Grid */}
-      <section className="space-y-5">
+      {/* Second Section — Discover Games */}
+      <section id="discover-games" className="scroll-mt-20 space-y-6 pt-2">
         <div className="space-y-4 border-b border-[var(--border)] pb-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
