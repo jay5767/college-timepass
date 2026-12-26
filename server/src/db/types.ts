@@ -330,6 +330,55 @@ export interface VoiceChannelRecord {
   updatedAt: string;
 }
 
+export interface DmConversationRecord {
+  id: string;
+  userAId: string;
+  userBId: string;
+  userALastReadAt: string;
+  userBLastReadAt: string;
+  lastMessageAt: string;
+  createdAt: string;
+}
+
+export interface DmConversationViewRecord {
+  id: string;
+  peerUserId: string;
+  peerPlayerId: string;
+  peerDisplayName: string;
+  peerAvatarKey: string;
+  peerLastSeenAt: string;
+  lastMessagePreview: string;
+  lastMessageAt: string;
+  unreadCount: number;
+  peerLastReadAt: string;
+  blockedByMe: boolean;
+  blockedMe: boolean;
+}
+
+export interface DmMessageViewRecord {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  senderDisplayName: string;
+  senderAvatarKey: string;
+  content: string;
+  imageData: string | null;
+  replyToId: string | null;
+  replyTo: GroupMessageReplyPreview | null;
+  reactions: GroupMessageReactionSummary[];
+  editedAt: string | null;
+  deletedAt: string | null;
+  createdAt: string;
+}
+
+export interface BlockedUserViewRecord {
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  blockedAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -570,6 +619,46 @@ export interface IDataStore {
     senderId: string,
     content: string
   ): Promise<ServerChannelMessageViewRecord>;
+
+  // Direct Messages, Blocks & Reports
+  blockUser(blockerId: string, blockedId: string): Promise<void>;
+  unblockUser(blockerId: string, blockedId: string): Promise<boolean>;
+  isBlockedEitherWay(userA: string, userB: string): Promise<boolean>;
+  getBlockStatus(viewerId: string, peerId: string): Promise<{ blockedByMe: boolean; blockedMe: boolean }>;
+  listBlockedUsers(blockerId: string): Promise<BlockedUserViewRecord[]>;
+  getOrCreateDmConversation(userA: string, userB: string): Promise<DmConversationRecord>;
+  getDmConversationById(conversationId: string): Promise<DmConversationRecord | null>;
+  listDmConversationsForUser(userId: string): Promise<DmConversationViewRecord[]>;
+  countTotalDmUnread(userId: string): Promise<number>;
+  markDmConversationRead(conversationId: string, userId: string): Promise<string>;
+  listDmMessages(opts: {
+    conversationId: string;
+    viewerId: string;
+    limit?: number;
+    before?: string;
+  }): Promise<{ messages: DmMessageViewRecord[]; hasMore: boolean }>;
+  getDmMessageById(messageId: string, viewerId: string): Promise<DmMessageViewRecord | null>;
+  createDmMessage(input: {
+    conversationId: string;
+    senderId: string;
+    content: string;
+    imageData?: string | null;
+    replyToId?: string | null;
+  }): Promise<DmMessageViewRecord>;
+  editDmMessage(messageId: string, senderId: string, content: string): Promise<DmMessageViewRecord | null>;
+  deleteDmMessage(messageId: string, senderId: string): Promise<boolean>;
+  toggleDmMessageReaction(
+    messageId: string,
+    userId: string,
+    emoji: string
+  ): Promise<GroupMessageReactionSummary[] | null>;
+  createDmReport(input: {
+    reporterId: string;
+    reportedUserId: string;
+    conversationId?: string | null;
+    messageId?: string | null;
+    reason: string;
+  }): Promise<{ id: string; createdAt: string }>;
 
   // Guests
   upsertGuestActivity(input: {

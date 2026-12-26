@@ -323,3 +323,59 @@ CREATE TABLE IF NOT EXISTS server_channel_messages (
 
 CREATE INDEX IF NOT EXISTS idx_server_channel_messages_channel_created
   ON server_channel_messages (channel_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS user_blocks (
+  blocker_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  blocked_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (blocker_id, blocked_id),
+  CHECK (blocker_id <> blocked_id)
+);
+
+CREATE TABLE IF NOT EXISTS dm_conversations (
+  id TEXT PRIMARY KEY,
+  user_a_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_b_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_a_last_read_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  user_b_last_read_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  last_message_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_a_id, user_b_id),
+  CHECK (user_a_id < user_b_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_dm_conversations_users
+  ON dm_conversations (user_a_id, user_b_id);
+
+CREATE TABLE IF NOT EXISTS dm_messages (
+  id TEXT PRIMARY KEY,
+  conversation_id TEXT NOT NULL REFERENCES dm_conversations(id) ON DELETE CASCADE,
+  sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content TEXT NOT NULL DEFAULT '',
+  image_data TEXT,
+  reply_to_id TEXT REFERENCES dm_messages(id) ON DELETE SET NULL,
+  edited_at TIMESTAMPTZ,
+  deleted_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_dm_messages_conv_created
+  ON dm_messages (conversation_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS dm_message_reactions (
+  message_id TEXT NOT NULL REFERENCES dm_messages(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  emoji TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (message_id, user_id, emoji)
+);
+
+CREATE TABLE IF NOT EXISTS dm_reports (
+  id TEXT PRIMARY KEY,
+  reporter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  reported_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  conversation_id TEXT REFERENCES dm_conversations(id) ON DELETE SET NULL,
+  message_id TEXT REFERENCES dm_messages(id) ON DELETE SET NULL,
+  reason TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

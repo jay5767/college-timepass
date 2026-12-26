@@ -41,6 +41,7 @@ import { createGroupsRouter } from "./groups/routes.js";
 import { createGroupChatRouter } from "./groups/chatRoutes.js";
 import { createServersRouter } from "./servers/routes.js";
 import { createVoiceRouter, VoicePresenceRegistry } from "./voice/routes.js";
+import { createDmRouter } from "./dm/routes.js";
 import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
@@ -343,6 +344,31 @@ export function createAppServer() {
   }, 60_000);
   voicePruneTimer.unref?.();
 
+  app.use(
+    createDmRouter({
+      store: dataStore,
+      getConfig: getAuthConfig,
+      isUserOnline: (uid) => {
+        for (const meta of socketMeta.values()) {
+          if (meta.userId === uid) return true;
+        }
+        return false;
+      },
+      emitToConversation: (conversationId, event, payload) => {
+        (io.to(`dm:${conversationId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+          event,
+          payload
+        );
+      },
+      emitToUser: (userId, event, payload) => {
+        (io.to(`user:${userId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+          event,
+          payload
+        );
+      },
+    })
+  );
+
   // Abandon servers after 15 minutes of unresponsiveness
   const serverPruneTimer = setInterval(() => {
     const cutoff = new Date(Date.now() - 15 * 60 * 1000).toISOString();
@@ -639,7 +665,70 @@ export function createAppServer() {
   }
 
   io.on("connection", (socket) => {
-    void resolveSocketIdentity(socket);
+    void resolveSocketIdentity(socket).then((id) => {
+      if (id.userId) {
+        void socket.join(`user:${id.userId}`);
+      }
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown, cb?: (res: unknown) => void) => void) => void;
+      }
+    ).on("dm:join", async (raw, cb) => {
+      const conversationId = typeof (raw as { conversationId?: unknown })?.conversationId === "string"
+        ? (raw as { conversationId: string }).conversationId.trim()
+        : "";
+      if (!conversationId) {
+        cb?.({ ok: false });
+        return;
+      }
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId) {
+        cb?.({ ok: false });
+        return;
+      }
+      const conv = await dataStore.getDmConversationById(conversationId);
+      if (!conv || (conv.userAId !== identity.userId && conv.userBId !== identity.userId)) {
+        cb?.({ ok: false });
+        return;
+      }
+      await socket.join(`dm:${conversationId}`);
+      cb?.({ ok: true });
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown) => void) => void;
+      }
+    ).on("dm:leave", (raw) => {
+      const conversationId = typeof (raw as { conversationId?: unknown })?.conversationId === "string"
+        ? (raw as { conversationId: string }).conversationId.trim()
+        : "";
+      if (conversationId) {
+        void socket.leave(`dm:${conversationId}`);
+      }
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown) => void) => void;
+      }
+    ).on("dm:typing", async (raw) => {
+      const conversationId = typeof (raw as { conversationId?: unknown })?.conversationId === "string"
+        ? (raw as { conversationId: string }).conversationId.trim()
+        : "";
+      const isTyping = Boolean((raw as { isTyping?: unknown })?.isTyping);
+      if (!conversationId) return;
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId) return;
+      const conv = await dataStore.getDmConversationById(conversationId);
+      if (!conv || (conv.userAId !== identity.userId && conv.userBId !== identity.userId)) return;
+      (socket.to(`dm:${conversationId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+        "dm:typing",
+        { conversationId, userId: identity.userId, isTyping }
+      );
+    });
 
     (
       socket as unknown as {

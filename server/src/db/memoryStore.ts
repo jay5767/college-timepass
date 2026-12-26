@@ -3,6 +3,10 @@ import type {
   AdminAuditRecord,
   AdminDashboardStats,
   AppDownloadRecord,
+  BlockedUserViewRecord,
+  DmConversationRecord,
+  DmConversationViewRecord,
+  DmMessageViewRecord,
   FeedbackRecord,
   FeedbackStatus,
   FriendProfileRecord,
@@ -91,6 +95,32 @@ export class MemoryDataStore implements IDataStore {
     serverId: string;
     senderId: string;
     content: string;
+    createdAt: string;
+  }> = [];
+  private userBlocks = new Map<string, string>(); // "blocker::blocked" -> createdAt
+  private dmConversations = new Map<string, DmConversationRecord>();
+  private dmMessages = new Map<
+    string,
+    {
+      id: string;
+      conversationId: string;
+      senderId: string;
+      content: string;
+      imageData: string | null;
+      replyToId: string | null;
+      editedAt: string | null;
+      deletedAt: string | null;
+      createdAt: string;
+    }
+  >();
+  private dmMessageReactions = new Map<string, Set<string>>();
+  private dmReports: Array<{
+    id: string;
+    reporterId: string;
+    reportedUserId: string;
+    conversationId: string | null;
+    messageId: string | null;
+    reason: string;
     createdAt: string;
   }> = [];
 
@@ -1578,5 +1608,296 @@ export class MemoryDataStore implements IDataStore {
       content: rec.content,
       createdAt: rec.createdAt,
     };
+  }
+
+  private blockKey(blockerId: string, blockedId: string): string {
+    return `${blockerId}::${blockedId}`;
+  }
+
+  async blockUser(blockerId: string, blockedId: string): Promise<void> {
+    if (blockerId === blockedId) return;
+    const key = this.blockKey(blockerId, blockedId);
+    if (!this.userBlocks.has(key)) this.userBlocks.set(key, new Date().toISOString());
+  }
+
+  async unblockUser(blockerId: string, blockedId: string): Promise<boolean> {
+    return this.userBlocks.delete(this.blockKey(blockerId, blockedId));
+  }
+
+  async isBlockedEitherWay(userA: string, userB: string): Promise<boolean> {
+    return (
+      this.userBlocks.has(this.blockKey(userA, userB)) ||
+      this.userBlocks.has(this.blockKey(userB, userA))
+    );
+  }
+
+  async getBlockStatus(viewerId: string, peerId: string): Promise<{ blockedByMe: boolean; blockedMe: boolean }> {
+    return {
+      blockedByMe: this.userBlocks.has(this.blockKey(viewerId, peerId)),
+      blockedMe: this.userBlocks.has(this.blockKey(peerId, viewerId)),
+    };
+  }
+
+  async listBlockedUsers(blockerId: string): Promise<BlockedUserViewRecord[]> {
+    const out: BlockedUserViewRecord[] = [];
+    for (const [key, blockedAt] of this.userBlocks.entries()) {
+      const [bId, targetId] = key.split("::");
+      if (bId !== blockerId) continue;
+      const u = this.users.get(targetId);
+      if (!u) continue;
+      out.push({
+        userId: u.id,
+        playerId: u.playerId,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        blockedAt,
+      });
+    }
+    return out;
+  }
+
+  async getOrCreateDmConversation(userA: string, userB: string): Promise<DmConversationRecord> {
+    const [a, b] = userA < userB ? [userA, userB] : [userB, userA];
+    for (const c of this.dmConversations.values()) {
+      if (c.userAId === a && c.userBId === b) return c;
+    }
+    const now = new Date().toISOString();
+    const conv: DmConversationRecord = {
+      id: randomUUID(),
+      userAId: a,
+      userBId: b,
+      userALastReadAt: now,
+      userBLastReadAt: now,
+      lastMessageAt: now,
+      createdAt: now,
+    };
+    this.dmConversations.set(conv.id, conv);
+    return conv;
+  }
+
+  async getDmConversationById(conversationId: string): Promise<DmConversationRecord | null> {
+    return this.dmConversations.get(conversationId) ?? null;
+  }
+
+  async listDmConversationsForUser(userId: string): Promise<DmConversationViewRecord[]> {
+    const out: DmConversationViewRecord[] = [];
+    for (const c of this.dmConversations.values()) {
+      if (c.userAId !== userId && c.userBId !== userId) continue;
+      const peerId = c.userAId === userId ? c.userBId : c.userAId;
+      const peer = this.users.get(peerId);
+      if (!peer || peer.isDisabled) continue;
+      const myLastRead = c.userAId === userId ? c.userALastReadAt : c.userBLastReadAt;
+      const peerLastRead = c.userAId === userId ? c.userBLastReadAt : c.userALastReadAt;
+
+      const msgs = Array.from(this.dmMessages.values())
+        .filter((m) => m.conversationId === c.id)
+        .sort((x, y) => x.createdAt.localeCompare(y.createdAt));
+      const last = msgs[msgs.length - 1];
+      let preview = "No messages yet";
+      if (last) {
+        if (last.deletedAt) preview = "Message deleted";
+        else if (last.content.trim()) preview = last.content.slice(0, 80);
+        else if (last.imageData) preview = "📷 Image attachment";
+      }
+      const unreadCount = msgs.filter(
+        (m) => m.senderId !== userId && !m.deletedAt && m.createdAt > myLastRead
+      ).length;
+      const block = await this.getBlockStatus(userId, peerId);
+      out.push({
+        id: c.id,
+        peerUserId: peer.id,
+        peerPlayerId: peer.playerId,
+        peerDisplayName: peer.displayName,
+        peerAvatarKey: peer.avatarKey,
+        peerLastSeenAt: peer.lastSeenAt,
+        lastMessagePreview: preview,
+        lastMessageAt: last ? last.createdAt : c.lastMessageAt,
+        unreadCount,
+        peerLastReadAt: peerLastRead,
+        blockedByMe: block.blockedByMe,
+        blockedMe: block.blockedMe,
+      });
+    }
+    return out.sort((a, b) => b.lastMessageAt.localeCompare(a.lastMessageAt));
+  }
+
+  async countTotalDmUnread(userId: string): Promise<number> {
+    const convs = await this.listDmConversationsForUser(userId);
+    return convs.reduce((acc, c) => acc + c.unreadCount, 0);
+  }
+
+  async markDmConversationRead(conversationId: string, userId: string): Promise<string> {
+    const c = this.dmConversations.get(conversationId);
+    const now = new Date().toISOString();
+    if (!c) return now;
+    if (c.userAId === userId) c.userALastReadAt = now;
+    else if (c.userBId === userId) c.userBLastReadAt = now;
+    return now;
+  }
+
+  private hydrateDmMessage(
+    m: {
+      id: string;
+      conversationId: string;
+      senderId: string;
+      content: string;
+      imageData: string | null;
+      replyToId: string | null;
+      editedAt: string | null;
+      deletedAt: string | null;
+      createdAt: string;
+    },
+    viewerId: string
+  ): DmMessageViewRecord {
+    const sender = this.users.get(m.senderId);
+    const replyRaw = m.replyToId ? this.dmMessages.get(m.replyToId) : undefined;
+    const replySender = replyRaw ? this.users.get(replyRaw.senderId) : undefined;
+    const reacts = this.dmMessageReactions.get(m.id);
+    const emojiCounts = new Map<string, { count: number; reactedByMe: boolean }>();
+    if (reacts) {
+      for (const entry of reacts) {
+        const [uid, emoji] = entry.split("::");
+        const cur = emojiCounts.get(emoji) ?? { count: 0, reactedByMe: false };
+        cur.count += 1;
+        if (uid === viewerId) cur.reactedByMe = true;
+        emojiCounts.set(emoji, cur);
+      }
+    }
+    return {
+      id: m.id,
+      conversationId: m.conversationId,
+      senderId: m.senderId,
+      senderDisplayName: sender?.displayName ?? "Player",
+      senderAvatarKey: sender?.avatarKey ?? "pixel-1",
+      content: m.deletedAt ? "" : m.content,
+      imageData: m.deletedAt ? null : m.imageData,
+      replyToId: m.replyToId,
+      replyTo: replyRaw
+        ? {
+            id: replyRaw.id,
+            senderId: replyRaw.senderId,
+            senderDisplayName: replySender?.displayName ?? "Player",
+            content: replyRaw.deletedAt ? "Message deleted" : replyRaw.content,
+            deleted: Boolean(replyRaw.deletedAt),
+          }
+        : null,
+      reactions: m.deletedAt
+        ? []
+        : Array.from(emojiCounts.entries()).map(([emoji, v]) => ({
+            emoji,
+            count: v.count,
+            reactedByMe: v.reactedByMe,
+          })),
+      editedAt: m.editedAt,
+      deletedAt: m.deletedAt,
+      createdAt: m.createdAt,
+    };
+  }
+
+  async listDmMessages(opts: {
+    conversationId: string;
+    viewerId: string;
+    limit?: number;
+    before?: string;
+  }): Promise<{ messages: DmMessageViewRecord[]; hasMore: boolean }> {
+    const limit = Math.min(Math.max(opts.limit ?? 50, 1), 100);
+    let list = Array.from(this.dmMessages.values()).filter((m) => m.conversationId === opts.conversationId);
+    if (opts.before) list = list.filter((m) => m.createdAt < opts.before!);
+    list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    const hasMore = list.length > limit;
+    const sliced = hasMore ? list.slice(list.length - limit) : list;
+    return {
+      messages: sliced.map((m) => this.hydrateDmMessage(m, opts.viewerId)),
+      hasMore,
+    };
+  }
+
+  async getDmMessageById(messageId: string, viewerId: string): Promise<DmMessageViewRecord | null> {
+    const m = this.dmMessages.get(messageId);
+    return m ? this.hydrateDmMessage(m, viewerId) : null;
+  }
+
+  async createDmMessage(input: {
+    conversationId: string;
+    senderId: string;
+    content: string;
+    imageData?: string | null;
+    replyToId?: string | null;
+  }): Promise<DmMessageViewRecord> {
+    const now = new Date().toISOString();
+    const rec = {
+      id: randomUUID(),
+      conversationId: input.conversationId,
+      senderId: input.senderId,
+      content: input.content,
+      imageData: input.imageData ?? null,
+      replyToId: input.replyToId ?? null,
+      editedAt: null,
+      deletedAt: null,
+      createdAt: now,
+    };
+    this.dmMessages.set(rec.id, rec);
+    const c = this.dmConversations.get(input.conversationId);
+    if (c) {
+      c.lastMessageAt = now;
+      if (c.userAId === input.senderId) c.userALastReadAt = now;
+      else if (c.userBId === input.senderId) c.userBLastReadAt = now;
+    }
+    return this.hydrateDmMessage(rec, input.senderId);
+  }
+
+  async editDmMessage(messageId: string, senderId: string, content: string): Promise<DmMessageViewRecord | null> {
+    const m = this.dmMessages.get(messageId);
+    if (!m || m.senderId !== senderId || m.deletedAt) return null;
+    m.content = content;
+    m.editedAt = new Date().toISOString();
+    return this.hydrateDmMessage(m, senderId);
+  }
+
+  async deleteDmMessage(messageId: string, senderId: string): Promise<boolean> {
+    const m = this.dmMessages.get(messageId);
+    if (!m || m.senderId !== senderId || m.deletedAt) return false;
+    m.deletedAt = new Date().toISOString();
+    m.content = "";
+    m.imageData = null;
+    return true;
+  }
+
+  async toggleDmMessageReaction(
+    messageId: string,
+    userId: string,
+    emoji: string
+  ): Promise<GroupMessageReactionSummary[] | null> {
+    const m = this.dmMessages.get(messageId);
+    if (!m || m.deletedAt) return null;
+    let set = this.dmMessageReactions.get(messageId);
+    if (!set) {
+      set = new Set();
+      this.dmMessageReactions.set(messageId, set);
+    }
+    const key = `${userId}::${emoji}`;
+    if (set.has(key)) set.delete(key);
+    else set.add(key);
+    return this.hydrateDmMessage(m, userId).reactions;
+  }
+
+  async createDmReport(input: {
+    reporterId: string;
+    reportedUserId: string;
+    conversationId?: string | null;
+    messageId?: string | null;
+    reason: string;
+  }): Promise<{ id: string; createdAt: string }> {
+    const rec = {
+      id: randomUUID(),
+      reporterId: input.reporterId,
+      reportedUserId: input.reportedUserId,
+      conversationId: input.conversationId ?? null,
+      messageId: input.messageId ?? null,
+      reason: input.reason,
+      createdAt: new Date().toISOString(),
+    };
+    this.dmReports.push(rec);
+    return { id: rec.id, createdAt: rec.createdAt };
   }
 }

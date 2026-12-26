@@ -4,6 +4,7 @@ import {
   Compass,
   Home,
   Info,
+  MessageSquare,
   Mic,
   PanelLeftClose,
   PanelLeftOpen,
@@ -14,6 +15,8 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { useAuth } from "../auth/AuthContext";
+import { useSocket } from "../context/SocketContext";
 import { useToast } from "./Toast";
 
 interface LeftSidebarProps {
@@ -25,6 +28,7 @@ type NavItemId =
   | "home"
   | "discover"
   | "community"
+  | "messages"
   | "servers"
   | "voice"
   | "leaderboard"
@@ -47,6 +51,43 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { user, apiFetch } = useAuth();
+  const { subscribeDmEvents } = useSocket();
+  const [dmUnread, setDmUnread] = useState(0);
+
+  useEffect(() => {
+    if (!user) {
+      setDmUnread(0);
+      return;
+    }
+    let cancelled = false;
+    apiFetch("/api/dm/unread-count")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!cancelled && d.ok && typeof d.unreadCount === "number") {
+          setDmUnread(d.unreadCount);
+        }
+      })
+      .catch(() => {});
+
+    const unsub = subscribeDmEvents({
+      onUnread: (d) => setDmUnread(d.unreadCount),
+      onMessage: () => {
+        apiFetch("/api/dm/unread-count")
+          .then((r) => r.json())
+          .then((d) => {
+            if (!cancelled && d.ok && typeof d.unreadCount === "number") {
+              setDmUnread(d.unreadCount);
+            }
+          })
+          .catch(() => {});
+      },
+    });
+    return () => {
+      cancelled = true;
+      unsub();
+    };
+  }, [user, apiFetch, subscribeDmEvents]);
 
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
@@ -97,7 +138,9 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
         : "home"
       : location.pathname.startsWith("/friends") || location.pathname.startsWith("/groups")
         ? "community"
-        : location.pathname.startsWith("/servers")
+        : location.pathname.startsWith("/messages")
+          ? "messages"
+          : location.pathname.startsWith("/servers")
           ? "servers"
           : location.pathname.startsWith("/voice")
             ? "voice"
@@ -140,6 +183,10 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       navigate("/friends");
       return;
     }
+    if (id === "messages") {
+      navigate("/messages");
+      return;
+    }
     if (id === "servers") {
       navigate("/servers");
       return;
@@ -161,6 +208,12 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
     { id: "home", label: "Home", Icon: Home },
     { id: "discover", label: "Discover Games", Icon: Compass },
     { id: "community", label: "Friends & Community", Icon: Users },
+    {
+      id: "messages",
+      label: "Messages",
+      Icon: MessageSquare,
+      badge: dmUnread > 0 ? (dmUnread > 99 ? "99+" : String(dmUnread)) : undefined,
+    },
     { id: "servers", label: "Servers", Icon: Server },
     { id: "voice", label: "Voice Channels", Icon: Mic },
     { id: "leaderboard", label: "Leaderboard", Icon: Trophy, badge: "Soon" },

@@ -82,6 +82,23 @@ interface SocketContextValue {
   subscribeVoiceUpdated: (cb: () => void) => () => void;
   emitVoiceJoin: (channelId: string) => void;
   emitVoiceLeave: (channelId: string) => void;
+  subscribeDmEvents: (handlers: {
+    conversationId?: string | null;
+    onMessage?: (msg: unknown) => void;
+    onEdited?: (msg: unknown) => void;
+    onDeleted?: (data: { id: string; conversationId: string }) => void;
+    onReaction?: (data: {
+      conversationId: string;
+      messageId: string;
+      actorUserId: string;
+      reactions: Array<{ emoji: string; count: number }>;
+    }) => void;
+    onRead?: (data: { conversationId: string; userId: string; readAt: string }) => void;
+    onTyping?: (data: { conversationId: string; userId: string; isTyping: boolean }) => void;
+    onUnread?: (data: { unreadCount: number; conversationId: string }) => void;
+    onBlockChanged?: (data: { byUserId: string; blocked: boolean }) => void;
+  }) => () => void;
+  emitDmTyping: (conversationId: string, isTyping: boolean) => void;
 }
 
 const SocketContext = createContext<SocketContextValue | null>(null);
@@ -541,6 +558,85 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const subscribeDmEvents = useCallback(
+    (handlers: {
+      conversationId?: string | null;
+      onMessage?: (msg: unknown) => void;
+      onEdited?: (msg: unknown) => void;
+      onDeleted?: (data: { id: string; conversationId: string }) => void;
+      onReaction?: (data: {
+        conversationId: string;
+        messageId: string;
+        actorUserId: string;
+        reactions: Array<{ emoji: string; count: number }>;
+      }) => void;
+      onRead?: (data: { conversationId: string; userId: string; readAt: string }) => void;
+      onTyping?: (data: { conversationId: string; userId: string; isTyping: boolean }) => void;
+      onUnread?: (data: { unreadCount: number; conversationId: string }) => void;
+      onBlockChanged?: (data: { byUserId: string; blocked: boolean }) => void;
+    }) => {
+      const sock = socketRef.current as unknown as {
+        connected: boolean;
+        emit: (ev: string, data: unknown) => void;
+        on: (ev: string, fn: (data: never) => void) => void;
+        off: (ev: string, fn: (data: never) => void) => void;
+      } | null;
+      if (!sock) return () => {};
+
+      const join = () => {
+        if (handlers.conversationId) {
+          sock.emit("dm:join", { conversationId: handlers.conversationId });
+        }
+      };
+      if (sock.connected) join();
+
+      const onMsg = (d: never) => handlers.onMessage?.(d);
+      const onEd = (d: never) => handlers.onEdited?.(d);
+      const onDel = (d: never) => handlers.onDeleted?.(d);
+      const onReact = (d: never) => handlers.onReaction?.(d);
+      const onRead = (d: never) => handlers.onRead?.(d);
+      const onTyp = (d: never) => handlers.onTyping?.(d);
+      const onUnr = (d: never) => handlers.onUnread?.(d);
+      const onBlk = (d: never) => handlers.onBlockChanged?.(d);
+
+      sock.on("connect", join);
+      sock.on("dm:message", onMsg);
+      sock.on("dm:edited", onEd);
+      sock.on("dm:deleted", onDel);
+      sock.on("dm:reaction", onReact);
+      sock.on("dm:read", onRead);
+      sock.on("dm:typing", onTyp);
+      sock.on("dm:unread", onUnr);
+      sock.on("dm:block_changed", onBlk);
+
+      return () => {
+        if (handlers.conversationId) {
+          sock.emit("dm:leave", { conversationId: handlers.conversationId });
+        }
+        sock.off("connect", join);
+        sock.off("dm:message", onMsg);
+        sock.off("dm:edited", onEd);
+        sock.off("dm:deleted", onDel);
+        sock.off("dm:reaction", onReact);
+        sock.off("dm:read", onRead);
+        sock.off("dm:typing", onTyp);
+        sock.off("dm:unread", onUnr);
+        sock.off("dm:block_changed", onBlk);
+      };
+    },
+    []
+  );
+
+  const emitDmTyping = useCallback((conversationId: string, isTyping: boolean) => {
+    const sock = socketRef.current as unknown as {
+      connected: boolean;
+      emit: (ev: string, data: unknown) => void;
+    } | null;
+    if (sock?.connected && conversationId) {
+      sock.emit("dm:typing", { conversationId, isTyping });
+    }
+  }, []);
+
   const value = useMemo(
     () => ({
       connected,
@@ -573,6 +669,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       subscribeVoiceUpdated,
       emitVoiceJoin,
       emitVoiceLeave,
+      subscribeDmEvents,
+      emitDmTyping,
     }),
     [
       connected,
@@ -605,6 +703,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       subscribeVoiceUpdated,
       emitVoiceJoin,
       emitVoiceLeave,
+      subscribeDmEvents,
+      emitDmTyping,
     ]
   );
 

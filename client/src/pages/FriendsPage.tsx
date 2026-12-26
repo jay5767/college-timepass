@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Bell,
   Check,
   Clock,
   Copy,
   Link as LinkIcon,
+  MessageSquare,
   Search,
   Shield,
   UserCheck,
@@ -647,7 +648,25 @@ export function FriendsPage() {
                       </div>
                     </div>
 
-                    <div className="shrink-0">
+                    <div className="shrink-0 flex items-center gap-2">
+                      <Link
+                        to={`/messages?user=${encodeURIComponent(f.userId)}`}
+                        aria-label={`Message ${f.displayName}`}
+                        className="btn fx-26 !min-h-[36px] !px-3 !py-1.5 !rounded-xl !text-xs !normal-case !tracking-normal font-semibold"
+                        style={
+                          {
+                            "--bink": "#8b5cf6",
+                            "--bsurf": "#130d24",
+                            color: "#f5f3ff",
+                            borderColor: "rgba(168,85,247,0.5)",
+                          } as React.CSSProperties
+                        }
+                      >
+                        <span className="btn-label inline-flex items-center gap-1.5">
+                          <MessageSquare className="w-3.5 h-3.5" />
+                          <span>Message</span>
+                        </span>
+                      </Link>
                       {confirmRemoveId === f.userId ? (
                         <div className="flex items-center gap-1.5">
                           <button

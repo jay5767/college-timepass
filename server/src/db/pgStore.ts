@@ -8,6 +8,10 @@ import type {
   AdminDashboardStats,
   AppDownloadPlatform,
   AppDownloadRecord,
+  BlockedUserViewRecord,
+  DmConversationRecord,
+  DmConversationViewRecord,
+  DmMessageViewRecord,
   FeedbackRecord,
   FeedbackStatus,
   FriendProfileRecord,
@@ -1978,5 +1982,388 @@ export class PgDataStore implements IDataStore {
       content: String(r.content),
       createdAt: new Date(String(r.created_at)).toISOString(),
     };
+  }
+
+  // Direct Messages, Blocks & Reports
+  async blockUser(blockerId: string, blockedId: string): Promise<void> {
+    if (blockerId === blockedId) return;
+    await this.pool.query(
+      `INSERT INTO user_blocks (blocker_id, blocked_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`,
+      [blockerId, blockedId]
+    );
+  }
+
+  async unblockUser(blockerId: string, blockedId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `DELETE FROM user_blocks WHERE blocker_id = $1 AND blocked_id = $2`,
+      [blockerId, blockedId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async isBlockedEitherWay(userA: string, userB: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `SELECT 1 FROM user_blocks
+       WHERE (blocker_id = $1 AND blocked_id = $2)
+          OR (blocker_id = $2 AND blocked_id = $1)
+       LIMIT 1`,
+      [userA, userB]
+    );
+    return res.rows.length > 0;
+  }
+
+  async getBlockStatus(viewerId: string, peerId: string): Promise<{ blockedByMe: boolean; blockedMe: boolean }> {
+    const res = await this.pool.query(
+      `SELECT blocker_id, blocked_id FROM user_blocks
+       WHERE (blocker_id = $1 AND blocked_id = $2)
+          OR (blocker_id = $2 AND blocked_id = $1)`,
+      [viewerId, peerId]
+    );
+    let blockedByMe = false;
+    let blockedMe = false;
+    for (const r of res.rows) {
+      if (String(r.blocker_id) === viewerId && String(r.blocked_id) === peerId) blockedByMe = true;
+      if (String(r.blocker_id) === peerId && String(r.blocked_id) === viewerId) blockedMe = true;
+    }
+    return { blockedByMe, blockedMe };
+  }
+
+  async listBlockedUsers(blockerId: string): Promise<BlockedUserViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT u.id AS user_id, u.player_id, u.display_name, u.avatar_key, ub.created_at
+       FROM user_blocks ub
+       JOIN users u ON u.id = ub.blocked_id
+       WHERE ub.blocker_id = $1
+       ORDER BY ub.created_at DESC`,
+      [blockerId]
+    );
+    return res.rows.map((r) => ({
+      userId: String(r.user_id),
+      playerId: String(r.player_id),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      blockedAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  private mapDmConversation(r: Record<string, unknown>): DmConversationRecord {
+    return {
+      id: String(r.id),
+      userAId: String(r.user_a_id),
+      userBId: String(r.user_b_id),
+      userALastReadAt: new Date(String(r.user_a_last_read_at)).toISOString(),
+      userBLastReadAt: new Date(String(r.user_b_last_read_at)).toISOString(),
+      lastMessageAt: new Date(String(r.last_message_at)).toISOString(),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
+  }
+
+  async getOrCreateDmConversation(userA: string, userB: string): Promise<DmConversationRecord> {
+    const [a, b] = userA < userB ? [userA, userB] : [userB, userA];
+    const existing = await this.pool.query(
+      `SELECT * FROM dm_conversations WHERE user_a_id = $1 AND user_b_id = $2`,
+      [a, b]
+    );
+    if (existing.rows[0]) return this.mapDmConversation(existing.rows[0]);
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO dm_conversations (id, user_a_id, user_b_id)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (user_a_id, user_b_id) DO UPDATE SET user_a_id = dm_conversations.user_a_id
+       RETURNING *`,
+      [id, a, b]
+    );
+    return this.mapDmConversation(res.rows[0]);
+  }
+
+  async getDmConversationById(conversationId: string): Promise<DmConversationRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM dm_conversations WHERE id = $1`, [conversationId]);
+    return res.rows[0] ? this.mapDmConversation(res.rows[0]) : null;
+  }
+
+  async listDmConversationsForUser(userId: string): Promise<DmConversationViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT c.*,
+              CASE WHEN c.user_a_id = $1 THEN c.user_b_id ELSE c.user_a_id END AS peer_id,
+              CASE WHEN c.user_a_id = $1 THEN c.user_a_last_read_at ELSE c.user_b_last_read_at END AS my_last_read_at,
+              CASE WHEN c.user_a_id = $1 THEN c.user_b_last_read_at ELSE c.user_a_last_read_at END AS peer_last_read_at,
+              u.player_id AS peer_player_id, u.display_name AS peer_display_name, u.avatar_key AS peer_avatar_key, u.last_seen_at AS peer_last_seen_at,
+              lm.content AS last_content, lm.image_data AS last_image_data, lm.deleted_at AS last_deleted_at, lm.created_at AS last_msg_created_at,
+              (SELECT COUNT(*)::int FROM dm_messages m2
+               WHERE m2.conversation_id = c.id
+                 AND m2.sender_id <> $1
+                 AND m2.deleted_at IS NULL
+                 AND m2.created_at > (CASE WHEN c.user_a_id = $1 THEN c.user_a_last_read_at ELSE c.user_b_last_read_at END)) AS unread_count,
+              EXISTS(SELECT 1 FROM user_blocks b1 WHERE b1.blocker_id = $1 AND b1.blocked_id = (CASE WHEN c.user_a_id = $1 THEN c.user_b_id ELSE c.user_a_id END)) AS blocked_by_me,
+              EXISTS(SELECT 1 FROM user_blocks b2 WHERE b2.blocker_id = (CASE WHEN c.user_a_id = $1 THEN c.user_b_id ELSE c.user_a_id END) AND b2.blocked_id = $1) AS blocked_me
+       FROM dm_conversations c
+       JOIN users u ON u.id = (CASE WHEN c.user_a_id = $1 THEN c.user_b_id ELSE c.user_a_id END)
+       LEFT JOIN LATERAL (
+         SELECT content, image_data, deleted_at, created_at
+         FROM dm_messages m
+         WHERE m.conversation_id = c.id
+         ORDER BY m.created_at DESC
+         LIMIT 1
+       ) lm ON TRUE
+       WHERE (c.user_a_id = $1 OR c.user_b_id = $1) AND u.is_disabled = FALSE
+       ORDER BY COALESCE(lm.created_at, c.last_message_at) DESC`,
+      [userId]
+    );
+    return res.rows.map((r) => {
+      let preview = "No messages yet";
+      if (r.last_deleted_at) {
+        preview = "Message deleted";
+      } else if (r.last_content && String(r.last_content).trim()) {
+        preview = String(r.last_content).slice(0, 80);
+      } else if (r.last_image_data) {
+        preview = "📷 Image attachment";
+      }
+      return {
+        id: String(r.id),
+        peerUserId: String(r.peer_id),
+        peerPlayerId: String(r.peer_player_id),
+        peerDisplayName: String(r.peer_display_name),
+        peerAvatarKey: String(r.peer_avatar_key ?? "pixel-1"),
+        peerLastSeenAt: new Date(String(r.peer_last_seen_at)).toISOString(),
+        lastMessagePreview: preview,
+        lastMessageAt: new Date(String(r.last_msg_created_at ?? r.last_message_at)).toISOString(),
+        unreadCount: Number(r.unread_count ?? 0),
+        peerLastReadAt: new Date(String(r.peer_last_read_at)).toISOString(),
+        blockedByMe: Boolean(r.blocked_by_me),
+        blockedMe: Boolean(r.blocked_me),
+      };
+    });
+  }
+
+  async countTotalDmUnread(userId: string): Promise<number> {
+    const res = await this.pool.query(
+      `SELECT COALESCE(SUM(cnt), 0)::int AS total FROM (
+         SELECT COUNT(*)::int AS cnt
+         FROM dm_conversations c
+         JOIN dm_messages m ON m.conversation_id = c.id
+         WHERE (c.user_a_id = $1 OR c.user_b_id = $1)
+           AND m.sender_id <> $1
+           AND m.deleted_at IS NULL
+           AND m.created_at > (CASE WHEN c.user_a_id = $1 THEN c.user_a_last_read_at ELSE c.user_b_last_read_at END)
+       ) sub`,
+      [userId]
+    );
+    return Number(res.rows[0]?.total ?? 0);
+  }
+
+  async markDmConversationRead(conversationId: string, userId: string): Promise<string> {
+    const res = await this.pool.query(
+      `UPDATE dm_conversations
+       SET user_a_last_read_at = CASE WHEN user_a_id = $2 THEN NOW() ELSE user_a_last_read_at END,
+           user_b_last_read_at = CASE WHEN user_b_id = $2 THEN NOW() ELSE user_b_last_read_at END
+       WHERE id = $1 AND (user_a_id = $2 OR user_b_id = $2)
+       RETURNING CASE WHEN user_a_id = $2 THEN user_a_last_read_at ELSE user_b_last_read_at END AS read_at`,
+      [conversationId, userId]
+    );
+    return res.rows[0]?.read_at ? new Date(String(res.rows[0].read_at)).toISOString() : new Date().toISOString();
+  }
+
+  private async hydrateDmMessages(
+    rows: Array<Record<string, unknown>>,
+    viewerId: string
+  ): Promise<DmMessageViewRecord[]> {
+    if (rows.length === 0) return [];
+    const messageIds = rows.map((r) => String(r.id));
+    const reactRes = await this.pool.query(
+      `SELECT message_id, emoji, COUNT(*)::int AS count, BOOL_OR(user_id = $2) AS reacted_by_me
+       FROM dm_message_reactions
+       WHERE message_id = ANY($1::text[])
+       GROUP BY message_id, emoji
+       ORDER BY MIN(created_at) ASC`,
+      [messageIds, viewerId]
+    );
+    const reactMap = new Map<string, Array<{ emoji: string; count: number; reactedByMe: boolean }>>();
+    for (const rr of reactRes.rows) {
+      const mid = String(rr.message_id);
+      const list = reactMap.get(mid) ?? [];
+      list.push({ emoji: String(rr.emoji), count: Number(rr.count), reactedByMe: Boolean(rr.reacted_by_me) });
+      reactMap.set(mid, list);
+    }
+
+    return rows.map((r) => {
+      const deletedAt = r.deleted_at ? new Date(String(r.deleted_at)).toISOString() : null;
+      const replyId = r.reply_to_id ? String(r.reply_to_id) : null;
+      const replyTo =
+        replyId && r.reply_sender_name
+          ? {
+              id: replyId,
+              senderId: String(r.reply_sender_id ?? ""),
+              senderDisplayName: String(r.reply_sender_name),
+              content: r.reply_deleted_at ? "Message deleted" : String(r.reply_content ?? ""),
+              deleted: Boolean(r.reply_deleted_at),
+            }
+          : null;
+      return {
+        id: String(r.id),
+        conversationId: String(r.conversation_id),
+        senderId: String(r.sender_id),
+        senderDisplayName: String(r.sender_display_name),
+        senderAvatarKey: String(r.sender_avatar_key ?? "pixel-1"),
+        content: deletedAt ? "" : String(r.content ?? ""),
+        imageData: deletedAt ? null : (r.image_data ? String(r.image_data) : null),
+        replyToId: replyId,
+        replyTo,
+        reactions: deletedAt ? [] : reactMap.get(String(r.id)) ?? [],
+        editedAt: r.edited_at ? new Date(String(r.edited_at)).toISOString() : null,
+        deletedAt,
+        createdAt: new Date(String(r.created_at)).toISOString(),
+      };
+    });
+  }
+
+  async listDmMessages(opts: {
+    conversationId: string;
+    viewerId: string;
+    limit?: number;
+    before?: string;
+  }): Promise<{ messages: DmMessageViewRecord[]; hasMore: boolean }> {
+    const limit = Math.min(Math.max(opts.limit ?? 50, 1), 100);
+    const params: unknown[] = [opts.conversationId, limit + 1];
+    let beforeClause = "";
+    if (opts.before) {
+      params.push(opts.before);
+      beforeClause = `AND m.created_at < $3::timestamptz`;
+    }
+    const res = await this.pool.query(
+      `SELECT m.*,
+              u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              rm.sender_id AS reply_sender_id, ru.display_name AS reply_sender_name,
+              rm.content AS reply_content, rm.deleted_at AS reply_deleted_at
+       FROM dm_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN dm_messages rm ON rm.id = m.reply_to_id
+       LEFT JOIN users ru ON ru.id = rm.sender_id
+       WHERE m.conversation_id = $1 ${beforeClause}
+       ORDER BY m.created_at DESC
+       LIMIT $2`,
+      params
+    );
+    const hasMore = res.rows.length > limit;
+    const sliced = hasMore ? res.rows.slice(0, limit) : res.rows;
+    const hydrated = await this.hydrateDmMessages(sliced.reverse(), opts.viewerId);
+    return { messages: hydrated, hasMore };
+  }
+
+  async getDmMessageById(messageId: string, viewerId: string): Promise<DmMessageViewRecord | null> {
+    const res = await this.pool.query(
+      `SELECT m.*,
+              u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              rm.sender_id AS reply_sender_id, ru.display_name AS reply_sender_name,
+              rm.content AS reply_content, rm.deleted_at AS reply_deleted_at
+       FROM dm_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN dm_messages rm ON rm.id = m.reply_to_id
+       LEFT JOIN users ru ON ru.id = rm.sender_id
+       WHERE m.id = $1`,
+      [messageId]
+    );
+    if (!res.rows[0]) return null;
+    const hydrated = await this.hydrateDmMessages([res.rows[0]], viewerId);
+    return hydrated[0] ?? null;
+  }
+
+  async createDmMessage(input: {
+    conversationId: string;
+    senderId: string;
+    content: string;
+    imageData?: string | null;
+    replyToId?: string | null;
+  }): Promise<DmMessageViewRecord> {
+    const id = randomUUID();
+    await this.pool.query(
+      `INSERT INTO dm_messages (id, conversation_id, sender_id, content, image_data, reply_to_id)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [id, input.conversationId, input.senderId, input.content, input.imageData ?? null, input.replyToId ?? null]
+    );
+    await this.pool.query(
+      `UPDATE dm_conversations
+       SET last_message_at = NOW(),
+           user_a_last_read_at = CASE WHEN user_a_id = $2 THEN NOW() ELSE user_a_last_read_at END,
+           user_b_last_read_at = CASE WHEN user_b_id = $2 THEN NOW() ELSE user_b_last_read_at END
+       WHERE id = $1`,
+      [input.conversationId, input.senderId]
+    );
+    const created = await this.getDmMessageById(id, input.senderId);
+    if (!created) throw new Error("Failed to load created DM message");
+    return created;
+  }
+
+  async editDmMessage(messageId: string, senderId: string, content: string): Promise<DmMessageViewRecord | null> {
+    const res = await this.pool.query(
+      `UPDATE dm_messages SET content = $3, edited_at = NOW()
+       WHERE id = $1 AND sender_id = $2 AND deleted_at IS NULL
+       RETURNING id`,
+      [messageId, senderId, content]
+    );
+    if (!res.rows[0]) return null;
+    return this.getDmMessageById(messageId, senderId);
+  }
+
+  async deleteDmMessage(messageId: string, senderId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE dm_messages SET deleted_at = NOW(), content = '', image_data = NULL
+       WHERE id = $1 AND sender_id = $2 AND deleted_at IS NULL`,
+      [messageId, senderId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async toggleDmMessageReaction(
+    messageId: string,
+    userId: string,
+    emoji: string
+  ): Promise<GroupMessageReactionSummary[] | null> {
+    const check = await this.pool.query(
+      `SELECT 1 FROM dm_messages WHERE id = $1 AND deleted_at IS NULL`,
+      [messageId]
+    );
+    if (check.rows.length === 0) return null;
+    const exists = await this.pool.query(
+      `SELECT 1 FROM dm_message_reactions WHERE message_id = $1 AND user_id = $2 AND emoji = $3`,
+      [messageId, userId, emoji]
+    );
+    if (exists.rows.length > 0) {
+      await this.pool.query(
+        `DELETE FROM dm_message_reactions WHERE message_id = $1 AND user_id = $2 AND emoji = $3`,
+        [messageId, userId, emoji]
+      );
+    } else {
+      await this.pool.query(
+        `INSERT INTO dm_message_reactions (message_id, user_id, emoji) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+        [messageId, userId, emoji]
+      );
+    }
+    const reactRes = await this.pool.query(
+      `SELECT emoji, COUNT(*)::int AS count, BOOL_OR(user_id = $2) AS reacted_by_me
+       FROM dm_message_reactions WHERE message_id = $1
+       GROUP BY emoji ORDER BY MIN(created_at) ASC`,
+      [messageId, userId]
+    );
+    return reactRes.rows.map((r) => ({
+      emoji: String(r.emoji),
+      count: Number(r.count),
+      reactedByMe: Boolean(r.reacted_by_me),
+    }));
+  }
+
+  async createDmReport(input: {
+    reporterId: string;
+    reportedUserId: string;
+    conversationId?: string | null;
+    messageId?: string | null;
+    reason: string;
+  }): Promise<{ id: string; createdAt: string }> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO dm_reports (id, reporter_id, reported_user_id, conversation_id, message_id, reason)
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING created_at`,
+      [id, input.reporterId, input.reportedUserId, input.conversationId ?? null, input.messageId ?? null, input.reason]
+    );
+    return { id, createdAt: new Date(String(res.rows[0].created_at)).toISOString() };
   }
 }
