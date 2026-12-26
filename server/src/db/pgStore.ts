@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomBytes, randomInt, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,15 @@ import type {
   FriendRequestRecord,
   FriendRequestStatus,
   FriendRequestViewRecord,
+  GroupInvitationRecord,
+  GroupInvitationViewRecord,
+  GroupInviteStatus,
+  GroupJoinRequestRecord,
+  GroupJoinRequestViewRecord,
+  GroupMemberViewRecord,
+  GroupRecord,
+  GroupRole,
+  GroupVisibility,
   GuestRecord,
   IDataStore,
   JoinEventRecord,
@@ -853,6 +862,397 @@ export class PgDataStore implements IDataStore {
       `UPDATE friend_requests SET status = 'cancelled', updated_at = NOW()
        WHERE id = $1 AND sender_id = $2 AND status = 'pending'`,
       [id, senderId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  private mapGroup(r: Record<string, unknown>): GroupRecord {
+    return {
+      id: String(r.id),
+      name: String(r.name),
+      description: String(r.description ?? ""),
+      iconKey: String(r.icon_key ?? "shield"),
+      visibility: (String(r.visibility) === "private" ? "private" : "public") as GroupVisibility,
+      ownerId: String(r.owner_id),
+      inviteCode: String(r.invite_code),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async createGroup(input: {
+    name: string;
+    description: string;
+    iconKey: string;
+    visibility: GroupVisibility;
+    ownerId: string;
+  }): Promise<GroupRecord> {
+    const id = randomUUID();
+    const inviteCode = randomBytes(6).toString("hex");
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const res = await client.query(
+        `INSERT INTO groups (id, name, description, icon_key, visibility, owner_id, invite_code)
+         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+        [id, input.name, input.description, input.iconKey, input.visibility, input.ownerId, inviteCode]
+      );
+      await client.query(
+        `INSERT INTO group_members (group_id, user_id, role) VALUES ($1, $2, 'owner')`,
+        [id, input.ownerId]
+      );
+      await client.query("COMMIT");
+      return this.mapGroup(res.rows[0]);
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async getGroupById(groupId: string): Promise<GroupRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM groups WHERE id = $1`, [groupId]);
+    return res.rows[0] ? this.mapGroup(res.rows[0]) : null;
+  }
+
+  async getGroupByInviteCode(inviteCode: string): Promise<GroupRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM groups WHERE invite_code = $1`, [inviteCode.trim()]);
+    return res.rows[0] ? this.mapGroup(res.rows[0]) : null;
+  }
+
+  async updateGroup(
+    groupId: string,
+    patch: Partial<Pick<GroupRecord, "name" | "description" | "iconKey" | "visibility">>
+  ): Promise<GroupRecord | null> {
+    const current = await this.getGroupById(groupId);
+    if (!current) return null;
+    const merged = { ...current, ...patch };
+    const res = await this.pool.query(
+      `UPDATE groups SET name=$2, description=$3, icon_key=$4, visibility=$5, updated_at=NOW()
+       WHERE id=$1 RETURNING *`,
+      [groupId, merged.name, merged.description, merged.iconKey, merged.visibility]
+    );
+    return res.rows[0] ? this.mapGroup(res.rows[0]) : null;
+  }
+
+  async deleteGroup(groupId: string): Promise<boolean> {
+    const res = await this.pool.query(`DELETE FROM groups WHERE id = $1`, [groupId]);
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async listGroupsForUser(userId: string): Promise<GroupRecord[]> {
+    const res = await this.pool.query(
+      `SELECT g.*
+       FROM groups g
+       JOIN group_members gm ON gm.group_id = g.id
+       WHERE gm.user_id = $1
+       ORDER BY g.updated_at DESC, g.name ASC`,
+      [userId]
+    );
+    return res.rows.map((r) => this.mapGroup(r));
+  }
+
+  async listDiscoverableGroups(search?: string): Promise<GroupRecord[]> {
+    const q = search?.trim();
+    if (q) {
+      const res = await this.pool.query(
+        `SELECT * FROM groups
+         WHERE visibility = 'public' OR LOWER(name) LIKE LOWER($1)
+         ORDER BY created_at DESC LIMIT 50`,
+        [`%${q}%`]
+      );
+      return res.rows.map((r) => this.mapGroup(r));
+    }
+    const res = await this.pool.query(
+      `SELECT * FROM groups WHERE visibility = 'public' ORDER BY created_at DESC LIMIT 50`
+    );
+    return res.rows.map((r) => this.mapGroup(r));
+  }
+
+  async listGroupMembers(groupId: string): Promise<GroupMemberViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT u.id AS user_id, u.player_id, u.display_name, u.avatar_key, u.last_seen_at, gm.role, gm.joined_at
+       FROM group_members gm
+       JOIN users u ON u.id = gm.user_id
+       WHERE gm.group_id = $1 AND u.is_disabled = FALSE
+       ORDER BY CASE WHEN gm.role = 'owner' THEN 0 ELSE 1 END, u.display_name ASC`,
+      [groupId]
+    );
+    return res.rows.map((r) => ({
+      userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      role: (String(r.role) === "owner" ? "owner" : "member") as GroupRole,
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      joinedAt: new Date(String(r.joined_at)).toISOString(),
+    }));
+  }
+
+  async isGroupMember(groupId: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `SELECT 1 FROM group_members WHERE group_id = $1 AND user_id = $2 LIMIT 1`,
+      [groupId, userId]
+    );
+    return res.rows.length > 0;
+  }
+
+  async addGroupMember(groupId: string, userId: string, role: GroupRole = "member"): Promise<boolean> {
+    const res = await this.pool.query(
+      `INSERT INTO group_members (group_id, user_id, role) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+      [groupId, userId, role]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async removeGroupMember(groupId: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `DELETE FROM group_members WHERE group_id = $1 AND user_id = $2`,
+      [groupId, userId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  private mapGroupInvitation(r: Record<string, unknown>): GroupInvitationRecord {
+    return {
+      id: String(r.id),
+      groupId: String(r.group_id),
+      senderId: String(r.sender_id),
+      receiverId: String(r.receiver_id),
+      status: String(r.status) as GroupInviteStatus,
+      createdAt: new Date(String(r.created_at)).toISOString(),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async getPendingGroupInvitation(groupId: string, receiverId: string): Promise<GroupInvitationRecord | null> {
+    const res = await this.pool.query(
+      `SELECT * FROM group_invitations WHERE group_id = $1 AND receiver_id = $2 AND status = 'pending' LIMIT 1`,
+      [groupId, receiverId]
+    );
+    return res.rows[0] ? this.mapGroupInvitation(res.rows[0]) : null;
+  }
+
+  async getGroupInvitationById(id: string): Promise<GroupInvitationRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM group_invitations WHERE id = $1`, [id]);
+    return res.rows[0] ? this.mapGroupInvitation(res.rows[0]) : null;
+  }
+
+  async createGroupInvitation(groupId: string, senderId: string, receiverId: string): Promise<GroupInvitationRecord> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO group_invitations (id, group_id, sender_id, receiver_id, status)
+       VALUES ($1, $2, $3, $4, 'pending') RETURNING *`,
+      [id, groupId, senderId, receiverId]
+    );
+    return this.mapGroupInvitation(res.rows[0]);
+  }
+
+  async listIncomingGroupInvitations(userId: string): Promise<GroupInvitationViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT gi.id, gi.group_id, gi.created_at,
+              g.name AS group_name, g.icon_key AS group_icon_key, g.visibility AS group_visibility,
+              su.id AS sender_user_id, su.display_name AS sender_display_name,
+              ru.id AS receiver_user_id, ru.player_id AS receiver_player_id, ru.display_name AS receiver_display_name, ru.avatar_key AS receiver_avatar_key
+       FROM group_invitations gi
+       JOIN groups g ON g.id = gi.group_id
+       JOIN users su ON su.id = gi.sender_id
+       JOIN users ru ON ru.id = gi.receiver_id
+       WHERE gi.receiver_id = $1 AND gi.status = 'pending' AND su.is_disabled = FALSE
+       ORDER BY gi.created_at DESC`,
+      [userId]
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      groupId: String(r.group_id),
+      groupName: String(r.group_name),
+      groupIconKey: String(r.group_icon_key ?? "shield"),
+      groupVisibility: (String(r.group_visibility) === "private" ? "private" : "public") as GroupVisibility,
+      senderUserId: String(r.sender_user_id),
+      senderDisplayName: String(r.sender_display_name),
+      receiverUserId: String(r.receiver_user_id),
+      receiverPlayerId: String(r.receiver_player_id ?? ""),
+      receiverDisplayName: String(r.receiver_display_name),
+      receiverAvatarKey: String(r.receiver_avatar_key ?? "pixel-1"),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async listGroupPendingInvitations(groupId: string): Promise<GroupInvitationViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT gi.id, gi.group_id, gi.created_at,
+              g.name AS group_name, g.icon_key AS group_icon_key, g.visibility AS group_visibility,
+              su.id AS sender_user_id, su.display_name AS sender_display_name,
+              ru.id AS receiver_user_id, ru.player_id AS receiver_player_id, ru.display_name AS receiver_display_name, ru.avatar_key AS receiver_avatar_key
+       FROM group_invitations gi
+       JOIN groups g ON g.id = gi.group_id
+       JOIN users su ON su.id = gi.sender_id
+       JOIN users ru ON ru.id = gi.receiver_id
+       WHERE gi.group_id = $1 AND gi.status = 'pending' AND ru.is_disabled = FALSE
+       ORDER BY gi.created_at DESC`,
+      [groupId]
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      groupId: String(r.group_id),
+      groupName: String(r.group_name),
+      groupIconKey: String(r.group_icon_key ?? "shield"),
+      groupVisibility: (String(r.group_visibility) === "private" ? "private" : "public") as GroupVisibility,
+      senderUserId: String(r.sender_user_id),
+      senderDisplayName: String(r.sender_display_name),
+      receiverUserId: String(r.receiver_user_id),
+      receiverPlayerId: String(r.receiver_player_id ?? ""),
+      receiverDisplayName: String(r.receiver_display_name),
+      receiverAvatarKey: String(r.receiver_avatar_key ?? "pixel-1"),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async acceptGroupInvitation(id: string, receiverId: string): Promise<boolean> {
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const upd = await client.query(
+        `UPDATE group_invitations SET status = 'accepted', updated_at = NOW()
+         WHERE id = $1 AND receiver_id = $2 AND status = 'pending'
+         RETURNING group_id`,
+        [id, receiverId]
+      );
+      if (upd.rows.length === 0) {
+        await client.query("ROLLBACK");
+        return false;
+      }
+      const groupId = String(upd.rows[0].group_id);
+      await client.query(
+        `INSERT INTO group_members (group_id, user_id, role) VALUES ($1, $2, 'member') ON CONFLICT DO NOTHING`,
+        [groupId, receiverId]
+      );
+      await client.query("COMMIT");
+      return true;
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async declineGroupInvitation(id: string, receiverId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE group_invitations SET status = 'declined', updated_at = NOW()
+       WHERE id = $1 AND receiver_id = $2 AND status = 'pending'`,
+      [id, receiverId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async cancelGroupInvitation(id: string, groupId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE group_invitations SET status = 'cancelled', updated_at = NOW()
+       WHERE id = $1 AND group_id = $2 AND status = 'pending'`,
+      [id, groupId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  private mapGroupJoinRequest(r: Record<string, unknown>): GroupJoinRequestRecord {
+    return {
+      id: String(r.id),
+      groupId: String(r.group_id),
+      userId: String(r.user_id),
+      status: String(r.status) as GroupInviteStatus,
+      createdAt: new Date(String(r.created_at)).toISOString(),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async getPendingGroupJoinRequest(groupId: string, userId: string): Promise<GroupJoinRequestRecord | null> {
+    const res = await this.pool.query(
+      `SELECT * FROM group_join_requests WHERE group_id = $1 AND user_id = $2 AND status = 'pending' LIMIT 1`,
+      [groupId, userId]
+    );
+    return res.rows[0] ? this.mapGroupJoinRequest(res.rows[0]) : null;
+  }
+
+  async getGroupJoinRequestById(id: string): Promise<GroupJoinRequestRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM group_join_requests WHERE id = $1`, [id]);
+    return res.rows[0] ? this.mapGroupJoinRequest(res.rows[0]) : null;
+  }
+
+  async createGroupJoinRequest(groupId: string, userId: string): Promise<GroupJoinRequestRecord> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO group_join_requests (id, group_id, user_id, status)
+       VALUES ($1, $2, $3, 'pending') RETURNING *`,
+      [id, groupId, userId]
+    );
+    return this.mapGroupJoinRequest(res.rows[0]);
+  }
+
+  async listGroupJoinRequests(groupId: string): Promise<GroupJoinRequestViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT gj.id, gj.group_id, gj.created_at, u.id AS user_id, u.player_id, u.display_name, u.avatar_key, u.last_seen_at
+       FROM group_join_requests gj
+       JOIN users u ON u.id = gj.user_id
+       WHERE gj.group_id = $1 AND gj.status = 'pending' AND u.is_disabled = FALSE
+       ORDER BY gj.created_at DESC`,
+      [groupId]
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      groupId: String(r.group_id),
+      userId: String(r.user_id),
+      playerId: String(r.player_id ?? ""),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async listUserPendingGroupJoinRequestIds(userId: string): Promise<string[]> {
+    const res = await this.pool.query(
+      `SELECT group_id FROM group_join_requests WHERE user_id = $1 AND status = 'pending'`,
+      [userId]
+    );
+    return res.rows.map((r) => String(r.group_id));
+  }
+
+  async acceptGroupJoinRequest(id: string, groupId: string): Promise<boolean> {
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const upd = await client.query(
+        `UPDATE group_join_requests SET status = 'accepted', updated_at = NOW()
+         WHERE id = $1 AND group_id = $2 AND status = 'pending'
+         RETURNING user_id`,
+        [id, groupId]
+      );
+      if (upd.rows.length === 0) {
+        await client.query("ROLLBACK");
+        return false;
+      }
+      const userId = String(upd.rows[0].user_id);
+      await client.query(
+        `INSERT INTO group_members (group_id, user_id, role) VALUES ($1, $2, 'member') ON CONFLICT DO NOTHING`,
+        [groupId, userId]
+      );
+      await client.query("COMMIT");
+      return true;
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async declineGroupJoinRequest(id: string, groupId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE group_join_requests SET status = 'declined', updated_at = NOW()
+       WHERE id = $1 AND group_id = $2 AND status = 'pending'`,
+      [id, groupId]
     );
     return (res.rowCount ?? 0) > 0;
   }

@@ -149,6 +149,77 @@ export interface FriendRequestViewRecord {
   createdAt: string;
 }
 
+export type GroupVisibility = "public" | "private";
+export type GroupRole = "owner" | "member";
+export type GroupInviteStatus = "pending" | "accepted" | "declined" | "cancelled";
+
+export interface GroupRecord {
+  id: string;
+  name: string;
+  description: string;
+  iconKey: string;
+  visibility: GroupVisibility;
+  ownerId: string;
+  inviteCode: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GroupMemberViewRecord {
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  role: GroupRole;
+  lastSeenAt: string;
+  joinedAt: string;
+}
+
+export interface GroupInvitationRecord {
+  id: string;
+  groupId: string;
+  senderId: string;
+  receiverId: string;
+  status: GroupInviteStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GroupInvitationViewRecord {
+  id: string;
+  groupId: string;
+  groupName: string;
+  groupIconKey: string;
+  groupVisibility: GroupVisibility;
+  senderUserId: string;
+  senderDisplayName: string;
+  receiverUserId: string;
+  receiverPlayerId: string;
+  receiverDisplayName: string;
+  receiverAvatarKey: string;
+  createdAt: string;
+}
+
+export interface GroupJoinRequestRecord {
+  id: string;
+  groupId: string;
+  userId: string;
+  status: GroupInviteStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GroupJoinRequestViewRecord {
+  id: string;
+  groupId: string;
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  lastSeenAt: string;
+  createdAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -249,6 +320,43 @@ export interface IDataStore {
   acceptFriendRequest(id: string, receiverId: string): Promise<boolean>;
   declineFriendRequest(id: string, receiverId: string): Promise<boolean>;
   cancelFriendRequest(id: string, senderId: string): Promise<boolean>;
+
+  // Groups & Communities
+  createGroup(input: {
+    name: string;
+    description: string;
+    iconKey: string;
+    visibility: GroupVisibility;
+    ownerId: string;
+  }): Promise<GroupRecord>;
+  getGroupById(groupId: string): Promise<GroupRecord | null>;
+  getGroupByInviteCode(inviteCode: string): Promise<GroupRecord | null>;
+  updateGroup(
+    groupId: string,
+    patch: Partial<Pick<GroupRecord, "name" | "description" | "iconKey" | "visibility">>
+  ): Promise<GroupRecord | null>;
+  deleteGroup(groupId: string): Promise<boolean>;
+  listGroupsForUser(userId: string): Promise<GroupRecord[]>;
+  listDiscoverableGroups(search?: string): Promise<GroupRecord[]>;
+  listGroupMembers(groupId: string): Promise<GroupMemberViewRecord[]>;
+  isGroupMember(groupId: string, userId: string): Promise<boolean>;
+  addGroupMember(groupId: string, userId: string, role?: GroupRole): Promise<boolean>;
+  removeGroupMember(groupId: string, userId: string): Promise<boolean>;
+  getPendingGroupInvitation(groupId: string, receiverId: string): Promise<GroupInvitationRecord | null>;
+  getGroupInvitationById(id: string): Promise<GroupInvitationRecord | null>;
+  createGroupInvitation(groupId: string, senderId: string, receiverId: string): Promise<GroupInvitationRecord>;
+  listIncomingGroupInvitations(userId: string): Promise<GroupInvitationViewRecord[]>;
+  listGroupPendingInvitations(groupId: string): Promise<GroupInvitationViewRecord[]>;
+  acceptGroupInvitation(id: string, receiverId: string): Promise<boolean>;
+  declineGroupInvitation(id: string, receiverId: string): Promise<boolean>;
+  cancelGroupInvitation(id: string, groupId: string): Promise<boolean>;
+  getPendingGroupJoinRequest(groupId: string, userId: string): Promise<GroupJoinRequestRecord | null>;
+  getGroupJoinRequestById(id: string): Promise<GroupJoinRequestRecord | null>;
+  createGroupJoinRequest(groupId: string, userId: string): Promise<GroupJoinRequestRecord>;
+  listGroupJoinRequests(groupId: string): Promise<GroupJoinRequestViewRecord[]>;
+  listUserPendingGroupJoinRequestIds(userId: string): Promise<string[]>;
+  acceptGroupJoinRequest(id: string, groupId: string): Promise<boolean>;
+  declineGroupJoinRequest(id: string, groupId: string): Promise<boolean>;
 
   // Guests
   upsertGuestActivity(input: {

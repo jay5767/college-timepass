@@ -93,7 +93,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       ? homeActiveSection === "discover"
         ? "discover"
         : "home"
-      : location.pathname.startsWith("/friends")
+      : location.pathname.startsWith("/friends") || location.pathname.startsWith("/groups")
         ? "community"
         : location.pathname.startsWith("/profile")
           ? "profile"

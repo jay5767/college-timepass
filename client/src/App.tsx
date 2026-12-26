@@ -22,6 +22,7 @@ const CreateRoomPage = lazy(() => import("./pages/CreateRoomPage").then((m) => (
 const JoinRoomPage = lazy(() => import("./pages/JoinRoomPage").then((m) => ({ default: m.JoinRoomPage })));
 const AboutPage = lazy(() => import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })));
 const FriendsPage = lazy(() => import("./pages/FriendsPage").then((m) => ({ default: m.FriendsPage })));
+const GroupDetailPage = lazy(() => import("./pages/GroupDetailPage").then((m) => ({ default: m.GroupDetailPage })));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
 const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));
@@ -87,6 +88,8 @@ function AppShell() {
               <Route path="/r/:code" element={<JoinRoomPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/friends" element={<FriendsPage />} />
+              <Route path="/groups" element={<Navigate to="/friends?tab=groups" replace />} />
+              <Route path="/groups/:groupId" element={<GroupDetailPage />} />
               <Route path="/games/:gameId" element={<GameDetailPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/privacy" element={<PrivacyPage />} />

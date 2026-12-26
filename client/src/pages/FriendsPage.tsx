@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   Bell,
   Check,
   Clock,
   Copy,
+  Link as LinkIcon,
   Search,
+  Shield,
   UserCheck,
   UserMinus,
   UserPlus,
@@ -13,7 +16,10 @@ import {
 } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
+import { GroupsSection } from "../components/GroupsSection";
+import { copyToClipboard } from "../utils/clipboard";
 
+type CommunityTab = "friends" | "groups";
 type FriendsTab = "all" | "add" | "requests";
 
 interface FriendItem {
@@ -53,8 +59,13 @@ function setDirectionEdge(e: React.PointerEvent<HTMLElement>) {
 
 export function FriendsPage() {
   const { user, loading: authLoading, apiFetch, openLoginModal } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [tab, setTab] = useState<FriendsTab>("all");
+  const initialCommunity: CommunityTab = searchParams.get("tab") === "groups" ? "groups" : "friends";
+  const addParam = searchParams.get("add") || "";
+
+  const [communityTab, setCommunityTab] = useState<CommunityTab>(initialCommunity);
+  const [tab, setTab] = useState<FriendsTab>(addParam ? "add" : "all");
   const [friends, setFriends] = useState<FriendItem[]>([]);
   const [incoming, setIncoming] = useState<FriendRequestItem[]>([]);
   const [outgoing, setOutgoing] = useState<FriendRequestItem[]>([]);
@@ -72,17 +83,30 @@ export function FriendsPage() {
   const [searchResults, setSearchResults] = useState<SearchResultItem[] | null>(null);
   const [selfMatch, setSelfMatch] = useState(false);
   const [copiedMyId, setCopiedMyId] = useState(false);
+  const [copiedFriendLink, setCopiedFriendLink] = useState(false);
 
   const handleCopyMyId = async () => {
     if (!user?.playerId) return;
-    try {
-      await navigator.clipboard.writeText(user.playerId);
+    if (await copyToClipboard(user.playerId)) {
       setCopiedMyId(true);
       setTimeout(() => setCopiedMyId(false), 1800);
-    } catch {
-      // ignore clipboard error
     }
   };
+
+  const handleCopyFriendLink = async () => {
+    if (!user?.playerId) return;
+    const url = `${window.location.origin}/friends?add=${encodeURIComponent(user.playerId)}`;
+    if (await copyToClipboard(url)) {
+      setCopiedFriendLink(true);
+      setTimeout(() => setCopiedFriendLink(false), 1800);
+    }
+  };
+
+  useEffect(() => {
+    if (searchParams.get("tab") === "groups") {
+      setCommunityTab("groups");
+    }
+  }, [searchParams]);
 
   const loadFriends = useCallback(async () => {
     if (!user) return;
@@ -126,36 +150,52 @@ export function FriendsPage() {
     );
   }, [friends, friendSearch]);
 
-  const handleSearchUser = async (e: FormEvent) => {
-    e.preventDefault();
-    setSearchError(null);
-    setSelfMatch(false);
-    setActionMsg(null);
-    const q = usernameQuery.trim();
-    if (q.length < 2) {
-      setSearchError("Enter a Player ID (e.g. 54829103) or exact username.");
-      return;
-    }
-    setSearching(true);
-    try {
-      const res = await apiFetch(`/api/friends/search?q=${encodeURIComponent(q)}`);
-      const data = (await res.json().catch(() => ({}))) as {
-        results?: SearchResultItem[];
-        selfMatch?: boolean;
-        error?: string;
-      };
-      if (!res.ok) {
-        setSearchError(data.error || "Search failed.");
-        setSearchResults(null);
+  const runUserSearch = useCallback(
+    async (rawQuery: string) => {
+      setSearchError(null);
+      setSelfMatch(false);
+      setActionMsg(null);
+      const q = rawQuery.trim();
+      if (q.length < 2) {
+        setSearchError("Enter a Player ID (e.g. 54829103) or exact username.");
         return;
       }
-      setSelfMatch(Boolean(data.selfMatch));
-      setSearchResults(data.results ?? []);
-    } catch {
-      setSearchError("Network error while searching.");
-    } finally {
-      setSearching(false);
+      setSearching(true);
+      try {
+        const res = await apiFetch(`/api/friends/search?q=${encodeURIComponent(q)}`);
+        const data = (await res.json().catch(() => ({}))) as {
+          results?: SearchResultItem[];
+          selfMatch?: boolean;
+          error?: string;
+        };
+        if (!res.ok) {
+          setSearchError(data.error || "Search failed.");
+          setSearchResults(null);
+          return;
+        }
+        setSelfMatch(Boolean(data.selfMatch));
+        setSearchResults(data.results ?? []);
+      } catch {
+        setSearchError("Network error while searching.");
+      } finally {
+        setSearching(false);
+      }
+    },
+    [apiFetch]
+  );
+
+  useEffect(() => {
+    if (user && addParam) {
+      setCommunityTab("friends");
+      setTab("add");
+      setUsernameQuery(addParam);
+      void runUserSearch(addParam);
     }
+  }, [user, addParam, runUserSearch]);
+
+  const handleSearchUser = async (e: FormEvent) => {
+    e.preventDefault();
+    await runUserSearch(usernameQuery);
   };
 
   const handleSendRequest = async (targetUserId: string) => {
@@ -330,13 +370,13 @@ export function FriendsPage() {
                 SOCIAL · CONNECT · PLAY
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-violet-100 to-violet-400 bg-clip-text text-transparent">
-                Friends
+                {communityTab === "groups" ? "Groups & Communities" : "Friends"}
               </h1>
               <p className="text-xs sm:text-sm text-violet-100/75 max-w-xl">
-                Connect with players, join rooms and be part of the RAGNAROK community.
+                Connect with players, join groups and be part of the RAGNAROK community.
               </p>
               {user.playerId && (
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => void handleCopyMyId()}
@@ -351,25 +391,87 @@ export function FriendsPage() {
                       <Copy className="w-3.5 h-3.5 opacity-80" />
                     )}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyFriendLink()}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/40 bg-violet-950/60 px-3 py-1 text-[11px] font-bold text-violet-200 hover:border-violet-300/70 hover:bg-violet-900/60 transition-colors"
+                  >
+                    {copiedFriendLink ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-400">Friend Link Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <LinkIcon className="w-3.5 h-3.5 opacity-80" />
+                        <span>Copy Friend Invite Link</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               )}
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setTab("add")}
-            className="btn fx-50 !min-h-[44px] !rounded-full !px-5 !border-violet-400/65 bg-[#120b24]/85 !text-white shadow-[0_0_24px_rgba(139,92,246,0.38)] hover:!border-violet-300 self-start sm:self-auto shrink-0"
-          >
-            <span className="btn-label">
-              <UserPlus className="w-4 h-4 text-violet-300" />
-              <span>Add Friend</span>
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+            {/* Main Community Switcher: Friends | Groups */}
+            <div
+              role="tablist"
+              aria-label="Community mode"
+              className="inline-flex items-center gap-1 rounded-full border border-violet-400/40 bg-[#0d0819]/90 p-1"
+            >
+              {(
+                [
+                  { id: "friends", label: "Friends", Icon: Users },
+                  { id: "groups", label: "Groups", Icon: Shield },
+                ] as Array<{ id: CommunityTab; label: string; Icon: typeof Users }>
+              ).map((m) => {
+                const active = communityTab === m.id;
+                const Icon = m.Icon;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setCommunityTab(m.id);
+                      setSearchParams(m.id === "groups" ? { tab: "groups" } : {});
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                      active
+                        ? "bg-gradient-to-r from-violet-600/65 to-fuchsia-600/45 text-white shadow-[0_0_16px_rgba(139,92,246,0.45)]"
+                        : "text-violet-200/75 hover:text-white"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{m.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {communityTab === "friends" && (
+              <button
+                type="button"
+                onClick={() => setTab("add")}
+                className="btn fx-50 !min-h-[40px] !rounded-full !px-4 !border-violet-400/65 bg-[#120b24]/85 !text-white shadow-[0_0_24px_rgba(139,92,246,0.38)] hover:!border-violet-300"
+              >
+                <span className="btn-label">
+                  <UserPlus className="w-4 h-4 text-violet-300" />
+                  <span>Add Friend</span>
+                </span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Tabs + Search Row */}
+      {communityTab === "groups" ? (
+        <GroupsSection />
+      ) : (
+        <>
+          {/* Friends Sub-Tabs + Search Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-violet-500/20 pb-4">
         <div
           role="tablist"
@@ -828,6 +930,8 @@ export function FriendsPage() {
             )}
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomBytes, randomInt, randomUUID } from "node:crypto";
 import type {
   AdminAuditRecord,
   AdminDashboardStats,
@@ -8,6 +8,14 @@ import type {
   FriendProfileRecord,
   FriendRequestRecord,
   FriendRequestViewRecord,
+  GroupInvitationRecord,
+  GroupInvitationViewRecord,
+  GroupJoinRequestRecord,
+  GroupJoinRequestViewRecord,
+  GroupMemberViewRecord,
+  GroupRecord,
+  GroupRole,
+  GroupVisibility,
   GuestRecord,
   IDataStore,
   JoinEventRecord,
@@ -36,6 +44,10 @@ export class MemoryDataStore implements IDataStore {
   private guests = new Map<string, GuestRecord>();
   private friendships = new Map<string, { userId: string; friendId: string; createdAt: string }>();
   private friendRequests = new Map<string, FriendRequestRecord>();
+  private groups = new Map<string, GroupRecord>();
+  private groupMembers = new Map<string, { groupId: string; userId: string; role: GroupRole; joinedAt: string }>();
+  private groupInvitations = new Map<string, GroupInvitationRecord>();
+  private groupJoinRequests = new Map<string, GroupJoinRequestRecord>();
 
   async init(): Promise<void> {}
 
@@ -659,6 +671,298 @@ export class MemoryDataStore implements IDataStore {
     const req = this.friendRequests.get(id);
     if (!req || req.senderId !== senderId || req.status !== "pending") return false;
     req.status = "cancelled";
+    req.updatedAt = new Date().toISOString();
+    return true;
+  }
+
+  private groupMemberKey(groupId: string, userId: string): string {
+    return `${groupId}::${userId}`;
+  }
+
+  async createGroup(input: {
+    name: string;
+    description: string;
+    iconKey: string;
+    visibility: GroupVisibility;
+    ownerId: string;
+  }): Promise<GroupRecord> {
+    const now = new Date().toISOString();
+    const group: GroupRecord = {
+      id: randomUUID(),
+      name: input.name,
+      description: input.description,
+      iconKey: input.iconKey,
+      visibility: input.visibility,
+      ownerId: input.ownerId,
+      inviteCode: randomBytes(6).toString("hex"),
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.groups.set(group.id, group);
+    this.groupMembers.set(this.groupMemberKey(group.id, input.ownerId), {
+      groupId: group.id,
+      userId: input.ownerId,
+      role: "owner",
+      joinedAt: now,
+    });
+    return group;
+  }
+
+  async getGroupById(groupId: string): Promise<GroupRecord | null> {
+    return this.groups.get(groupId) ?? null;
+  }
+
+  async getGroupByInviteCode(inviteCode: string): Promise<GroupRecord | null> {
+    const target = inviteCode.trim();
+    for (const g of this.groups.values()) {
+      if (g.inviteCode === target) return g;
+    }
+    return null;
+  }
+
+  async updateGroup(
+    groupId: string,
+    patch: Partial<Pick<GroupRecord, "name" | "description" | "iconKey" | "visibility">>
+  ): Promise<GroupRecord | null> {
+    const g = this.groups.get(groupId);
+    if (!g) return null;
+    Object.assign(g, patch, { updatedAt: new Date().toISOString() });
+    return g;
+  }
+
+  async deleteGroup(groupId: string): Promise<boolean> {
+    const deleted = this.groups.delete(groupId);
+    if (!deleted) return false;
+    for (const [k, m] of this.groupMembers.entries()) {
+      if (m.groupId === groupId) this.groupMembers.delete(k);
+    }
+    for (const [k, inv] of this.groupInvitations.entries()) {
+      if (inv.groupId === groupId) this.groupInvitations.delete(k);
+    }
+    for (const [k, req] of this.groupJoinRequests.entries()) {
+      if (req.groupId === groupId) this.groupJoinRequests.delete(k);
+    }
+    return true;
+  }
+
+  async listGroupsForUser(userId: string): Promise<GroupRecord[]> {
+    const ids = new Set<string>();
+    for (const m of this.groupMembers.values()) {
+      if (m.userId === userId) ids.add(m.groupId);
+    }
+    return Array.from(ids)
+      .map((id) => this.groups.get(id))
+      .filter((g): g is GroupRecord => Boolean(g))
+      .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+  }
+
+  async listDiscoverableGroups(search?: string): Promise<GroupRecord[]> {
+    const q = search?.trim().toLowerCase() ?? "";
+    const list: GroupRecord[] = [];
+    for (const g of this.groups.values()) {
+      if (q ? g.name.toLowerCase().includes(q) : g.visibility === "public") {
+        list.push(g);
+      }
+    }
+    return list.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, 50);
+  }
+
+  async listGroupMembers(groupId: string): Promise<GroupMemberViewRecord[]> {
+    const out: GroupMemberViewRecord[] = [];
+    for (const m of this.groupMembers.values()) {
+      if (m.groupId !== groupId) continue;
+      const u = this.users.get(m.userId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        userId: u.id,
+        playerId: u.playerId,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        role: m.role,
+        lastSeenAt: u.lastSeenAt,
+        joinedAt: m.joinedAt,
+      });
+    }
+    return out.sort((a, b) => {
+      if (a.role !== b.role) return a.role === "owner" ? -1 : 1;
+      return a.displayName.localeCompare(b.displayName);
+    });
+  }
+
+  async isGroupMember(groupId: string, userId: string): Promise<boolean> {
+    return this.groupMembers.has(this.groupMemberKey(groupId, userId));
+  }
+
+  async addGroupMember(groupId: string, userId: string, role: GroupRole = "member"): Promise<boolean> {
+    const key = this.groupMemberKey(groupId, userId);
+    if (this.groupMembers.has(key)) return false;
+    this.groupMembers.set(key, { groupId, userId, role, joinedAt: new Date().toISOString() });
+    return true;
+  }
+
+  async removeGroupMember(groupId: string, userId: string): Promise<boolean> {
+    return this.groupMembers.delete(this.groupMemberKey(groupId, userId));
+  }
+
+  async getPendingGroupInvitation(groupId: string, receiverId: string): Promise<GroupInvitationRecord | null> {
+    for (const inv of this.groupInvitations.values()) {
+      if (inv.groupId === groupId && inv.receiverId === receiverId && inv.status === "pending") return inv;
+    }
+    return null;
+  }
+
+  async getGroupInvitationById(id: string): Promise<GroupInvitationRecord | null> {
+    return this.groupInvitations.get(id) ?? null;
+  }
+
+  async createGroupInvitation(groupId: string, senderId: string, receiverId: string): Promise<GroupInvitationRecord> {
+    const now = new Date().toISOString();
+    const rec: GroupInvitationRecord = {
+      id: randomUUID(),
+      groupId,
+      senderId,
+      receiverId,
+      status: "pending",
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.groupInvitations.set(rec.id, rec);
+    return rec;
+  }
+
+  private toGroupInvitationView(inv: GroupInvitationRecord): GroupInvitationViewRecord | null {
+    const g = this.groups.get(inv.groupId);
+    const s = this.users.get(inv.senderId);
+    const r = this.users.get(inv.receiverId);
+    if (!g || !s || !r || s.isDisabled || r.isDisabled) return null;
+    return {
+      id: inv.id,
+      groupId: g.id,
+      groupName: g.name,
+      groupIconKey: g.iconKey,
+      groupVisibility: g.visibility,
+      senderUserId: s.id,
+      senderDisplayName: s.displayName,
+      receiverUserId: r.id,
+      receiverPlayerId: r.playerId,
+      receiverDisplayName: r.displayName,
+      receiverAvatarKey: r.avatarKey,
+      createdAt: inv.createdAt,
+    };
+  }
+
+  async listIncomingGroupInvitations(userId: string): Promise<GroupInvitationViewRecord[]> {
+    const out: GroupInvitationViewRecord[] = [];
+    for (const inv of this.groupInvitations.values()) {
+      if (inv.receiverId !== userId || inv.status !== "pending") continue;
+      const view = this.toGroupInvitationView(inv);
+      if (view) out.push(view);
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async listGroupPendingInvitations(groupId: string): Promise<GroupInvitationViewRecord[]> {
+    const out: GroupInvitationViewRecord[] = [];
+    for (const inv of this.groupInvitations.values()) {
+      if (inv.groupId !== groupId || inv.status !== "pending") continue;
+      const view = this.toGroupInvitationView(inv);
+      if (view) out.push(view);
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async acceptGroupInvitation(id: string, receiverId: string): Promise<boolean> {
+    const inv = this.groupInvitations.get(id);
+    if (!inv || inv.receiverId !== receiverId || inv.status !== "pending") return false;
+    const now = new Date().toISOString();
+    inv.status = "accepted";
+    inv.updatedAt = now;
+    await this.addGroupMember(inv.groupId, receiverId, "member");
+    return true;
+  }
+
+  async declineGroupInvitation(id: string, receiverId: string): Promise<boolean> {
+    const inv = this.groupInvitations.get(id);
+    if (!inv || inv.receiverId !== receiverId || inv.status !== "pending") return false;
+    inv.status = "declined";
+    inv.updatedAt = new Date().toISOString();
+    return true;
+  }
+
+  async cancelGroupInvitation(id: string, groupId: string): Promise<boolean> {
+    const inv = this.groupInvitations.get(id);
+    if (!inv || inv.groupId !== groupId || inv.status !== "pending") return false;
+    inv.status = "cancelled";
+    inv.updatedAt = new Date().toISOString();
+    return true;
+  }
+
+  async getPendingGroupJoinRequest(groupId: string, userId: string): Promise<GroupJoinRequestRecord | null> {
+    for (const req of this.groupJoinRequests.values()) {
+      if (req.groupId === groupId && req.userId === userId && req.status === "pending") return req;
+    }
+    return null;
+  }
+
+  async getGroupJoinRequestById(id: string): Promise<GroupJoinRequestRecord | null> {
+    return this.groupJoinRequests.get(id) ?? null;
+  }
+
+  async createGroupJoinRequest(groupId: string, userId: string): Promise<GroupJoinRequestRecord> {
+    const now = new Date().toISOString();
+    const rec: GroupJoinRequestRecord = {
+      id: randomUUID(),
+      groupId,
+      userId,
+      status: "pending",
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.groupJoinRequests.set(rec.id, rec);
+    return rec;
+  }
+
+  async listGroupJoinRequests(groupId: string): Promise<GroupJoinRequestViewRecord[]> {
+    const out: GroupJoinRequestViewRecord[] = [];
+    for (const req of this.groupJoinRequests.values()) {
+      if (req.groupId !== groupId || req.status !== "pending") continue;
+      const u = this.users.get(req.userId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        id: req.id,
+        groupId: req.groupId,
+        userId: u.id,
+        playerId: u.playerId,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        lastSeenAt: u.lastSeenAt,
+        createdAt: req.createdAt,
+      });
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async listUserPendingGroupJoinRequestIds(userId: string): Promise<string[]> {
+    const ids: string[] = [];
+    for (const req of this.groupJoinRequests.values()) {
+      if (req.userId === userId && req.status === "pending") ids.push(req.groupId);
+    }
+    return ids;
+  }
+
+  async acceptGroupJoinRequest(id: string, groupId: string): Promise<boolean> {
+    const req = this.groupJoinRequests.get(id);
+    if (!req || req.groupId !== groupId || req.status !== "pending") return false;
+    req.status = "accepted";
+    req.updatedAt = new Date().toISOString();
+    await this.addGroupMember(groupId, req.userId, "member");
+    return true;
+  }
+
+  async declineGroupJoinRequest(id: string, groupId: string): Promise<boolean> {
+    const req = this.groupJoinRequests.get(id);
+    if (!req || req.groupId !== groupId || req.status !== "pending") return false;
+    req.status = "declined";
     req.updatedAt = new Date().toISOString();
     return true;
   }
