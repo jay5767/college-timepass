@@ -30,7 +30,7 @@ type NavItemId =
   | "about"
   | "settings";
 
-const SIDEBAR_STORAGE_KEY = "ctp-sidebar-collapsed";
+const SIDEBAR_STORAGE_KEY = "ctp-sidebar-collapsed-v2";
 
 export function scrollToHomeSection(sectionId: "hero-section" | "discover-games") {
   const el = document.getElementById(sectionId);
@@ -48,9 +48,9 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
 
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === "1";
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) !== "0";
     } catch {
-      return false;
+      return true;
     }
   });
   const [homeActiveSection, setHomeActiveSection] = useState<"hero" | "discover">("hero");

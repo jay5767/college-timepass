@@ -53,7 +53,11 @@ export function createAppServer() {
 
   const store = new MemoryRoomStore();
   const dataStore = createDataStore();
-  void dataStore.init().catch((err) => console.error("DataStore init error:", err));
+  const storageMode = process.env.DATABASE_URL?.trim() ? "postgres" : "memory";
+  void dataStore
+    .init()
+    .then(() => console.log(`DataStore initialized (${storageMode})`))
+    .catch((err) => console.error("DataStore init error:", err));
   const retentionTimer = setInterval(() => {
     void dataStore.pruneOldLogs().catch(() => {});
   }, 12 * 3600 * 1000);
@@ -268,6 +272,7 @@ export function createAppServer() {
     ok: true,
     site: SITE_CONFIG.name,
     rooms: store.all().length,
+    storage: storageMode,
   });
 
   app.get("/health", (_req, res) => {
