@@ -726,12 +726,13 @@ export function createAppServer() {
         cb?.({ ok: false });
         return;
       }
+      const isRoomVoice = channelId.startsWith("room:");
       const [user, standalone, serverCh] = await Promise.all([
         dataStore.getUserById(identity.userId),
-        dataStore.getVoiceChannelById(channelId),
-        dataStore.getServerChannelById(channelId),
+        isRoomVoice ? Promise.resolve(null) : dataStore.getVoiceChannelById(channelId),
+        isRoomVoice ? Promise.resolve(null) : dataStore.getServerChannelById(channelId),
       ]);
-      if (!user || user.isDisabled || (!standalone && !serverCh)) {
+      if (!user || user.isDisabled || (!isRoomVoice && !standalone && !serverCh)) {
         cb?.({ ok: false });
         return;
       }

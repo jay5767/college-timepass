@@ -425,17 +425,37 @@ export function createVoiceRouter(opts: {
       return res.status(400).json({ ok: false, error: "Invalid token request." });
     }
 
-    const standalone = await store.getVoiceChannelById(req.params.id);
-    const serverCh = standalone ? null : await store.getServerChannelById(req.params.id);
+    const isRoomVoice = req.params.id.startsWith("room:");
+    const standalone = isRoomVoice ? null : await store.getVoiceChannelById(req.params.id);
+    const serverCh = isRoomVoice || standalone ? null : await store.getServerChannelById(req.params.id);
 
-    if (!standalone && !serverCh) {
+    if (!isRoomVoice && !standalone && !serverCh) {
       return res.status(404).json({ ok: false, error: "Voice channel not found." });
     }
 
     let channelSummary: Record<string, unknown>;
     let maxParticipants = 16;
 
-    if (standalone) {
+    if (isRoomVoice) {
+      const code = req.params.id.slice("room:".length).trim().toUpperCase();
+      if (!code || code.length > 16) {
+        return res.status(400).json({ ok: false, error: "Invalid game room code." });
+      }
+      maxParticipants = 24;
+      channelSummary = {
+        id: `room:${code}`,
+        name: `Room ${code} Voice`,
+        description: `Live squad voice for game room ${code}`,
+        iconKey: "swords",
+        visibility: "private",
+        maxParticipants,
+        ownerId: user.id,
+        isOwner: false,
+        isMember: true,
+        activeCount: presence.count(`room:${code}`),
+        activeParticipants: presence.list(`room:${code}`),
+      };
+    } else if (standalone) {
       const allowed = await canAccessChannel(standalone, user.id, parsed.data.inviteCode);
       if (!allowed) {
         return res.status(403).json({ ok: false, error: "You do not have permission to join this private channel." });

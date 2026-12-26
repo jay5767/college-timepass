@@ -1,18 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ConnectionState } from "livekit-client";
 import {
   Check,
   Copy,
+  HeadphoneOff,
   Headphones,
   Mic,
+  MicOff,
+  PhoneOff,
+  Radio,
   Send,
+  Settings,
   UserPlus,
   Users,
   Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
+import { useVoice } from "../context/VoiceContext";
 import { copyToClipboard } from "../utils/clipboard";
 import { useToast } from "./Toast";
 
@@ -52,6 +60,27 @@ export function RoomSocialDock({
 }: RoomSocialDockProps) {
   const { user, apiFetch, openLoginModal } = useAuth();
   const { showToast } = useToast();
+  const {
+    activeChannel,
+    connState,
+    connectionQuality,
+    muted,
+    deafened,
+    joiningId,
+    liveParticipants,
+    localVolumes,
+    localMutedIds,
+    setParticipantVolume,
+    toggleLocalMute,
+    joinChannel,
+    leaveChannel,
+    toggleMute,
+    toggleDeafen,
+    setSettingsOpen,
+  } = useVoice();
+
+  const roomVoiceId = `room:${roomCode.toUpperCase()}`;
+  const isInRoomVoice = activeChannel?.id === roomVoiceId && connState !== ConnectionState.Disconnected;
 
   const [panel, setPanel] = useState<SocialPanel>(null);
   const [friends, setFriends] = useState<FriendItem[]>([]);
@@ -204,14 +233,28 @@ export function RoomSocialDock({
         <button
           type="button"
           onClick={() => setPanel("voice")}
-          className={`btn fx-50 ${btnSize} !rounded-xl !border-[var(--border)] hover:!border-violet-400/60 !normal-case !tracking-normal font-medium`}
+          className={`btn fx-50 ${btnSize} !rounded-xl ${
+            isInRoomVoice
+              ? "!border-emerald-400/60 bg-emerald-500/15"
+              : "!border-[var(--border)] hover:!border-violet-400/60"
+          } !normal-case !tracking-normal font-medium`}
         >
           <span className="btn-label">
-            <Mic className="w-4 h-4 text-violet-400" />
+            {isInRoomVoice ? (
+              <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
+            ) : (
+              <Mic className="w-4 h-4 text-violet-400" />
+            )}
             <span>Voice Chat</span>
-            <span className="rounded-full bg-violet-500/20 border border-violet-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-violet-300">
-              Soon
-            </span>
+            {isInRoomVoice ? (
+              <span className="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
+                {liveParticipants.length} Live
+              </span>
+            ) : (
+              <span className="rounded-full bg-violet-500/20 border border-violet-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-violet-300">
+                Live
+              </span>
+            )}
           </span>
         </button>
       </div>
@@ -256,37 +299,249 @@ export function RoomSocialDock({
             {/* Modal Body */}
             <div className="p-5 max-h-[70vh] overflow-y-auto space-y-4">
               {panel === "voice" ? (
-                <div className="space-y-4 text-center py-3">
-                  <div className="mx-auto w-14 h-14 rounded-2xl bg-violet-500/15 border border-violet-400/35 flex items-center justify-center text-violet-300">
-                    <Headphones className="w-7 h-7" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                      Soon · Building
-                    </span>
-                    <h3 className="text-lg font-extrabold">Room Voice Chat is Under Construction</h3>
-                    <p className="text-xs sm:text-sm text-[var(--muted)] max-w-md mx-auto">
-                      We&apos;re building live in-game voice channels for RAGNAROK rooms so you can talk directly with your squad while playing.
-                    </p>
+                <div className="space-y-4 py-1">
+                  <div className="relative rounded-2xl border border-purple-500/35 bg-[linear-gradient(150deg,rgba(28,15,52,0.75),rgba(10,7,20,0.9))] p-5 text-center space-y-3 overflow-hidden shadow-[0_0_35px_rgba(139,92,246,0.18)]">
+                    <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-80" />
+                    <div className="mx-auto w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/45 flex items-center justify-center text-purple-200 shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+                      {isInRoomVoice ? (
+                        <Radio className="w-7 h-7 text-emerald-400 animate-pulse" />
+                      ) : (
+                        <Headphones className="w-7 h-7" />
+                      )}
+                    </div>
+
+                    <div className="space-y-1">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/20 border border-purple-400/40 px-3 py-0.5 text-[10px] font-mono uppercase tracking-widest text-purple-200">
+                        {isInRoomVoice
+                          ? `${connState === ConnectionState.Connected ? "Connected" : "Connecting"} · ${connectionQuality}`
+                          : "LiveKit WebRTC · Squad Audio"}
+                      </span>
+                      <h3 className="text-lg font-black text-white">
+                        <span className="fx-microchip !p-0 !border-0 !text-lg">
+                          Room {roomCode} Voice Chat
+                        </span>
+                      </h3>
+                      <p className="text-xs text-white/70 max-w-md mx-auto">
+                        Talk live with your squad while playing {gameName}. Voice stays connected across rounds and pages.
+                      </p>
+                    </div>
+
+                    {!user ? (
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPanel(null);
+                            openLoginModal();
+                          }}
+                          className="btn fx-26 !rounded-xl !px-5 !py-2.5 !text-xs font-bold"
+                          style={
+                            {
+                              "--bink": "#9333ea",
+                              "--bsurf": "#140b24",
+                              color: "#ffffff",
+                              borderColor: "rgba(192,132,252,0.65)",
+                            } as React.CSSProperties
+                          }
+                        >
+                          <span className="btn-label">Sign in to Join Voice</span>
+                        </button>
+                      </div>
+                    ) : !isInRoomVoice ? (
+                      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                        <button
+                          type="button"
+                          disabled={joiningId === roomVoiceId}
+                          onClick={() =>
+                            void joinChannel({
+                              id: roomVoiceId,
+                              name: `Room ${roomCode} Voice`,
+                              description: `Squad voice for ${gameName}`,
+                              maxParticipants: 24,
+                            })
+                          }
+                          className="btn fx-26 !rounded-xl !px-5 !py-2.5 !text-xs font-bold shadow-[0_0_24px_rgba(168,85,247,0.35)]"
+                          style={
+                            {
+                              "--bink": "#9333ea",
+                              "--bsurf": "#140b24",
+                              color: "#ffffff",
+                              borderColor: "rgba(192,132,252,0.7)",
+                            } as React.CSSProperties
+                          }
+                        >
+                          <span className="btn-label inline-flex items-center gap-2">
+                            <Mic className="w-4 h-4" />
+                            {joiningId === roomVoiceId ? "Connecting…" : "Join Squad Voice"}
+                          </span>
+                        </button>
+
+                        <Link
+                          to="/voice"
+                          onClick={() => setPanel(null)}
+                          className="btn fx-50 !rounded-xl !px-4 !py-2.5 !text-xs font-bold"
+                          style={
+                            {
+                              "--bink": "#a855f7",
+                              "--bsurf": "#160d28",
+                              color: "#e9d5ff",
+                              borderColor: "rgba(168,85,247,0.35)",
+                            } as React.CSSProperties
+                          }
+                        >
+                          <span className="btn-label">Open Voice Hub</span>
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => void toggleMute()}
+                          className={`px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                            muted
+                              ? "border-red-400/50 bg-red-500/20 text-red-200"
+                              : "border-white/15 bg-white/10 text-white hover:bg-white/15"
+                          }`}
+                        >
+                          {muted ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-emerald-400" />}
+                          {muted ? "Unmute" : "Mute"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => void toggleDeafen()}
+                          className={`px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                            deafened
+                              ? "border-amber-400/50 bg-amber-500/20 text-amber-200"
+                              : "border-white/15 bg-white/10 text-white hover:bg-white/15"
+                          }`}
+                        >
+                          {deafened ? <HeadphoneOff className="w-3.5 h-3.5" /> : <Headphones className="w-3.5 h-3.5" />}
+                          {deafened ? "Undeafen" : "Deafen"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setSettingsOpen(true)}
+                          className="px-3 py-2 rounded-xl border border-white/15 bg-white/10 text-white/85 hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+                        >
+                          <Settings className="w-3.5 h-3.5" />
+                          Audio
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => void leaveChannel()}
+                          className="px-3.5 py-2 rounded-xl border border-red-500/50 bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+                        >
+                          <PhoneOff className="w-3.5 h-3.5" />
+                          Leave
+                        </button>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left pt-2">
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1">
-                      <Mic className="w-4 h-4 text-violet-400" />
-                      <div className="text-xs font-bold">Push-to-Talk</div>
-                      <p className="text-[11px] text-[var(--muted)]">Low-latency mic &amp; open-mic modes.</p>
+                  {isInRoomVoice ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-purple-300/80 px-1">
+                        <span>Connected Squad ({liveParticipants.length})</span>
+                        <span>Client-local volume</span>
+                      </div>
+                      <div className="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+                        {liveParticipants.map((p) => {
+                          const isLocalMuted = Boolean(localMutedIds[p.identity]);
+                          const vol = localVolumes[p.identity] ?? 100;
+                          return (
+                            <div
+                              key={p.identity}
+                              className={`rounded-xl border p-3 space-y-2 transition-all ${
+                                p.isSpeaking
+                                  ? "border-emerald-400/70 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
+                                  : "border-[var(--border)] bg-[var(--bg)]"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <PixelAvatarBadge avatarKey={p.avatarKey} size={32} />
+                                  <div className="min-w-0">
+                                    <div className="text-xs font-bold truncate flex items-center gap-1.5">
+                                      {p.displayName}
+                                      {p.isLocal && (
+                                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-300">
+                                          You
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="text-[10px] text-[var(--muted)]">
+                                      {p.isSpeaking ? "Speaking" : p.isMicEnabled ? "Mic On" : "Muted"}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                  {p.isSpeaking && (
+                                    <div className="flex items-end gap-0.5 h-3.5" aria-label="Speaking">
+                                      <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_0.55s_infinite]" style={{ height: "65%" }} />
+                                      <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_0.45s_infinite_0.1s]" style={{ height: "100%" }} />
+                                      <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_0.6s_infinite_0.2s]" style={{ height: "75%" }} />
+                                    </div>
+                                  )}
+                                  {!p.isLocal && (
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleLocalMute(p.identity)}
+                                      className={`px-2 py-1 rounded-lg text-[10px] font-bold border inline-flex items-center gap-1 ${
+                                        isLocalMuted
+                                          ? "border-red-400/50 bg-red-500/20 text-red-200"
+                                          : "border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)]"
+                                      }`}
+                                    >
+                                      {isLocalMuted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+                                      {isLocalMuted ? "Unmute" : "Local Mute"}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+
+                              {!p.isLocal && (
+                                <div className="flex items-center gap-2">
+                                  <Volume2 className="w-3 h-3 text-purple-400 shrink-0" />
+                                  <input
+                                    type="range"
+                                    min={0}
+                                    max={200}
+                                    value={vol}
+                                    onChange={(e) => setParticipantVolume(p.identity, Number(e.target.value))}
+                                    className="flex-1 accent-purple-500 h-1.5"
+                                    aria-label={`Volume for ${p.displayName}`}
+                                  />
+                                  <span className="text-[10px] font-mono text-[var(--muted)] w-8 text-right">{vol}%</span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1">
-                      <Volume2 className="w-4 h-4 text-violet-400" />
-                      <div className="text-xs font-bold">Per-Player Volume</div>
-                      <p className="text-[11px] text-[var(--muted)]">Mute or adjust any teammate.</p>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+                      <div className="rounded-xl border border-purple-500/25 bg-[var(--bg)] p-3 space-y-1 hover:border-purple-400/55 transition">
+                        <Mic className="w-4 h-4 text-purple-400" />
+                        <div className="text-xs font-bold">Push-to-Talk</div>
+                        <p className="text-[11px] text-[var(--muted)]">Low-latency mic &amp; open-mic modes.</p>
+                      </div>
+                      <div className="rounded-xl border border-purple-500/25 bg-[var(--bg)] p-3 space-y-1 hover:border-purple-400/55 transition">
+                        <Volume2 className="w-4 h-4 text-purple-400" />
+                        <div className="text-xs font-bold">Per-Player Volume</div>
+                        <p className="text-[11px] text-[var(--muted)]">Mute or adjust any teammate.</p>
+                      </div>
+                      <div className="rounded-xl border border-purple-500/25 bg-[var(--bg)] p-3 space-y-1 hover:border-purple-400/55 transition">
+                        <Users className="w-4 h-4 text-purple-400" />
+                        <div className="text-xs font-bold">Squad Channels</div>
+                        <p className="text-[11px] text-[var(--muted)]">Auto-syncs with your game room.</p>
+                      </div>
                     </div>
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1">
-                      <Users className="w-4 h-4 text-violet-400" />
-                      <div className="text-xs font-bold">Squad Channels</div>
-                      <p className="text-[11px] text-[var(--muted)]">Auto-syncs with your game room.</p>
-                    </div>
-                  </div>
+                  )}
                 </div>
               ) : !user ? (
                 <div className="text-center space-y-3 py-4">
