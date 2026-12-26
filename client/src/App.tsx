@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { ThemeProvider } from "./context/ThemeContext";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { SoundProvider } from "./context/SoundContext";
 import { ToastProvider } from "./components/Toast";
 import { SocketProvider } from "./context/SocketContext";
@@ -32,6 +32,7 @@ const NotificationsPage = lazy(() => import("./pages/NotificationsPage").then((m
 const VoiceChannelsPage = lazy(() => import("./pages/VoiceChannelsPage").then((m) => ({ default: m.VoiceChannelsPage })));
 const LeaderboardPage = lazy(() => import("./pages/LeaderboardPage").then((m) => ({ default: m.LeaderboardPage })));
 const AchievementsPage = lazy(() => import("./pages/AchievementsPage").then((m) => ({ default: m.AchievementsPage })));
+const SettingsPage = lazy(() => import("./pages/SettingsPage").then((m) => ({ default: m.SettingsPage })));
 const PublicProfilePage = lazy(() => import("./pages/PublicProfilePage").then((m) => ({ default: m.PublicProfilePage })));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
@@ -105,6 +106,7 @@ function AppShell() {
               <Route path="/voice" element={<VoiceChannelsPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/achievements" element={<AchievementsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
               <Route path="/groups" element={<Navigate to="/friends?tab=groups" replace />} />
               <Route path="/groups/:groupId" element={<GroupDetailPage />} />
               <Route path="/games/:gameId" element={<GameDetailPage />} />
@@ -128,10 +130,15 @@ function AppShell() {
   );
 }
 
+function MotionGate({ children }: { children: ReactNode }) {
+  const { reducedMotion } = useTheme();
+  return <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>{children}</MotionConfig>;
+}
+
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <ThemeProvider>
+    <ThemeProvider>
+      <MotionGate>
         <SoundProvider>
           <ToastProvider>
             <AuthProvider>
@@ -146,8 +153,8 @@ export function App() {
             </AuthProvider>
           </ToastProvider>
         </SoundProvider>
-      </ThemeProvider>
-    </MotionConfig>
+      </MotionGate>
+    </ThemeProvider>
   );
 }
 

@@ -1467,3 +1467,23 @@
     transition-delay: 0ms !important;
   }
 }
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-performance-mode="true"] .backdrop-blur-md,
+html[data-performance-mode="true"] .backdrop-blur-sm,
+html[data-performance-mode="true"] .backdrop-blur {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-performance-mode="true"] .beam::before {
+  animation: none !important;
+}

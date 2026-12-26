@@ -151,9 +151,11 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
                 ? "achievements"
                 : location.pathname.startsWith("/profile")
                   ? "profile"
-          : location.pathname.startsWith("/about")
-            ? "about"
-            : null;
+                  : location.pathname.startsWith("/settings")
+                    ? "settings"
+                    : location.pathname.startsWith("/about")
+                      ? "about"
+                      : null;
 
   const handleNavClick = (id: NavItemId) => {
     onCloseMobile();
@@ -209,7 +211,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       return;
     }
     if (id === "settings") {
-      showToast("Theme & Sound controls are in the top bar; profile settings are in Profile.", "info");
+      navigate("/settings");
     }
   };
 

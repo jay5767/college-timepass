@@ -20,12 +20,15 @@ interface SoundContextValue {
   toggleSound: () => void;
   hapticsOn: boolean;
   toggleHaptics: () => void;
+  sfxVolume: number;
+  setSfxVolume: (vol: number) => void;
   unlockAudio: () => void;
   playSound: (kind: SoundKind) => void;
 }
 
 const SoundContext = createContext<SoundContextValue | null>(null);
 const SOUND_KEY = "ctp-sound";
+const SFX_VOL_KEY = "ragnarok-sfx-volume";
 
 const SAMPLE_URLS: Partial<Record<SoundKind, string>> = {
   dice: "/sounds/dice-roll.mp3",
@@ -39,6 +42,16 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     return localStorage.getItem(SOUND_KEY) !== "off";
   });
   const [hapticsOn, setHapticsOn] = useState<boolean>(() => isHapticsEnabled());
+  const [sfxVolume, setSfxVolumeState] = useState<number>(() => {
+    if (typeof window === "undefined") return 0.8;
+    const raw = Number(localStorage.getItem(SFX_VOL_KEY));
+    return Number.isFinite(raw) && raw >= 0 && raw <= 1 ? raw : 0.8;
+  });
+  const setSfxVolume = useCallback((vol: number) => {
+    const clamped = Math.max(0, Math.min(1, vol));
+    setSfxVolumeState(clamped);
+    localStorage.setItem(SFX_VOL_KEY, String(clamped));
+  }, []);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const bufferCacheRef = useRef<Map<SoundKind, AudioBuffer>>(new Map());
@@ -120,13 +133,15 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       try {
         const ctx = ensureContext();
 
-        if (kind === "dice" || kind === "piece") {
+        if (kind === "dice" || kind === "piece" || kind === "notify") {
           const cached = bufferCacheRef.current.get(kind);
+          const baseVol = kind === "dice" ? 0.78 : kind === "piece" ? 0.72 : 0.65;
+          const finalVol = Math.max(0, Math.min(1, baseVol * sfxVolume));
           if (ctx && cached) {
             const source = ctx.createBufferSource();
             const gain = ctx.createGain();
             source.buffer = cached;
-            gain.gain.setValueAtTime(kind === "dice" ? 0.78 : 0.72, ctx.currentTime);
+            gain.gain.setValueAtTime(finalVol, ctx.currentTime);
             source.connect(gain);
             gain.connect(ctx.destination);
             source.start(0);
@@ -136,7 +151,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
           if (url) {
             preloadSample(kind);
             const audio = new Audio(url);
-            audio.volume = kind === "dice" ? 0.78 : 0.72;
+            audio.volume = finalVol;
             void audio.play().catch(() => {});
             return;
           }
@@ -187,11 +202,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         // Ignore audio context blocks
       }
     },
-    [soundOn, hapticsOn, ensureContext, preloadSample]
+    [soundOn, hapticsOn, sfxVolume, ensureContext, preloadSample]
   );
 
   return (
-    <SoundContext.Provider value={{ soundOn, toggleSound, hapticsOn, toggleHaptics, unlockAudio, playSound }}>
+    <SoundContext.Provider
+      value={{ soundOn, toggleSound, hapticsOn, toggleHaptics, sfxVolume, setSfxVolume, unlockAudio, playSound }}
+    >
       {children}
     </SoundContext.Provider>
   );
