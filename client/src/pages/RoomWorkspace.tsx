@@ -29,6 +29,7 @@ import { ReactionBar } from "../components/ReactionBar";
 import { ResultsPodium } from "../components/ResultsPodium";
 import { Confetti } from "../components/Confetti";
 import { LiveGameChat } from "../components/LiveGameChat";
+import { RoomSocialDock } from "../components/RoomSocialDock";
 import { getClientGame } from "../registry";
 import { copyToClipboard } from "../utils/clipboard";
 import { useSound } from "../context/SoundContext";
@@ -178,6 +179,17 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
     const PlayScreen = clientMod.PlayScreen;
     return (
       <div className="space-y-2">
+        <div className="ctp-container pt-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-[11px] font-mono text-[var(--muted)]">
+            Room <span className="font-bold text-[var(--text)]">{room.code}</span> · {currentGame.name}
+          </div>
+          <RoomSocialDock
+            roomCode={room.code}
+            gameId={currentGame.id}
+            gameName={currentGame.name}
+            compact
+          />
+        </div>
         <Suspense
           fallback={
             <div className="ctp-container py-12">
@@ -210,10 +222,18 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
             </p>
             <h1 className="text-2xl font-semibold tracking-tight">{currentGame.name}</h1>
           </div>
-          <button type="button" onClick={handleLeave} className="ctp-btn-secondary">
-            <LogOut className="w-4 h-4" />
-            <span>Leave</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <RoomSocialDock
+              roomCode={room.code}
+              gameId={currentGame.id}
+              gameName={currentGame.name}
+              compact
+            />
+            <button type="button" onClick={handleLeave} className="ctp-btn-secondary">
+              <LogOut className="w-4 h-4" />
+              <span>Leave</span>
+            </button>
+          </div>
         </div>
 
         {ResultsScreen ? (
@@ -393,6 +413,11 @@ export function RoomWorkspace({ room }: RoomWorkspaceProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <RoomSocialDock
+            roomCode={room.code}
+            gameId={currentGame.id}
+            gameName={currentGame.name}
+          />
           <button
             type="button"
             onClick={() => setHowToOpen(true)}

@@ -232,6 +232,22 @@ export function createAppServer() {
         }
         return false;
       },
+      emitRoomInviteToUser: (targetUserId, payload) => {
+        let sent = false;
+        for (const [sid, meta] of socketMeta.entries()) {
+          if (meta.userId === targetUserId) {
+            const s = io.sockets.sockets.get(sid);
+            if (s) {
+              (s as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+                "friend:room_invite",
+                payload
+              );
+              sent = true;
+            }
+          }
+        }
+        return sent;
+      },
     })
   );
   app.use(
@@ -502,6 +518,7 @@ export function createAppServer() {
   }
 
   io.on("connection", (socket) => {
+    void resolveSocketIdentity(socket);
     socket.on(SOCKET_EVENTS.CLOCK_PING, (raw, cb) => {
       const parsed = clockPingSchema.safeParse(raw);
       if (!parsed.success || typeof cb !== "function") return;

@@ -12,12 +12,34 @@ const requestBodySchema = z
   })
   .strict();
 
+export interface FriendRoomInvitePayload {
+  inviteId: string;
+  roomCode: string;
+  gameId: string;
+  gameName: string;
+  fromUserId: string;
+  fromPlayerId: string;
+  fromDisplayName: string;
+  fromAvatarKey: string;
+  createdAt: string;
+}
+
+const inviteBodySchema = z
+  .object({
+    targetUserId: z.string().min(1).max(100),
+    roomCode: z.string().trim().min(3).max(12),
+    gameId: z.string().trim().min(1).max(60).optional(),
+    gameName: z.string().trim().min(1).max(80).optional(),
+  })
+  .strict();
+
 export function createFriendsRouter(opts: {
   store: IDataStore;
   getConfig: () => AuthConfig;
   isUserOnline?: (userId: string) => boolean;
+  emitRoomInviteToUser?: (targetUserId: string, payload: FriendRoomInvitePayload) => boolean;
 }): Router {
-  const { store, getConfig, isUserOnline } = opts;
+  const { store, getConfig, isUserOnline, emitRoomInviteToUser } = opts;
   const router = express.Router();
 
   const checkOnline = (userId: string, lastSeenAt: string): boolean => {
@@ -253,6 +275,44 @@ export function createFriendsRouter(opts: {
 
     await store.cancelFriendRequest(existing.id, user.id);
     res.json({ ok: true });
+  });
+
+  router.post("/api/friends/invite", requireCsrf, async (req, res) => {
+    const user = await requireUser(req, res);
+    if (!user) return;
+
+    const parsed = inviteBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ ok: false, error: "Invalid invite request." });
+      return;
+    }
+
+    const { targetUserId, roomCode, gameId, gameName } = parsed.data;
+    if (targetUserId === user.id) {
+      res.status(400).json({ ok: false, error: "You cannot invite yourself." });
+      return;
+    }
+
+    const isFriend = await store.areFriends(user.id, targetUserId);
+    if (!isFriend) {
+      res.status(403).json({ ok: false, error: "You can only invite your friends." });
+      return;
+    }
+
+    const payload: FriendRoomInvitePayload = {
+      inviteId: `${user.id}:${roomCode.toUpperCase()}:${Date.now()}`,
+      roomCode: roomCode.toUpperCase(),
+      gameId: gameId ?? "",
+      gameName: gameName ?? "RAGNAROK Room",
+      fromUserId: user.id,
+      fromPlayerId: user.playerId,
+      fromDisplayName: user.displayName,
+      fromAvatarKey: user.avatarKey,
+      createdAt: new Date().toISOString(),
+    };
+
+    const delivered = emitRoomInviteToUser?.(targetUserId, payload) ?? false;
+    res.json({ ok: true, delivered });
   });
 
   router.delete("/api/friends/:friendUserId", requireCsrf, async (req, res) => {

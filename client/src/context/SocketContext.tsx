@@ -25,10 +25,24 @@ import { SERVER_URL } from "../utils/api";
 
 type AppSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
+export interface FriendRoomInvite {
+  inviteId: string;
+  roomCode: string;
+  gameId: string;
+  gameName: string;
+  fromUserId: string;
+  fromPlayerId: string;
+  fromDisplayName: string;
+  fromAvatarKey: string;
+  createdAt: string;
+}
+
 interface SocketContextValue {
   connected: boolean;
   room: RoomSnapshot | null;
   reactions: ReactionBurst[];
+  roomInvites: FriendRoomInvite[];
+  dismissRoomInvite: (inviteId: string) => void;
   clockOffsetMs: number;
   getServerNow: () => number;
   createRoom: (nickname: string, gameId: string, avatarId?: string) => Promise<RoomAck>;
@@ -90,6 +104,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   const [connected, setConnected] = useState(false);
   const [room, setRoom] = useState<RoomSnapshot | null>(null);
   const [reactions, setReactions] = useState<ReactionBurst[]>([]);
+  const [roomInvites, setRoomInvites] = useState<FriendRoomInvite[]>([]);
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
   const socketRef = useRef<AppSocket | null>(null);
   const roomRef = useRef<RoomSnapshot | null>(null);
@@ -125,6 +140,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     }
     const sock: AppSocket = io(SERVER_URL || undefined, {
       transports: ["websocket", "polling"],
+      withCredentials: true,
       autoConnect: true,
     });
     socketRef.current = sock;
@@ -179,6 +195,12 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       setRoom(null);
       showToast(reason, "error");
     });
+
+    const onFriendInvite = (invite: FriendRoomInvite) => {
+      setRoomInvites((prev) => [invite, ...prev.filter((i) => i.roomCode !== invite.roomCode)].slice(0, 4));
+      showToast(`${invite.fromDisplayName} invited you to ${invite.gameName} (${invite.roomCode})`, "info");
+    };
+    sock.on("friend:room_invite" as never, onFriendInvite as never);
 
     sock.on(SOCKET_EVENTS.ROOM_ERROR, ({ message }) => {
       showToast(message, "error");
@@ -358,12 +380,17 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   );
 
   const clearRoomState = useCallback(() => setRoom(null), []);
+  const dismissRoomInvite = useCallback((inviteId: string) => {
+    setRoomInvites((prev) => prev.filter((i) => i.inviteId !== inviteId));
+  }, []);
 
   const value = useMemo(
     () => ({
       connected,
       room,
       reactions,
+      roomInvites,
+      dismissRoomInvite,
       clockOffsetMs,
       getServerNow,
       createRoom,
@@ -387,6 +414,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       connected,
       room,
       reactions,
+      roomInvites,
+      dismissRoomInvite,
       clockOffsetMs,
       getServerNow,
       createRoom,

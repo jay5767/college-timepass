@@ -1,0 +1,526 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  Check,
+  Copy,
+  Headphones,
+  Mic,
+  Send,
+  UserPlus,
+  Users,
+  Volume2,
+  X,
+} from "lucide-react";
+import { useAuth } from "../auth/AuthContext";
+import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
+import { copyToClipboard } from "../utils/clipboard";
+import { useToast } from "./Toast";
+
+type SocialPanel = "invite" | "friends" | "voice" | null;
+
+interface FriendItem {
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  online: boolean;
+  friendsSince: string;
+}
+
+interface FriendRequestItem {
+  id: string;
+  userId: string;
+  playerId: string;
+  displayName: string;
+  avatarKey: string;
+  online: boolean;
+  createdAt: string;
+}
+
+interface RoomSocialDockProps {
+  roomCode: string;
+  gameId: string;
+  gameName: string;
+  compact?: boolean;
+}
+
+export function RoomSocialDock({
+  roomCode,
+  gameId,
+  gameName,
+  compact = false,
+}: RoomSocialDockProps) {
+  const { user, apiFetch, openLoginModal } = useAuth();
+  const { showToast } = useToast();
+
+  const [panel, setPanel] = useState<SocialPanel>(null);
+  const [friends, setFriends] = useState<FriendItem[]>([]);
+  const [incoming, setIncoming] = useState<FriendRequestItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [invitedIds, setInvitedIds] = useState<Record<string, boolean>>({});
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const loadSocial = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    try {
+      const res = await apiFetch("/api/friends");
+      if (res.ok) {
+        const data = (await res.json()) as {
+          friends?: FriendItem[];
+          incoming?: FriendRequestItem[];
+        };
+        setFriends(data.friends ?? []);
+        setIncoming(data.incoming ?? []);
+      }
+    } catch {
+      // ignore transient network errors inside game
+    } finally {
+      setLoading(false);
+    }
+  }, [apiFetch, user]);
+
+  useEffect(() => {
+    if (panel === "invite" || panel === "friends") {
+      void loadSocial();
+    }
+  }, [panel, loadSocial]);
+
+  const sortedFriends = useMemo(
+    () =>
+      [...friends].sort((a, b) => {
+        if (a.online !== b.online) return a.online ? -1 : 1;
+        return a.displayName.localeCompare(b.displayName);
+      }),
+    [friends]
+  );
+
+  const onlineFriends = useMemo(() => sortedFriends.filter((f) => f.online), [sortedFriends]);
+
+  const handleInviteFriend = async (friend: FriendItem) => {
+    setBusyId(friend.userId);
+    try {
+      const res = await apiFetch("/api/friends/invite", {
+        method: "POST",
+        body: JSON.stringify({
+          targetUserId: friend.userId,
+          roomCode,
+          gameId,
+          gameName,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        delivered?: boolean;
+        error?: string;
+      };
+      if (!res.ok) {
+        showToast(data.error || "Could not send invite.", "error");
+        return;
+      }
+      setInvitedIds((prev) => ({ ...prev, [friend.userId]: true }));
+      showToast(
+        data.delivered
+          ? `Invite sent to ${friend.displayName}!`
+          : `${friend.displayName} is offline — share room code ${roomCode}.`,
+        data.delivered ? "success" : "info"
+      );
+    } catch {
+      showToast("Network error while inviting friend.", "error");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleAcceptRequest = async (reqId: string) => {
+    setBusyId(reqId);
+    try {
+      const res = await apiFetch(`/api/friends/requests/${reqId}/accept`, { method: "POST" });
+      if (res.ok) {
+        showToast("Friend request accepted!", "success");
+        await loadSocial();
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleDeclineRequest = async (reqId: string) => {
+    setBusyId(reqId);
+    try {
+      const res = await apiFetch(`/api/friends/requests/${reqId}/decline`, { method: "POST" });
+      if (res.ok) {
+        await loadSocial();
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleCopyInviteLink = async () => {
+    const ok = await copyToClipboard(`${window.location.origin}/r/${roomCode}`);
+    if (ok) {
+      setCopiedLink(true);
+      showToast("Room invite link copied!", "success");
+      setTimeout(() => setCopiedLink(false), 1800);
+    }
+  };
+
+  const btnSize = compact
+    ? "!min-h-[34px] !px-2.5 !py-1 !text-xs"
+    : "!min-h-[42px] !px-3.5 !py-2 !text-xs sm:!text-sm";
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setPanel("invite")}
+          className={`btn fx-50 ${btnSize} !rounded-xl !border-violet-500/45 bg-violet-500/10 hover:!border-violet-400 !normal-case !tracking-normal font-medium`}
+        >
+          <span className="btn-label">
+            <UserPlus className="w-4 h-4 text-violet-400" />
+            <span>Invite Friends</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setPanel("friends")}
+          className={`btn fx-50 ${btnSize} !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !normal-case !tracking-normal font-medium`}
+        >
+          <span className="btn-label">
+            <Users className="w-4 h-4" />
+            <span>Friends</span>
+            {incoming.length > 0 && (
+              <span className="ml-0.5 rounded-full bg-violet-600 text-white px-1.5 py-0.2 text-[10px] font-bold">
+                {incoming.length}
+              </span>
+            )}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setPanel("voice")}
+          className={`btn fx-50 ${btnSize} !rounded-xl !border-[var(--border)] hover:!border-violet-400/60 !normal-case !tracking-normal font-medium`}
+        >
+          <span className="btn-label">
+            <Mic className="w-4 h-4 text-violet-400" />
+            <span>Voice Chat</span>
+            <span className="rounded-full bg-violet-500/20 border border-violet-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-violet-300">
+              Soon
+            </span>
+          </span>
+        </button>
+      </div>
+
+      {/* Non-blocking In-Game Modal / Drawer */}
+      {panel && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPanel(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl border border-violet-500/35 bg-[var(--surface)] shadow-[0_0_40px_rgba(139,92,246,0.22)] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--border)]">
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-violet-400 font-bold">
+                  Room {roomCode} · {gameName}
+                </div>
+                <h2 className="text-base sm:text-lg font-extrabold truncate">
+                  {panel === "invite"
+                    ? "Invite Online Friends"
+                    : panel === "friends"
+                      ? "Friends Menu"
+                      : "Voice Chat"}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close panel"
+                onClick={() => setPanel(null)}
+                className="rounded-xl border border-[var(--border)] p-2 text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--bg)] transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 max-h-[70vh] overflow-y-auto space-y-4">
+              {panel === "voice" ? (
+                <div className="space-y-4 text-center py-3">
+                  <div className="mx-auto w-14 h-14 rounded-2xl bg-violet-500/15 border border-violet-400/35 flex items-center justify-center text-violet-300">
+                    <Headphones className="w-7 h-7" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      Soon · Building
+                    </span>
+                    <h3 className="text-lg font-extrabold">Room Voice Chat is Under Construction</h3>
+                    <p className="text-xs sm:text-sm text-[var(--muted)] max-w-md mx-auto">
+                      We&apos;re building live in-game voice channels for RAGNAROK rooms so you can talk directly with your squad while playing.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left pt-2">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1">
+                      <Mic className="w-4 h-4 text-violet-400" />
+                      <div className="text-xs font-bold">Push-to-Talk</div>
+                      <p className="text-[11px] text-[var(--muted)]">Low-latency mic &amp; open-mic modes.</p>
+                    </div>
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1">
+                      <Volume2 className="w-4 h-4 text-violet-400" />
+                      <div className="text-xs font-bold">Per-Player Volume</div>
+                      <p className="text-[11px] text-[var(--muted)]">Mute or adjust any teammate.</p>
+                    </div>
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 space-y-1">
+                      <Users className="w-4 h-4 text-violet-400" />
+                      <div className="text-xs font-bold">Squad Channels</div>
+                      <p className="text-[11px] text-[var(--muted)]">Auto-syncs with your game room.</p>
+                    </div>
+                  </div>
+                </div>
+              ) : !user ? (
+                <div className="text-center space-y-3 py-4">
+                  <Users className="w-8 h-8 mx-auto text-violet-400" />
+                  <div className="text-sm font-bold">Sign in to use Friends &amp; Invites</div>
+                  <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
+                    Sign in to invite online friends directly into this room, or copy the room link below.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPanel(null);
+                        openLoginModal();
+                      }}
+                      className="btn fx-26 !rounded-xl !px-4 !text-xs"
+                    >
+                      <span className="btn-label">Sign in</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyInviteLink()}
+                      className="btn fx-50 !rounded-xl !px-4 !text-xs !border-[var(--border)]"
+                    >
+                      <span className="btn-label">
+                        {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>{copiedLink ? "Copied Link" : "Copy Room Link"}</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              ) : panel === "invite" ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+                    <div className="text-xs text-[var(--muted)]">
+                      <span className="font-bold text-emerald-400">{onlineFriends.length} online</span> ·{" "}
+                      <span>{friends.length} total friends</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyInviteLink()}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-300 hover:text-violet-200"
+                    >
+                      {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedLink ? "Link Copied" : "Copy Invite Link"}</span>
+                    </button>
+                  </div>
+
+                  {loading ? (
+                    <div className="py-8 text-center text-xs text-[var(--muted)] animate-pulse">
+                      Loading your friends...
+                    </div>
+                  ) : sortedFriends.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-[var(--border)] p-6 text-center space-y-2.5">
+                      <p className="text-xs text-[var(--muted)]">
+                        You haven&apos;t added any friends yet. Add friends by their Player ID or username to invite them directly!
+                      </p>
+                      <Link
+                        to="/friends"
+                        onClick={() => setPanel(null)}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-300 hover:underline"
+                      >
+                        <UserPlus className="w-3.5 h-3.5" /> Open Friends Page
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {sortedFriends.map((f) => {
+                        const invited = Boolean(invitedIds[f.userId]);
+                        return (
+                          <div
+                            key={f.userId}
+                            className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 flex items-center justify-between gap-3"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="relative shrink-0">
+                                <PixelAvatarBadge avatarKey={f.avatarKey} size={38} />
+                                <span
+                                  className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--bg)] ${
+                                    f.online ? "bg-emerald-500" : "bg-slate-500"
+                                  }`}
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  <span className="text-sm font-bold truncate">{f.displayName}</span>
+                                  {f.playerId && (
+                                    <span className="shrink-0 rounded bg-violet-500/15 px-1.5 py-0.5 font-mono text-[10px] text-violet-300">
+                                      ID: {f.playerId}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className={`text-[11px] ${f.online ? "text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}>
+                                  {f.online ? "Online now" : "Offline"}
+                                </div>
+                              </div>
+                            </div>
+
+                            <button
+                              type="button"
+                              disabled={busyId === f.userId || invited}
+                              onClick={() => void handleInviteFriend(f)}
+                              className={`btn ${invited ? "fx-50 !border-emerald-500/40 !text-emerald-400" : "fx-26"} !min-h-[34px] !px-3 !py-1 !rounded-xl !text-xs shrink-0`}
+                            >
+                              <span className="btn-label">
+                                {invited ? <Check className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
+                                <span>{invited ? "Invited" : "Invite"}</span>
+                              </span>
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                /* Friends Menu Panel */
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-xs text-[var(--muted)]">
+                      Your Player ID:{" "}
+                      <span className="font-mono font-bold text-violet-300">{user.playerId}</span>
+                    </div>
+                    <Link
+                      to="/friends"
+                      onClick={() => setPanel(null)}
+                      className="text-xs font-bold text-violet-300 hover:underline"
+                    >
+                      Manage &amp; Add Friends →
+                    </Link>
+                  </div>
+
+                  {incoming.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-violet-300">
+                        Pending Requests ({incoming.length})
+                      </div>
+                      {incoming.map((r) => (
+                        <div
+                          key={r.id}
+                          className="rounded-xl border border-violet-500/30 bg-violet-500/5 p-3 flex items-center justify-between gap-3"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <PixelAvatarBadge avatarKey={r.avatarKey} size={34} />
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold truncate">{r.displayName}</div>
+                              {r.playerId && (
+                                <div className="font-mono text-[10px] text-[var(--muted)]">ID: {r.playerId}</div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              disabled={busyId === r.id}
+                              onClick={() => void handleAcceptRequest(r.id)}
+                              className="rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 text-[11px] font-bold"
+                            >
+                              Accept
+                            </button>
+                            <button
+                              type="button"
+                              disabled={busyId === r.id}
+                              onClick={() => void handleDeclineRequest(r.id)}
+                              className="rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-semibold hover:text-rose-400"
+                            >
+                              Decline
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {loading ? (
+                    <div className="py-6 text-center text-xs text-[var(--muted)] animate-pulse">
+                      Loading friends...
+                    </div>
+                  ) : sortedFriends.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-[var(--border)] p-6 text-center text-xs text-[var(--muted)]">
+                      No friends yet. Open the Friends page to search by Player ID or username!
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                        Friends ({sortedFriends.length})
+                      </div>
+                      {sortedFriends.map((f) => (
+                        <div
+                          key={f.userId}
+                          className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 flex items-center justify-between gap-3"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="relative shrink-0">
+                              <PixelAvatarBadge avatarKey={f.avatarKey} size={36} />
+                              <span
+                                className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--bg)] ${
+                                  f.online ? "bg-emerald-500" : "bg-slate-500"
+                                }`}
+                              />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5 min-w-0">
+                                <span className="text-sm font-bold truncate">{f.displayName}</span>
+                                {f.playerId && (
+                                  <span className="font-mono text-[10px] text-violet-300">ID: {f.playerId}</span>
+                                )}
+                              </div>
+                              <div className={`text-[11px] ${f.online ? "text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}>
+                                {f.online ? "Online" : "Offline"}
+                              </div>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            disabled={busyId === f.userId || Boolean(invitedIds[f.userId])}
+                            onClick={() => void handleInviteFriend(f)}
+                            className="btn fx-50 !min-h-[32px] !px-2.5 !py-1 !rounded-lg !border-[var(--border)] !text-[11px] !normal-case !tracking-normal shrink-0"
+                          >
+                            <span className="btn-label">
+                              {invitedIds[f.userId] ? "Invited" : "Invite"}
+                            </span>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

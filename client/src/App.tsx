@@ -12,6 +12,7 @@ import { LeftSidebar } from "./components/LeftSidebar";
 import { Footer } from "./components/Footer";
 import { HelixLoader } from "./components/HelixLoader";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
+import { RoomInviteBanner } from "./components/RoomInviteBanner";
 import { HomePage } from "./pages/HomePage";
 import { registerAllClientGames } from "./registry";
 import { apiUrl } from "./utils/api";
@@ -98,6 +99,7 @@ function AppShell() {
       </div>
       <Footer />
       <ReactionStageOverlay />
+      <RoomInviteBanner />
       <LoginModal />
     </div>
   );
