@@ -165,6 +165,16 @@ interface VoiceContextValue {
 
 const VoiceContext = createContext<VoiceContextValue | null>(null);
 
+function playVoiceCue(type: "mute" | "unmute") {
+  try {
+    const audio = new Audio(type === "mute" ? "/sounds/voice-mute.mp3" : "/sounds/voice-unmute.mp3");
+    audio.volume = 0.45;
+    void audio.play().catch(() => {});
+  } catch {
+    // ignore
+  }
+}
+
 export function VoiceProvider({ children }: { children: ReactNode }) {
   const { user, apiFetch, openLoginModal } = useAuth();
   const { showToast } = useToast();
@@ -535,6 +545,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         await room.localParticipant.setMicrophoneEnabled(enabled);
         setMuted(nextMuted);
         mutedRef.current = nextMuted;
+        playVoiceCue(nextMuted ? "mute" : "unmute");
         syncParticipantsFromRoom(room);
       } catch {
         // ignore transient mic lock
@@ -551,6 +562,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       await room.localParticipant.setMicrophoneEnabled(!nextMuted);
       setMuted(nextMuted);
       mutedRef.current = nextMuted;
+      playVoiceCue(nextMuted ? "mute" : "unmute");
       syncParticipantsFromRoom(room);
     } catch {
       showToast("Failed to toggle microphone.", "error");
