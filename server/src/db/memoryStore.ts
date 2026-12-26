@@ -2259,4 +2259,61 @@ export class MemoryDataStore implements IDataStore {
       recentMatches,
     };
   }
+
+  async adminDeleteMatch(matchId: string): Promise<boolean> {
+    const idx = this.matches.findIndex((m) => m.id === matchId);
+    if (idx === -1) return false;
+    this.matches.splice(idx, 1);
+    return true;
+  }
+
+  async adminUpdateMatchPlayer(
+    matchId: string,
+    playerId: string,
+    patch: { score?: number; placement?: number; result?: string }
+  ): Promise<boolean> {
+    const m = this.matches.find((x) => x.id === matchId);
+    if (!m) return false;
+    const mp = m.players.find((p) => p.id === playerId);
+    if (!mp) return false;
+    if (typeof patch.score === "number") mp.score = patch.score;
+    if (typeof patch.placement === "number") mp.placement = patch.placement;
+    if (patch.result) mp.result = patch.result;
+    return true;
+  }
+
+  async adminResetUserStats(userId: string): Promise<void> {
+    for (const m of this.matches) {
+      m.players = m.players.filter((p) => p.userId !== userId);
+    }
+    this.matches = this.matches.filter((m) => m.players.length > 0);
+    for (const k of Array.from(this.records.keys())) {
+      if (k.startsWith(`${userId}:`)) this.records.delete(k);
+    }
+  }
+
+  async adminListAllServers() {
+    return Array.from(this.gameServers.values()).map((s) => ({
+      id: s.id,
+      name: s.name,
+      gameId: s.gameId,
+      visibility: s.visibility,
+      ownerId: s.ownerId,
+      ownerName: this.users.get(s.ownerId)?.displayName ?? "Unknown",
+      memberCount: Array.from(this.gameServerMembers.values()).filter((m) => m.serverId === s.id).length,
+      maxPlayers: s.maxPlayers,
+      createdAt: s.createdAt,
+    }));
+  }
+
+  async adminListAllVoiceChannels() {
+    return Array.from(this.voiceChannels.values()).map((v) => ({
+      id: v.id,
+      name: v.name,
+      visibility: v.visibility,
+      creatorId: v.ownerId,
+      maxParticipants: v.maxParticipants,
+      createdAt: v.createdAt,
+    }));
+  }
 }

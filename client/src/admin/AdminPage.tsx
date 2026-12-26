@@ -2,8 +2,21 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { apiUrl } from "../utils/api";
+import { GAME_HELP_ENTRIES } from "../data/gameHelp";
 
-type AdminTab = "joins" | "downloads" | "rooms" | "guests" | "users" | "matches" | "logins" | "feedback" | "audit" | "exports";
+type AdminTab =
+  | "joins"
+  | "downloads"
+  | "rooms"
+  | "leaderboard"
+  | "servers_voice"
+  | "guests"
+  | "users"
+  | "matches"
+  | "logins"
+  | "feedback"
+  | "audit"
+  | "exports";
 
 interface AppDownloadRow {
   id: string;
@@ -80,7 +93,7 @@ export function AdminPage() {
   const [users, setUsers] = useState<Array<{ id: string; displayName: string; hasEmail: boolean; linkedMethods: string[]; isDisabled: boolean; createdAt: string; lastSeenAt: string; matchesPlayed: number }>>([]);
   const [userQuery, setUserQuery] = useState("");
   const [revealedEmails, setRevealedEmails] = useState<Record<string, string>>({});
-  const [matches, setMatches] = useState<Array<{ id: string; gameType: string; endedAt: string; players: Array<{ guestName: string; score: number }> }>>([]);
+  const [matches, setMatches] = useState<Array<{ id: string; gameType: string; endedAt: string; players: Array<{ id: string; guestName: string; score: number; result: string }> }>>([]);
   const [logs, setLogs] = useState<Array<{ id: string; method: string; result: string; emailHash: string; ipMasked: string; reason: string; createdAt: string }>>([]);
   const [logMethod, setLogMethod] = useState("");
   const [logResult, setLogResult] = useState("");
@@ -105,6 +118,11 @@ export function AdminPage() {
   const [auditAction, setAuditAction] = useState("");
   const [auditRange, setAuditRange] = useState<"" | "24h" | "7d" | "30d">("");
   const [auditQuery, setAuditQuery] = useState("");
+  const [lbGame, setLbGame] = useState("all");
+  const [lbPeriod, setLbPeriod] = useState<"all" | "monthly" | "weekly" | "daily">("all");
+  const [lbEntries, setLbEntries] = useState<Array<{ rank: number; userId: string; displayName: string; playerId: string; wins: number; gamesPlayed: number; winRate: number; totalScore: number }>>([]);
+  const [adminServers, setAdminServers] = useState<Array<{ id: string; name: string; gameId: string; visibility: string; ownerName: string; memberCount: number; maxPlayers: number }>>([]);
+  const [adminVoice, setAdminVoice] = useState<Array<{ id: string; name: string; visibility: string; maxParticipants: number }>>([]);
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -127,7 +145,7 @@ export function AdminPage() {
     }
     setAuthorized(true);
     const f = filtersRef.current;
-    const [d, j, r, g, u, m, l, fb, a, dl] = await Promise.all([
+    const [d, j, r, g, u, m, l, fb, a, dl, lb, sv, vc] = await Promise.all([
       apiFetch("/api/admin/dashboard").then((x) => x.json()),
       apiFetch("/api/admin/joins").then((x) => x.json()),
       apiFetch("/api/admin/rooms").then((x) => x.json()),
@@ -138,6 +156,9 @@ export function AdminPage() {
       apiFetch(`/api/admin/feedback?status=${encodeURIComponent(f.fbStatus)}&category=${encodeURIComponent(f.fbCategory)}`).then((x) => x.json()),
       apiFetch("/api/admin/audit").then((x) => x.json()),
       apiFetch("/api/admin/downloads").then((x) => x.json()),
+      apiFetch(`/api/admin/leaderboard?game=${encodeURIComponent(lbGame)}&period=${encodeURIComponent(lbPeriod)}`).then((x) => x.json()),
+      apiFetch("/api/admin/servers").then((x) => x.json()),
+      apiFetch("/api/admin/voice").then((x) => x.json()),
     ]);
     setStats(d);
     setJoins(j.joins ?? []);
@@ -149,7 +170,10 @@ export function AdminPage() {
     setFeedback(fb.feedback ?? []);
     setAudit(a.audit ?? []);
     setDownloads(dl.downloads ?? []);
-  }, [apiFetch]);
+    setLbEntries(lb.entries ?? []);
+    setAdminServers(sv.servers ?? []);
+    setAdminVoice(vc.channels ?? []);
+  }, [apiFetch, lbGame, lbPeriod]);
 
   useEffect(() => {
     void loadAll();
@@ -203,6 +227,72 @@ export function AdminPage() {
   const deleteUser = async (id: string) => {
     if (!window.confirm("Delete this user account?")) return;
     await apiFetch(`/api/admin/users/${id}`, { method: "DELETE" });
+    void loadAll();
+  };
+
+  const renameUser = async (id: string, currentName: string) => {
+    const next = window.prompt("New display name:", currentName);
+    if (!next || !next.trim() || next.trim() === currentName) return;
+    await apiFetch(`/api/admin/users/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ displayName: next.trim() }),
+    });
+    void loadAll();
+  };
+
+  const resetUserStats = async (id: string, name: string) => {
+    if (!window.confirm(`Reset ALL match & leaderboard stats for ${name}?`)) return;
+    await apiFetch(`/api/admin/users/${id}/stats`, { method: "DELETE" });
+    void loadAll();
+  };
+
+  const modifyRoom = async (
+    code: string,
+    patch: { gameId?: string; hostPlayerId?: string; statusAction?: "back_to_lobby" }
+  ) => {
+    await apiFetch(`/api/admin/rooms/${code}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    });
+    void loadAll();
+  };
+
+  const editMatchPlayer = async (
+    matchId: string,
+    playerId: string,
+    currentScore: number,
+    currentResult: string
+  ) => {
+    const scoreStr = window.prompt("New score:", String(currentScore));
+    if (scoreStr === null) return;
+    const score = Number(scoreStr);
+    if (!Number.isFinite(score)) return;
+    const resultInput = window.prompt("Result (win / loss / tie):", currentResult) ?? currentResult;
+    const result = ["win", "loss", "tie"].includes(resultInput.trim().toLowerCase())
+      ? resultInput.trim().toLowerCase()
+      : currentResult;
+    await apiFetch(`/api/admin/matches/${matchId}/players/${playerId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ score: Math.round(score), result }),
+    });
+    void loadAll();
+  };
+
+  const deleteMatch = async (matchId: string) => {
+    if (!window.confirm("Delete this match from history & leaderboards?")) return;
+    await apiFetch(`/api/admin/matches/${matchId}`, { method: "DELETE" });
+    void loadAll();
+  };
+
+  const deleteServer = async (id: string, name: string) => {
+    if (!window.confirm(`Delete server "${name}"?`)) return;
+    await apiFetch(`/api/admin/servers/${id}`, { method: "DELETE" });
+    void loadAll();
+  };
+
+  const deleteVoiceChannel = async (id: string, name: string) => {
+    if (!window.confirm(`Delete voice channel "${name}"?`)) return;
+    await apiFetch(`/api/admin/voice/${id}`, { method: "DELETE" });
     void loadAll();
   };
 
@@ -335,6 +425,8 @@ export function AdminPage() {
             ["joins", "Live Joins"],
             ["downloads", "App Downloads"],
             ["rooms", "Active Rooms"],
+            ["leaderboard", "Leaderboards"],
+            ["servers_voice", "Servers & Voice"],
             ["guests", "Guests"],
             ["users", "Users"],
             ["matches", "Match History"],
@@ -604,7 +696,20 @@ export function AdminPage() {
               {rooms.map((r) => (
                 <tr key={r.code} className="border-b border-[var(--border)]/50">
                   <td className="py-2 pr-3 font-mono font-bold">{r.code}</td>
-                  <td className="py-2 pr-3">{r.gameType}</td>
+                  <td className="py-2 pr-3">
+                    <select
+                      value={r.gameType}
+                      onChange={(e) => void modifyRoom(r.code, { gameId: e.target.value })}
+                      aria-label={`Change game for room ${r.code}`}
+                      className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px]"
+                    >
+                      {GAME_HELP_ENTRIES.map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.aliases[0] ?? g.id}
+                        </option>
+                      ))}
+                    </select>
+                  </td>
                   <td className="py-2 pr-3">{r.hostName}</td>
                   <td className="py-2 pr-3">
                     <div className="flex flex-wrap gap-1.5">
@@ -614,6 +719,16 @@ export function AdminPage() {
                           className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px]"
                         >
                           <span>{p.nickname}{p.isHost ? " ★" : ""}</span>
+                          {!p.isHost && (
+                            <button
+                              type="button"
+                              onClick={() => void modifyRoom(r.code, { hostPlayerId: p.id })}
+                              title="Transfer host to this player"
+                              className="text-amber-400 hover:text-amber-300 font-bold"
+                            >
+                              ★
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => void kickRoomPlayer(r.code, p.id)}
@@ -630,13 +745,24 @@ export function AdminPage() {
                   <td className="py-2 pr-3">{r.status}</td>
                   <td className="py-2 pr-3">{new Date(r.createdAt).toLocaleString()}</td>
                   <td className="py-2">
-                    <button
-                      type="button"
-                      onClick={() => void abandonRoom(r.code)}
-                      className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-400 hover:bg-red-500/20"
-                    >
-                      Abandon Room
-                    </button>
+                    <div className="flex flex-wrap gap-1.5">
+                      {r.status !== "LOBBY" && (
+                        <button
+                          type="button"
+                          onClick={() => void modifyRoom(r.code, { statusAction: "back_to_lobby" })}
+                          className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-bold text-indigo-400 hover:bg-indigo-500/20"
+                        >
+                          To Lobby
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => void abandonRoom(r.code)}
+                        className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-400 hover:bg-red-500/20"
+                      >
+                        Abandon
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -649,6 +775,146 @@ export function AdminPage() {
               )}
             </tbody>
           </table>
+        )}
+
+        {tab === "leaderboard" && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-2">
+                <select
+                  value={lbGame}
+                  onChange={(e) => setLbGame(e.target.value)}
+                  aria-label="Filter leaderboard by game"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                >
+                  <option value="all">Global (All Games)</option>
+                  {GAME_HELP_ENTRIES.map((g) => (
+                    <option key={g.id} value={g.id}>{g.aliases[0] ?? g.id}</option>
+                  ))}
+                </select>
+                <select
+                  value={lbPeriod}
+                  onChange={(e) => setLbPeriod(e.target.value as "all" | "monthly" | "weekly" | "daily")}
+                  aria-label="Filter leaderboard by period"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
+                >
+                  <option value="all">All-time</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="daily">Daily</option>
+                </select>
+              </div>
+              <span className="text-[var(--muted)] font-mono">{lbEntries.length} ranked players</span>
+            </div>
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                  <th className="py-2 pr-3">Rank</th>
+                  <th className="py-2 pr-3">Player</th>
+                  <th className="py-2 pr-3">Wins</th>
+                  <th className="py-2 pr-3">Played</th>
+                  <th className="py-2 pr-3">Win Rate</th>
+                  <th className="py-2 pr-3">Total Score</th>
+                  <th className="py-2">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lbEntries.map((e) => (
+                  <tr key={e.userId} className="border-b border-[var(--border)]/50">
+                    <td className="py-2 pr-3 font-mono font-bold">#{e.rank}</td>
+                    <td className="py-2 pr-3 font-semibold">{e.displayName} <span className="text-[var(--muted)] font-mono">({e.playerId})</span></td>
+                    <td className="py-2 pr-3">{e.wins}</td>
+                    <td className="py-2 pr-3">{e.gamesPlayed}</td>
+                    <td className="py-2 pr-3">{e.winRate}%</td>
+                    <td className="py-2 pr-3 font-mono">{e.totalScore}</td>
+                    <td className="py-2 flex gap-2">
+                      <button type="button" onClick={() => void renameUser(e.userId, e.displayName)} className="underline text-indigo-400">
+                        Rename
+                      </button>
+                      <button type="button" onClick={() => void resetUserStats(e.userId, e.displayName)} className="underline text-red-400">
+                        Reset Stats
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {lbEntries.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-6 text-center text-[var(--muted)]">No ranked entries in this filter.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {tab === "servers_voice" && (
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <h3 className="text-sm font-bold">Persistent Game Servers ({adminServers.length})</h3>
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                    <th className="py-2 pr-3">Name</th>
+                    <th className="py-2 pr-3">Game</th>
+                    <th className="py-2 pr-3">Owner</th>
+                    <th className="py-2 pr-3">Visibility</th>
+                    <th className="py-2 pr-3">Members</th>
+                    <th className="py-2">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {adminServers.map((s) => (
+                    <tr key={s.id} className="border-b border-[var(--border)]/50">
+                      <td className="py-2 pr-3 font-semibold">{s.name}</td>
+                      <td className="py-2 pr-3 uppercase">{s.gameId}</td>
+                      <td className="py-2 pr-3">{s.ownerName}</td>
+                      <td className="py-2 pr-3">{s.visibility}</td>
+                      <td className="py-2 pr-3">{s.memberCount}/{s.maxPlayers}</td>
+                      <td className="py-2">
+                        <button type="button" onClick={() => void deleteServer(s.id, s.name)} className="underline text-red-400">
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                  {adminServers.length === 0 && (
+                    <tr><td colSpan={6} className="py-4 text-center text-[var(--muted)]">No game servers.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-sm font-bold">Voice Channels ({adminVoice.length})</h3>
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                    <th className="py-2 pr-3">Name</th>
+                    <th className="py-2 pr-3">Visibility</th>
+                    <th className="py-2 pr-3">Max</th>
+                    <th className="py-2">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {adminVoice.map((v) => (
+                    <tr key={v.id} className="border-b border-[var(--border)]/50">
+                      <td className="py-2 pr-3 font-semibold">{v.name}</td>
+                      <td className="py-2 pr-3">{v.visibility}</td>
+                      <td className="py-2 pr-3">{v.maxParticipants}</td>
+                      <td className="py-2">
+                        <button type="button" onClick={() => void deleteVoiceChannel(v.id, v.name)} className="underline text-red-400">
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                  {adminVoice.length === 0 && (
+                    <tr><td colSpan={4} className="py-4 text-center text-[var(--muted)]">No voice channels.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
         )}
 
         {tab === "guests" && (
@@ -777,7 +1043,13 @@ export function AdminPage() {
                         "—"
                       )}
                     </td>
-                    <td className="py-2 flex gap-2">
+                    <td className="py-2 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => void renameUser(u.id, u.displayName)} className="underline text-indigo-400">
+                        Rename
+                      </button>
+                      <button type="button" onClick={() => void resetUserStats(u.id, u.displayName)} className="underline text-orange-400">
+                        Reset Stats
+                      </button>
                       <button type="button" onClick={() => void toggleDisableUser(u.id)} className="underline text-amber-400">
                         {u.isDisabled ? "Enable" : "Disable"}
                       </button>
@@ -829,8 +1101,9 @@ export function AdminPage() {
                 <thead>
                   <tr className="border-b border-[var(--border)] text-[var(--muted)]">
                     <th className="py-2 pr-3">Game</th>
-                    <th className="py-2 pr-3">Players</th>
-                    <th className="py-2">Ended</th>
+                    <th className="py-2 pr-3">Players (Click to Edit Score)</th>
+                    <th className="py-2 pr-3">Ended</th>
+                    <th className="py-2">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -839,10 +1112,33 @@ export function AdminPage() {
                     return (
                       <tr key={m.id} className="border-b border-[var(--border)]/50">
                         <td className="py-2 pr-3 font-bold uppercase">{m.gameType}</td>
-                        <td className="py-2 pr-3">{m.players.map((p) => `${p.guestName} (${p.score})`).join(", ")}</td>
-                        <td className="py-2 whitespace-nowrap">
+                        <td className="py-2 pr-3">
+                          <div className="flex flex-wrap gap-1.5">
+                            {m.players.map((p) => (
+                              <button
+                                key={p.id}
+                                type="button"
+                                onClick={() => void editMatchPlayer(m.id, p.id, p.score, p.result)}
+                                title="Click to edit score or result"
+                                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] hover:border-indigo-400 transition-colors"
+                              >
+                                {p.guestName}: <strong>{p.score}</strong> ({p.result})
+                              </button>
+                            ))}
+                          </div>
+                        </td>
+                        <td className="py-2 pr-3 whitespace-nowrap">
                           <span>{t.dateStr}</span>
                           {t.relStr && <span className="ml-1.5 text-[10px] text-[var(--muted)]">({t.relStr})</span>}
+                        </td>
+                        <td className="py-2">
+                          <button
+                            type="button"
+                            onClick={() => void deleteMatch(m.id)}
+                            className="underline text-red-400"
+                          >
+                            Delete Match
+                          </button>
                         </td>
                       </tr>
                     );

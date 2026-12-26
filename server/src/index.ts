@@ -185,6 +185,55 @@ export function createAppServer() {
     return false;
   }
 
+  function modifyRoom(
+    code: string,
+    patch: {
+      gameId?: string;
+      hostPlayerId?: string;
+      statusAction?: "back_to_lobby";
+      settings?: Record<string, unknown>;
+    }
+  ): boolean {
+    const room = store.get(code);
+    if (!room) return false;
+    if (patch.gameId) {
+      const mod = registry.get(patch.gameId);
+      if (!mod) return false;
+      room.selectedGameId = patch.gameId;
+      room.status = "LOBBY";
+      room.gameState = null;
+      room.lastResult = null;
+      room.settings = { ...mod.defaultSettings };
+      for (const p of room.players) {
+        p.spectator = false;
+        p.ready = false;
+      }
+    }
+    if (patch.hostPlayerId && room.players.some((p) => p.id === patch.hostPlayerId)) {
+      for (const p of room.players) {
+        p.isHost = p.id === patch.hostPlayerId;
+      }
+    }
+    if (patch.statusAction === "back_to_lobby") {
+      room.status = "LOBBY";
+      room.gameState = null;
+      room.lastResult = null;
+      for (const p of room.players) {
+        p.spectator = false;
+        p.ready = false;
+      }
+    }
+    if (patch.settings) {
+      room.settings = {
+        ...room.settings,
+        ...patch.settings,
+      };
+    }
+    room.lastActivityAt = Date.now();
+    broadcastRoom(room);
+    return true;
+  }
+
   function getGuestOnlineRooms(): Map<string, string> {
     const map = new Map<string, string>();
     for (const room of store.all()) {
@@ -426,6 +475,7 @@ export function createAppServer() {
         kickGuestByIpHash,
         abandonRoom,
         kickPlayerFromRoom,
+        modifyRoom,
         getGuestOnlineRooms,
       },
     })

@@ -748,6 +748,38 @@ export interface IDataStore {
     viewerUserId?: string | null;
   }): Promise<LeaderboardResult>;
   getPublicPlayerProfile(userId: string): Promise<PublicPlayerProfile | null>;
+
+  // Admin full management
+  adminDeleteMatch(matchId: string): Promise<boolean>;
+  adminUpdateMatchPlayer(
+    matchId: string,
+    playerId: string,
+    patch: { score?: number; placement?: number; result?: string }
+  ): Promise<boolean>;
+  adminResetUserStats(userId: string): Promise<void>;
+  adminListAllServers(): Promise<
+    Array<{
+      id: string;
+      name: string;
+      gameId: string;
+      visibility: string;
+      ownerId: string;
+      ownerName: string;
+      memberCount: number;
+      maxPlayers: number;
+      createdAt: string;
+    }>
+  >;
+  adminListAllVoiceChannels(): Promise<
+    Array<{
+      id: string;
+      name: string;
+      visibility: string;
+      creatorId: string;
+      maxParticipants: number;
+      createdAt: string;
+    }>
+  >;
 }
 
 export type LeaderboardPeriod = "daily" | "weekly" | "monthly" | "all";

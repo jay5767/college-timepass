@@ -2836,4 +2836,80 @@ export class PgDataStore implements IDataStore {
       recentMatches,
     };
   }
+
+  async adminDeleteMatch(matchId: string): Promise<boolean> {
+    const res = await this.pool.query(`DELETE FROM matches WHERE id = $1`, [matchId]);
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async adminUpdateMatchPlayer(
+    matchId: string,
+    playerId: string,
+    patch: { score?: number; placement?: number; result?: string }
+  ): Promise<boolean> {
+    const sets: string[] = [];
+    const params: unknown[] = [matchId, playerId];
+    if (typeof patch.score === "number") {
+      params.push(patch.score);
+      sets.push(`score = $${params.length}`);
+    }
+    if (typeof patch.placement === "number") {
+      params.push(patch.placement);
+      sets.push(`placement = $${params.length}`);
+    }
+    if (patch.result) {
+      params.push(patch.result);
+      sets.push(`result = $${params.length}`);
+    }
+    if (sets.length === 0) return false;
+    const res = await this.pool.query(
+      `UPDATE match_players SET ${sets.join(", ")} WHERE match_id = $1 AND id = $2`,
+      params
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async adminResetUserStats(userId: string): Promise<void> {
+    await this.pool.query(`DELETE FROM match_players WHERE user_id = $1`, [userId]);
+    await this.pool.query(`DELETE FROM user_records WHERE user_id = $1`, [userId]);
+  }
+
+  async adminListAllServers() {
+    const res = await this.pool.query(
+      `SELECT gs.id, gs.name, gs.game_id, gs.visibility, gs.owner_id,
+              COALESCE(u.display_name, 'Unknown') AS owner_name,
+              (SELECT COUNT(*)::int FROM game_server_members gsm WHERE gsm.server_id = gs.id) AS member_count,
+              gs.max_players, gs.created_at
+       FROM game_servers gs
+       LEFT JOIN users u ON u.id = gs.owner_id
+       ORDER BY gs.created_at DESC`
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      name: String(r.name),
+      gameId: String(r.game_id),
+      visibility: String(r.visibility),
+      ownerId: String(r.owner_id),
+      ownerName: String(r.owner_name),
+      memberCount: Number(r.member_count ?? 0),
+      maxPlayers: Number(r.max_players ?? 12),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async adminListAllVoiceChannels() {
+    const res = await this.pool.query(
+      `SELECT id, name, visibility, owner_id, max_participants, created_at
+       FROM voice_channels
+       ORDER BY created_at DESC`
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      name: String(r.name),
+      visibility: String(r.visibility),
+      creatorId: String(r.owner_id),
+      maxParticipants: Number(r.max_participants ?? 12),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
 }
