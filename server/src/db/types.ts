@@ -220,6 +220,36 @@ export interface GroupJoinRequestViewRecord {
   createdAt: string;
 }
 
+export interface GroupMessageReactionSummary {
+  emoji: string;
+  count: number;
+  reactedByMe: boolean;
+}
+
+export interface GroupMessageReplyPreview {
+  id: string;
+  senderId: string;
+  senderDisplayName: string;
+  content: string;
+  deleted: boolean;
+}
+
+export interface GroupMessageViewRecord {
+  id: string;
+  groupId: string;
+  senderId: string;
+  senderPlayerId: string;
+  senderDisplayName: string;
+  senderAvatarKey: string;
+  senderRole: GroupRole;
+  content: string;
+  replyTo: GroupMessageReplyPreview | null;
+  reactions: GroupMessageReactionSummary[];
+  editedAt: string | null;
+  deletedAt: string | null;
+  createdAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -357,6 +387,28 @@ export interface IDataStore {
   listUserPendingGroupJoinRequestIds(userId: string): Promise<string[]>;
   acceptGroupJoinRequest(id: string, groupId: string): Promise<boolean>;
   declineGroupJoinRequest(id: string, groupId: string): Promise<boolean>;
+
+  // Group Chat
+  listGroupMessages(opts: {
+    groupId: string;
+    viewerId: string;
+    limit?: number;
+    before?: string;
+  }): Promise<{ messages: GroupMessageViewRecord[]; hasMore: boolean }>;
+  getGroupMessageById(messageId: string, viewerId: string): Promise<GroupMessageViewRecord | null>;
+  createGroupMessage(input: {
+    groupId: string;
+    senderId: string;
+    content: string;
+    replyToId?: string | null;
+  }): Promise<GroupMessageViewRecord>;
+  editGroupMessage(messageId: string, senderId: string, content: string): Promise<GroupMessageViewRecord | null>;
+  deleteGroupMessage(messageId: string, actorId: string, isOwner: boolean): Promise<boolean>;
+  toggleGroupMessageReaction(
+    messageId: string,
+    userId: string,
+    emoji: string
+  ): Promise<GroupMessageReactionSummary[] | null>;
 
   // Guests
   upsertGuestActivity(input: {

@@ -20,6 +20,8 @@ import type {
   GroupJoinRequestRecord,
   GroupJoinRequestViewRecord,
   GroupMemberViewRecord,
+  GroupMessageReactionSummary,
+  GroupMessageViewRecord,
   GroupRecord,
   GroupRole,
   GroupVisibility,
@@ -1255,5 +1257,196 @@ export class PgDataStore implements IDataStore {
       [id, groupId]
     );
     return (res.rowCount ?? 0) > 0;
+  }
+
+  private async getMessageReactionsMap(
+    messageIds: string[],
+    viewerId: string
+  ): Promise<Map<string, GroupMessageReactionSummary[]>> {
+    const map = new Map<string, GroupMessageReactionSummary[]>();
+    if (messageIds.length === 0) return map;
+    const res = await this.pool.query(
+      `SELECT message_id, emoji, COUNT(*)::int AS cnt, BOOL_OR(user_id = $2) AS reacted_by_me
+       FROM group_message_reactions
+       WHERE message_id = ANY($1::text[])
+       GROUP BY message_id, emoji
+       ORDER BY MIN(created_at) ASC`,
+      [messageIds, viewerId]
+    );
+    for (const r of res.rows) {
+      const mid = String(r.message_id);
+      const list = map.get(mid) ?? [];
+      list.push({
+        emoji: String(r.emoji),
+        count: Number(r.cnt),
+        reactedByMe: Boolean(r.reacted_by_me),
+      });
+      map.set(mid, list);
+    }
+    return map;
+  }
+
+  private mapGroupMessageRow(
+    r: Record<string, unknown>,
+    reactions: GroupMessageReactionSummary[]
+  ): GroupMessageViewRecord {
+    const replyId = r.reply_id ? String(r.reply_id) : null;
+    const replyDeleted = Boolean(r.reply_deleted_at);
+    return {
+      id: String(r.id),
+      groupId: String(r.group_id),
+      senderId: String(r.sender_id),
+      senderPlayerId: String(r.sender_player_id ?? ""),
+      senderDisplayName: String(r.sender_display_name),
+      senderAvatarKey: String(r.sender_avatar_key ?? "pixel-1"),
+      senderRole: (String(r.sender_role) === "owner" ? "owner" : "member") as GroupRole,
+      content: String(r.content),
+      replyTo: replyId
+        ? {
+            id: replyId,
+            senderId: String(r.reply_sender_id ?? ""),
+            senderDisplayName: String(r.reply_sender_name ?? "Player"),
+            content: replyDeleted ? "Message deleted" : String(r.reply_content ?? ""),
+            deleted: replyDeleted,
+          }
+        : null,
+      reactions,
+      editedAt: r.edited_at ? new Date(String(r.edited_at)).toISOString() : null,
+      deletedAt: r.deleted_at ? new Date(String(r.deleted_at)).toISOString() : null,
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
+  }
+
+  async listGroupMessages(opts: {
+    groupId: string;
+    viewerId: string;
+    limit?: number;
+    before?: string;
+  }): Promise<{ messages: GroupMessageViewRecord[]; hasMore: boolean }> {
+    const limit = Math.min(Math.max(opts.limit ?? 40, 1), 100);
+    const params: unknown[] = [opts.groupId, limit + 1];
+    let beforeClause = "";
+    if (opts.before) {
+      beforeClause = `AND m.created_at < $3`;
+      params.push(opts.before);
+    }
+    const res = await this.pool.query(
+      `SELECT m.id, m.group_id, m.sender_id, m.content, m.edited_at, m.deleted_at, m.created_at,
+              u.player_id AS sender_player_id, u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              COALESCE(gm.role, 'member') AS sender_role,
+              rm.id AS reply_id, rm.sender_id AS reply_sender_id, rm.content AS reply_content, rm.deleted_at AS reply_deleted_at,
+              ru.display_name AS reply_sender_name
+       FROM group_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN group_members gm ON gm.group_id = m.group_id AND gm.user_id = m.sender_id
+       LEFT JOIN group_messages rm ON rm.id = m.reply_to_id
+       LEFT JOIN users ru ON ru.id = rm.sender_id
+       WHERE m.group_id = $1 AND m.deleted_at IS NULL ${beforeClause}
+       ORDER BY m.created_at DESC
+       LIMIT $2`,
+      params
+    );
+    const hasMore = res.rows.length > limit;
+    const slice = res.rows.slice(0, limit).reverse();
+    const ids = slice.map((r) => String(r.id));
+    const reactMap = await this.getMessageReactionsMap(ids, opts.viewerId);
+    return {
+      messages: slice.map((r) => this.mapGroupMessageRow(r, reactMap.get(String(r.id)) ?? [])),
+      hasMore,
+    };
+  }
+
+  async getGroupMessageById(messageId: string, viewerId: string): Promise<GroupMessageViewRecord | null> {
+    const res = await this.pool.query(
+      `SELECT m.id, m.group_id, m.sender_id, m.content, m.edited_at, m.deleted_at, m.created_at,
+              u.player_id AS sender_player_id, u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              COALESCE(gm.role, 'member') AS sender_role,
+              rm.id AS reply_id, rm.sender_id AS reply_sender_id, rm.content AS reply_content, rm.deleted_at AS reply_deleted_at,
+              ru.display_name AS reply_sender_name
+       FROM group_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN group_members gm ON gm.group_id = m.group_id AND gm.user_id = m.sender_id
+       LEFT JOIN group_messages rm ON rm.id = m.reply_to_id
+       LEFT JOIN users ru ON ru.id = rm.sender_id
+       WHERE m.id = $1 AND m.deleted_at IS NULL`,
+      [messageId]
+    );
+    if (!res.rows[0]) return null;
+    const reactMap = await this.getMessageReactionsMap([messageId], viewerId);
+    return this.mapGroupMessageRow(res.rows[0], reactMap.get(messageId) ?? []);
+  }
+
+  async createGroupMessage(input: {
+    groupId: string;
+    senderId: string;
+    content: string;
+    replyToId?: string | null;
+  }): Promise<GroupMessageViewRecord> {
+    const id = randomUUID();
+    await this.pool.query(
+      `INSERT INTO group_messages (id, group_id, sender_id, content, reply_to_id)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [id, input.groupId, input.senderId, input.content, input.replyToId ?? null]
+    );
+    const created = await this.getGroupMessageById(id, input.senderId);
+    if (!created) throw new Error("Failed to load created group message");
+    return created;
+  }
+
+  async editGroupMessage(
+    messageId: string,
+    senderId: string,
+    content: string
+  ): Promise<GroupMessageViewRecord | null> {
+    const res = await this.pool.query(
+      `UPDATE group_messages SET content = $3, edited_at = NOW()
+       WHERE id = $1 AND sender_id = $2 AND deleted_at IS NULL
+       RETURNING id`,
+      [messageId, senderId, content]
+    );
+    if (res.rows.length === 0) return null;
+    return this.getGroupMessageById(messageId, senderId);
+  }
+
+  async deleteGroupMessage(messageId: string, actorId: string, isOwner: boolean): Promise<boolean> {
+    const res = isOwner
+      ? await this.pool.query(
+          `UPDATE group_messages SET deleted_at = NOW() WHERE id = $1 AND deleted_at IS NULL`,
+          [messageId]
+        )
+      : await this.pool.query(
+          `UPDATE group_messages SET deleted_at = NOW() WHERE id = $1 AND sender_id = $2 AND deleted_at IS NULL`,
+          [messageId, actorId]
+        );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async toggleGroupMessageReaction(
+    messageId: string,
+    userId: string,
+    emoji: string
+  ): Promise<GroupMessageReactionSummary[] | null> {
+    const msg = await this.pool.query(
+      `SELECT id FROM group_messages WHERE id = $1 AND deleted_at IS NULL`,
+      [messageId]
+    );
+    if (msg.rows.length === 0) return null;
+    const existing = await this.pool.query(
+      `SELECT 1 FROM group_message_reactions WHERE message_id = $1 AND user_id = $2 AND emoji = $3`,
+      [messageId, userId, emoji]
+    );
+    if (existing.rows.length > 0) {
+      await this.pool.query(
+        `DELETE FROM group_message_reactions WHERE message_id = $1 AND user_id = $2 AND emoji = $3`,
+        [messageId, userId, emoji]
+      );
+    } else {
+      await this.pool.query(
+        `INSERT INTO group_message_reactions (message_id, user_id, emoji) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
+        [messageId, userId, emoji]
+      );
+    }
+    const reactMap = await this.getMessageReactionsMap([messageId], userId);
+    return reactMap.get(messageId) ?? [];
   }
 }

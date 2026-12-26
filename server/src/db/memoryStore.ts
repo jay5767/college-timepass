@@ -13,6 +13,8 @@ import type {
   GroupJoinRequestRecord,
   GroupJoinRequestViewRecord,
   GroupMemberViewRecord,
+  GroupMessageReactionSummary,
+  GroupMessageViewRecord,
   GroupRecord,
   GroupRole,
   GroupVisibility,
@@ -48,6 +50,20 @@ export class MemoryDataStore implements IDataStore {
   private groupMembers = new Map<string, { groupId: string; userId: string; role: GroupRole; joinedAt: string }>();
   private groupInvitations = new Map<string, GroupInvitationRecord>();
   private groupJoinRequests = new Map<string, GroupJoinRequestRecord>();
+  private groupMessages = new Map<
+    string,
+    {
+      id: string;
+      groupId: string;
+      senderId: string;
+      content: string;
+      replyToId: string | null;
+      editedAt: string | null;
+      deletedAt: string | null;
+      createdAt: string;
+    }
+  >();
+  private groupMessageReactions = new Map<string, Set<string>>(); // messageId -> Set<"userId::emoji">
 
   async init(): Promise<void> {}
 
@@ -965,5 +981,149 @@ export class MemoryDataStore implements IDataStore {
     req.status = "declined";
     req.updatedAt = new Date().toISOString();
     return true;
+  }
+
+  private buildReactionSummaries(messageId: string, viewerId: string): GroupMessageReactionSummary[] {
+    const set = this.groupMessageReactions.get(messageId);
+    if (!set || set.size === 0) return [];
+    const counts = new Map<string, { count: number; reactedByMe: boolean }>();
+    for (const entry of set) {
+      const idx = entry.indexOf("::");
+      const uid = entry.slice(0, idx);
+      const emoji = entry.slice(idx + 2);
+      const cur = counts.get(emoji) ?? { count: 0, reactedByMe: false };
+      cur.count += 1;
+      if (uid === viewerId) cur.reactedByMe = true;
+      counts.set(emoji, cur);
+    }
+    return Array.from(counts.entries()).map(([emoji, v]) => ({
+      emoji,
+      count: v.count,
+      reactedByMe: v.reactedByMe,
+    }));
+  }
+
+  private toGroupMessageView(
+    m: {
+      id: string;
+      groupId: string;
+      senderId: string;
+      content: string;
+      replyToId: string | null;
+      editedAt: string | null;
+      deletedAt: string | null;
+      createdAt: string;
+    },
+    viewerId: string
+  ): GroupMessageViewRecord | null {
+    const u = this.users.get(m.senderId);
+    if (!u) return null;
+    const mem = this.groupMembers.get(this.groupMemberKey(m.groupId, m.senderId));
+    const replyMsg = m.replyToId ? this.groupMessages.get(m.replyToId) : null;
+    const replyUser = replyMsg ? this.users.get(replyMsg.senderId) : null;
+    return {
+      id: m.id,
+      groupId: m.groupId,
+      senderId: m.senderId,
+      senderPlayerId: u.playerId,
+      senderDisplayName: u.displayName,
+      senderAvatarKey: u.avatarKey,
+      senderRole: mem?.role ?? "member",
+      content: m.content,
+      replyTo: replyMsg
+        ? {
+            id: replyMsg.id,
+            senderId: replyMsg.senderId,
+            senderDisplayName: replyUser?.displayName ?? "Player",
+            content: replyMsg.deletedAt ? "Message deleted" : replyMsg.content,
+            deleted: Boolean(replyMsg.deletedAt),
+          }
+        : null,
+      reactions: this.buildReactionSummaries(m.id, viewerId),
+      editedAt: m.editedAt,
+      deletedAt: m.deletedAt,
+      createdAt: m.createdAt,
+    };
+  }
+
+  async listGroupMessages(opts: {
+    groupId: string;
+    viewerId: string;
+    limit?: number;
+    before?: string;
+  }): Promise<{ messages: GroupMessageViewRecord[]; hasMore: boolean }> {
+    const limit = Math.min(Math.max(opts.limit ?? 40, 1), 100);
+    const all = Array.from(this.groupMessages.values())
+      .filter((m) => m.groupId === opts.groupId && !m.deletedAt && (!opts.before || m.createdAt < opts.before))
+      .sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
+    const hasMore = all.length > limit;
+    const slice = hasMore ? all.slice(all.length - limit) : all;
+    return {
+      messages: slice
+        .map((m) => this.toGroupMessageView(m, opts.viewerId))
+        .filter((v): v is GroupMessageViewRecord => Boolean(v)),
+      hasMore,
+    };
+  }
+
+  async getGroupMessageById(messageId: string, viewerId: string): Promise<GroupMessageViewRecord | null> {
+    const m = this.groupMessages.get(messageId);
+    if (!m || m.deletedAt) return null;
+    return this.toGroupMessageView(m, viewerId);
+  }
+
+  async createGroupMessage(input: {
+    groupId: string;
+    senderId: string;
+    content: string;
+    replyToId?: string | null;
+  }): Promise<GroupMessageViewRecord> {
+    const rec = {
+      id: randomUUID(),
+      groupId: input.groupId,
+      senderId: input.senderId,
+      content: input.content,
+      replyToId: input.replyToId ?? null,
+      editedAt: null,
+      deletedAt: null,
+      createdAt: new Date().toISOString(),
+    };
+    this.groupMessages.set(rec.id, rec);
+    return this.toGroupMessageView(rec, input.senderId)!;
+  }
+
+  async editGroupMessage(
+    messageId: string,
+    senderId: string,
+    content: string
+  ): Promise<GroupMessageViewRecord | null> {
+    const m = this.groupMessages.get(messageId);
+    if (!m || m.senderId !== senderId || m.deletedAt) return null;
+    m.content = content;
+    m.editedAt = new Date().toISOString();
+    return this.toGroupMessageView(m, senderId);
+  }
+
+  async deleteGroupMessage(messageId: string, actorId: string, isOwner: boolean): Promise<boolean> {
+    const m = this.groupMessages.get(messageId);
+    if (!m || m.deletedAt) return false;
+    if (!isOwner && m.senderId !== actorId) return false;
+    m.deletedAt = new Date().toISOString();
+    return true;
+  }
+
+  async toggleGroupMessageReaction(
+    messageId: string,
+    userId: string,
+    emoji: string
+  ): Promise<GroupMessageReactionSummary[] | null> {
+    const m = this.groupMessages.get(messageId);
+    if (!m || m.deletedAt) return null;
+    const set = this.groupMessageReactions.get(messageId) ?? new Set<string>();
+    const key = `${userId}::${emoji}`;
+    if (set.has(key)) set.delete(key);
+    else set.add(key);
+    this.groupMessageReactions.set(messageId, set);
+    return this.buildReactionSummaries(messageId, userId);
   }
 }

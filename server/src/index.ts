@@ -38,6 +38,7 @@ import { createAuthRouter, verifyAdminFromRequest } from "./auth/routes.js";
 import { createAdminRouter } from "./admin/routes.js";
 import { createFriendsRouter } from "./friends/routes.js";
 import { createGroupsRouter } from "./groups/routes.js";
+import { createGroupChatRouter } from "./groups/chatRoutes.js";
 import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
@@ -264,6 +265,18 @@ export function createAppServer() {
           if (meta.userId === uid) return true;
         }
         return false;
+      },
+    })
+  );
+  app.use(
+    createGroupChatRouter({
+      store: dataStore,
+      getConfig: getAuthConfig,
+      emitGroupChatEvent: (groupId, event, payload) => {
+        (io.to(`group:${groupId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+          event,
+          payload
+        );
       },
     })
   );
@@ -537,6 +550,42 @@ export function createAppServer() {
 
   io.on("connection", (socket) => {
     void resolveSocketIdentity(socket);
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown, cb?: (res: unknown) => void) => void) => void;
+      }
+    ).on("group_chat:join", async (raw, cb) => {
+      const groupId = typeof (raw as { groupId?: unknown })?.groupId === "string" ? (raw as { groupId: string }).groupId.trim() : "";
+      if (!groupId) {
+        cb?.({ ok: false, error: "Invalid group." });
+        return;
+      }
+      const identity = await resolveSocketIdentity(socket);
+      if (!identity.userId) {
+        cb?.({ ok: false, error: "Sign in required." });
+        return;
+      }
+      const ok = await dataStore.isGroupMember(groupId, identity.userId);
+      if (!ok) {
+        cb?.({ ok: false, error: "Not a member of this group." });
+        return;
+      }
+      await socket.join(`group:${groupId}`);
+      cb?.({ ok: true });
+    });
+
+    (
+      socket as unknown as {
+        on: (ev: string, fn: (data: unknown) => void) => void;
+      }
+    ).on("group_chat:leave", (raw) => {
+      const groupId = typeof (raw as { groupId?: unknown })?.groupId === "string" ? (raw as { groupId: string }).groupId.trim() : "";
+      if (groupId) {
+        void socket.leave(`group:${groupId}`);
+      }
+    });
+
     socket.on(SOCKET_EVENTS.CLOCK_PING, (raw, cb) => {
       const parsed = clockPingSchema.safeParse(raw);
       if (!parsed.success || typeof cb !== "function") return;

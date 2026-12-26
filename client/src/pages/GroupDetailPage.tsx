@@ -20,6 +20,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
 import { GROUP_ICON_OPTIONS, GroupIconBadge } from "../components/GroupIconBadge";
+import { GroupChatPanel } from "../components/GroupChatPanel";
 import { useToast } from "../components/Toast";
 import { copyToClipboard } from "../utils/clipboard";
 
@@ -114,6 +115,7 @@ export function GroupDetailPage() {
   // Delete confirmation & remove member confirmation
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmRemoveUserId, setConfirmRemoveUserId] = useState<string | null>(null);
+  const [membersOpen, setMembersOpen] = useState(true);
 
   const loadGroup = useCallback(async () => {
     if (!user || !groupId) return;
@@ -580,81 +582,109 @@ export function GroupDetailPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Members List */}
-          <div className={`${group.isOwner ? "lg:col-span-7" : "lg:col-span-12"} rounded-3xl border border-violet-500/25 bg-[#0e0a1b]/95 p-5 sm:p-6 space-y-4`}>
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-white">Members ({members.length})</h2>
-              <span className="text-xs font-mono text-emerald-400">{group.onlineCount} online</span>
+          {/* Real-Time Group Chat (Members Only) */}
+          {group.isMember && (
+            <div className={membersOpen ? "lg:col-span-8" : "lg:col-span-12"}>
+              <GroupChatPanel
+                groupId={group.id}
+                groupName={group.name}
+                groupIconKey={group.iconKey}
+                memberCount={group.memberCount}
+                onlineCount={group.onlineCount}
+                isOwner={group.isOwner}
+                membersOpen={membersOpen}
+                onToggleMembers={() => setMembersOpen((v) => !v)}
+              />
             </div>
+          )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {members.map((m) => (
-                <div
-                  key={m.userId}
-                  className="rounded-2xl border border-violet-500/20 bg-[#090612] p-3.5 flex items-center justify-between gap-3"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="relative shrink-0">
-                      <PixelAvatarBadge avatarKey={m.avatarKey} size={40} />
-                      <span
-                        className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#090612] ${
-                          m.online ? "bg-emerald-500" : "bg-slate-500"
-                        }`}
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-sm font-bold text-white truncate">{m.displayName}</span>
-                        {m.role === "owner" && (
-                          <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                        )}
-                      </div>
-                      <div className="text-[11px] font-mono text-violet-300/75">
-                        ID: {m.playerId} · {m.online ? "Online" : "Offline"}
-                      </div>
-                    </div>
-                  </div>
+          {/* Collapsible Members & Management Panel */}
+          {(!group.isMember || membersOpen) && (
+            <div
+              className={`${
+                group.isMember
+                  ? "lg:col-span-4"
+                  : group.isOwner
+                    ? "lg:col-span-7"
+                    : "lg:col-span-12"
+              } space-y-5`}
+            >
+              <div className="rounded-3xl border border-violet-500/25 bg-[#0e0a1b]/95 p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-base font-extrabold text-white">Members ({members.length})</h2>
+                  <span className="text-xs font-mono text-emerald-400">{group.onlineCount} online</span>
+                </div>
 
-                  {group.isOwner && m.role !== "owner" && (
-                    <div className="shrink-0">
-                      {confirmRemoveUserId === m.userId ? (
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            disabled={busyId === m.userId}
-                            onClick={() => void handleRemoveMember(m.userId)}
-                            className="rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-bold text-white"
-                          >
-                            Remove
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setConfirmRemoveUserId(null)}
-                            className="rounded-lg border border-violet-500/30 px-2 py-1 text-[10px] text-violet-200"
-                          >
-                            Cancel
-                          </button>
+                <div className={`grid grid-cols-1 ${group.isMember ? "" : "sm:grid-cols-2"} gap-2.5`}>
+                  {members.map((m) => (
+                    <div
+                      key={m.userId}
+                      className="rounded-2xl border border-violet-500/20 bg-[#090612] p-3 flex items-center justify-between gap-2.5"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="relative shrink-0">
+                          <PixelAvatarBadge avatarKey={m.avatarKey} size={38} />
+                          <span
+                            className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[#090612] ${
+                              m.online ? "bg-emerald-500" : "bg-slate-500"
+                            }`}
+                          />
                         </div>
-                      ) : (
-                        <button
-                          type="button"
-                          title={`Remove ${m.displayName}`}
-                          onClick={() => setConfirmRemoveUserId(m.userId)}
-                          className="rounded-lg border border-violet-500/20 p-1.5 text-violet-300/70 hover:text-rose-400 hover:border-rose-500/40 transition"
-                        >
-                          <UserMinus className="w-3.5 h-3.5" />
-                        </button>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="text-sm font-bold text-white truncate">{m.displayName}</span>
+                            {m.role === "owner" && (
+                              <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            )}
+                          </div>
+                          <div className="text-[11px] font-mono text-violet-300/75">
+                            ID: {m.playerId} · {m.online ? "Online" : "Offline"}
+                          </div>
+                        </div>
+                      </div>
+
+                      {group.isOwner && m.role !== "owner" && (
+                        <div className="shrink-0">
+                          {confirmRemoveUserId === m.userId ? (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={busyId === m.userId}
+                                onClick={() => void handleRemoveMember(m.userId)}
+                                className="rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-bold text-white"
+                              >
+                                Remove
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmRemoveUserId(null)}
+                                className="rounded-lg border border-violet-500/30 px-2 py-1 text-[10px] text-violet-200"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              title={`Remove ${m.displayName}`}
+                              onClick={() => setConfirmRemoveUserId(m.userId)}
+                              className="rounded-lg border border-violet-500/20 p-1.5 text-violet-300/70 hover:text-rose-400 hover:border-rose-500/40 transition"
+                            >
+                              <UserMinus className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
                       )}
                     </div>
-                  )}
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Owner Management Column */}
-          {group.isOwner && (
-            <div className="lg:col-span-5 space-y-5">
+          {group.isOwner && (!group.isMember || membersOpen) && (
+            <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-5">
               {/* Join Requests */}
               <div className="rounded-3xl border border-violet-500/25 bg-[#0e0a1b]/95 p-5 space-y-3">
                 <h2 className="text-sm font-extrabold text-white">

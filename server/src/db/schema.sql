@@ -210,3 +210,25 @@ CREATE TABLE IF NOT EXISTS group_join_requests (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_group_join_requests_pending
   ON group_join_requests (group_id, user_id)
   WHERE status = 'pending';
+
+CREATE TABLE IF NOT EXISTS group_messages (
+  id TEXT PRIMARY KEY,
+  group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content TEXT NOT NULL,
+  reply_to_id TEXT REFERENCES group_messages(id) ON DELETE SET NULL,
+  edited_at TIMESTAMPTZ,
+  deleted_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_group_messages_group_created
+  ON group_messages (group_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS group_message_reactions (
+  message_id TEXT NOT NULL REFERENCES group_messages(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  emoji TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (message_id, user_id, emoji)
+);

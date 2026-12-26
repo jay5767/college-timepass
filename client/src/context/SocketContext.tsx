@@ -61,6 +61,21 @@ interface SocketContextValue {
   sendReaction: (emoji: string) => void;
   sendGameAction: (type: string, payload?: unknown) => Promise<SimpleAck>;
   clearRoomState: () => void;
+  subscribeGroupChat: (
+    groupId: string,
+    handlers: {
+      onMessage?: (msg: unknown) => void;
+      onUpdated?: (msg: unknown) => void;
+      onDeleted?: (data: { groupId: string; messageId: string }) => void;
+      onReaction?: (data: {
+        groupId: string;
+        messageId: string;
+        actorUserId: string;
+        reactions: Array<{ emoji: string; count: number }>;
+      }) => void;
+      onReconnectSync?: () => void;
+    }
+  ) => () => void;
 }
 
 const SocketContext = createContext<SocketContextValue | null>(null);
@@ -384,6 +399,62 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     setRoomInvites((prev) => prev.filter((i) => i.inviteId !== inviteId));
   }, []);
 
+  const subscribeGroupChat = useCallback(
+    (
+      groupId: string,
+      handlers: {
+        onMessage?: (msg: unknown) => void;
+        onUpdated?: (msg: unknown) => void;
+        onDeleted?: (data: { groupId: string; messageId: string }) => void;
+        onReaction?: (data: {
+          groupId: string;
+          messageId: string;
+          actorUserId: string;
+          reactions: Array<{ emoji: string; count: number }>;
+        }) => void;
+        onReconnectSync?: () => void;
+      }
+    ) => {
+      const sock = socketRef.current as unknown as {
+        connected: boolean;
+        emit: (ev: string, data: unknown) => void;
+        on: (ev: string, fn: (data: never) => void) => void;
+        off: (ev: string, fn: (data: never) => void) => void;
+      } | null;
+      if (!sock) return () => {};
+
+      const join = () => {
+        sock.emit("group_chat:join", { groupId });
+      };
+      if (sock.connected) join();
+
+      const onConn = () => {
+        join();
+        handlers.onReconnectSync?.();
+      };
+      const onMsg = (d: never) => handlers.onMessage?.(d);
+      const onUpd = (d: never) => handlers.onUpdated?.(d);
+      const onDel = (d: never) => handlers.onDeleted?.(d);
+      const onReact = (d: never) => handlers.onReaction?.(d);
+
+      sock.on("connect", onConn);
+      sock.on("group_chat:message", onMsg);
+      sock.on("group_chat:updated", onUpd);
+      sock.on("group_chat:deleted", onDel);
+      sock.on("group_chat:reaction", onReact);
+
+      return () => {
+        sock.emit("group_chat:leave", { groupId });
+        sock.off("connect", onConn);
+        sock.off("group_chat:message", onMsg);
+        sock.off("group_chat:updated", onUpd);
+        sock.off("group_chat:deleted", onDel);
+        sock.off("group_chat:reaction", onReact);
+      };
+    },
+    []
+  );
+
   const value = useMemo(
     () => ({
       connected,
@@ -409,6 +480,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       sendReaction,
       sendGameAction,
       clearRoomState,
+      subscribeGroupChat,
     }),
     [
       connected,
@@ -434,6 +506,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       sendReaction,
       sendGameAction,
       clearRoomState,
+      subscribeGroupChat,
     ]
   );
 
