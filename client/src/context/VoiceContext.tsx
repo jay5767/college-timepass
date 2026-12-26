@@ -353,21 +353,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
           await leaveChannel();
         }
 
-        if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-            for (const track of stream.getTracks()) track.stop();
-          } catch (permErr) {
-            const msg =
-              permErr instanceof Error && permErr.name === "NotAllowedError"
-                ? "Microphone permission was denied. Please allow mic access in your browser settings."
-                : "Could not access microphone. Please check your audio input device.";
-            setError(msg);
-            showToast(msg, "error");
-            return false;
-          }
-        }
-
         const res = await apiFetch(`/api/voice/channels/${encodeURIComponent(channel.id)}/token`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -430,6 +415,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
           if (track.kind !== Track.Kind.Audio || !audioHostRef.current) return;
           const el = track.attach() as HTMLAudioElement;
           el.autoplay = true;
+          el.setAttribute("playsinline", "true");
           if (selectedOutputId && "setSinkId" in el) {
             void (el as HTMLAudioElement & { setSinkId?: (id: string) => Promise<void> })
               .setSinkId?.(selectedOutputId)
@@ -443,6 +429,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
           set.add(el);
           audioHostRef.current.appendChild(el);
           applyAudioSettingsForParticipant(participant.identity);
+          void el.play().catch(() => {});
         });
 
         room.on(RoomEvent.TrackUnsubscribed, (track: RemoteTrack, _pub, participant: RemoteParticipant) => {
@@ -464,11 +451,42 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         });
 
         await room.connect(data.url as string, data.token as string);
+        await room.startAudio().catch(() => {});
+
         const startMuted = shortcutsRef.current.pttEnabled;
-        await room.localParticipant.setMicrophoneEnabled(!startMuted);
-        setMuted(startMuted);
+        if (!startMuted) {
+          try {
+            await room.localParticipant.setMicrophoneEnabled(true, {
+              deviceId: selectedInputId || undefined,
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            });
+          } catch (micErr) {
+            if (selectedInputId) {
+              setSelectedInputId("");
+              await room.localParticipant.setMicrophoneEnabled(true, {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true,
+              });
+            } else {
+              throw micErr;
+            }
+          }
+        } else {
+          await room.localParticipant.setMicrophoneEnabled(false);
+        }
+
+        const micPublished = room.localParticipant.audioTrackPublications.size > 0;
+        if (!startMuted && !micPublished) {
+          const msg = "Connected to voice, but microphone could not publish. Check browser/Windows mic permissions.";
+          setError(msg);
+          showToast(msg, "error");
+        }
+        setMuted(startMuted || !micPublished);
         setDeafened(false);
-        mutedRef.current = startMuted;
+        mutedRef.current = startMuted || !micPublished;
         deafenedRef.current = false;
         setConnState(room.state);
         refresh();
@@ -807,8 +825,12 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
 
   return (
     <VoiceContext.Provider value={value}>
-      {/* Persistent audio host across all route & game transitions */}
-      <div ref={audioHostRef} className="hidden" aria-hidden="true" />
+      {/* Persistent audio host across all route & game transitions (never display:none so playback stays active) */}
+      <div
+        ref={audioHostRef}
+        aria-hidden="true"
+        style={{ position: "fixed", width: 0, height: 0, overflow: "hidden", opacity: 0, pointerEvents: "none" }}
+      />
       {children}
     </VoiceContext.Provider>
   );
