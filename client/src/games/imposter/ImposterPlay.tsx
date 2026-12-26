@@ -433,7 +433,21 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
 
             <button
               type="button"
-              onClick={() => setTapRevealed((v) => !v)}
+              onClick={() => {
+                setTapRevealed((v) => {
+                  const next = !v;
+                  if (next) {
+                    try {
+                      const audio = new Audio("/sounds/imposter-role-reveal.mp3");
+                      audio.volume = 0.55;
+                      void audio.play().catch(() => {});
+                    } catch {
+                      // ignore
+                    }
+                  }
+                  return next;
+                });
+              }}
               aria-label="Reveal secret role card"
               style={{ perspective: "1200px" }}
               className="w-full block text-center cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)] rounded-2xl"
