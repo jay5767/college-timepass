@@ -7,6 +7,7 @@ import { getLastActiveRoomCode, useSocket } from "../context/SocketContext";
 import { useAuth } from "../auth/AuthContext";
 import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
 import { isStandaloneApp } from "../utils/haptics";
+import { NotificationBell } from "./NotificationBell";
 import { SoundToggle } from "./SoundToggle";
 
 export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
@@ -100,6 +101,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
             <span className="btn-label">About</span>
           </Link>
           <SoundToggle />
+          <NotificationBell />
           <label
             className="switch sw-7 scale-90 sm:scale-100 origin-center"
             title={`Theme: ${theme === "light" ? "Light" : "Dark"}`}

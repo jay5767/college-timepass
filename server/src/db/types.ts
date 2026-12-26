@@ -379,6 +379,35 @@ export interface BlockedUserViewRecord {
   blockedAt: string;
 }
 
+export type NotificationCategory = "friends" | "messages" | "groups" | "servers" | "voice" | "system";
+
+export interface NotificationRecord {
+  id: string;
+  userId: string;
+  category: NotificationCategory;
+  type: string;
+  title: string;
+  body: string;
+  link: string;
+  actorId: string | null;
+  actorDisplayName: string | null;
+  actorAvatarKey: string | null;
+  dedupeKey: string | null;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface NotificationPreferencesRecord {
+  userId: string;
+  directMessages: boolean;
+  friendRequests: boolean;
+  groups: boolean;
+  servers: boolean;
+  voiceInvites: boolean;
+  systemAnnouncements: boolean;
+  updatedAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -659,6 +688,41 @@ export interface IDataStore {
     messageId?: string | null;
     reason: string;
   }): Promise<{ id: string; createdAt: string }>;
+
+  // Notifications & Preferences
+  createNotification(input: {
+    userId: string;
+    category: NotificationCategory;
+    type: string;
+    title: string;
+    body: string;
+    link: string;
+    actorId?: string | null;
+    actorDisplayName?: string | null;
+    actorAvatarKey?: string | null;
+    dedupeKey?: string | null;
+  }): Promise<NotificationRecord | null>;
+  listNotifications(opts: {
+    userId: string;
+    category?: NotificationCategory;
+    limit?: number;
+    before?: string;
+  }): Promise<{ notifications: NotificationRecord[]; hasMore: boolean }>;
+  countUnreadNotifications(userId: string): Promise<number>;
+  markNotificationRead(id: string, userId: string): Promise<boolean>;
+  markAllNotificationsRead(userId: string): Promise<number>;
+  deleteNotification(id: string, userId: string): Promise<boolean>;
+  clearReadNotifications(userId: string): Promise<number>;
+  getNotificationPreferences(userId: string): Promise<NotificationPreferencesRecord>;
+  updateNotificationPreferences(
+    userId: string,
+    patch: Partial<
+      Pick<
+        NotificationPreferencesRecord,
+        "directMessages" | "friendRequests" | "groups" | "servers" | "voiceInvites" | "systemAnnouncements"
+      >
+    >
+  ): Promise<NotificationPreferencesRecord>;
 
   // Guests
   upsertGuestActivity(input: {

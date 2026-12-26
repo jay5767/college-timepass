@@ -379,3 +379,38 @@ CREATE TABLE IF NOT EXISTS dm_reports (
   reason TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category TEXT NOT NULL,
+  type TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL DEFAULT '',
+  link TEXT NOT NULL DEFAULT '/',
+  actor_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  actor_display_name TEXT,
+  actor_avatar_key TEXT,
+  dedupe_key TEXT,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (category IN ('friends', 'messages', 'groups', 'servers', 'voice', 'system'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_user_created
+  ON notifications (user_id, created_at DESC);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_notifications_user_dedupe
+  ON notifications (user_id, dedupe_key)
+  WHERE dedupe_key IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS notification_preferences (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  direct_messages BOOLEAN NOT NULL DEFAULT TRUE,
+  friend_requests BOOLEAN NOT NULL DEFAULT TRUE,
+  groups BOOLEAN NOT NULL DEFAULT TRUE,
+  servers BOOLEAN NOT NULL DEFAULT TRUE,
+  voice_invites BOOLEAN NOT NULL DEFAULT TRUE,
+  system_announcements BOOLEAN NOT NULL DEFAULT TRUE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

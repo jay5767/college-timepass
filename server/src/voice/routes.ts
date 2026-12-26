@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { AuthConfig } from "../auth/config.js";
 import { requireCsrf, resolveUserFromRequest } from "../auth/routes.js";
 import type { IDataStore, UserRecord, VoiceChannelRecord } from "../db/types.js";
+import type { NotifyUserFn } from "../notifications/routes.js";
 
 export interface LiveKitConfig {
   url: string;
@@ -206,6 +207,7 @@ export function createVoiceRouter(opts: {
   getLiveKitConfig?: () => LiveKitConfig | null;
   emitVoiceUpdated?: (channelId?: string) => void;
   emitServerChannelChatEvent?: (serverId: string, event: string, payload: unknown) => void;
+  notifyUser?: NotifyUserFn;
 }): Router {
   const {
     store,
@@ -214,6 +216,7 @@ export function createVoiceRouter(opts: {
     getLiveKitConfig = readLiveKitConfigFromEnv,
     emitVoiceUpdated,
     emitServerChannelChatEvent,
+    notifyUser,
   } = opts;
   const router = express.Router();
 
@@ -409,6 +412,18 @@ export function createVoiceRouter(opts: {
     }
     await store.addVoiceChannelMember(channel.id, target.id, "member");
     emitVoiceUpdated?.(channel.id);
+    void notifyUser?.({
+      userId: target.id,
+      category: "voice",
+      type: "voice_invite",
+      title: "Voice Channel Invite",
+      body: `${user.displayName} invited you to join ${channel.name}.`,
+      link: `/voice?invite=${encodeURIComponent(channel.inviteCode)}`,
+      actorId: user.id,
+      actorDisplayName: user.displayName,
+      actorAvatarKey: user.avatarKey,
+      dedupeKey: `voice_inv:${channel.id}:${target.id}`,
+    }).catch(() => {});
     return res.json({ ok: true });
   });
 

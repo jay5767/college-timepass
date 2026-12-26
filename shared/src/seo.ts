@@ -353,6 +353,7 @@ export function getRouteSeoMeta(rawPathname: string): RouteSeoMeta {
     pathname === "/join" ||
     pathname === "/profile" ||
     pathname === "/friends" ||
+    pathname === "/notifications" ||
     pathname === "/messages" ||
     pathname.startsWith("/messages/") ||
     pathname === "/servers" ||

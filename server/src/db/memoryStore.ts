@@ -30,6 +30,9 @@ import type {
   LoginCodeRecord,
   LoginEventRecord,
   MatchRecord,
+  NotificationCategory,
+  NotificationPreferencesRecord,
+  NotificationRecord,
   ServerVisibility,
   ServerMessageViewRecord,
   ServerChannelMessageViewRecord,
@@ -123,6 +126,8 @@ export class MemoryDataStore implements IDataStore {
     reason: string;
     createdAt: string;
   }> = [];
+  private notifications = new Map<string, NotificationRecord>();
+  private notificationPrefs = new Map<string, NotificationPreferencesRecord>();
 
   async init(): Promise<void> {}
 
@@ -1899,5 +1904,135 @@ export class MemoryDataStore implements IDataStore {
     };
     this.dmReports.push(rec);
     return { id: rec.id, createdAt: rec.createdAt };
+  }
+
+  async createNotification(input: {
+    userId: string;
+    category: NotificationCategory;
+    type: string;
+    title: string;
+    body: string;
+    link: string;
+    actorId?: string | null;
+    actorDisplayName?: string | null;
+    actorAvatarKey?: string | null;
+    dedupeKey?: string | null;
+  }): Promise<NotificationRecord | null> {
+    if (input.dedupeKey) {
+      for (const n of this.notifications.values()) {
+        if (n.userId === input.userId && n.dedupeKey === input.dedupeKey) return null;
+      }
+    }
+    const rec: NotificationRecord = {
+      id: randomUUID(),
+      userId: input.userId,
+      category: input.category,
+      type: input.type,
+      title: input.title,
+      body: input.body,
+      link: input.link,
+      actorId: input.actorId ?? null,
+      actorDisplayName: input.actorDisplayName ?? null,
+      actorAvatarKey: input.actorAvatarKey ?? null,
+      dedupeKey: input.dedupeKey ?? null,
+      isRead: false,
+      createdAt: new Date().toISOString(),
+    };
+    this.notifications.set(rec.id, rec);
+    return rec;
+  }
+
+  async listNotifications(opts: {
+    userId: string;
+    category?: NotificationCategory;
+    limit?: number;
+    before?: string;
+  }): Promise<{ notifications: NotificationRecord[]; hasMore: boolean }> {
+    const limit = Math.min(Math.max(opts.limit ?? 25, 1), 100);
+    let list = Array.from(this.notifications.values()).filter((n) => n.userId === opts.userId);
+    if (opts.category) list = list.filter((n) => n.category === opts.category);
+    if (opts.before) list = list.filter((n) => n.createdAt < opts.before!);
+    list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const hasMore = list.length > limit;
+    return { notifications: list.slice(0, limit), hasMore };
+  }
+
+  async countUnreadNotifications(userId: string): Promise<number> {
+    let cnt = 0;
+    for (const n of this.notifications.values()) {
+      if (n.userId === userId && !n.isRead) cnt += 1;
+    }
+    return cnt;
+  }
+
+  async markNotificationRead(id: string, userId: string): Promise<boolean> {
+    const n = this.notifications.get(id);
+    if (!n || n.userId !== userId) return false;
+    n.isRead = true;
+    return true;
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<number> {
+    let count = 0;
+    for (const n of this.notifications.values()) {
+      if (n.userId === userId && !n.isRead) {
+        n.isRead = true;
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  async deleteNotification(id: string, userId: string): Promise<boolean> {
+    const n = this.notifications.get(id);
+    if (!n || n.userId !== userId) return false;
+    return this.notifications.delete(id);
+  }
+
+  async clearReadNotifications(userId: string): Promise<number> {
+    let count = 0;
+    for (const [id, n] of this.notifications.entries()) {
+      if (n.userId === userId && n.isRead) {
+        this.notifications.delete(id);
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  async getNotificationPreferences(userId: string): Promise<NotificationPreferencesRecord> {
+    const existing = this.notificationPrefs.get(userId);
+    if (existing) return existing;
+    const def: NotificationPreferencesRecord = {
+      userId,
+      directMessages: true,
+      friendRequests: true,
+      groups: true,
+      servers: true,
+      voiceInvites: true,
+      systemAnnouncements: true,
+      updatedAt: new Date().toISOString(),
+    };
+    this.notificationPrefs.set(userId, def);
+    return def;
+  }
+
+  async updateNotificationPreferences(
+    userId: string,
+    patch: Partial<
+      Pick<
+        NotificationPreferencesRecord,
+        "directMessages" | "friendRequests" | "groups" | "servers" | "voiceInvites" | "systemAnnouncements"
+      >
+    >
+  ): Promise<NotificationPreferencesRecord> {
+    const cur = await this.getNotificationPreferences(userId);
+    const next: NotificationPreferencesRecord = {
+      ...cur,
+      ...patch,
+      updatedAt: new Date().toISOString(),
+    };
+    this.notificationPrefs.set(userId, next);
+    return next;
   }
 }

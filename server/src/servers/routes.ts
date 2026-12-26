@@ -5,6 +5,7 @@ import type { AuthConfig } from "../auth/config.js";
 import { safeEqualHex, sha256WithSecret } from "../auth/crypto.js";
 import { requireCsrf, resolveUserFromRequest } from "../auth/routes.js";
 import type { GameServerRecord, IDataStore, UserRecord } from "../db/types.js";
+import type { NotifyUserFn } from "../notifications/routes.js";
 
 export const SERVER_REGIONS = ["Global", "Asia", "Europe", "North America", "South America"] as const;
 
@@ -49,8 +50,9 @@ export function createServersRouter(opts: {
   isRoomActive?: (roomCode: string) => boolean;
   emitServersUpdated?: () => void;
   emitServerChatEvent?: (serverId: string, event: string, payload: unknown) => void;
+  notifyUser?: NotifyUserFn;
 }): Router {
-  const { store, getConfig, isUserOnline, isRoomActive, emitServersUpdated, emitServerChatEvent } = opts;
+  const { store, getConfig, isUserOnline, isRoomActive, emitServersUpdated, emitServerChatEvent, notifyUser } = opts;
   const router = express.Router();
 
   const gameNameMap = new Map(PUBLIC_GAME_CATALOG.map((g) => [g.id, g.name]));
@@ -361,6 +363,20 @@ export function createServersRouter(opts: {
     await store.addGameServerMember(server.id, user.id, "member");
     await store.touchGameServerActivity(server.id);
     emitServersUpdated?.();
+    if (server.ownerId !== user.id) {
+      void notifyUser?.({
+        userId: server.ownerId,
+        category: "servers",
+        type: "server_member_joined",
+        title: "New Server Member",
+        body: `${user.displayName} joined ${server.name}.`,
+        link: "/servers",
+        actorId: user.id,
+        actorDisplayName: user.displayName,
+        actorAvatarKey: user.avatarKey,
+        dedupeKey: `srv_join:${server.id}:${user.id}`,
+      }).catch(() => {});
+    }
     res.json({ ok: true });
   });
 
@@ -438,6 +454,24 @@ export function createServersRouter(opts: {
 
     await store.updateGameServer(server.id, { activeRoomCode: rawCode || null });
     emitServersUpdated?.();
+    if (rawCode) {
+      const members = await store.listGameServerMembers(server.id);
+      for (const m of members) {
+        if (m.userId === user.id) continue;
+        void notifyUser?.({
+          userId: m.userId,
+          category: "servers",
+          type: "server_match_started",
+          title: "Server Match Started",
+          body: `${user.displayName} started a match in ${server.name} (Room ${rawCode}).`,
+          link: `/r/${encodeURIComponent(rawCode)}`,
+          actorId: user.id,
+          actorDisplayName: user.displayName,
+          actorAvatarKey: user.avatarKey,
+          dedupeKey: `srv_match:${server.id}:${rawCode}:${m.userId}`,
+        }).catch(() => {});
+      }
+    }
     res.json({ ok: true, activeRoomCode: rawCode || null });
   });
 

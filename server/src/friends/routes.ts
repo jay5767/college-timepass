@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AuthConfig } from "../auth/config.js";
 import { requireCsrf, resolveUserFromRequest } from "../auth/routes.js";
 import type { IDataStore, UserRecord } from "../db/types.js";
+import type { NotifyUserFn } from "../notifications/routes.js";
 
 const requestBodySchema = z
   .object({
@@ -38,8 +39,9 @@ export function createFriendsRouter(opts: {
   getConfig: () => AuthConfig;
   isUserOnline?: (userId: string) => boolean;
   emitRoomInviteToUser?: (targetUserId: string, payload: FriendRoomInvitePayload) => boolean;
+  notifyUser?: NotifyUserFn;
 }): Router {
-  const { store, getConfig, isUserOnline, emitRoomInviteToUser } = opts;
+  const { store, getConfig, isUserOnline, emitRoomInviteToUser, notifyUser } = opts;
   const router = express.Router();
 
   const checkOnline = (userId: string, lastSeenAt: string): boolean => {
@@ -204,6 +206,18 @@ export function createFriendsRouter(opts: {
     }
 
     const created = await store.createFriendRequest(user.id, target.id);
+    void notifyUser?.({
+      userId: target.id,
+      category: "friends",
+      type: "friend_request",
+      title: "New Friend Request",
+      body: `${user.displayName} sent you a friend request.`,
+      link: "/friends?tab=requests",
+      actorId: user.id,
+      actorDisplayName: user.displayName,
+      actorAvatarKey: user.avatarKey,
+      dedupeKey: `friend_req:${created.id}`,
+    }).catch(() => {});
     res.status(201).json({ ok: true, request: created });
   });
 
@@ -230,6 +244,18 @@ export function createFriendsRouter(opts: {
       res.status(409).json({ ok: false, error: "Unable to accept friend request." });
       return;
     }
+    void notifyUser?.({
+      userId: existing.senderId,
+      category: "friends",
+      type: "friend_accepted",
+      title: "Friend Request Accepted",
+      body: `${user.displayName} accepted your friend request.`,
+      link: "/friends",
+      actorId: user.id,
+      actorDisplayName: user.displayName,
+      actorAvatarKey: user.avatarKey,
+      dedupeKey: `friend_acc:${existing.id}`,
+    }).catch(() => {});
     res.json({ ok: true });
   });
 

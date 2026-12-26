@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AuthConfig } from "../auth/config.js";
 import { requireCsrf, resolveUserFromRequest } from "../auth/routes.js";
 import type { DmConversationRecord, IDataStore, UserRecord } from "../db/types.js";
+import type { NotifyUserFn } from "../notifications/routes.js";
 
 const SAFE_IMAGE_DATA_URL_RE = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 const MAX_IMAGE_DATA_LEN = 1_500_000;
@@ -56,8 +57,9 @@ export function createDmRouter(opts: {
   isUserOnline?: (userId: string) => boolean;
   emitToConversation?: (conversationId: string, event: string, payload: unknown) => void;
   emitToUser?: (userId: string, event: string, payload: unknown) => void;
+  notifyUser?: NotifyUserFn;
 }): Router {
-  const { store, getConfig, isUserOnline, emitToConversation, emitToUser } = opts;
+  const { store, getConfig, isUserOnline, emitToConversation, emitToUser, notifyUser } = opts;
   const router = express.Router();
 
   const checkOnline = (userId: string, lastSeenAt: string): boolean => {
@@ -207,6 +209,19 @@ export function createDmRouter(opts: {
     emitToUser?.(peerId, "dm:message", message);
     const peerUnread = await store.countTotalDmUnread(peerId);
     emitToUser?.(peerId, "dm:unread", { unreadCount: peerUnread, conversationId: conv.id });
+
+    void notifyUser?.({
+      userId: peerId,
+      category: "messages",
+      type: "direct_message",
+      title: `New message from ${user.displayName}`,
+      body: parsed.data.content ? parsed.data.content.slice(0, 90) : "📷 Sent an image attachment",
+      link: `/messages/${encodeURIComponent(conv.id)}`,
+      actorId: user.id,
+      actorDisplayName: user.displayName,
+      actorAvatarKey: user.avatarKey,
+      dedupeKey: `dm_msg:${message.id}`,
+    }).catch(() => {});
 
     return res.status(201).json({ ok: true, message });
   });

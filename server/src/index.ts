@@ -42,6 +42,7 @@ import { createGroupChatRouter } from "./groups/chatRoutes.js";
 import { createServersRouter } from "./servers/routes.js";
 import { createVoiceRouter, VoicePresenceRegistry } from "./voice/routes.js";
 import { createDmRouter } from "./dm/routes.js";
+import { createNotificationDispatcher, createNotificationsRouter } from "./notifications/routes.js";
 import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
@@ -231,6 +232,29 @@ export function createAppServer() {
   });
 
   app.use(createAuthRouter({ store: dataStore, getConfig: getAuthConfig }));
+  const notifyUser = createNotificationDispatcher({
+    store: dataStore,
+    emitToUser: (userId, event, payload) => {
+      (io.to(`user:${userId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+        event,
+        payload
+      );
+    },
+  });
+
+  app.use(
+    createNotificationsRouter({
+      store: dataStore,
+      getConfig: getAuthConfig,
+      emitToUser: (userId, event, payload) => {
+        (io.to(`user:${userId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+          event,
+          payload
+        );
+      },
+    })
+  );
+
   app.use(
     createFriendsRouter({
       store: dataStore,
@@ -257,6 +281,7 @@ export function createAppServer() {
         }
         return sent;
       },
+      notifyUser,
     })
   );
   app.use(
@@ -269,6 +294,7 @@ export function createAppServer() {
         }
         return false;
       },
+      notifyUser,
     })
   );
   app.use(
@@ -305,6 +331,7 @@ export function createAppServer() {
           payload
         );
       },
+      notifyUser,
     })
   );
 
@@ -327,6 +354,7 @@ export function createAppServer() {
           payload
         );
       },
+      notifyUser,
     })
   );
 
@@ -366,6 +394,7 @@ export function createAppServer() {
           payload
         );
       },
+      notifyUser,
     })
   );
 

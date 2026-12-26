@@ -37,6 +37,9 @@ import type {
   LoginCodeRecord,
   LoginEventRecord,
   MatchRecord,
+  NotificationCategory,
+  NotificationPreferencesRecord,
+  NotificationRecord,
   ServerVisibility,
   ServerMessageViewRecord,
   ServerChannelMessageViewRecord,
@@ -2365,5 +2368,194 @@ export class PgDataStore implements IDataStore {
       [id, input.reporterId, input.reportedUserId, input.conversationId ?? null, input.messageId ?? null, input.reason]
     );
     return { id, createdAt: new Date(String(res.rows[0].created_at)).toISOString() };
+  }
+
+  private mapNotification(r: Record<string, unknown>): NotificationRecord {
+    return {
+      id: String(r.id),
+      userId: String(r.user_id),
+      category: String(r.category) as NotificationCategory,
+      type: String(r.type),
+      title: String(r.title),
+      body: String(r.body ?? ""),
+      link: String(r.link ?? "/"),
+      actorId: r.actor_id ? String(r.actor_id) : null,
+      actorDisplayName: r.actor_display_name ? String(r.actor_display_name) : null,
+      actorAvatarKey: r.actor_avatar_key ? String(r.actor_avatar_key) : null,
+      dedupeKey: r.dedupe_key ? String(r.dedupe_key) : null,
+      isRead: Boolean(r.is_read),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
+  }
+
+  async createNotification(input: {
+    userId: string;
+    category: NotificationCategory;
+    type: string;
+    title: string;
+    body: string;
+    link: string;
+    actorId?: string | null;
+    actorDisplayName?: string | null;
+    actorAvatarKey?: string | null;
+    dedupeKey?: string | null;
+  }): Promise<NotificationRecord | null> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO notifications (
+         id, user_id, category, type, title, body, link,
+         actor_id, actor_display_name, actor_avatar_key, dedupe_key
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+       ON CONFLICT (user_id, dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING
+       RETURNING *`,
+      [
+        id,
+        input.userId,
+        input.category,
+        input.type,
+        input.title,
+        input.body,
+        input.link,
+        input.actorId ?? null,
+        input.actorDisplayName ?? null,
+        input.actorAvatarKey ?? null,
+        input.dedupeKey ?? null,
+      ]
+    );
+    return res.rows[0] ? this.mapNotification(res.rows[0]) : null;
+  }
+
+  async listNotifications(opts: {
+    userId: string;
+    category?: NotificationCategory;
+    limit?: number;
+    before?: string;
+  }): Promise<{ notifications: NotificationRecord[]; hasMore: boolean }> {
+    const limit = Math.min(Math.max(opts.limit ?? 25, 1), 100);
+    const params: unknown[] = [opts.userId];
+    const where: string[] = [`user_id = $1`];
+    if (opts.category) {
+      params.push(opts.category);
+      where.push(`category = $${params.length}`);
+    }
+    if (opts.before) {
+      params.push(opts.before);
+      where.push(`created_at < $${params.length}::timestamptz`);
+    }
+    params.push(limit + 1);
+    const res = await this.pool.query(
+      `SELECT * FROM notifications
+       WHERE ${where.join(" AND ")}
+       ORDER BY created_at DESC
+       LIMIT $${params.length}`,
+      params
+    );
+    const hasMore = res.rows.length > limit;
+    const sliced = hasMore ? res.rows.slice(0, limit) : res.rows;
+    return {
+      notifications: sliced.map((r) => this.mapNotification(r)),
+      hasMore,
+    };
+  }
+
+  async countUnreadNotifications(userId: string): Promise<number> {
+    const res = await this.pool.query(
+      `SELECT COUNT(*)::int AS cnt FROM notifications WHERE user_id = $1 AND is_read = FALSE`,
+      [userId]
+    );
+    return Number(res.rows[0]?.cnt ?? 0);
+  }
+
+  async markNotificationRead(id: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE notifications SET is_read = TRUE WHERE id = $1 AND user_id = $2`,
+      [id, userId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<number> {
+    const res = await this.pool.query(
+      `UPDATE notifications SET is_read = TRUE WHERE user_id = $1 AND is_read = FALSE`,
+      [userId]
+    );
+    return res.rowCount ?? 0;
+  }
+
+  async deleteNotification(id: string, userId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `DELETE FROM notifications WHERE id = $1 AND user_id = $2`,
+      [id, userId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async clearReadNotifications(userId: string): Promise<number> {
+    const res = await this.pool.query(
+      `DELETE FROM notifications WHERE user_id = $1 AND is_read = TRUE`,
+      [userId]
+    );
+    return res.rowCount ?? 0;
+  }
+
+  async getNotificationPreferences(userId: string): Promise<NotificationPreferencesRecord> {
+    const res = await this.pool.query(
+      `INSERT INTO notification_preferences (user_id)
+       VALUES ($1)
+       ON CONFLICT (user_id) DO UPDATE SET user_id = notification_preferences.user_id
+       RETURNING *`,
+      [userId]
+    );
+    const r = res.rows[0];
+    return {
+      userId: String(r.user_id),
+      directMessages: Boolean(r.direct_messages),
+      friendRequests: Boolean(r.friend_requests),
+      groups: Boolean(r.groups),
+      servers: Boolean(r.servers),
+      voiceInvites: Boolean(r.voice_invites),
+      systemAnnouncements: Boolean(r.system_announcements),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async updateNotificationPreferences(
+    userId: string,
+    patch: Partial<
+      Pick<
+        NotificationPreferencesRecord,
+        "directMessages" | "friendRequests" | "groups" | "servers" | "voiceInvites" | "systemAnnouncements"
+      >
+    >
+  ): Promise<NotificationPreferencesRecord> {
+    const cur = await this.getNotificationPreferences(userId);
+    const merged = { ...cur, ...patch };
+    const res = await this.pool.query(
+      `UPDATE notification_preferences
+       SET direct_messages=$2, friend_requests=$3, groups=$4, servers=$5, voice_invites=$6, system_announcements=$7, updated_at=NOW()
+       WHERE user_id=$1
+       RETURNING *`,
+      [
+        userId,
+        merged.directMessages,
+        merged.friendRequests,
+        merged.groups,
+        merged.servers,
+        merged.voiceInvites,
+        merged.systemAnnouncements,
+      ]
+    );
+    const r = res.rows[0];
+    return {
+      userId: String(r.user_id),
+      directMessages: Boolean(r.direct_messages),
+      friendRequests: Boolean(r.friend_requests),
+      groups: Boolean(r.groups),
+      servers: Boolean(r.servers),
+      voiceInvites: Boolean(r.voice_invites),
+      systemAnnouncements: Boolean(r.system_announcements),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
   }
 }

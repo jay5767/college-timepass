@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AuthConfig } from "../auth/config.js";
 import { requireCsrf, resolveUserFromRequest } from "../auth/routes.js";
 import type { GroupRecord, IDataStore, UserRecord } from "../db/types.js";
+import type { NotifyUserFn } from "../notifications/routes.js";
 
 const createGroupSchema = z
   .object({
@@ -38,8 +39,9 @@ export function createGroupsRouter(opts: {
   store: IDataStore;
   getConfig: () => AuthConfig;
   isUserOnline?: (userId: string) => boolean;
+  notifyUser?: NotifyUserFn;
 }): Router {
-  const { store, getConfig, isUserOnline } = opts;
+  const { store, getConfig, isUserOnline, notifyUser } = opts;
   const router = express.Router();
 
   const checkOnline = (userId: string, lastSeenAt: string): boolean => {
@@ -437,6 +439,18 @@ export function createGroupsRouter(opts: {
     }
 
     const invitation = await store.createGroupInvitation(group.id, user.id, targetUserId);
+    void notifyUser?.({
+      userId: targetUserId,
+      category: "groups",
+      type: "group_invite",
+      title: "Group Invitation",
+      body: `${user.displayName} invited you to join ${group.name}.`,
+      link: "/friends?tab=groups",
+      actorId: user.id,
+      actorDisplayName: user.displayName,
+      actorAvatarKey: user.avatarKey,
+      dedupeKey: `group_inv:${invitation.id}`,
+    }).catch(() => {});
     res.status(201).json({ ok: true, invitation });
   });
 
@@ -524,6 +538,21 @@ export function createGroupsRouter(opts: {
     if (!ok) {
       res.status(404).json({ ok: false, error: "Pending join request not found." });
       return;
+    }
+    const reqRecord = await store.getGroupJoinRequestById(req.params.requestId);
+    if (reqRecord) {
+      void notifyUser?.({
+        userId: reqRecord.userId,
+        category: "groups",
+        type: "group_member_joined",
+        title: "Group Request Approved",
+        body: `Your request to join ${group.name} was approved.`,
+        link: `/groups/${encodeURIComponent(group.id)}`,
+        actorId: user.id,
+        actorDisplayName: user.displayName,
+        actorAvatarKey: user.avatarKey,
+        dedupeKey: `group_join_acc:${reqRecord.id}`,
+      }).catch(() => {});
     }
     res.json({ ok: true });
   });

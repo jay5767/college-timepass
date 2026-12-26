@@ -99,6 +99,10 @@ interface SocketContextValue {
     onBlockChanged?: (data: { byUserId: string; blocked: boolean }) => void;
   }) => () => void;
   emitDmTyping: (conversationId: string, isTyping: boolean) => void;
+  subscribeNotifications: (handlers: {
+    onNew?: (data: { notification: unknown; unreadCount: number }) => void;
+    onUnread?: (data: { unreadCount: number }) => void;
+  }) => () => void;
 }
 
 const SocketContext = createContext<SocketContextValue | null>(null);
@@ -637,6 +641,28 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const subscribeNotifications = useCallback(
+    (handlers: {
+      onNew?: (data: { notification: unknown; unreadCount: number }) => void;
+      onUnread?: (data: { unreadCount: number }) => void;
+    }) => {
+      const sock = socketRef.current as unknown as {
+        on: (ev: string, fn: (data: never) => void) => void;
+        off: (ev: string, fn: (data: never) => void) => void;
+      } | null;
+      if (!sock) return () => {};
+      const onNew = (d: never) => handlers.onNew?.(d);
+      const onUnread = (d: never) => handlers.onUnread?.(d);
+      sock.on("notification:new", onNew);
+      sock.on("notification:unread", onUnread);
+      return () => {
+        sock.off("notification:new", onNew);
+        sock.off("notification:unread", onUnread);
+      };
+    },
+    []
+  );
+
   const value = useMemo(
     () => ({
       connected,
@@ -671,6 +697,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       emitVoiceLeave,
       subscribeDmEvents,
       emitDmTyping,
+      subscribeNotifications,
     }),
     [
       connected,
@@ -705,6 +732,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       emitVoiceLeave,
       subscribeDmEvents,
       emitDmTyping,
+      subscribeNotifications,
     ]
   );
 
