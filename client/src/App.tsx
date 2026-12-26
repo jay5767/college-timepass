@@ -131,8 +131,12 @@ function AppShell() {
 }
 
 function MotionGate({ children }: { children: ReactNode }) {
-  const { reducedMotion } = useTheme();
-  return <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>{children}</MotionConfig>;
+  const { reducedMotion, performanceMode } = useTheme();
+  return (
+    <MotionConfig reducedMotion={reducedMotion || performanceMode ? "always" : "user"}>
+      {children}
+    </MotionConfig>
+  );
 }
 
 export function App() {
