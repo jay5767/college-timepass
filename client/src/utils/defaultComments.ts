@@ -237,6 +237,62 @@ export const DEFAULT_COMMENT_THEMES: Record<AllowedReaction, DefaultCommentTheme
       "border-rose-600/45 bg-rose-600/15 text-rose-700 dark:text-rose-200",
     sound: "error",
   },
+  hahahha: {
+    label: "hahahha",
+    effectKind: "laughbounce",
+    accentHex: "#f59e0b",
+    secondaryHex: "#fbbf24",
+    pillClasses:
+      "border-amber-500/40 hover:border-amber-500 hover:bg-amber-500/15 text-amber-700 dark:text-amber-300",
+    iconColorClass: "text-amber-500",
+    stageCardClasses:
+      "border-amber-500 bg-[var(--surface)] shadow-md text-amber-700 dark:text-amber-200",
+    chatBadgeClasses:
+      "border-amber-500/45 bg-amber-500/15 text-amber-700 dark:text-amber-200",
+    sound: "success",
+  },
+  looserr: {
+    label: "looserr",
+    effectKind: "lshake",
+    accentHex: "#e11d48",
+    secondaryHex: "#f43f5e",
+    pillClasses:
+      "border-rose-500/40 hover:border-rose-500 hover:bg-rose-500/15 text-rose-700 dark:text-rose-300",
+    iconColorClass: "text-rose-500",
+    stageCardClasses:
+      "border-rose-500 bg-[var(--surface)] shadow-md text-rose-700 dark:text-rose-200",
+    chatBadgeClasses:
+      "border-rose-500/45 bg-rose-500/15 text-rose-700 dark:text-rose-200",
+    sound: "error",
+  },
+  "cmon bruh": {
+    label: "cmon bruh",
+    effectKind: "capbuzz",
+    accentHex: "#8b5cf6",
+    secondaryHex: "#a78bfa",
+    pillClasses:
+      "border-violet-500/40 hover:border-violet-500 hover:bg-violet-500/15 text-violet-700 dark:text-violet-300",
+    iconColorClass: "text-violet-500",
+    stageCardClasses:
+      "border-violet-500 bg-[var(--surface)] shadow-md text-violet-700 dark:text-violet-200",
+    chatBadgeClasses:
+      "border-violet-500/45 bg-violet-500/15 text-violet-700 dark:text-violet-200",
+    sound: "notify",
+  },
+  stupid: {
+    label: "stupid",
+    effectKind: "lshake",
+    accentHex: "#ef4444",
+    secondaryHex: "#f87171",
+    pillClasses:
+      "border-red-500/40 hover:border-red-500 hover:bg-red-500/15 text-red-700 dark:text-red-300",
+    iconColorClass: "text-red-500",
+    stageCardClasses:
+      "border-red-500 bg-[var(--surface)] shadow-md text-red-700 dark:text-red-200",
+    chatBadgeClasses:
+      "border-red-500/45 bg-red-500/15 text-red-700 dark:text-red-200",
+    sound: "error",
+  },
 };
 
 export function getCommentTheme(label: string): DefaultCommentTheme {
@@ -289,6 +345,16 @@ export function matchDefaultComment(rawText: string): AllowedReaction | null {
       return "W";
     case "l":
       return "L";
+    case "hahahha":
+    case "hahaha":
+      return "hahahha";
+    case "looserr":
+      return "looserr";
+    case "cmon bruh":
+    case "come on bruh":
+      return "cmon bruh";
+    case "stupid":
+      return "stupid";
     default:
       return null;
   }

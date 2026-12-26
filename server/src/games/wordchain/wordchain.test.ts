@@ -30,21 +30,23 @@ describe("Word Chain server module", () => {
       1000
     );
 
+    const firstPid = state.activePlayerId;
+
     // Invalid characters
     const badChars = wordChainServerModule.handleEvent(
       state,
-      "p1",
+      firstPid,
       "submit_word",
       { word: "ant1!" },
       1100
     );
     expect(badChars.error).toBe("Letters only (A-Z)");
-    expect(badChars.state.lives.p1).toBe(1);
+    expect(badChars.state.lives[firstPid]).toBe(1);
 
     // Wrong starting letter
     const wrongStart = wordChainServerModule.handleEvent(
       state,
-      "p1",
+      firstPid,
       "submit_word",
       { word: "bat" },
       1200
@@ -54,7 +56,7 @@ describe("Word Chain server module", () => {
     // Too short
     const tooShort = wordChainServerModule.handleEvent(
       state,
-      "p1",
+      firstPid,
       "submit_word",
       { word: "an" },
       1300
@@ -64,7 +66,7 @@ describe("Word Chain server module", () => {
     // Not in dictionary
     const notInDict = wordChainServerModule.handleEvent(
       state,
-      "p1",
+      firstPid,
       "submit_word",
       { word: "azqxw" },
       1400
@@ -129,7 +131,7 @@ describe("Word Chain server module", () => {
     );
     const okRes = wordChainServerModule.handleEvent(
       onState,
-      "p1",
+      onState.activePlayerId,
       "submit_word",
       { word: "skibidi" },
       1100
@@ -148,7 +150,7 @@ describe("Word Chain server module", () => {
     );
     const rejectRes = wordChainServerModule.handleEvent(
       offState,
-      "p1",
+      offState.activePlayerId,
       "submit_word",
       { word: "skibidi" },
       1100
@@ -169,18 +171,21 @@ describe("Word Chain server module", () => {
       1000
     );
 
-    // p1 plays "cat", p2 plays "camel", p3 times out -> eliminated!
-    state = wordChainServerModule.handleEvent(state, "p1", "submit_word", { word: "cat" }, 1500).state;
-    state = wordChainServerModule.handleEvent(state, "p2", "submit_word", { word: "camel" }, 2000).state;
+    // First active player plays "cat", second plays "camel", third times out -> eliminated!
+    const firstId = state.activePlayerId;
+    state = wordChainServerModule.handleEvent(state, firstId, "submit_word", { word: "cat" }, 1500).state;
+    const secondId = state.activePlayerId;
+    state = wordChainServerModule.handleEvent(state, secondId, "submit_word", { word: "camel" }, 2000).state;
+    const thirdId = state.activePlayerId;
     const tick1 = wordChainServerModule.onTick!(state, state.turnDeadline + 1);
     state = tick1.state;
-    expect(state.aliveIds).not.toContain("p3");
+    expect(state.aliveIds).not.toContain(thirdId);
     expect(tick1.finished).toBeUndefined();
 
-    // p1 times out -> p2 wins!
+    // firstId times out -> secondId wins!
     const tick2 = wordChainServerModule.onTick!(state, state.turnDeadline + 1);
     expect(tick2.finished).toBeDefined();
-    expect(tick2.finished!.rankings[0].playerId).toBe("p2");
+    expect(tick2.finished!.rankings[0].playerId).toBe(secondId);
     expect(tick2.finished!.rankings[0].score).toBe(10);
     expect(tick2.finished!.rankings[1].score).toBe(5);
     expect(tick2.finished!.rankings[2].score).toBe(3);
@@ -218,16 +223,17 @@ describe("Word Chain server module", () => {
     const sample = req === "A" ? "apple" : `${req.toLowerCase()}able`;
     // Use guaranteed valid word from dictionary by forcing chosen start letter or testing simple letter
     elimState = { ...elimState, requiredStartLetter: "A" };
+    const firstElim = elimState.activePlayerId;
     elimState = wordChainServerModule.handleEvent(
       elimState,
-      "p1",
+      firstElim,
       "submit_word",
       { word: "apple" },
       1200
     ).state;
     const endTick = wordChainServerModule.onTick!(elimState, elimState.turnDeadline + 1);
     expect(endTick.finished).toBeDefined();
-    expect(endTick.finished!.rankings[0].playerId).toBe("p1");
+    expect(endTick.finished!.rankings[0].playerId).toBe(firstElim);
   });
 
   it("supports minimum starting word length up to 12, random vs last-letter rule, and selective timer decay after N rounds", () => {
@@ -319,6 +325,7 @@ describe("Word Chain server module", () => {
       players,
       {
         ...wordChainServerModule.defaultSettings,
+        letterRule: "last_letter",
         allowGenZ: false,
       },
       1000

@@ -7,7 +7,11 @@ import type {
   RoomPlayer,
 } from "@ctp/shared";
 import type { ServerGameModule } from "../../core/GameRegistry.js";
-import { TRIVIA_CATEGORY_LIST, selectTriviaDeck } from "./questions.js";
+import {
+  TRIVIA_CATEGORY_LIST,
+  TRIVIA_PLACEMENT_TOPICS,
+  selectTriviaDeck,
+} from "./questions.js";
 import type { PreparedQuestion, TriviaSettings, TriviaState } from "./types.js";
 
 const INTRO_DURATION_MS = 2000;
@@ -15,6 +19,7 @@ const MAX_HINTS_PER_GAME = 3;
 
 export const triviaSettingsSchema = z.object({
   categories: z.array(z.string()),
+  placementTopics: z.array(z.string()).default([]),
   questionCount: z.coerce.number().int().min(5).max(20),
   timePerQuestion: z.coerce.number().int().min(5).max(30),
   difficultyRamp: z.boolean(),
@@ -26,6 +31,7 @@ export const triviaSettingsSchema = z.object({
 
 const DEFAULT_TRIVIA_SETTINGS: TriviaSettings = {
   categories: TRIVIA_CATEGORY_LIST.map((c) => c.slug),
+  placementTopics: [],
   questionCount: 10,
   timePerQuestion: 20,
   difficultyRamp: true,
@@ -56,12 +62,26 @@ export const TRIVIA_META: GameMeta = {
   settingsSchema: [
     {
       key: "categories",
-      label: "Categories",
+      label: "General Categories",
       type: "multiselect",
+      searchable: true,
+      description: "World, India & Picture Quiz trivia. Clear these if you want Placement-only questions.",
       options: TRIVIA_CATEGORY_LIST.map((c) => ({
         value: c.slug,
         label: c.name,
         group: c.region === "india" ? "India" : "World",
+      })),
+    },
+    {
+      key: "placementTopics",
+      label: "Placement (DSA & Aptitude)",
+      type: "multiselect",
+      searchable: true,
+      description: "Select individual DSA topics (LeetCode/CP) and Aptitude topics for placement prep.",
+      options: TRIVIA_PLACEMENT_TOPICS.map((t) => ({
+        value: t.slug,
+        label: t.name,
+        group: t.group,
       })),
     },
     {
@@ -420,7 +440,9 @@ export const triviaServerModule: ServerGameModule<TriviaState, TriviaSettings> =
     const deck = selectTriviaDeck(
       settings.categories,
       settings.questionCount,
-      settings.difficultyRamp
+      settings.difficultyRamp,
+      Math.random,
+      settings.placementTopics
     );
 
     const zeroMap: Record<string, number> = {};

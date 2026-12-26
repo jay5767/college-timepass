@@ -32,6 +32,20 @@ describe("Trivia Blitz server module", () => {
     for (let i = 1; i < deck.length; i++) {
       expect(deck[i].difficulty).toBeGreaterThanOrEqual(deck[i - 1].difficulty);
     }
+
+    const placementOnly = selectTriviaDeck(
+      [],
+      5,
+      false,
+      Math.random,
+      ["dsa-dp", "dsa-arrays", "apt-percentages-profit"]
+    );
+    expect(placementOnly).toHaveLength(5);
+    expect(
+      placementOnly.every(
+        (q) => q.category.startsWith("DSA ·") || q.category.startsWith("Aptitude ·")
+      )
+    ).toBe(true);
   });
 
   it("redacts answerIndex & explanation before REVEAL and keeps all players on identical shuffled options", () => {

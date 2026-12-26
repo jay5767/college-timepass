@@ -72,8 +72,8 @@ export const EMOJI_META: GameMeta = {
       label: "Answer Mode",
       type: "select",
       options: [
-        { value: "type", label: "Type the Answer" },
-        { value: "options", label: "Options Mode (4 Choices)" },
+        { value: "type", label: "Type the Answer", description: "Type the exact decoded phrase from the emojis — faster answers earn bonus points." },
+        { value: "options", label: "Options Mode (4 Choices)", description: "Pick the right answer from 4 multiple-choice options." },
       ],
     },
     {

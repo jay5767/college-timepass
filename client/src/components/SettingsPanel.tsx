@@ -252,9 +252,14 @@ function SettingFieldRow({
 
   if (field.type === "select") {
     const strVal = String(value ?? "");
+    const activeOpt = field.options.find((o) => o.value === strVal);
+    const describedOpts = field.options.filter((o) => Boolean(o.description));
     return (
       <div className="space-y-2">
         <label className="block text-sm font-medium">{field.label}</label>
+        {field.description && (
+          <p className="text-xs text-[var(--muted)]">{field.description}</p>
+        )}
         <div className="flex flex-wrap gap-2">
           {field.options.map((opt) => {
             const active = strVal === opt.value;
@@ -263,6 +268,7 @@ function SettingFieldRow({
                 key={opt.value}
                 type="button"
                 disabled={disabled}
+                title={opt.description}
                 onClick={() => onChange(opt.value)}
                 className={`btn fx-13 !min-h-[44px] !px-3.5 !py-2 !rounded-xl !text-xs !normal-case !tracking-normal font-medium ${
                   active
@@ -275,6 +281,27 @@ function SettingFieldRow({
             );
           })}
         </div>
+        {activeOpt?.description && (
+          <div className="text-xs text-[var(--muted)] rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
+            <span className="font-semibold text-[var(--text)]">{activeOpt.label}:</span>{" "}
+            {activeOpt.description}
+          </div>
+        )}
+        {describedOpts.length > 1 && (
+          <details className="text-xs text-[var(--muted)]">
+            <summary className="cursor-pointer select-none hover:text-[var(--text)] transition-colors">
+              View all {field.label.toLowerCase()} descriptions
+            </summary>
+            <div className="mt-1.5 space-y-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
+              {describedOpts.map((opt) => (
+                <div key={opt.value}>
+                  <span className="font-semibold text-[var(--text)]">{opt.label}:</span>{" "}
+                  {opt.description}
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     );
   }
@@ -346,31 +373,118 @@ function SettingFieldRow({
         </div>
       )}
 
-      <div className="max-h-44 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 pb-2 pr-1">
-        {filteredOptions.map((opt) => {
-          const active = selectedSet.has(opt.value);
+      {field.description && (
+        <p className="text-xs text-[var(--muted)]">{field.description}</p>
+      )}
+
+      {(() => {
+        const groups = Array.from(
+          new Set(filteredOptions.map((o) => o.group).filter((g): g is string => Boolean(g)))
+        );
+        const showGroups = field.key === "placementTopics" && groups.length > 0;
+        if (!showGroups) {
           return (
-            <label
-              key={opt.value}
-              className={`check ck-7 btn fx-93 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !justify-start ${
-                active
-                  ? "!border-[var(--bink)]"
-                  : "!border-[var(--border)] !text-[var(--muted)] hover:!border-[var(--bink)]"
-              } ${disabled ? "opacity-60 pointer-events-none" : ""}`}
-            >
-              <input
-                type="checkbox"
-                tabIndex={-1}
-                checked={active}
-                disabled={disabled}
-                onChange={() => toggleItem(opt.value)}
-              />
-              <span className="box" />
-              <span className="lbl truncate">{opt.label}</span>
-            </label>
+            <div className="max-h-44 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 pb-2 pr-1">
+              {filteredOptions.map((opt) => {
+                const active = selectedSet.has(opt.value);
+                return (
+                  <label
+                    key={opt.value}
+                    className={`check ck-7 btn fx-93 !w-full !min-h-[40px] !px-3 !py-1.5 !rounded-xl !justify-start ${
+                      active
+                        ? "!border-[var(--bink)]"
+                        : "!border-[var(--border)] !text-[var(--muted)] hover:!border-[var(--bink)]"
+                    } ${disabled ? "opacity-60 pointer-events-none" : ""}`}
+                  >
+                    <input
+                      type="checkbox"
+                      tabIndex={-1}
+                      checked={active}
+                      disabled={disabled}
+                      onChange={() => toggleItem(opt.value)}
+                    />
+                    <span className="box" />
+                    <span className="lbl truncate">{opt.label}</span>
+                  </label>
+                );
+              })}
+            </div>
           );
-        })}
-      </div>
+        }
+
+        return (
+          <div className="max-h-72 overflow-y-auto space-y-3 pt-1 pb-2 pr-1">
+            {groups.map((groupName) => {
+              const groupOpts = filteredOptions.filter((o) => o.group === groupName);
+              const allGroupVals = field.options
+                .filter((o) => o.group === groupName)
+                .map((o) => o.value);
+              const groupSelectedCount = allGroupVals.filter((v) => selectedSet.has(v)).length;
+              return (
+                <div
+                  key={groupName}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-2.5 space-y-2"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-purple-500">
+                      {groupName} ({groupSelectedCount}/{allGroupVals.length})
+                    </span>
+                    {!disabled && (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = Array.from(new Set([...selected, ...allGroupVals]));
+                            onChange(next);
+                          }}
+                          className="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium hover:border-[var(--bink)] transition-colors"
+                        >
+                          Select {groupName.split(" ")[0]}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const removeSet = new Set(allGroupVals);
+                            onChange(selected.filter((x) => !removeSet.has(x)));
+                          }}
+                          className="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium hover:border-[var(--bink)] transition-colors"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {groupOpts.map((opt) => {
+                      const active = selectedSet.has(opt.value);
+                      return (
+                        <label
+                          key={opt.value}
+                          className={`check ck-7 btn fx-93 !w-full !min-h-[38px] !px-2.5 !py-1 !rounded-lg !justify-start ${
+                            active
+                              ? "!border-[var(--bink)]"
+                              : "!border-[var(--border)] !text-[var(--muted)] hover:!border-[var(--bink)]"
+                          } ${disabled ? "opacity-60 pointer-events-none" : ""}`}
+                        >
+                          <input
+                            type="checkbox"
+                            tabIndex={-1}
+                            checked={active}
+                            disabled={disabled}
+                            onChange={() => toggleItem(opt.value)}
+                          />
+                          <span className="box" />
+                          <span className="lbl truncate text-xs">{opt.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })()}
     </div>
   );
 }

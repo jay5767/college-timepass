@@ -150,6 +150,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
   const socketRef = useRef<AppSocket | null>(null);
   const roomRef = useRef<RoomSnapshot | null>(null);
+  const reconnectingPromiseRef = useRef<Promise<RoomAck | null> | null>(null);
   roomRef.current = room;
 
   const measureClockOffset = useCallback((sock: AppSocket) => {
@@ -184,6 +185,11 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       transports: ["websocket", "polling"],
       withCredentials: true,
       autoConnect: true,
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 500,
+      reconnectionDelayMax: 4000,
+      timeout: 20000,
     });
     socketRef.current = sock;
 
@@ -194,15 +200,34 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       if (currentRoom) {
         const token = getSavedSessionToken(currentRoom.code);
         if (token) {
-          sock.emit(
-            SOCKET_EVENTS.ROOM_RECONNECT,
-            { code: currentRoom.code, sessionToken: token },
-            (res) => {
-              if (res.ok) {
-                setRoom(res.snapshot);
+          const p = new Promise<RoomAck | null>((resolve) => {
+            let done = false;
+            const t = window.setTimeout(() => {
+              if (!done) {
+                done = true;
+                resolve(null);
               }
+            }, 8000);
+            sock.emit(
+              SOCKET_EVENTS.ROOM_RECONNECT,
+              { code: currentRoom.code, sessionToken: token },
+              (res) => {
+                if (!done) {
+                  done = true;
+                  window.clearTimeout(t);
+                  if (res.ok) {
+                    setRoom(res.snapshot);
+                  }
+                  resolve(res);
+                }
+              }
+            );
+          }).finally(() => {
+            if (reconnectingPromiseRef.current === p) {
+              reconnectingPromiseRef.current = null;
             }
-          );
+          });
+          reconnectingPromiseRef.current = p;
         }
       }
     });
@@ -327,34 +352,75 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const emitSimple = useCallback(
-    <T extends unknown[]>(
+    async <T extends unknown[]>(
       fn: (sock: AppSocket, cb: (res: SimpleAck) => void, ...args: T) => void,
       ...args: T
     ): Promise<SimpleAck> => {
+      if (reconnectingPromiseRef.current) {
+        try {
+          await reconnectingPromiseRef.current;
+        } catch {
+          // ignore
+        }
+      }
       const sock = socketRef.current;
       if (!sock || !sock.connected) {
-        return Promise.resolve({ ok: false, error: "Disconnected from server. Reconnecting..." });
+        return { ok: false, error: "Disconnected from server. Reconnecting..." };
       }
-      return new Promise((resolve) => {
-        let settled = false;
-        const timer = window.setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            resolve({ ok: false, error: "Request timed out. Check connection." });
-          }
-        }, 4000);
-        fn(
-          sock,
-          (res) => {
+
+      const runOnce = (): Promise<SimpleAck> =>
+        new Promise((resolve) => {
+          let settled = false;
+          const timer = window.setTimeout(() => {
             if (!settled) {
               settled = true;
-              window.clearTimeout(timer);
-              resolve(res);
+              resolve({ ok: false, error: "Request timed out. Check connection." });
             }
-          },
-          ...args
-        );
-      });
+          }, 10000);
+          fn(
+            sock,
+            (res) => {
+              if (!settled) {
+                settled = true;
+                window.clearTimeout(timer);
+                resolve(res);
+              }
+            },
+            ...args
+          );
+        });
+
+      const first = await runOnce();
+      if (!first.ok && first.error === "Not in a room." && roomRef.current && sock.connected) {
+        const token = getSavedSessionToken(roomRef.current.code);
+        if (token) {
+          const reconRes = await new Promise<RoomAck | null>((resolve) => {
+            let done = false;
+            const t = window.setTimeout(() => {
+              if (!done) {
+                done = true;
+                resolve(null);
+              }
+            }, 6000);
+            sock.emit(
+              SOCKET_EVENTS.ROOM_RECONNECT,
+              { code: roomRef.current!.code, sessionToken: token },
+              (res) => {
+                if (!done) {
+                  done = true;
+                  window.clearTimeout(t);
+                  if (res.ok) setRoom(res.snapshot);
+                  resolve(res);
+                }
+              }
+            );
+          });
+          if (reconRes?.ok) {
+            return runOnce();
+          }
+        }
+      }
+      return first;
     },
     []
   );

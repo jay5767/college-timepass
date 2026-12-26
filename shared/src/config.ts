@@ -50,5 +50,9 @@ export const ALLOWED_REACTIONS = [
   "Cooked",
   "W",
   "L",
+  "hahahha",
+  "looserr",
+  "cmon bruh",
+  "stupid",
 ] as const;
 export type AllowedReaction = (typeof ALLOWED_REACTIONS)[number];

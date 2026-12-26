@@ -51,6 +51,8 @@ export function createAppServer() {
 
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
     transports: ["websocket", "polling"],
+    pingTimeout: 30000,
+    pingInterval: 15000,
     cors: {
       origin: true,
       credentials: true,

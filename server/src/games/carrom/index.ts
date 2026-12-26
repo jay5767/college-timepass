@@ -503,7 +503,7 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
     const state: CarromState = {
       settings: { ...settings },
       seats,
-      activeSeatIdx: 0,
+      activeSeatIdx: humans.length > 1 ? Math.floor(Math.random() * seats.length) : 0,
       turnSeq: 0,
       phase: "AIM",
       pot: 50,

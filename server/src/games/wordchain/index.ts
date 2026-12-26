@@ -136,7 +136,7 @@ export const wordChainSettingsSchema = z.object({
   timerDecayAmountSec: z.coerce.number().int().min(1).max(15),
   lives: z.coerce.number().int().min(1).max(3),
   minWordLength: z.coerce.number().int().min(2).max(10),
-  minLengthCap: z.coerce.number().int().min(3).max(12),
+  minLengthCap: z.coerce.number().int().min(3).max(20),
   allowGenZ: z.boolean(),
   liveTypingPreview: z.boolean(),
   turnsPerRound: z.coerce.number().int().min(1).max(5),
@@ -163,14 +163,14 @@ const WORD_CHAIN_META: GameMeta = {
   },
   defaultSettings: {
     mode: "classic",
-    letterRule: "last_letter",
+    letterRule: "random",
     turnTimerSec: 30,
     timerDecayEnabled: true,
     timerDecayAfterRounds: 3,
-    timerDecayAmountSec: 5,
+    timerDecayAmountSec: 4,
     lives: 1,
     minWordLength: 3,
-    minLengthCap: 6,
+    minLengthCap: 15,
     allowGenZ: true,
     liveTypingPreview: true,
     turnsPerRound: 2,
@@ -183,15 +183,15 @@ const WORD_CHAIN_META: GameMeta = {
       label: "Mode",
       type: "select",
       options: [
-        { value: "classic", label: "Classic" },
-        { value: "hard", label: "Hard" },
-        { value: "chaos", label: "Chaos" },
-        { value: "chosen_letter", label: "Chosen Letter" },
-        { value: "random_letter", label: "Random Letter" },
-        { value: "banned_letters", label: "Banned Letters" },
-        { value: "required_letter", label: "Required Letter" },
-        { value: "elimination", label: "Elimination" },
-        { value: "mixed_elimination", label: "Mixed Elimination" },
+        { value: "classic", label: "Classic", description: "Standard chain: match the required starting letter before your timer runs out." },
+        { value: "hard", label: "Hard", description: "Shorter turn clock and steeper word length scaling as the chain grows." },
+        { value: "chaos", label: "Chaos", description: "Unpredictable random turn order every play with fast-paced letter switches." },
+        { value: "chosen_letter", label: "Chosen Letter", description: "Every word in the round must start with the chosen letter." },
+        { value: "random_letter", label: "Random Letter", description: "A fresh random starting letter is rolled for each turn." },
+        { value: "banned_letters", label: "Banned Letters", description: "Certain forbidden letters cannot appear anywhere in your word." },
+        { value: "required_letter", label: "Required Letter", description: "Every word must contain a specific required letter inside it." },
+        { value: "elimination", label: "Elimination", description: "Play set turns per round; the lowest scorer at the end of each round is eliminated." },
+        { value: "mixed_elimination", label: "Mixed Elimination", description: "Elimination rounds with a rotating rule twist (banned, required, chaos, etc.) each round." },
       ],
     },
     {
@@ -264,7 +264,7 @@ const WORD_CHAIN_META: GameMeta = {
       label: "Max Word Length Limit",
       type: "number",
       min: 3,
-      max: 12,
+      max: 20,
       step: 1,
       unit: "letters",
       description: "Minimum word length can grow up to this limit.",
@@ -848,6 +848,10 @@ export const wordChainServerModule: ServerGameModule<WordChainState, WordChainSe
 
     const mods = setupVariantModifiers(activeVariant, settings);
     const turnOrder = players.map((p) => p.id);
+    for (let i = turnOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [turnOrder[i], turnOrder[j]] = [turnOrder[j], turnOrder[i]];
+    }
     const activePlayerId = turnOrder[0];
     const nextPlayerId =
       activeVariant === "chaos" ? null : turnOrder.length > 1 ? turnOrder[1] : null;

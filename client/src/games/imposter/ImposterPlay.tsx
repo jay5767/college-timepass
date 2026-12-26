@@ -146,6 +146,7 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
   const [howToOpen, setHowToOpen] = useState(false);
   const [revealedVotesCount, setRevealedVotesCount] = useState(0);
   const crewWinPlayedRoundRef = useRef<number | null>(null);
+  const roleRevealPlayedRef = useRef(false);
 
   const typingTimerRef = useRef<number | null>(null);
   const self = room.players.find((p) => p.id === room.selfId);
@@ -218,9 +219,18 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
     setMicrophoneEnabled,
   ]);
 
-  // Play custom victory sound once per round when crewmates or imposters win
+  // Play custom victory sound ONLY at the end of the entire Imposter match
   useEffect(() => {
-    if (!view || view.phase !== "ROUND_RESULT") return;
+    if (!view) return;
+    if (view.phase === "ROLE_REVEAL" && view.round === 1) {
+      crewWinPlayedRoundRef.current = null;
+      roleRevealPlayedRef.current = false;
+      return;
+    }
+    const isFinalOutcome =
+      room.status === "RESULTS" ||
+      (view.phase === "ROUND_RESULT" && view.round >= view.totalRounds);
+    if (!isFinalOutcome) return;
     if (view.roundWinner !== "crew" && view.roundWinner !== "imposters") return;
     if (crewWinPlayedRoundRef.current === view.round) return;
     crewWinPlayedRoundRef.current = view.round;
@@ -235,7 +245,7 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
     } catch {
       // ignore
     }
-  }, [view?.phase, view?.roundWinner, view?.round]);
+  }, [view?.phase, view?.roundWinner, view?.round, view?.totalRounds, room.status]);
 
   const suspectCounts = useMemo(() => {
     const map: Record<string, number> = {};
@@ -456,7 +466,8 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
               onClick={() => {
                 setTapRevealed((v) => {
                   const next = !v;
-                  if (next) {
+                  if (next && view.round === 1 && !roleRevealPlayedRef.current) {
+                    roleRevealPlayedRef.current = true;
                     try {
                       const audio = new Audio("/sounds/imposter-role-reveal.mp3");
                       audio.volume = 0.55;
@@ -841,20 +852,36 @@ export default function ImposterPlay({ room, sendAction }: GamePlayProps) {
                 </div>
                 <div className="text-base font-semibold">
                   {isHost
-                    ? "Open secret voting whenever you're ready."
-                    : "Discuss clues below — waiting for host to start voting."}
+                    ? "Open secret voting, or wait until everyone agrees to vote."
+                    : "Discuss clues below — if everyone agrees to vote, voting opens immediately."}
                 </div>
               </div>
-              {isHost && (
-                <button
-                  type="button"
-                  onClick={() => sendAction("start_voting")}
-                  className="ctp-btn-primary sm:w-auto w-full shrink-0"
-                >
-                  <Vote className="w-4 h-4" />
-                  <span>Start Voting</span>
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {view.isAlive && (
+                  <button
+                    type="button"
+                    onClick={() => sendAction("ready_to_vote")}
+                    className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${
+                      view.readyToVoteIds.includes(room.selfId)
+                        ? "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+                        : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--ink)] hover:border-indigo-500/60"
+                    }`}
+                  >
+                    {view.readyToVoteIds.includes(room.selfId) ? "✓ Ready to Vote" : "Agree to Vote"} (
+                    {view.readyToVoteIds.length}/{view.aliveIds.length})
+                  </button>
+                )}
+                {isHost && (
+                  <button
+                    type="button"
+                    onClick={() => sendAction("start_voting")}
+                    className="ctp-btn-primary sm:w-auto w-full shrink-0"
+                  >
+                    <Vote className="w-4 h-4" />
+                    <span>Start Voting</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

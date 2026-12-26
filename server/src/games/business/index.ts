@@ -80,9 +80,9 @@ export const BUSINESS_META: GameMeta = {
       label: "Rules Mode",
       type: "select",
       options: [
-        { value: "monopoly", label: "Business Game 🇮🇳 (40 Tiles · 2 Dice · ₹)" },
-        { value: "bankroll_in", label: "Indian Bankroll 🇮🇳 (28 Tiles · 1 Die · ₹)" },
-        { value: "bankroll", label: "Quick Bankroll (28 Tiles · 1 Die · $)" },
+        { value: "monopoly", label: "Business Game 🇮🇳 (40 Tiles · 2 Dice · ₹)", description: "Full 40-tile Indian Cities board with 2 dice, houses/hotels, auctions, and ₹ currency." },
+        { value: "bankroll_in", label: "Indian Bankroll 🇮🇳 (28 Tiles · 1 Die · ₹)", description: "Faster 28-tile Indian Cities board with 1 die and ₹ currency." },
+        { value: "bankroll", label: "Quick Bankroll (28 Tiles · 1 Die · $)", description: "Fast 28-tile classic international board with 1 die and $ currency." },
       ],
     },
     {
@@ -387,6 +387,13 @@ export const businessServerModule: ServerGameModule<
         isBot: false,
         avatarId: p.avatarId,
       }));
+
+    if (participants.length > 1) {
+      for (let i = participants.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [participants[i], participants[j]] = [participants[j]!, participants[i]!];
+      }
+    }
 
     const needBot =
       (settings.botMode === "auto" && participants.length === 1) ||

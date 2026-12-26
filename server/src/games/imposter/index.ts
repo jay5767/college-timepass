@@ -140,7 +140,7 @@ export const imposterSettingsSchema = z.object({
   imposterClueMode: z.enum(["nothing", "category", "hint"]),
   clueStyle: z.enum(["one_word", "sentence"]),
   cluePasses: z.coerce.number().int().min(1).max(4),
-  clueTimerSec: z.coerce.number().int().refine((v) => [0, 15, 30, 45].includes(v)),
+  clueTimerSec: z.coerce.number().int().refine((v) => [0, 15, 30, 45, 60].includes(v)),
   discussionTimerSec: z.coerce.number().int().min(0).max(300),
   rounds: z.coerce.number().int().min(1).max(10),
   allowDuplicateClues: z.boolean(),
@@ -181,14 +181,14 @@ function buildImposterMeta(): GameMeta {
     },
     defaultSettings: {
       categories: categoryOptions.map((o) => o.value),
-      difficulty: "mixed",
+      difficulty: "easy",
       imposterCount: 1,
       imposterClueMode: "category",
       clueStyle: "one_word",
       cluePasses: 1,
-      clueTimerSec: 30,
-      discussionTimerSec: 0,
-      rounds: 3,
+      clueTimerSec: 60,
+      discussionTimerSec: 120,
+      rounds: 2,
       allowDuplicateClues: false,
       voiceMode: false,
       voiceSpeakScope: "full_round",
@@ -241,9 +241,9 @@ function buildImposterMeta(): GameMeta {
         label: "Imposter Sees",
         type: "select",
         options: [
-          { value: "nothing", label: "Nothing" },
-          { value: "category", label: "Category Only" },
-          { value: "hint", label: "Vague Hint" },
+          { value: "nothing", label: "Nothing", description: "Hardest for imposters: they see neither the word nor the category." },
+          { value: "category", label: "Category Only", description: "Imposters know the word's category (e.g. Food) so they can bluff." },
+          { value: "hint", label: "Vague Hint", description: "Imposters get a subtle hint word related to the secret word." },
         ],
       },
       {
@@ -251,8 +251,8 @@ function buildImposterMeta(): GameMeta {
         label: "Clue Format",
         type: "select",
         options: [
-          { value: "one_word", label: "One Word" },
-          { value: "sentence", label: "Sentence / Phrase" },
+          { value: "one_word", label: "One Word", description: "Each player gives a single-word clue on their turn." },
+          { value: "sentence", label: "Sentence / Phrase", description: "Players can describe clues using a short sentence or phrase." },
         ],
       },
       {
@@ -274,6 +274,7 @@ function buildImposterMeta(): GameMeta {
           { value: "15", label: "15s" },
           { value: "30", label: "30s" },
           { value: "45", label: "45s" },
+          { value: "60", label: "60s" },
           { value: "0", label: "Off" },
         ],
       },
@@ -1030,6 +1031,29 @@ export const imposterServerModule: ServerGameModule<ImposterState, ImposterSetti
           ...state,
           suspectMarkers: { ...state.suspectMarkers, [playerId]: nextVal },
         },
+        changed: true,
+      };
+    }
+
+    if (eventType === "ready_to_vote") {
+      if (state.phase !== "DISCUSSION" || !isAlive) return { state, changed: false };
+      const already = state.readyToVoteIds.includes(playerId);
+      const nextReady = already
+        ? state.readyToVoteIds.filter((id) => id !== playerId)
+        : [...state.readyToVoteIds, playerId];
+      const aliveConnected = state.aliveIds.filter((id) => {
+        const p = state.players.find((pl) => pl.id === id);
+        return Boolean(p?.connected);
+      });
+      const requiredIds = aliveConnected.length > 0 ? aliveConnected : state.aliveIds;
+      if (requiredIds.length > 0 && requiredIds.every((id) => nextReady.includes(id))) {
+        return {
+          state: startVotingPhase({ ...state, readyToVoteIds: nextReady }, now),
+          changed: true,
+        };
+      }
+      return {
+        state: { ...state, readyToVoteIds: nextReady },
         changed: true,
       };
     }

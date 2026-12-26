@@ -4,6 +4,7 @@ export type SettingOption = {
   value: string;
   label: string;
   group?: string;
+  description?: string;
 };
 
 export type GameSettingField =

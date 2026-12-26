@@ -1,0 +1,275 @@
+{
+  "category": "Placement Aptitude",
+  "region": "india",
+  "questions": [
+    {
+      "id": "apt-pct-1",
+      "topicSlug": "apt-percentages-profit",
+      "category": "Aptitude · Percentages & Profit/Loss",
+      "difficulty": 1,
+      "question": "A shopkeeper marks an item 25% above cost price and gives a 20% discount. What is his net profit or loss percentage?",
+      "options": ["5% profit", "No profit, no loss", "5% loss", "4% profit"],
+      "answerIndex": 1,
+      "explanation": "If CP = 100, MP = 125. After 20% discount: SP = 125 * 0.8 = 100. Net = 0%.",
+      "region": "india"
+    },
+    {
+      "id": "apt-pct-2",
+      "topicSlug": "apt-percentages-profit",
+      "category": "Aptitude · Percentages & Profit/Loss",
+      "difficulty": 2,
+      "question": "If the price of sugar increases by 25%, by what percentage must a household reduce consumption so expenditure stays the same?",
+      "options": ["25%", "20%", "16.67%", "15%"],
+      "answerIndex": 1,
+      "explanation": "Reduction % = (25 / (100 + 25)) * 100 = 25/125 * 100 = 20%.",
+      "region": "india"
+    },
+    {
+      "id": "apt-pct-3",
+      "topicSlug": "apt-percentages-profit",
+      "category": "Aptitude · Percentages & Profit/Loss",
+      "difficulty": 2,
+      "question": "Selling 12 pens yields the cost price of 15 pens. What is the profit percentage?",
+      "options": ["20%", "25%", "30%", "15%"],
+      "answerIndex": 1,
+      "explanation": "Profit on 12 pens = 3 pens CP -> (3/12)*100 = 25%.",
+      "region": "india"
+    },
+    {
+      "id": "apt-tw-1",
+      "topicSlug": "apt-time-work-pipes",
+      "category": "Aptitude · Time, Work & Pipes",
+      "difficulty": 1,
+      "question": "A can complete a job in 12 days and B in 15 days. Working together, in how many days will they finish?",
+      "options": ["6 days", "6.67 days (20/3)", "7.5 days", "9 days"],
+      "answerIndex": 1,
+      "explanation": "Combined rate = 1/12 + 1/15 = 9/60 = 3/20 per day -> 20/3 = 6.67 days.",
+      "region": "india"
+    },
+    {
+      "id": "apt-tw-2",
+      "topicSlug": "apt-time-work-pipes",
+      "category": "Aptitude · Time, Work & Pipes",
+      "difficulty": 2,
+      "question": "Pipe A fills a tank in 10 hours and Pipe B empties it in 15 hours. If both are opened together, how long to fill the empty tank?",
+      "options": ["25 hours", "30 hours", "20 hours", "12 hours"],
+      "answerIndex": 1,
+      "explanation": "Net rate = 1/10 - 1/15 = 1/30 per hour -> 30 hours.",
+      "region": "india"
+    },
+    {
+      "id": "apt-tw-3",
+      "topicSlug": "apt-time-work-pipes",
+      "category": "Aptitude · Time, Work & Pipes",
+      "difficulty": 2,
+      "question": "If 12 men working 6 hours a day finish a task in 10 days, how many days will 15 men working 8 hours a day take?",
+      "options": ["6 days", "8 days", "5 days", "7 days"],
+      "answerIndex": 0,
+      "explanation": "M1*D1*H1 = M2*D2*H2 -> 12*10*6 = 15*D2*8 -> 720 = 120*D2 -> D2 = 6 days.",
+      "region": "india"
+    },
+    {
+      "id": "apt-std-1",
+      "topicSlug": "apt-speed-distance",
+      "category": "Aptitude · Speed, Time & Distance",
+      "difficulty": 1,
+      "question": "A train 150m long is running at 54 km/h. How long will it take to pass a stationary pole?",
+      "options": ["8 seconds", "10 seconds", "12 seconds", "15 seconds"],
+      "answerIndex": 1,
+      "explanation": "54 km/h = 54 * 5/18 = 15 m/s. Time = 150 / 15 = 10 seconds.",
+      "region": "india"
+    },
+    {
+      "id": "apt-std-2",
+      "topicSlug": "apt-speed-distance",
+      "category": "Aptitude · Speed, Time & Distance",
+      "difficulty": 2,
+      "question": "A car travels from A to B at 40 km/h and returns from B to A at 60 km/h. What is the average speed for the round trip?",
+      "options": ["50 km/h", "48 km/h", "46 km/h", "52 km/h"],
+      "answerIndex": 1,
+      "explanation": "Harmonic mean = 2*40*60 / (40 + 60) = 4800 / 100 = 48 km/h.",
+      "region": "india"
+    },
+    {
+      "id": "apt-std-3",
+      "topicSlug": "apt-speed-distance",
+      "category": "Aptitude · Speed, Time & Distance",
+      "difficulty": 2,
+      "question": "A boat's speed in still water is 12 km/h and the stream speed is 3 km/h. Time taken to go 45 km downstream is:",
+      "options": ["3 hours", "4 hours", "5 hours", "3.5 hours"],
+      "answerIndex": 0,
+      "explanation": "Downstream speed = 12 + 3 = 15 km/h. Time = 45 / 15 = 3 hours.",
+      "region": "india"
+    },
+    {
+      "id": "apt-ratio-1",
+      "topicSlug": "apt-ratios-averages",
+      "category": "Aptitude · Ratios & Averages",
+      "difficulty": 1,
+      "question": "The average of 5 numbers is 24. If one number is excluded, the average becomes 21. What is the excluded number?",
+      "options": ["32", "36", "30", "28"],
+      "answerIndex": 1,
+      "explanation": "Sum of 5 = 120, sum of 4 = 84. Excluded number = 120 - 84 = 36.",
+      "region": "india"
+    },
+    {
+      "id": "apt-ratio-2",
+      "topicSlug": "apt-ratios-averages",
+      "category": "Aptitude · Ratios & Averages",
+      "difficulty": 2,
+      "question": "If A:B = 2:3 and B:C = 4:5, what is A:B:C?",
+      "options": ["8:12:15", "2:3:5", "6:12:15", "8:10:15"],
+      "answerIndex": 0,
+      "explanation": "Make B equal (LCM 12): A:B = 8:12 and B:C = 12:15 -> 8:12:15.",
+      "region": "india"
+    },
+    {
+      "id": "apt-prob-1",
+      "topicSlug": "apt-probability-pnc",
+      "category": "Aptitude · Probability & P&C",
+      "difficulty": 1,
+      "question": "Two fair dice are thrown simultaneously. What is the probability of getting a sum of 7?",
+      "options": ["1/6", "1/12", "5/36", "7/36"],
+      "answerIndex": 0,
+      "explanation": "Favorable outcomes: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6 out of 36 = 1/6.",
+      "region": "india"
+    },
+    {
+      "id": "apt-prob-2",
+      "topicSlug": "apt-probability-pnc",
+      "category": "Aptitude · Probability & P&C",
+      "difficulty": 2,
+      "question": "In how many distinct ways can the letters of the word 'APPLE' be arranged?",
+      "options": ["120", "60", "24", "48"],
+      "answerIndex": 1,
+      "explanation": "5 letters with 'P' repeated twice: 5! / 2! = 120 / 2 = 60.",
+      "region": "india"
+    },
+    {
+      "id": "apt-prob-3",
+      "topicSlug": "apt-probability-pnc",
+      "category": "Aptitude · Probability & P&C",
+      "difficulty": 2,
+      "question": "A bag has 4 red and 6 blue balls. If 2 balls are drawn at random, what is the probability both are red?",
+      "options": ["2/15", "1/5", "4/15", "3/10"],
+      "answerIndex": 0,
+      "explanation": "C(4,2) / C(10,2) = 6 / 45 = 2/15.",
+      "region": "india"
+    },
+    {
+      "id": "apt-num-1",
+      "topicSlug": "apt-number-system",
+      "category": "Aptitude · Number System",
+      "difficulty": 1,
+      "question": "What is the unit digit of 7^2025?",
+      "options": ["1", "3", "7", "9"],
+      "answerIndex": 2,
+      "explanation": "Powers of 7 cycle every 4 (7, 9, 3, 1). 2025 mod 4 = 1, so unit digit is 7^1 = 7.",
+      "region": "india"
+    },
+    {
+      "id": "apt-num-2",
+      "topicSlug": "apt-number-system",
+      "category": "Aptitude · Number System",
+      "difficulty": 2,
+      "question": "The HCF and LCM of two numbers are 12 and 144. If one number is 36, what is the other number?",
+      "options": ["48", "36", "54", "72"],
+      "answerIndex": 0,
+      "explanation": "Product of two numbers = HCF * LCM -> 36 * x = 12 * 144 -> x = 48.",
+      "region": "india"
+    },
+    {
+      "id": "apt-int-1",
+      "topicSlug": "apt-interest",
+      "category": "Aptitude · Simple & Compound Interest",
+      "difficulty": 1,
+      "question": "At what simple interest rate per annum will a sum of money double itself in 8 years?",
+      "options": ["10%", "12.5%", "15%", "8%"],
+      "answerIndex": 1,
+      "explanation": "SI = P, so P = (P * R * 8) / 100 -> R = 100/8 = 12.5%.",
+      "region": "india"
+    },
+    {
+      "id": "apt-int-2",
+      "topicSlug": "apt-interest",
+      "category": "Aptitude · Simple & Compound Interest",
+      "difficulty": 2,
+      "question": "What is the difference between Compound Interest and Simple Interest on ₹10,000 at 10% p.a. for 2 years?",
+      "options": ["₹50", "₹100", "₹150", "₹200"],
+      "answerIndex": 1,
+      "explanation": "CI - SI for 2 years = P * (R/100)^2 = 10000 * (0.1)^2 = ₹100.",
+      "region": "india"
+    },
+    {
+      "id": "apt-lr-1",
+      "topicSlug": "apt-logical-reasoning",
+      "category": "Aptitude · Logical Reasoning",
+      "difficulty": 1,
+      "question": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+      "options": ["38", "40", "42", "44"],
+      "answerIndex": 2,
+      "explanation": "Differences are +4, +6, +8, +10, +12 -> 30 + 12 = 42 (n*(n+1)).",
+      "region": "india"
+    },
+    {
+      "id": "apt-lr-2",
+      "topicSlug": "apt-logical-reasoning",
+      "category": "Aptitude · Logical Reasoning",
+      "difficulty": 2,
+      "question": "Pointing to a photograph, Rahul says, 'He is the son of the only daughter of my father's father.' How is the boy related to Rahul (if Rahul's father has one sister)?",
+      "options": ["Brother", "Cousin", "Uncle", "Nephew"],
+      "answerIndex": 1,
+      "explanation": "Father's father's only daughter = Rahul's aunt; her son = Rahul's cousin.",
+      "region": "india"
+    },
+    {
+      "id": "apt-di-1",
+      "topicSlug": "apt-data-interpretation",
+      "category": "Aptitude · Data Interpretation",
+      "difficulty": 2,
+      "question": "A company's revenue grew from ₹80 Cr in 2023 to ₹100 Cr in 2024, and then to ₹120 Cr in 2025. What is the percentage growth from 2024 to 2025?",
+      "options": ["25%", "20%", "40%", "16.67%"],
+      "answerIndex": 1,
+      "explanation": "(120 - 100) / 100 * 100 = 20%.",
+      "region": "india"
+    },
+    {
+      "id": "apt-di-2",
+      "topicSlug": "apt-data-interpretation",
+      "category": "Aptitude · Data Interpretation",
+      "difficulty": 2,
+      "question": "In a pie chart, if R&D spending accounts for 72 degrees of the circle, what percentage of total budget is R&D?",
+      "options": ["15%", "20%", "25%", "18%"],
+      "answerIndex": 1,
+      "explanation": "(72 / 360) * 100 = 20%.",
+      "region": "india"
+    },
+    {
+      "id": "apt-verb-1",
+      "topicSlug": "apt-verbal",
+      "category": "Aptitude · Verbal Ability",
+      "difficulty": 1,
+      "question": "Choose the word closest in meaning (synonym) to 'EPHEMERAL':",
+      "options": ["Permanent", "Short-lived", "Massive", "Ancient"],
+      "answerIndex": 1,
+      "explanation": "Ephemeral means lasting for a very short time.",
+      "region": "india"
+    },
+    {
+      "id": "apt-verb-2",
+      "topicSlug": "apt-verbal",
+      "category": "Aptitude · Verbal Ability",
+      "difficulty": 2,
+      "question": "Identify the grammatically correct sentence:",
+      "options": [
+        "Neither of the two candidates have submitted their form.",
+        "Neither of the two candidates has submitted his or her form.",
+        "Neither of the two candidates are ready.",
+        "Neither of the two candidates were selected."
+      ],
+      "answerIndex": 1,
+      "explanation": "'Neither' is singular and takes a singular verb ('has').",
+      "region": "india"
+    }
+  ]
+}

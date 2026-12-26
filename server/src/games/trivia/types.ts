@@ -9,6 +9,7 @@ export interface TriviaVisual {
 
 export interface TriviaQuestionRecord {
   id: string;
+  topicSlug?: string;
   category: string;
   difficulty: TriviaDifficulty;
   question: string;
@@ -27,6 +28,7 @@ export interface TriviaQuestionFile {
 
 export interface TriviaSettings {
   categories: string[];
+  placementTopics?: string[];
   questionCount: number;
   timePerQuestion: number;
   difficultyRamp: boolean;

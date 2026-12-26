@@ -31,7 +31,45 @@ export const TRIVIA_CATEGORY_LIST: TriviaCategoryDescriptor[] = [
   { slug: "picture-quiz", name: "Picture Quiz", region: "world" },
 ];
 
+export interface PlacementTopicDescriptor {
+  slug: string;
+  name: string;
+  group: "DSA Topics" | "Aptitude Topics";
+}
+
+export const TRIVIA_PLACEMENT_TOPICS: PlacementTopicDescriptor[] = [
+  { slug: "dsa-arrays", name: "Arrays & Matrix", group: "DSA Topics" },
+  { slug: "dsa-strings", name: "Strings & Pattern Matching", group: "DSA Topics" },
+  { slug: "dsa-hashing", name: "Hashing & HashMaps", group: "DSA Topics" },
+  { slug: "dsa-two-pointers", name: "Two Pointers", group: "DSA Topics" },
+  { slug: "dsa-sliding-window", name: "Sliding Window", group: "DSA Topics" },
+  { slug: "dsa-binary-search", name: "Binary Search", group: "DSA Topics" },
+  { slug: "dsa-linked-list", name: "Linked Lists", group: "DSA Topics" },
+  { slug: "dsa-stack-queue", name: "Stacks & Queues", group: "DSA Topics" },
+  { slug: "dsa-recursion-backtracking", name: "Recursion & Backtracking", group: "DSA Topics" },
+  { slug: "dsa-trees", name: "Trees & Binary Trees", group: "DSA Topics" },
+  { slug: "dsa-bst", name: "Binary Search Trees (BST)", group: "DSA Topics" },
+  { slug: "dsa-heaps", name: "Heaps & Priority Queues", group: "DSA Topics" },
+  { slug: "dsa-tries", name: "Tries & Prefix Trees", group: "DSA Topics" },
+  { slug: "dsa-graphs", name: "Graphs (BFS/DFS/Topo/DSU/Shortest Path)", group: "DSA Topics" },
+  { slug: "dsa-dp", name: "Dynamic Programming (DP)", group: "DSA Topics" },
+  { slug: "dsa-greedy", name: "Greedy & Intervals", group: "DSA Topics" },
+  { slug: "dsa-bit-manipulation", name: "Bit Manipulation & Math", group: "DSA Topics" },
+  { slug: "dsa-segment-fenwick", name: "Segment Trees & Fenwick (BIT)", group: "DSA Topics" },
+  { slug: "apt-percentages-profit", name: "Percentages, Profit & Loss", group: "Aptitude Topics" },
+  { slug: "apt-time-work-pipes", name: "Time, Work & Pipes", group: "Aptitude Topics" },
+  { slug: "apt-speed-distance", name: "Speed, Time, Distance & Boats", group: "Aptitude Topics" },
+  { slug: "apt-ratios-averages", name: "Ratios, Ages & Averages", group: "Aptitude Topics" },
+  { slug: "apt-probability-pnc", name: "Permutations, Combinations & Probability", group: "Aptitude Topics" },
+  { slug: "apt-number-system", name: "Number System & HCF/LCM", group: "Aptitude Topics" },
+  { slug: "apt-interest", name: "Simple & Compound Interest", group: "Aptitude Topics" },
+  { slug: "apt-logical-reasoning", name: "Logical Reasoning", group: "Aptitude Topics" },
+  { slug: "apt-data-interpretation", name: "Data Interpretation", group: "Aptitude Topics" },
+  { slug: "apt-verbal", name: "Verbal Ability", group: "Aptitude Topics" },
+];
+
 let cachedBanks: Map<string, TriviaQuestionRecord[]> | null = null;
+let cachedPlacementBanks: Map<string, TriviaQuestionRecord[]> | null = null;
 
 export function loadAllTriviaBanks(): Map<string, TriviaQuestionRecord[]> {
   if (cachedBanks) return cachedBanks;
@@ -41,6 +79,23 @@ export function loadAllTriviaBanks(): Map<string, TriviaQuestionRecord[]> {
     map.set(cat.slug, file.questions);
   }
   cachedBanks = map;
+  return map;
+}
+
+export function loadPlacementBanks(): Map<string, TriviaQuestionRecord[]> {
+  if (cachedPlacementBanks) return cachedPlacementBanks;
+  const map = new Map<string, TriviaQuestionRecord[]>();
+  const files = ["trivia/placement-dsa.json", "trivia/placement-aptitude.json"];
+  for (const path of files) {
+    const file = loadJsonData<TriviaQuestionFile>(path);
+    for (const q of file.questions) {
+      if (!q.topicSlug) continue;
+      const list = map.get(q.topicSlug) ?? [];
+      list.push(q);
+      map.set(q.topicSlug, list);
+    }
+  }
+  cachedPlacementBanks = map;
   return map;
 }
 
@@ -91,16 +146,29 @@ export function selectTriviaDeck(
   selectedSlugs: string[],
   count: number,
   difficultyRamp: boolean,
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
+  placementTopics: string[] = []
 ): PreparedQuestion[] {
   const banks = loadAllTriviaBanks();
+  const placementBanks = loadPlacementBanks();
   const validSlugs = selectedSlugs.filter((s) => banks.has(s));
-  const slugsToUse = validSlugs.length > 0 ? validSlugs : TRIVIA_CATEGORY_LIST.map((c) => c.slug);
+  const validPlacement = placementTopics.filter((s) => placementBanks.has(s));
 
   const pool: TriviaQuestionRecord[] = [];
-  for (const slug of slugsToUse) {
+  for (const slug of validSlugs) {
     const list = banks.get(slug);
     if (list) pool.push(...list);
+  }
+  for (const slug of validPlacement) {
+    const list = placementBanks.get(slug);
+    if (list) pool.push(...list);
+  }
+
+  if (pool.length === 0) {
+    for (const cat of TRIVIA_CATEGORY_LIST) {
+      const list = banks.get(cat.slug);
+      if (list) pool.push(...list);
+    }
   }
 
   const usedIds = new Set<string>();

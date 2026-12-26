@@ -269,11 +269,11 @@ describe("Imposter server module", () => {
   it("stops after 1 clue pass and goes directly to asking host to start voting with 1-round finish", () => {
     const players = makePlayers(3);
     expect(imposterServerModule.defaultSettings.cluePasses).toBe(1);
-    expect(imposterServerModule.defaultSettings.discussionTimerSec).toBe(0);
+    expect(imposterServerModule.defaultSettings.discussionTimerSec).toBe(120);
 
     let state = imposterServerModule.initGame(
       players,
-      { ...imposterServerModule.defaultSettings, rounds: 1 },
+      { ...imposterServerModule.defaultSettings, rounds: 1, discussionTimerSec: 0 },
       1000
     );
     state = {
