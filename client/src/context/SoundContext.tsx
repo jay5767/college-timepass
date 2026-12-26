@@ -30,6 +30,7 @@ const SOUND_KEY = "ctp-sound";
 const SAMPLE_URLS: Partial<Record<SoundKind, string>> = {
   dice: "/sounds/dice-roll.mp3",
   piece: "/sounds/piece-step.mp3",
+  notify: "/sounds/notification.mp3",
 };
 
 export function SoundProvider({ children }: { children: ReactNode }) {

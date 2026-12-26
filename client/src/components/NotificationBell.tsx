@@ -13,6 +13,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import { PixelAvatarBadge } from "../auth/PixelAvatarBadge";
 import { useSocket } from "../context/SocketContext";
+import { useSound } from "../context/SoundContext";
 
 export interface NotificationItem {
   id: string;
@@ -39,6 +40,7 @@ export function categoryIcon(category: NotificationItem["category"]) {
 export function NotificationBell() {
   const { user, apiFetch } = useAuth();
   const { subscribeNotifications } = useSocket();
+  const { playSound } = useSound();
   const navigate = useNavigate();
 
   const [open, setOpen] = useState(false);
@@ -71,13 +73,17 @@ export function NotificationBell() {
       onNew: ({ notification, unreadCount: cnt }) => {
         const n = notification as NotificationItem;
         setUnreadCount(cnt);
-        setRecent((prev) => (prev.some((x) => x.id === n.id) ? prev : [n, ...prev].slice(0, 8)));
+        setRecent((prev) => {
+          if (prev.some((x) => x.id === n.id)) return prev;
+          playSound("notify");
+          return [n, ...prev].slice(0, 8);
+        });
       },
       onUnread: ({ unreadCount: cnt }) => {
         setUnreadCount(cnt);
       },
     });
-  }, [user, loadRecent, subscribeNotifications]);
+  }, [user, loadRecent, subscribeNotifications, playSound]);
 
   useEffect(() => {
     if (!open) return;
