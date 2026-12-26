@@ -22,7 +22,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
     : false;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] dark:border-violet-500/20 bg-[var(--bg)]/95 dark:bg-[#090712]/95 backdrop-blur-md dark:shadow-[0_4px_24px_rgba(139,92,246,0.08)]">
       <div className="ctp-container !px-3 sm:!px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {onOpenSidebar && (
@@ -39,7 +39,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
             to="/"
             className="flex items-center gap-1.5 sm:gap-2.5 font-bold text-xs sm:text-base tracking-tight shrink-0 min-h-[44px]"
           >
-          <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center overflow-hidden shrink-0">
+          <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border border-[var(--border)] dark:border-violet-500/35 bg-[var(--surface)] dark:bg-[#120d22] flex items-center justify-center overflow-hidden shrink-0 dark:shadow-[0_0_12px_rgba(139,92,246,0.22)]">
             {!logoFailed ? (
               <img
                 src="/logo-96.webp"
@@ -81,7 +81,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
             <Link
               to="/about#get-app"
               aria-label="Get App"
-              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-3 !py-1.5 !rounded-xl !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold [--bink:#0369a1] dark:[--bink:#38bdf8] [--bsurf:#ffffff] dark:[--bsurf:#0a0a0a]"
+              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-3.5 !py-1.5 !rounded-full !text-xs sm:!text-sm !normal-case !tracking-normal font-semibold dark:!border-violet-400/35 dark:bg-violet-950/35 [--bink:#0369a1] dark:[--bink:#a78bfa] [--bsurf:#ffffff] dark:[--bsurf:#090712]"
             >
               <span className="btn-label">
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
           {user ? (
             <Link
               to="/profile"
-              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-2.5 !py-1.5 !rounded-xl !border-[var(--border)] hover:!border-[var(--bink)] !text-xs !normal-case !tracking-normal font-bold"
+              className="btn fx-50 !min-h-[40px] sm:!min-h-[44px] !px-2 sm:!px-3 !py-1.5 !rounded-full !border-[var(--border)] dark:!border-violet-400/35 dark:bg-[#130e24] hover:!border-[var(--bink)] !text-xs !normal-case !tracking-normal font-bold"
             >
               <span className="btn-label">
                 <PixelAvatarBadge avatarKey={user.avatarKey} size={24} />

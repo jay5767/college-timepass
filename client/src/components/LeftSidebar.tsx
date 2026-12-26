@@ -181,25 +181,25 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
             aria-label={label}
             aria-current={isActive ? "page" : undefined}
             className={`group relative direction-btn w-full flex items-center ${
-              isCollapsed ? "justify-center px-0" : "justify-between px-3"
-            } min-h-[42px] rounded-xl text-xs font-semibold border transition-all ${
+              isCollapsed ? "justify-center px-0" : "justify-between px-3.5"
+            } min-h-[42px] rounded-full text-xs font-semibold border transition-all ${
               isActive
-                ? "border-violet-500/45 bg-violet-500/15 text-violet-700 dark:text-violet-300 shadow-[0_0_18px_rgba(139,92,246,0.16)]"
-                : "border-transparent text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] hover:border-[var(--border)]"
+                ? "border-violet-400/75 bg-gradient-to-r from-violet-600/35 via-fuchsia-600/20 to-indigo-600/35 text-violet-800 dark:text-white shadow-[0_0_22px_rgba(139,92,246,0.42)]"
+                : "border-transparent text-[var(--muted)] hover:text-[var(--text)] hover:bg-violet-500/10 hover:border-violet-500/30"
             }`}
           >
             <i aria-hidden="true" />
             <span className="relative z-10 flex items-center gap-3 min-w-0">
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  isActive ? "text-violet-500 dark:text-violet-400" : ""
+                  isActive ? "text-violet-600 dark:text-violet-200 drop-shadow-[0_0_8px_rgba(167,139,250,0.8)]" : ""
                 }`}
                 aria-hidden="true"
               />
               {!isCollapsed && <span className="truncate">{label}</span>}
             </span>
             {!isCollapsed && badge && (
-              <span className="relative z-10 text-[10px] font-mono-tabular px-1.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] shrink-0">
+              <span className="relative z-10 text-[10px] font-mono-tabular px-2 py-0.5 rounded-full border border-violet-500/30 bg-[var(--bg)] dark:bg-[#120d24] text-[var(--muted)] shrink-0">
                 {badge}
               </span>
             )}
@@ -221,14 +221,22 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
     <>
       {/* Desktop Sticky Collapsible Sidebar */}
       <aside
-        className={`hidden md:flex flex-col shrink-0 sticky top-16 h-[calc(100vh-4rem)] border-r border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm transition-[width] duration-200 z-30 ${
+        className={`hidden md:flex flex-col shrink-0 sticky top-16 h-[calc(100vh-4rem)] relative overflow-hidden border-r border-[var(--border)] dark:border-violet-500/20 bg-[var(--bg)]/95 dark:bg-gradient-to-b dark:from-[#0a0814] dark:via-[#0d0a1a] dark:to-[#130c28] backdrop-blur-sm transition-[width] duration-200 z-30 ${
           collapsed ? "w-16" : "w-56"
         }`}
       >
         <div
-          className={`flex items-center ${
+          aria-hidden="true"
+          className="hidden dark:block pointer-events-none absolute inset-x-0 bottom-0 h-44 opacity-75"
+          style={{
+            background:
+              "radial-gradient(ellipse 90% 70% at 50% 105%, rgba(139,92,246,0.34), rgba(88,28,135,0.12) 55%, transparent 80%)",
+          }}
+        />
+        <div
+          className={`relative z-10 flex items-center ${
             collapsed ? "justify-center" : "justify-between px-3.5"
-          } h-12 border-b border-[var(--border)]/70 shrink-0`}
+          } h-12 border-b border-[var(--border)]/70 dark:border-violet-500/15 shrink-0`}
         >
           {!collapsed && (
             <span className="text-[11px] font-mono-tabular uppercase tracking-widest text-[var(--muted)] font-bold">
@@ -266,8 +274,8 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] h-full bg-[var(--bg)] border-r border-[var(--border)] flex flex-col shadow-2xl">
-            <div className="h-16 px-4 flex items-center justify-between border-b border-[var(--border)]">
+          <aside className="relative z-10 w-64 max-w-[82vw] h-full bg-[var(--bg)] dark:bg-gradient-to-b dark:from-[#0a0814] dark:via-[#0d0a1a] dark:to-[#130c28] border-r border-[var(--border)] dark:border-violet-500/25 flex flex-col shadow-2xl">
+            <div className="h-16 px-4 flex items-center justify-between border-b border-[var(--border)] dark:border-violet-500/20">
               <span className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-violet-500">
                 RAGNAROK MENU
               </span>
