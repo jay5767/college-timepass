@@ -11,8 +11,17 @@ export type Difficulty = "easy" | "medium" | "hard";
 export type CoinColor = "white" | "black";
 export type PieceType = "white" | "black" | "queen" | "striker";
 export type SeatSide = "bottom" | "left" | "top" | "right";
+export type CarromGameMode =
+  | "classic_1v1"
+  | "point_1v1"
+  | "team_2v2"
+  | "ffa_4p"
+  | "freestyle";
+export type CarromPlayerFormat = "1v1" | "2v2";
 
 export interface CarromSettings {
+  gameMode?: CarromGameMode;
+  playerFormat?: CarromPlayerFormat;
   difficulty: Difficulty;
   humanColor: CoinColor;
 }
@@ -35,7 +44,8 @@ export interface CarromSeat {
   isBot: boolean;
   connected: boolean;
   side: SeatSide;
-  coinColor: CoinColor;
+  coinColor: CoinColor | "any";
+  teamId: "A" | "B" | null;
   score: number;
   hasQueen: boolean;
 }
@@ -51,14 +61,17 @@ export interface CarromState {
   shotPocketedOwn: number;
   shotPocketedOpp: number;
   shotPocketedAny: number;
+  shotPocketedBlack: number;
+  shotPocketedWhite: number;
   shotPocketedQueen: boolean;
   shotStrikerFoul: boolean;
+  pendingQueenSeatIdx: number | null;
   bannerText: string;
   bannerUntil: number;
   lastTickAt: number;
   acc: number;
   aiReadyAt: number;
-  aiTargetX: number;
+  aiTargetPos: number;
   aiShot: { angle: number; power: number };
   lastShot: { seq: number; strikerX: number; strikerY: number; dirX: number; dirY: number; power: number } | null;
   lastSoundEvent: { kind: "launch" | "click" | "wall" | "pocket" | "foul"; at: number } | null;
@@ -90,11 +103,15 @@ const SEAT_SIDES_BY_COUNT: Record<number, SeatSide[]> = {
 };
 
 export const carromSettingsSchema = z.object({
+  gameMode: z.enum(["classic_1v1", "point_1v1", "team_2v2", "ffa_4p", "freestyle"]).default("classic_1v1"),
+  playerFormat: z.enum(["1v1", "2v2"]).default("1v1"),
   difficulty: z.enum(["easy", "medium", "hard"]),
   humanColor: z.enum(["white", "black"]),
 });
 
 const DEFAULT_CARROM_SETTINGS: CarromSettings = {
+  gameMode: "classic_1v1",
+  playerFormat: "1v1",
   difficulty: "medium",
   humanColor: "white",
 };
@@ -102,25 +119,66 @@ const DEFAULT_CARROM_SETTINGS: CarromSettings = {
 export const CARROM_META: GameMeta = {
   id: "carrom",
   name: "Carrom",
-  description: "Realistic 1–4 player online Carrom board with carved wooden pieces & AI.",
+  description: "Realistic 1–4 player online Carrom with 5 modes: Classic 1v1, Point-Based 1v1, Team 2v2, Free-For-All & Freestyle.",
   minPlayers: 1,
   maxPlayers: 4,
   soloAllowed: true,
   implemented: true,
   howToPlay: {
     summary:
-      "Slide the striker along your baseline, pull back like a slingshot to aim and set power, and pocket your coins plus the Queen!",
+      "Slide the striker along your baseline, pull back like a slingshot to aim and set power, and pocket coins across 5 tournament & party modes!",
     steps: [
-      "Play solo vs Computer or with 2–4 friends online in the same room.",
-      "On your turn, slide along your baseline to position the striker, then pull back and release to shoot.",
-      "Pocket your own coins (+1) to keep your turn; pocket the red Queen (+3) and cover it with a valid coin on the same shot.",
+      "Choose from 5 modes: Classic 1v1, Point-Based 1v1 (10/20/50 pts), Team 2v2 (opposite partners), Free-For-All (4-player points), or Freestyle (any coin colour).",
+      "On your turn, slide the striker along your baseline (never overlapping coins) and pull back to aim and set shot power.",
+      "Valid pockets grant an extra turn. Pocket the Red Queen and cover it with a valid coin on the same or next shot!",
     ],
   },
   defaultSettings: { ...DEFAULT_CARROM_SETTINGS },
   settingsSchema: [
     {
+      key: "gameMode",
+      label: "Game Mode",
+      type: "select",
+      options: [
+        {
+          value: "classic_1v1",
+          label: "Classic 1v1",
+          description: "Assigned Black vs White coins with standard Queen-covering (+3) & foul penalties.",
+        },
+        {
+          value: "point_1v1",
+          label: "Point-Based 1v1",
+          description: "2 players collect any coin for points: Black = 10, White = 20, Queen = 50. Highest score wins.",
+        },
+        {
+          value: "team_2v2",
+          label: "Team 2v2",
+          description: "4 players in 2 teams sitting opposite each other, sharing team score & rotating turns.",
+        },
+        {
+          value: "ffa_4p",
+          label: "Free-For-All (1v1v1v1)",
+          description: "4 individual players compete for points (Black 10, White 20, Queen 50). Highest score wins.",
+        },
+        {
+          value: "freestyle",
+          label: "Freestyle",
+          description: "No assigned coin colour! Pocket any coin (Black 10, White 20, Queen 50) in 1v1 or 2v2.",
+        },
+      ],
+    },
+    {
+      key: "playerFormat",
+      label: "Freestyle Format",
+      type: "select",
+      options: [
+        { value: "1v1", label: "1v1 Singles", description: "Two individual players compete head-to-head." },
+        { value: "2v2", label: "2v2 Teams", description: "Four players in two opposite-seat teams sharing points." },
+      ],
+    },
+    {
       key: "difficulty",
-      label: "Bot Difficulty (1P)",
+      label: "Bot Difficulty",
       type: "select",
       options: [
         { value: "easy", label: "Easy" },
@@ -130,7 +188,7 @@ export const CARROM_META: GameMeta = {
     },
     {
       key: "humanColor",
-      label: "Host / P1 Coins",
+      label: "P1 / Team A Coins",
       type: "select",
       options: [
         { value: "white", label: "White" },
@@ -328,7 +386,9 @@ function stepPhysicsSubstep(state: CarromState, dt: number, now: number) {
         else if (p.type === "queen") state.shotPocketedQueen = true;
         else {
           state.shotPocketedAny += 1;
-          if (p.type === activeColor) state.shotPocketedOwn += 1;
+          if (p.type === "black") state.shotPocketedBlack += 1;
+          else if (p.type === "white") state.shotPocketedWhite += 1;
+          if (activeColor === "any" || p.type === activeColor) state.shotPocketedOwn += 1;
           else state.shotPocketedOpp += 1;
         }
         break;
@@ -337,8 +397,33 @@ function stepPhysicsSubstep(state: CarromState, dt: number, now: number) {
   }
 }
 
+function isPointScoringMode(mode: CarromGameMode = "classic_1v1"): boolean {
+  return mode === "point_1v1" || mode === "ffa_4p" || mode === "freestyle";
+}
+
+function isTeamMode(state: CarromState): boolean {
+  return (
+    state.settings.gameMode === "team_2v2" ||
+    (state.settings.gameMode === "freestyle" && state.settings.playerFormat === "2v2")
+  );
+}
+
+function getTeamScore(state: CarromState, teamId: "A" | "B"): number {
+  const bonus = isPointScoringMode(state.settings.gameMode) ? 50 : 3;
+  return state.seats
+    .filter((s) => s.teamId === teamId)
+    .reduce((sum, s) => sum + s.score + (s.hasQueen ? bonus : 0), 0);
+}
+
 function buildResults(state: CarromState): GameResultSummary {
-  const totals = state.seats.map((s) => s.score + (s.hasQueen ? 3 : 0));
+  const pointMode = isPointScoringMode(state.settings.gameMode);
+  const teamMode = isTeamMode(state);
+  const queenBonus = pointMode ? 50 : 3;
+
+  const totals = state.seats.map((s) => {
+    if (teamMode && s.teamId) return getTeamScore(state, s.teamId);
+    return s.score + (s.hasQueen ? queenBonus : 0);
+  });
   const maxScore = Math.max(...totals);
   const rankings: GameRankingEntry[] = [...state.seats]
     .map((s, idx) => ({ seat: s, total: totals[idx]! }))
@@ -349,41 +434,81 @@ function buildResults(state: CarromState): GameResultSummary {
       score: entry.total,
       rank: rankIdx + 1,
       isWinner: entry.total === maxScore,
-      stats: `${entry.seat.score} coins${entry.seat.hasQueen ? " + Queen" : ""}`,
+      stats: teamMode
+        ? `Team ${entry.seat.teamId}: ${entry.total} ${pointMode ? "pts" : "coins"}${entry.seat.hasQueen ? " (Queen)" : ""}`
+        : `${entry.seat.score} ${pointMode ? "pts" : "coins"}${entry.seat.hasQueen ? " + Queen" : ""}`,
     }));
   const winners = rankings.filter((r) => r.isWinner).map((r) => r.nickname);
+  const summaryNote = teamMode
+    ? getTeamScore(state, "A") === getTeamScore(state, "B")
+      ? "Team A & Team B Tie!"
+      : getTeamScore(state, "A") > getTeamScore(state, "B")
+        ? "Team A Wins!"
+        : "Team B Wins!"
+    : winners.length > 1
+      ? `Tie: ${winners.join(" & ")}`
+      : `${winners[0]} wins!`;
+
   return {
     gameId: "carrom",
     rankings,
     awards: [],
-    summaryNote: winners.length > 1 ? `Tie: ${winners.join(" & ")}` : `${winners[0]} wins!`,
+    summaryNote,
   };
 }
 
 function evaluateShotAndAdvanceTurn(state: CarromState, now: number): GameResultSummary | undefined {
   const idx = state.activeSeatIdx;
   const seat = state.seats[idx]!;
-  const isFfa3 = state.seats.length === 3;
+  const mode = state.settings.gameMode;
+  const pointMode = isPointScoringMode(mode);
+  const teamMode = isTeamMode(state);
+  const assignedColorMode = mode === "classic_1v1" || mode === "team_2v2";
 
-  if (isFfa3) {
-    seat.score += state.shotPocketedAny;
+  if (pointMode) {
+    const pts = state.shotPocketedBlack * 10 + state.shotPocketedWhite * 20;
+    seat.score += pts;
   } else {
     seat.score += state.shotPocketedOwn;
-    if (state.seats.length === 2) {
-      const oppIdx = idx === 0 ? 1 : 0;
-      state.seats[oppIdx]!.score += state.shotPocketedOpp;
+    if (state.shotPocketedOpp > 0) {
+      const oppSeat = state.seats.find((s) => s.coinColor !== seat.coinColor);
+      if (oppSeat) oppSeat.score += state.shotPocketedOpp;
     }
   }
 
-  const hasFoul = state.shotStrikerFoul || (!isFfa3 && state.shotPocketedOpp > 0);
-  const validOwn = isFfa3 ? state.shotPocketedAny > 0 : state.shotPocketedOwn > 0;
+  const hasFoul =
+    state.shotStrikerFoul || (assignedColorMode && state.shotPocketedOpp > 0 && state.shotPocketedOwn === 0);
+  const validOwn = pointMode ? state.shotPocketedAny > 0 : state.shotPocketedOwn > 0;
 
-  if (state.shotPocketedQueen) {
+  // Handle pending Queen from previous shot of this player
+  if (state.pendingQueenSeatIdx === idx) {
     if (validOwn && !state.shotStrikerFoul) {
       seat.hasQueen = true;
+      state.pendingQueenSeatIdx = null;
+      state.bannerText = "QUEEN COVERED!";
+      state.bannerUntil = now + 1300;
     } else {
+      state.pendingQueenSeatIdx = null;
       const spot = findNearestFreeSpot(state, 500, 500, COIN_RADIUS);
       state.pieces.push({ id: now + Math.random(), type: "queen", x: spot.x, y: spot.y, vx: 0, vy: 0, r: COIN_RADIUS, mass: 1, alive: true });
+      state.bannerText = "QUEEN RETURNED";
+      state.bannerUntil = now + 1200;
+    }
+  }
+
+  // Handle Queen pocketed on this shot
+  if (state.shotPocketedQueen) {
+    if (state.shotStrikerFoul) {
+      const spot = findNearestFreeSpot(state, 500, 500, COIN_RADIUS);
+      state.pieces.push({ id: now + Math.random(), type: "queen", x: spot.x, y: spot.y, vx: 0, vy: 0, r: COIN_RADIUS, mass: 1, alive: true });
+    } else if (validOwn) {
+      seat.hasQueen = true;
+      state.bannerText = "QUEEN COVERED!";
+      state.bannerUntil = now + 1300;
+    } else {
+      state.pendingQueenSeatIdx = idx;
+      state.bannerText = "COVER THE QUEEN!";
+      state.bannerUntil = now + 1400;
     }
   }
 
@@ -391,7 +516,9 @@ function evaluateShotAndAdvanceTurn(state: CarromState, now: number): GameResult
     state.lastSoundEvent = { kind: "foul", at: now };
     state.bannerText = "FOUL";
     state.bannerUntil = now + 1200;
-    if (seat.score > 0) {
+    if (pointMode) {
+      seat.score = Math.max(0, seat.score - 10);
+    } else if (seat.score > 0 && seat.coinColor !== "any") {
       seat.score -= 1;
       const spot = findNearestFreeSpot(state, 500, 500, COIN_RADIUS);
       state.pieces.push({ id: now + Math.random(), type: seat.coinColor, x: spot.x, y: spot.y, vx: 0, vy: 0, r: COIN_RADIUS, mass: 1, alive: true });
@@ -400,17 +527,32 @@ function evaluateShotAndAdvanceTurn(state: CarromState, now: number): GameResult
 
   const whiteLeft = state.pieces.some((p) => p.alive && p.type === "white");
   const blackLeft = state.pieces.some((p) => p.alive && p.type === "black");
-  if (!whiteLeft || !blackLeft) {
+  const queenLeft = state.pieces.some((p) => p.alive && p.type === "queen");
+
+  const boardDone = pointMode
+    ? !whiteLeft && !blackLeft && !queenLeft
+    : (!whiteLeft || !blackLeft) && state.pendingQueenSeatIdx === null;
+
+  if (boardDone) {
+    if (state.pendingQueenSeatIdx !== null) {
+      state.pendingQueenSeatIdx = null;
+    }
     state.phase = "GAMEOVER";
     return buildResults(state);
   }
 
-  if (!(validOwn && !hasFoul)) {
+  const keepTurn =
+    (validOwn && !hasFoul) ||
+    (state.shotPocketedQueen && !state.shotStrikerFoul && state.pendingQueenSeatIdx === idx);
+
+  if (!keepTurn) {
     state.activeSeatIdx = (state.activeSeatIdx + 1) % state.seats.length;
   }
   state.shotPocketedOwn = 0;
   state.shotPocketedOpp = 0;
   state.shotPocketedAny = 0;
+  state.shotPocketedBlack = 0;
+  state.shotPocketedWhite = 0;
   state.shotPocketedQueen = false;
   state.shotStrikerFoul = false;
   resetStrikerForTurn(state);
@@ -423,17 +565,23 @@ function evaluateShotAndAdvanceTurn(state: CarromState, now: number): GameResult
   } else {
     state.phase = "AIM";
   }
+  void teamMode;
   return undefined;
 }
 
 function computeAIShot(state: CarromState) {
   const aiSeat = state.seats[state.activeSeatIdx]!;
-  const targets = state.pieces.filter((p) => p.alive && (p.type === aiSeat.coinColor || p.type === "queen"));
-  const candidates: Array<{ sx: number; aimX: number; aimY: number; power: number; score: number }> = [];
+  const targets = state.pieces.filter(
+    (p) => p.alive && p.type !== "striker" && (aiSeat.coinColor === "any" || p.type === aiSeat.coinColor || p.type === "queen")
+  );
+  const candidates: Array<{ pos: number; aimX: number; aimY: number; sx: number; sy: number; power: number; score: number }> = [];
   const diffFactor = state.settings.difficulty === "hard" ? 1.35 : state.settings.difficulty === "medium" ? 1.0 : 0.75;
+  const side = aiSeat.side;
+  const fixedX = side === "left" ? BASELINE_OFFSET : side === "right" ? 1000 - BASELINE_OFFSET : 500;
+  const fixedY = side === "top" ? BASELINE_OFFSET : side === "bottom" ? 1000 - BASELINE_OFFSET : 500;
 
   for (const coin of targets) {
-    const val = coin.type === "queen" ? 3 : 1;
+    const val = coin.type === "queen" ? 3 : coin.type === "white" ? 2 : 1.5;
     for (const pkt of POCKETS) {
       const dx = pkt.x - coin.x;
       const dy = pkt.y - coin.y;
@@ -442,20 +590,41 @@ function computeAIShot(state: CarromState) {
       const uy = dy / distToPkt;
       const gx = coin.x - ux * (COIN_RADIUS + STRIKER_RADIUS);
       const gy = coin.y - uy * (COIN_RADIUS + STRIKER_RADIUS);
-      if (gy < BASELINE_OFFSET + 20) continue;
-      const sx = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, gx - (gy - BASELINE_OFFSET) * ux * 0.35));
-      const pathDist = Math.hypot(gx - sx, gy - BASELINE_OFFSET) + distToPkt;
+
+      let pos = 500;
+      let sx = fixedX;
+      let sy = fixedY;
+      if (side === "top" || side === "bottom") {
+        if (side === "top" && gy < BASELINE_OFFSET + 20) continue;
+        if (side === "bottom" && gy > 1000 - BASELINE_OFFSET - 20) continue;
+        pos = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, gx));
+        sx = pos;
+      } else {
+        if (side === "left" && gx < BASELINE_OFFSET + 20) continue;
+        if (side === "right" && gx > 1000 - BASELINE_OFFSET - 20) continue;
+        pos = Math.max(BASELINE_MIN, Math.min(BASELINE_MAX, gy));
+        sy = pos;
+      }
+      const pathDist = Math.hypot(gx - sx, gy - sy) + distToPkt;
       const score = val * diffFactor - pathDist * 0.001 + 0.2;
-      candidates.push({ sx, aimX: gx, aimY: gy, power: Math.min(0.95, Math.max(0.45, pathDist / 1100)), score });
+      candidates.push({ pos, aimX: gx, aimY: gy, sx, sy, power: Math.min(0.95, Math.max(0.45, pathDist / 1100)), score });
     }
   }
   candidates.sort((a, b) => b.score - a.score);
-  const chosen = candidates[0] ?? { sx: 500, aimX: targets[0]?.x ?? 500, aimY: targets[0]?.y ?? 500, power: 0.6, score: 0 };
+  const chosen = candidates[0] ?? {
+    pos: 500,
+    aimX: targets[0]?.x ?? 500,
+    aimY: targets[0]?.y ?? 500,
+    sx: fixedX,
+    sy: fixedY,
+    power: 0.6,
+    score: 0,
+  };
   const degErr = state.settings.difficulty === "easy" ? 12 : state.settings.difficulty === "medium" ? 5 : 1.5;
   const pwrErr = state.settings.difficulty === "easy" ? 0.25 : state.settings.difficulty === "medium" ? 0.12 : 0.04;
-  const angle = Math.atan2(chosen.aimY - BASELINE_OFFSET, chosen.aimX - chosen.sx) + ((Math.random() * 2 - 1) * degErr * Math.PI) / 180;
+  const angle = Math.atan2(chosen.aimY - chosen.sy, chosen.aimX - chosen.sx) + ((Math.random() * 2 - 1) * degErr * Math.PI) / 180;
   const power = Math.max(0.25, Math.min(1, chosen.power * (1 + (Math.random() * 2 - 1) * pwrErr)));
-  state.aiTargetX = chosen.sx;
+  state.aiTargetPos = chosen.pos;
   state.aiShot = { angle, power };
 }
 
@@ -464,61 +633,92 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
   settingsSchema: carromSettingsSchema,
   defaultSettings: DEFAULT_CARROM_SETTINGS,
 
-  initGame(players: RoomPlayer[], settings: CarromSettings, now: number): CarromState {
+  initGame(players: RoomPlayer[], rawSettings: CarromSettings, now: number): CarromState {
+    const settings: CarromSettings = {
+      ...DEFAULT_CARROM_SETTINGS,
+      ...rawSettings,
+    };
     const humans = players.slice(0, 4);
-    const totalSeats = Math.max(2, humans.length);
+    const wants4P =
+      settings.gameMode === "team_2v2" ||
+      settings.gameMode === "ffa_4p" ||
+      (settings.gameMode === "freestyle" && settings.playerFormat === "2v2") ||
+      humans.length > 2;
+    const totalSeats = wants4P ? 4 : 2;
     const sides = SEAT_SIDES_BY_COUNT[totalSeats] ?? ["bottom", "top"];
-    const p1Color = settings.humanColor;
+    const p1Color: CoinColor = settings.humanColor ?? "white";
     const oppColor: CoinColor = p1Color === "white" ? "black" : "white";
+    const isAnyColor =
+      settings.gameMode === "point_1v1" ||
+      settings.gameMode === "ffa_4p" ||
+      settings.gameMode === "freestyle";
+    const teamMode =
+      settings.gameMode === "team_2v2" ||
+      (settings.gameMode === "freestyle" && settings.playerFormat === "2v2");
 
     const seats: CarromSeat[] = [];
-    humans.forEach((p, idx) => {
-      const coinColor: CoinColor =
-        totalSeats === 4 ? (idx === 0 || idx === 2 ? p1Color : oppColor) : idx === 0 ? p1Color : oppColor;
-      seats.push({
-        playerId: p.id,
-        nickname: p.nickname,
-        isBot: false,
-        connected: p.connected,
-        side: sides[idx]!,
-        coinColor,
-        score: 0,
-        hasQueen: false,
-      });
-    });
-
-    if (humans.length === 1) {
-      seats.push({
-        playerId: "bot-1",
-        nickname: "Computer",
-        isBot: true,
-        connected: true,
-        side: "top",
-        coinColor: oppColor,
-        score: 0,
-        hasQueen: false,
-      });
+    for (let idx = 0; idx < totalSeats; idx++) {
+      const p = humans[idx];
+      const teamId: "A" | "B" | null = teamMode ? (idx % 2 === 0 ? "A" : "B") : null;
+      const coinColor: CoinColor | "any" = isAnyColor
+        ? "any"
+        : totalSeats === 4
+          ? idx === 0 || idx === 2
+            ? p1Color
+            : oppColor
+          : idx === 0
+            ? p1Color
+            : oppColor;
+      if (p) {
+        seats.push({
+          playerId: p.id,
+          nickname: p.nickname,
+          isBot: false,
+          connected: p.connected,
+          side: sides[idx]!,
+          coinColor,
+          teamId,
+          score: 0,
+          hasQueen: false,
+        });
+      } else {
+        seats.push({
+          playerId: `bot-${idx + 1}`,
+          nickname: teamMode ? `Bot (${teamId})` : `Computer ${idx}`,
+          isBot: true,
+          connected: true,
+          side: sides[idx]!,
+          coinColor,
+          teamId,
+          score: 0,
+          hasQueen: false,
+        });
+      }
     }
 
+    const startIdx = humans.length > 1 ? Math.floor(Math.random() * seats.length) : 0;
     const state: CarromState = {
       settings: { ...settings },
       seats,
-      activeSeatIdx: humans.length > 1 ? Math.floor(Math.random() * seats.length) : 0,
+      activeSeatIdx: startIdx,
       turnSeq: 0,
-      phase: "AIM",
+      phase: seats[startIdx]?.isBot ? "AI_THINK" : "AIM",
       pot: 50,
       pieces: setupPieces(),
       shotPocketedOwn: 0,
       shotPocketedOpp: 0,
       shotPocketedAny: 0,
+      shotPocketedBlack: 0,
+      shotPocketedWhite: 0,
       shotPocketedQueen: false,
       shotStrikerFoul: false,
+      pendingQueenSeatIdx: null,
       bannerText: "",
       bannerUntil: 0,
       lastTickAt: now,
       acc: 0,
-      aiReadyAt: 0,
-      aiTargetX: 500,
+      aiReadyAt: now + 500,
+      aiTargetPos: 500,
       aiShot: { angle: Math.PI / 2, power: 0.6 },
       lastShot: null,
       lastSoundEvent: null,
@@ -594,12 +794,18 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
 
     if (state.phase === "AI_SLIDE") {
       const striker = getStriker(state);
-      if (striker) {
-        const diffX = state.aiTargetX - striker.x;
-        if (Math.abs(diffX) > 4) {
-          striker.x += Math.sign(diffX) * Math.min(Math.abs(diffX), 420 * rawDt);
+      const aiSeat = state.seats[state.activeSeatIdx];
+      if (striker && aiSeat) {
+        const horiz = aiSeat.side === "top" || aiSeat.side === "bottom";
+        const curr = horiz ? striker.x : striker.y;
+        const diff = state.aiTargetPos - curr;
+        if (Math.abs(diff) > 4) {
+          const step = curr + Math.sign(diff) * Math.min(Math.abs(diff), 420 * rawDt);
+          if (horiz) striker.x = step;
+          else striker.y = step;
         } else {
-          striker.x = state.aiTargetX;
+          if (horiz) striker.x = state.aiTargetPos;
+          else striker.y = state.aiTargetPos;
           const spd = state.aiShot.power * MAX_LAUNCH_SPEED;
           const dx = Math.cos(state.aiShot.angle);
           const dy = Math.sin(state.aiShot.angle);
@@ -659,7 +865,16 @@ export const carromServerModule: ServerGameModule<CarromState, CarromSettings> =
 
   viewFor(state: CarromState) {
     const now = Date.now();
+    const teamMode = isTeamMode(state);
     return {
+      gameMode: state.settings.gameMode,
+      playerFormat: state.settings.playerFormat,
+      isTeamMode: teamMode,
+      isPointMode: isPointScoringMode(state.settings.gameMode),
+      teamScores: teamMode
+        ? { A: getTeamScore(state, "A"), B: getTeamScore(state, "B") }
+        : null,
+      pendingQueenSeatIdx: state.pendingQueenSeatIdx,
       phase: state.phase,
       turnSeq: state.turnSeq,
       seats: state.seats,

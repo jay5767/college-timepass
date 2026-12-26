@@ -8,6 +8,15 @@ type CoinColor = "white" | "black";
 type PieceType = "white" | "black" | "queen" | "striker";
 type SeatSide = "bottom" | "top" | "left" | "right";
 type SoundKind = "launch" | "click" | "wall" | "pocket" | "foul";
+type CarromGameMode = "classic_1v1" | "point_1v1" | "team_2v2" | "ffa_4p" | "freestyle";
+
+const MODE_LABELS: Record<CarromGameMode, string> = {
+  classic_1v1: "CLASSIC 1V1",
+  point_1v1: "POINT 1V1",
+  team_2v2: "TEAM 2V2",
+  ffa_4p: "FREE-FOR-ALL",
+  freestyle: "FREESTYLE",
+};
 
 interface CarromSeatView {
   playerId: string;
@@ -15,7 +24,8 @@ interface CarromSeatView {
   isBot: boolean;
   connected: boolean;
   side: SeatSide;
-  coinColor: CoinColor;
+  coinColor: CoinColor | "any";
+  teamId?: "A" | "B" | null;
   score: number;
   hasQueen: boolean;
 }
@@ -38,6 +48,12 @@ interface LocalSimPiece extends CarromPieceView {
 }
 
 interface CarromView {
+  gameMode?: CarromGameMode;
+  playerFormat?: "1v1" | "2v2";
+  isTeamMode?: boolean;
+  isPointMode?: boolean;
+  teamScores?: { A: number; B: number } | null;
+  pendingQueenSeatIdx?: number | null;
   phase: "AIM" | "SIMULATING" | "AI_THINK" | "AI_SLIDE" | "GAMEOVER";
   turnSeq?: number;
   seats: CarromSeatView[];
@@ -150,69 +166,100 @@ export function CarromPlay({ room }: GamePlayProps) {
 
     const now = c.currentTime;
     if (kind === "launch") {
+      // Crisp acrylic striker snap + birch board resonance
       const osc = c.createOscillator();
       const g = c.createGain();
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
-      g.gain.setValueAtTime(0.32, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.065);
+      g.gain.setValueAtTime(0.36, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
       osc.connect(g).connect(c.destination);
       osc.start(now);
-      osc.stop(now + 0.08);
+      osc.stop(now + 0.075);
 
       const src = c.createBufferSource();
       src.buffer = noiseBufferRef.current;
       const bp = c.createBiquadFilter();
       bp.type = "bandpass";
-      bp.frequency.value = 1800;
-      bp.Q.value = 1.6;
+      bp.frequency.value = 2100;
+      bp.Q.value = 1.9;
       const ng = c.createGain();
-      ng.gain.setValueAtTime(0.18, now);
-      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      ng.gain.setValueAtTime(0.22, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
       src.connect(bp).connect(ng).connect(c.destination);
       src.start(now);
     } else if (kind === "click") {
-      const vol = Math.min(0.45, 0.14 * intensity);
+      // Authentic wooden carrom men clack (dual harmonic knock)
+      const vol = Math.min(0.48, 0.16 * intensity);
       const osc1 = c.createOscillator();
       const g1 = c.createGain();
-      osc1.type = "sine";
-      osc1.frequency.setValueAtTime(1450 + Math.random() * 260, now);
-      osc1.frequency.exponentialRampToValueAtTime(480, now + 0.028);
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(1750 + Math.random() * 280, now);
+      osc1.frequency.exponentialRampToValueAtTime(520, now + 0.024);
       g1.gain.setValueAtTime(vol, now);
-      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
       osc1.connect(g1).connect(c.destination);
       osc1.start(now);
-      osc1.stop(now + 0.03);
+      osc1.stop(now + 0.028);
+
+      const osc2 = c.createOscillator();
+      const g2 = c.createGain();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(780, now);
+      osc2.frequency.exponentialRampToValueAtTime(240, now + 0.032);
+      g2.gain.setValueAtTime(vol * 0.65, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc2.connect(g2).connect(c.destination);
+      osc2.start(now);
+      osc2.stop(now + 0.035);
 
       const src = c.createBufferSource();
       src.buffer = noiseBufferRef.current;
       const bp = c.createBiquadFilter();
       bp.type = "bandpass";
-      bp.frequency.value = 2600;
-      bp.Q.value = 2.4;
+      bp.frequency.value = 3100;
+      bp.Q.value = 2.6;
       const ng = c.createGain();
-      ng.gain.setValueAtTime(vol * 0.85, now);
-      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+      ng.gain.setValueAtTime(vol * 0.75, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
       src.connect(bp).connect(ng).connect(c.destination);
       src.start(now);
     } else if (kind === "wall") {
+      // Solid rosewood frame rebound thud
       const osc = c.createOscillator();
       const g = c.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(85, now + 0.045);
-      g.gain.setValueAtTime(Math.min(0.25, 0.09 * intensity), now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.exponentialRampToValueAtTime(78, now + 0.05);
+      g.gain.setValueAtTime(Math.min(0.28, 0.11 * intensity), now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
       osc.connect(g).connect(c.destination);
       osc.start(now);
-      osc.stop(now + 0.05);
+      osc.stop(now + 0.055);
     } else if (kind === "pocket") {
+      // Deep felt-net drop + subtle double bounce
       const osc = c.createOscillator();
       const g = c.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(210, now);
-      osc.frequency.exponentialRampToValueAtTime(75, now + 0.16);
+      osc.frequency.setValueAtTime(230, now);
+      osc.frequency.exponentialRampToValueAtTime(68, now + 0.16);
+      g.gain.setValueAtTime(0.32, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      osc.connect(g).connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+
+      const osc2 = c.createOscillator();
+      const g2 = c.createGain();
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(420, now + 0.045);
+      osc2.frequency.exponentialRampToValueAtTime(160, now + 0.11);
+      g2.gain.setValueAtTime(0.14, now + 0.045);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc2.connect(g2).connect(c.destination);
+      osc2.start(now + 0.045);
+      osc2.stop(now + 0.12);
       g.gain.setValueAtTime(0.3, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
       osc.connect(g).connect(c.destination);
@@ -424,7 +471,33 @@ export function CarromPlay({ room }: GamePlayProps) {
       striker: createPieceSprite("striker"),
     };
 
-    const drawSpritePiece = (c: CanvasRenderingContext2D, x: number, y: number, r: number, type: PieceType, alpha = 1) => {
+    const drawSpritePiece = (
+      c: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      r: number,
+      type: PieceType | "any",
+      alpha = 1
+    ) => {
+      if (type === "any") {
+        c.save();
+        if (alpha < 1) c.globalAlpha = alpha;
+        c.beginPath();
+        c.arc(x, y, r, -Math.PI / 2, Math.PI / 2);
+        c.fillStyle = "#f2dfb8";
+        c.fill();
+        c.beginPath();
+        c.arc(x, y, r, Math.PI / 2, (Math.PI * 3) / 2);
+        c.fillStyle = "#262322";
+        c.fill();
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.strokeStyle = "#e8c36a";
+        c.lineWidth = Math.max(1.5, r * 0.14);
+        c.stroke();
+        c.restore();
+        return;
+      }
       const sp = sprites[type];
       const box = r / 0.41;
       if (alpha < 1) {
@@ -518,16 +591,20 @@ export function CarromPlay({ room }: GamePlayProps) {
       sc.fillStyle = "#ff8a1f";
       sc.beginPath(); sc.roundRect(pb.x + 12, pb.y + 10, 7, 24, 3); sc.roundRect(pb.x + 25, pb.y + 10, 7, 24, 3); sc.fill();
 
-      // Walnut & Rosewood Corner Frame
+      // Walnut & Rosewood Tournament Frame
       const bx0 = L.boardX; const by0 = L.boardY; const bs = L.boardSize; const ft = L.frameThick;
-      sc.fillStyle = "#3a1d0c";
+      const frameGrad = sc.createLinearGradient(bx0 - ft, by0 - ft, bx0 + bs + ft, by0 + bs + ft);
+      frameGrad.addColorStop(0, "#4a2210");
+      frameGrad.addColorStop(0.5, "#331609");
+      frameGrad.addColorStop(1, "#260f05");
+      sc.fillStyle = frameGrad;
       sc.beginPath(); sc.roundRect(bx0 - ft, by0 - ft, bs + ft * 2, bs + ft * 2, 22); sc.fill();
-      sc.strokeStyle = "#5c3218"; sc.lineWidth = 2;
+      sc.strokeStyle = "#6c3a1d"; sc.lineWidth = 2.5;
       sc.beginPath(); sc.roundRect(bx0 - ft + 2, by0 - ft + 2, bs + ft * 2 - 4, bs + ft * 2 - 4, 20); sc.stroke();
 
-      const capSize = ft * 1.9;
-      sc.fillStyle = "#c48454";
-      sc.strokeStyle = "#6e3b1c";
+      const capSize = ft * 1.95;
+      sc.fillStyle = "#c98b55";
+      sc.strokeStyle = "#5c2f14";
       sc.lineWidth = 1.5;
       for (const [cx, cy, rTL, rTR, rBR, rBL] of [
         [bx0 - ft, by0 - ft, 20, 4, 8, 4],
@@ -541,39 +618,54 @@ export function CarromPlay({ room }: GamePlayProps) {
         sc.stroke();
       }
 
-      // Inner wood surface + markings + pockets
+      // Inner birch wood playing surface + chalk sheen + ICF markings + pockets
       sc.save();
       sc.translate(bx0, by0);
       sc.scale(L.scale, L.scale);
       sc.drawImage(woodCanvas, 0, 0, 1000, 1000);
 
-      sc.strokeStyle = "rgba(30, 12, 2, 0.35)";
+      // Subtle satin chalk-dust sheen near center
+      const sheen = sc.createRadialGradient(500, 500, 40, 500, 500, 540);
+      sheen.addColorStop(0, "rgba(255, 250, 235, 0.16)");
+      sheen.addColorStop(1, "rgba(40, 20, 5, 0.14)");
+      sc.fillStyle = sheen;
+      sc.fillRect(0, 0, 1000, 1000);
+
+      sc.strokeStyle = "rgba(30, 12, 2, 0.42)";
       sc.lineWidth = 16;
       sc.strokeRect(0, 0, 1000, 1000);
 
       sc.save();
-      sc.globalAlpha = 0.55;
-      sc.strokeStyle = "#4d2712";
+      sc.globalAlpha = 0.72;
+      sc.strokeStyle = "#3a1b0c";
       sc.lineWidth = 3;
 
-      sc.beginPath(); sc.arc(500, 500, 112, 0, Math.PI * 2); sc.stroke();
-      sc.beginPath(); sc.arc(500, 500, 96, 0, Math.PI * 2); sc.stroke();
+      // Official ICF Outer Break Circle + Inner Queen Circle + 16-Point Mandala
+      sc.beginPath(); sc.arc(500, 500, 114, 0, Math.PI * 2); sc.stroke();
+      sc.beginPath(); sc.arc(500, 500, 98, 0, Math.PI * 2); sc.stroke();
       sc.beginPath();
       for (let i = 0; i < 16; i++) {
         const a = (i * Math.PI) / 8;
-        const rad = i % 2 === 0 ? 94 : 40;
+        const rad = i % 2 === 0 ? 96 : 40;
         const px = 500 + Math.cos(a) * rad;
         const py = 500 + Math.sin(a) * rad;
         if (i === 0) sc.moveTo(px, py);
         else sc.lineTo(px, py);
       }
       sc.closePath();
-      sc.fillStyle = "rgba(77, 39, 18, 0.16)";
+      sc.fillStyle = "rgba(92, 42, 18, 0.14)";
       sc.fill();
       sc.stroke();
 
+      // Center Red Queen spot
+      sc.beginPath(); sc.arc(500, 500, 26, 0, Math.PI * 2);
+      sc.fillStyle = "rgba(184, 34, 42, 0.85)"; sc.fill();
+      sc.strokeStyle = "#3a1b0c"; sc.lineWidth = 2.5; sc.stroke();
+
       const drawBaseline = (x1: number, y1: number, x2: number, y2: number, horiz: boolean) => {
-        const off = 22;
+        const off = 21;
+        sc.strokeStyle = "#2b150a";
+        sc.lineWidth = 3;
         sc.beginPath();
         if (horiz) {
           sc.moveTo(x1, y1 - off); sc.lineTo(x2, y2 - off);
@@ -584,9 +676,11 @@ export function CarromPlay({ room }: GamePlayProps) {
         }
         sc.stroke();
         for (const [ex, ey] of [[x1, y1], [x2, y2]] as Array<[number, number]>) {
-          sc.beginPath(); sc.arc(ex, ey, 22, 0, Math.PI * 2);
-          sc.fillStyle = "#c97459"; sc.fill(); sc.stroke();
-          sc.beginPath(); sc.arc(ex, ey, 15, 0, Math.PI * 2); sc.stroke();
+          sc.beginPath(); sc.arc(ex, ey, 21, 0, Math.PI * 2);
+          sc.fillStyle = "#c02b2b"; sc.fill();
+          sc.strokeStyle = "#2b150a"; sc.lineWidth = 2.5; sc.stroke();
+          sc.beginPath(); sc.arc(ex, ey, 14, 0, Math.PI * 2);
+          sc.strokeStyle = "#f2dfb8"; sc.lineWidth = 1.5; sc.stroke();
         }
       };
       drawBaseline(175, BASELINE_OFFSET, 825, BASELINE_OFFSET, true);
@@ -639,19 +733,24 @@ export function CarromPlay({ room }: GamePlayProps) {
     const computeLayout = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const portraitW = Math.min(vw, 460);
-      const topReserve = 60 + 116;
-      const bottomReserve = 90;
-      const totalBoardOuter = Math.min(portraitW * 0.93, Math.max(220, vh - topReserve - bottomReserve));
-      const frameThick = Math.round(totalBoardOuter * 0.052);
+      const canvasW = vw >= 640 ? Math.min(vw * 0.94, 680) : Math.min(vw, 460);
+      const topReserve = 60 + 118;
+      const bottomReserve = 92;
+      const maxBoardCap = vw >= 640 ? 540 : 440;
+      const totalBoardOuter = Math.min(
+        canvasW * 0.92,
+        Math.max(220, vh - topReserve - bottomReserve),
+        maxBoardCap
+      );
+      const frameThick = Math.round(totalBoardOuter * 0.054);
       const innerBoard = totalBoardOuter - frameThick * 2;
       const L = layoutRef.current;
-      L.width = portraitW;
+      L.width = canvasW;
       L.height = vh;
       L.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.style.width = `${portraitW}px`;
+      canvas.style.width = `${canvasW}px`;
       canvas.style.height = `${vh}px`;
-      canvas.width = Math.floor(portraitW * L.dpr);
+      canvas.width = Math.floor(canvasW * L.dpr);
       canvas.height = Math.floor(vh * L.dpr);
 
       const contentHeight = topReserve + totalBoardOuter + 86;
@@ -659,18 +758,18 @@ export function CarromPlay({ room }: GamePlayProps) {
       L.frameThick = frameThick;
       L.boardSize = innerBoard;
       L.scale = innerBoard / LOGICAL_SIZE;
-      L.boardX = (portraitW - innerBoard) / 2;
+      L.boardX = (canvasW - innerBoard) / 2;
       L.boardY = topOffset + topReserve + frameThick;
-      L.pauseBtn = { x: portraitW - 50, y: topOffset + 10, w: 44, h: 44 };
+      L.pauseBtn = { x: canvasW - 50, y: topOffset + 10, w: 44, h: 44 };
       L.soundBtn = {
         x: L.boardX + innerBoard + frameThick - 18,
         y: L.boardY + innerBoard + frameThick - 18,
         r: 20,
       };
       L.trayRect = {
-        x: (portraitW - totalBoardOuter * 0.68) / 2,
+        x: (canvasW - totalBoardOuter * 0.72) / 2,
         y: L.boardY + innerBoard + frameThick + 12,
-        w: totalBoardOuter * 0.68,
+        w: totalBoardOuter * 0.72,
         h: 60,
       };
       rebuildStaticCache();
@@ -834,31 +933,59 @@ export function CarromPlay({ room }: GamePlayProps) {
       ctx.save();
       ctx.scale(L.dpr, L.dpr);
 
-      // 2. Player scoreboard row
-      const panelY = topY + 60;
+      // 2. Active Mode + Team/Player scoreboard row
+      const modeLabel = v?.gameMode ? MODE_LABELS[v.gameMode] : "CLASSIC 1V1";
+      ctx.fillStyle = "rgba(232, 195, 106, 0.16)";
+      ctx.strokeStyle = "rgba(232, 195, 106, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(12, topY + 42, 108, 20, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f5e6b8";
+      ctx.font = "700 10px Oswald, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(modeLabel, 66, topY + 52);
+
+      if (v?.isPointMode) {
+        ctx.fillStyle = "rgba(0,0,0,0.36)";
+        ctx.beginPath(); ctx.roundRect(W - 146, topY + 42, 134, 20, 10); ctx.fill();
+        ctx.fillStyle = "#d9eadf";
+        ctx.font = "600 10px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("BLK 10 · WHT 20 · Q 50", W - 79, topY + 52);
+      } else if (v?.isTeamMode && v.teamScores) {
+        ctx.fillStyle = "rgba(0,0,0,0.36)";
+        ctx.beginPath(); ctx.roundRect(W - 146, topY + 42, 134, 20, 10); ctx.fill();
+        ctx.fillStyle = "#f5e6b8";
+        ctx.font = "700 11px Oswald, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`TEAM A ${v.teamScores.A}  ·  TEAM B ${v.teamScores.B}`, W - 79, topY + 52);
+      }
+
+      const panelY = topY + 66;
       const seats = v?.seats ?? [];
       if (seats.length > 0) {
-        const boxW = Math.min(98, (W - 24) / seats.length - 6);
+        const boxW = Math.min(120, (W - 24) / seats.length - 6);
         const startX = (W - seats.length * (boxW + 6)) / 2 + 3;
         seats.forEach((seat, idx) => {
           const px = startX + idx * (boxW + 6);
           const isTurn = idx === v?.activeSeatIdx && v?.phase !== "GAMEOVER";
           const isSelf = seat.playerId === selfIdRef.current;
-          const label = isSelf ? "YOU" : seat.nickname.slice(0, 8).toUpperCase();
+          const baseName = isSelf ? "YOU" : seat.nickname.slice(0, 7).toUpperCase();
+          const label = seat.teamId ? `${baseName} [${seat.teamId}]` : baseName;
           ctx.fillStyle = isTurn ? "rgba(232, 195, 106, 0.22)" : "rgba(0, 0, 0, 0.35)";
           ctx.strokeStyle = isTurn ? "#ffd60a" : isSelf ? "rgba(232, 195, 106, 0.55)" : "rgba(255, 255, 255, 0.18)";
           ctx.lineWidth = isTurn ? 2.5 : 1;
-          ctx.beginPath(); ctx.roundRect(px, panelY, boxW, 92, 12); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(px, panelY, boxW, 86, 12); ctx.fill(); ctx.stroke();
 
           ctx.fillStyle = isTurn ? "#ffd60a" : "#d9eadf";
-          ctx.font = "700 13px Oswald, sans-serif";
+          ctx.font = "700 12px Oswald, sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(label, px + boxW / 2, panelY + 14);
 
-          drawSpritePiece(ctx, px + boxW / 2, panelY + 42, 14, seat.coinColor);
+          drawSpritePiece(ctx, px + boxW / 2, panelY + 40, 13, seat.coinColor);
           ctx.fillStyle = "#f5e6b8";
-          ctx.font = "700 19px Oswald, sans-serif";
-          ctx.fillText(`${seat.score}${seat.hasQueen ? " +Q" : ""}`, px + boxW / 2, panelY + 74);
+          ctx.font = "700 17px Oswald, sans-serif";
+          const unit = v?.isPointMode ? " pts" : "";
+          ctx.fillText(`${seat.score}${unit}${seat.hasQueen ? " +Q" : ""}`, px + boxW / 2, panelY + 70);
         });
       }
 
