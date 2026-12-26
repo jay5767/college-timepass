@@ -6,6 +6,7 @@ import {
   Compass,
   Crown,
   Edit3,
+  Globe,
   Hash,
   HeadphoneOff,
   Headphones,
@@ -155,6 +156,7 @@ export function VoiceChannelsPage() {
   const [lDesc, setLDesc] = useState("");
   const [lVis, setLVis] = useState<"public" | "private">("public");
   const [lMax, setLMax] = useState(8);
+  const [lMaxBump, setLMaxBump] = useState(false);
   const [lIcon, setLIcon] = useState("shield");
 
   // Create Server Channel Modal
@@ -163,6 +165,19 @@ export function VoiceChannelsPage() {
   const [chDesc, setChDesc] = useState("");
   const [chType, setChType] = useState<"voice" | "text">("voice");
   const [chMax, setChMax] = useState(16);
+  const [chMaxBump, setChMaxBump] = useState(false);
+
+  const stepLoungeMax = (delta: number) => {
+    setLMax((v) => Math.min(50, Math.max(2, v + delta)));
+    setLMaxBump(true);
+    window.setTimeout(() => setLMaxBump(false), 320);
+  };
+
+  const stepChannelMax = (delta: number) => {
+    setChMax((v) => Math.min(50, Math.max(2, v + delta)));
+    setChMaxBump(true);
+    window.setTimeout(() => setChMaxBump(false), 320);
+  };
 
   // Rename / Delete channel state
   const [renamingId, setRenamingId] = useState<string | null>(null);
@@ -1397,78 +1412,171 @@ export function VoiceChannelsPage() {
 
       {/* Create Standalone Voice Lounge Modal */}
       {createLoungeOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="ctp-card w-full max-w-md p-6 space-y-4 border border-purple-500/40">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="relative w-full max-w-md rounded-3xl border border-purple-500/45 bg-[linear-gradient(155deg,rgba(24,14,44,0.96),rgba(9,6,18,0.98))] p-6 space-y-5 shadow-[0_0_60px_rgba(139,92,246,0.28)] overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-80" />
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-black text-[var(--text)]">Create Voice Lounge</h2>
-              <button type="button" onClick={() => setCreateLoungeOpen(false)} className="p-1 text-[var(--muted)]">
-                <X className="w-5 h-5" />
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-300/80 block mb-0.5">
+                  RAGNAROK · VOICE LOUNGE
+                </span>
+                <h2 className="text-xl font-black text-white">
+                  <span className="fx-microchip !p-0 !border-0 !text-xl">Create Voice Lounge</span>
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCreateLoungeOpen(false)}
+                className="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleCreateLounge} className="space-y-3.5">
-              <input
-                type="text"
-                required
-                minLength={2}
-                maxLength={48}
-                value={lName}
-                onChange={(e) => setLName(e.target.value)}
-                placeholder="Channel Name"
-                className="ctp-input w-full"
-              />
-              <textarea
-                rows={2}
-                maxLength={220}
-                value={lDesc}
-                onChange={(e) => setLDesc(e.target.value)}
-                placeholder="Description (optional)"
-                className="ctp-input w-full"
-              />
-              <div className="grid grid-cols-2 gap-3">
-                <select
-                  value={lVis}
-                  onChange={(e) => setLVis(e.target.value as "public" | "private")}
-                  className="ctp-input w-full"
-                >
-                  <option value="public">Public</option>
-                  <option value="private">Private</option>
-                </select>
+
+            <form onSubmit={handleCreateLounge} className="space-y-4">
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  Channel Name *
+                </label>
                 <input
-                  type="number"
-                  min={2}
-                  max={50}
-                  value={lMax}
-                  onChange={(e) => setLMax(Math.min(50, Math.max(2, Number(e.target.value) || 8)))}
-                  className="ctp-input w-full"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={48}
+                  value={lName}
+                  onChange={(e) => setLName(e.target.value)}
+                  placeholder="e.g. Midnight Raid"
+                  className="ctp-input w-full !bg-black/40 !border-purple-500/30 focus:!border-purple-400"
                 />
               </div>
-              <div className="flex flex-wrap gap-2">
-                {GROUP_ICON_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setLIcon(opt.key)}
-                    className={`p-1.5 rounded-xl border ${
-                      lIcon === opt.key ? "border-purple-400 bg-purple-500/20" : "border-[var(--border)] opacity-70"
-                    }`}
-                  >
-                    <GroupIconBadge iconKey={opt.key} size="sm" />
-                  </button>
-                ))}
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  Description
+                </label>
+                <textarea
+                  rows={2}
+                  maxLength={220}
+                  value={lDesc}
+                  onChange={(e) => setLDesc(e.target.value)}
+                  placeholder="Squad comms, chill lobby, or party chat..."
+                  className="ctp-input w-full !bg-black/40 !border-purple-500/30 focus:!border-purple-400"
+                />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                    Visibility
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(
+                      [
+                        { id: "public", label: "Public", Icon: Globe },
+                        { id: "private", label: "Private", Icon: Lock },
+                      ] as const
+                    ).map(({ id, label, Icon }) => {
+                      const active = lVis === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => setLVis(id)}
+                          className={`py-2 px-2.5 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all ${
+                            active
+                              ? "border-purple-400 bg-purple-600/30 text-white shadow-[0_0_18px_rgba(168,85,247,0.3)]"
+                              : "border-white/10 bg-black/30 text-white/60 hover:text-white hover:border-purple-500/40"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                    Max Players
+                  </label>
+                  <div className="flex items-center justify-between rounded-xl border border-purple-500/30 bg-black/40 px-2 py-1">
+                    <button
+                      type="button"
+                      onClick={() => stepLoungeMax(-1)}
+                      className="step-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-purple-500/25 text-white font-bold transition"
+                      aria-label="Decrease max players"
+                    >
+                      −
+                    </button>
+                    <span className={`step-val font-mono text-sm font-black text-white ${lMaxBump ? "bump text-purple-300" : ""}`}>
+                      {lMax}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => stepLoungeMax(1)}
+                      className="step-btn w-7 h-7 rounded-lg bg-white/5 hover:bg-purple-500/25 text-white font-bold transition"
+                      aria-label="Increase max players"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  Channel Emblem
+                </label>
+                <div className="grid grid-cols-4 gap-2">
+                  {GROUP_ICON_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => setLIcon(opt.key)}
+                      className={`p-2 rounded-xl border flex items-center justify-center transition-all ${
+                        lIcon === opt.key
+                          ? "border-purple-400 bg-purple-500/25 scale-[1.04] shadow-[0_0_18px_rgba(168,85,247,0.35)]"
+                          : "border-white/10 bg-black/30 opacity-70 hover:opacity-100 hover:border-purple-500/40"
+                      }`}
+                      title={opt.label}
+                    >
+                      <GroupIconBadge iconKey={opt.key} size="sm" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2.5 pt-2 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => setCreateLoungeOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-bold"
+                  className="btn fx-50 !py-2.5 !px-4 !rounded-xl !text-xs font-bold"
+                  style={
+                    {
+                      "--bink": "#a855f7",
+                      "--bsurf": "#160d28",
+                      color: "#e9d5ff",
+                      borderColor: "rgba(168,85,247,0.35)",
+                    } as React.CSSProperties
+                  }
                 >
-                  Cancel
+                  <span className="btn-label">Cancel</span>
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold"
+                  className="btn fx-26 !py-2.5 !px-5 !rounded-xl !text-xs font-bold shadow-[0_0_24px_rgba(168,85,247,0.35)]"
+                  style={
+                    {
+                      "--bink": "#9333ea",
+                      "--bsurf": "#140b24",
+                      color: "#ffffff",
+                      borderColor: "rgba(192,132,252,0.7)",
+                    } as React.CSSProperties
+                  }
                 >
-                  Create
+                  <span className="btn-label">Create Lounge</span>
                 </button>
               </div>
             </form>
@@ -1478,72 +1586,145 @@ export function VoiceChannelsPage() {
 
       {/* Create Server Channel Modal */}
       {createChOpen && selectedServer && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="ctp-card w-full max-w-md p-6 space-y-4 border border-purple-500/40">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="relative w-full max-w-md rounded-3xl border border-purple-500/45 bg-[linear-gradient(155deg,rgba(24,14,44,0.96),rgba(9,6,18,0.98))] p-6 space-y-5 shadow-[0_0_60px_rgba(139,92,246,0.28)] overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-80" />
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-black text-[var(--text)]">Create Server Channel</h2>
-              <button type="button" onClick={() => setCreateChOpen(false)} className="p-1 text-[var(--muted)]">
-                <X className="w-5 h-5" />
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-purple-300/80 block mb-0.5">
+                  {selectedServer.name}
+                </span>
+                <h2 className="text-xl font-black text-white">
+                  <span className="fx-microchip !p-0 !border-0 !text-xl">Create Server Channel</span>
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCreateChOpen(false)}
+                className="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleCreateServerChannel} className="space-y-3.5">
-              <div className="grid grid-cols-2 gap-2">
-                {(["voice", "text"] as const).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setChType(t)}
-                    className={`py-2 rounded-xl border text-xs font-bold uppercase ${
-                      chType === t
-                        ? "border-purple-400 bg-purple-500/25 text-white"
-                        : "border-[var(--border)] text-[var(--muted)]"
-                    }`}
-                  >
-                    {t} Channel
-                  </button>
-                ))}
+
+            <form onSubmit={handleCreateServerChannel} className="space-y-4">
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  Channel Type
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      { id: "voice", label: "Voice Channel", Icon: Volume2 },
+                      { id: "text", label: "Text Channel", Icon: Hash },
+                    ] as const
+                  ).map(({ id, label, Icon }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setChType(id)}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-2 transition-all ${
+                        chType === id
+                          ? "border-purple-400 bg-purple-600/30 text-white shadow-[0_0_18px_rgba(168,85,247,0.3)]"
+                          : "border-white/10 bg-black/30 text-white/60 hover:text-white"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <input
-                type="text"
-                required
-                minLength={2}
-                maxLength={40}
-                value={chName}
-                onChange={(e) => setChName(e.target.value)}
-                placeholder="Channel Name"
-                className="ctp-input w-full"
-              />
-              <input
-                type="text"
-                maxLength={160}
-                value={chDesc}
-                onChange={(e) => setChDesc(e.target.value)}
-                placeholder="Description (optional)"
-                className="ctp-input w-full"
-              />
-              {chType === "voice" && (
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  Channel Name *
+                </label>
                 <input
-                  type="number"
-                  min={2}
-                  max={50}
-                  value={chMax}
-                  onChange={(e) => setChMax(Math.min(50, Math.max(2, Number(e.target.value) || 16)))}
-                  className="ctp-input w-full"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={40}
+                  value={chName}
+                  onChange={(e) => setChName(e.target.value)}
+                  placeholder="e.g. Ranked Comms"
+                  className="ctp-input w-full !bg-black/40 !border-purple-500/30 focus:!border-purple-400"
                 />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                  Description
+                </label>
+                <input
+                  type="text"
+                  maxLength={160}
+                  value={chDesc}
+                  onChange={(e) => setChDesc(e.target.value)}
+                  placeholder="Optional channel topic..."
+                  className="ctp-input w-full !bg-black/40 !border-purple-500/30 focus:!border-purple-400"
+                />
+              </div>
+
+              {chType === "voice" && (
+                <div>
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-purple-200/75 mb-1.5">
+                    Max Participants
+                  </label>
+                  <div className="flex items-center justify-between rounded-xl border border-purple-500/30 bg-black/40 px-3 py-1.5">
+                    <button
+                      type="button"
+                      onClick={() => stepChannelMax(-1)}
+                      className="step-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-purple-500/25 text-white font-bold transition"
+                      aria-label="Decrease max participants"
+                    >
+                      −
+                    </button>
+                    <span className={`step-val font-mono text-sm font-black text-white ${chMaxBump ? "bump text-purple-300" : ""}`}>
+                      {chMax}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => stepChannelMax(1)}
+                      className="step-btn w-8 h-8 rounded-lg bg-white/5 hover:bg-purple-500/25 text-white font-bold transition"
+                      aria-label="Increase max participants"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
               )}
-              <div className="flex justify-end gap-2 pt-2">
+
+              <div className="flex justify-end gap-2.5 pt-2 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => setCreateChOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-bold"
+                  className="btn fx-50 !py-2.5 !px-4 !rounded-xl !text-xs font-bold"
+                  style={
+                    {
+                      "--bink": "#a855f7",
+                      "--bsurf": "#160d28",
+                      color: "#e9d5ff",
+                      borderColor: "rgba(168,85,247,0.35)",
+                    } as React.CSSProperties
+                  }
                 >
-                  Cancel
+                  <span className="btn-label">Cancel</span>
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold"
+                  className="btn fx-26 !py-2.5 !px-5 !rounded-xl !text-xs font-bold shadow-[0_0_24px_rgba(168,85,247,0.35)]"
+                  style={
+                    {
+                      "--bink": "#9333ea",
+                      "--bsurf": "#140b24",
+                      color: "#ffffff",
+                      borderColor: "rgba(192,132,252,0.7)",
+                    } as React.CSSProperties
+                  }
                 >
-                  Create
+                  <span className="btn-label">Create Channel</span>
                 </button>
               </div>
             </form>
