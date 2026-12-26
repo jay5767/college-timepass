@@ -35,6 +35,9 @@ import type {
   MatchRecord,
   ServerVisibility,
   ServerMessageViewRecord,
+  ServerChannelMessageViewRecord,
+  ServerChannelRecord,
+  ServerChannelType,
   SessionRecord,
   UserRecord,
   UserRecordStat,
@@ -1820,5 +1823,141 @@ export class PgDataStore implements IDataStore {
       lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
       joinedAt: new Date(String(r.joined_at)).toISOString(),
     }));
+  }
+
+  private mapServerChannel(r: Record<string, unknown>): ServerChannelRecord {
+    return {
+      id: String(r.id),
+      serverId: String(r.server_id),
+      name: String(r.name),
+      description: String(r.description ?? ""),
+      type: (String(r.type) === "text" ? "text" : "voice") as ServerChannelType,
+      category: String(r.category ?? "VOICE CHANNELS"),
+      position: Number(r.position ?? 0),
+      maxParticipants: Number(r.max_participants ?? 16),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
+  }
+
+  async listServerChannels(serverId: string): Promise<ServerChannelRecord[]> {
+    const res = await this.pool.query(
+      `SELECT * FROM server_channels WHERE server_id = $1 ORDER BY position ASC, created_at ASC`,
+      [serverId]
+    );
+    return res.rows.map((r) => this.mapServerChannel(r));
+  }
+
+  async getServerChannelById(channelId: string): Promise<ServerChannelRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM server_channels WHERE id = $1`, [channelId]);
+    return res.rows[0] ? this.mapServerChannel(res.rows[0]) : null;
+  }
+
+  async createServerChannel(input: {
+    serverId: string;
+    name: string;
+    description: string;
+    type: ServerChannelType;
+    category: string;
+    position: number;
+    maxParticipants?: number;
+  }): Promise<ServerChannelRecord> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO server_channels (id, server_id, name, description, type, category, position, max_participants)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
+      [
+        id,
+        input.serverId,
+        input.name,
+        input.description,
+        input.type,
+        input.category,
+        input.position,
+        input.maxParticipants ?? 16,
+      ]
+    );
+    return this.mapServerChannel(res.rows[0]);
+  }
+
+  async updateServerChannel(
+    channelId: string,
+    patch: Partial<Pick<ServerChannelRecord, "name" | "description" | "maxParticipants">>
+  ): Promise<ServerChannelRecord | null> {
+    const current = await this.getServerChannelById(channelId);
+    if (!current) return null;
+    const merged = { ...current, ...patch };
+    const res = await this.pool.query(
+      `UPDATE server_channels SET name=$2, description=$3, max_participants=$4 WHERE id=$1 RETURNING *`,
+      [channelId, merged.name, merged.description, merged.maxParticipants]
+    );
+    return res.rows[0] ? this.mapServerChannel(res.rows[0]) : null;
+  }
+
+  async deleteServerChannel(channelId: string): Promise<boolean> {
+    const res = await this.pool.query(`DELETE FROM server_channels WHERE id = $1`, [channelId]);
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async listServerChannelMessages(channelId: string, limit = 50): Promise<ServerChannelMessageViewRecord[]> {
+    const lim = Math.min(Math.max(limit, 1), 100);
+    const res = await this.pool.query(
+      `SELECT m.id, m.channel_id, m.server_id, m.sender_id, m.content, m.created_at,
+              u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              COALESCE(sm.role, 'member') AS sender_role
+       FROM server_channel_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN server_members sm ON sm.server_id = m.server_id AND sm.user_id = m.sender_id
+       WHERE m.channel_id = $1
+       ORDER BY m.created_at DESC
+       LIMIT $2`,
+      [channelId, lim]
+    );
+    return res.rows.reverse().map((r) => ({
+      id: String(r.id),
+      channelId: String(r.channel_id),
+      serverId: String(r.server_id),
+      senderId: String(r.sender_id),
+      senderDisplayName: String(r.sender_display_name),
+      senderAvatarKey: String(r.sender_avatar_key ?? "pixel-1"),
+      senderRole: (String(r.sender_role) === "owner" ? "owner" : "member") as GroupRole,
+      content: String(r.content),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async createServerChannelMessage(
+    channelId: string,
+    serverId: string,
+    senderId: string,
+    content: string
+  ): Promise<ServerChannelMessageViewRecord> {
+    const id = randomUUID();
+    await this.pool.query(
+      `INSERT INTO server_channel_messages (id, channel_id, server_id, sender_id, content) VALUES ($1, $2, $3, $4, $5)`,
+      [id, channelId, serverId, senderId, content]
+    );
+    await this.touchGameServerActivity(serverId);
+    const res = await this.pool.query(
+      `SELECT m.id, m.channel_id, m.server_id, m.sender_id, m.content, m.created_at,
+              u.display_name AS sender_display_name, u.avatar_key AS sender_avatar_key,
+              COALESCE(sm.role, 'member') AS sender_role
+       FROM server_channel_messages m
+       JOIN users u ON u.id = m.sender_id
+       LEFT JOIN server_members sm ON sm.server_id = m.server_id AND sm.user_id = m.sender_id
+       WHERE m.id = $1`,
+      [id]
+    );
+    const r = res.rows[0];
+    return {
+      id: String(r.id),
+      channelId: String(r.channel_id),
+      serverId: String(r.server_id),
+      senderId: String(r.sender_id),
+      senderDisplayName: String(r.sender_display_name),
+      senderAvatarKey: String(r.sender_avatar_key ?? "pixel-1"),
+      senderRole: (String(r.sender_role) === "owner" ? "owner" : "member") as GroupRole,
+      content: String(r.content),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    };
   }
 }

@@ -5,11 +5,14 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { SoundProvider } from "./context/SoundContext";
 import { ToastProvider } from "./components/Toast";
 import { SocketProvider } from "./context/SocketContext";
+import { VoiceProvider } from "./context/VoiceContext";
 import { AuthProvider } from "./auth/AuthContext";
 import { LoginModal } from "./auth/LoginModal";
 import { Header } from "./components/Header";
 import { LeftSidebar } from "./components/LeftSidebar";
 import { Footer } from "./components/Footer";
+import { FloatingVoiceBar } from "./components/FloatingVoiceBar";
+import { VoiceSettingsModal } from "./components/VoiceSettingsModal";
 import { HelixLoader } from "./components/HelixLoader";
 import { ReactionStageOverlay } from "./components/ReactionStageOverlay";
 import { RoomInviteBanner } from "./components/RoomInviteBanner";
@@ -105,6 +108,8 @@ function AppShell() {
         </main>
       </div>
       <Footer />
+      <FloatingVoiceBar />
+      <VoiceSettingsModal />
       <ReactionStageOverlay />
       <RoomInviteBanner />
       <LoginModal />
@@ -120,10 +125,12 @@ export function App() {
           <ToastProvider>
             <AuthProvider>
               <SocketProvider>
-                <BrowserRouter>
-                  <RouteSeoSync />
-                  <AppShell />
-                </BrowserRouter>
+                <VoiceProvider>
+                  <BrowserRouter>
+                    <RouteSeoSync />
+                    <AppShell />
+                  </BrowserRouter>
+                </VoiceProvider>
               </SocketProvider>
             </AuthProvider>
           </ToastProvider>

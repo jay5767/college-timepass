@@ -295,3 +295,31 @@ CREATE TABLE IF NOT EXISTS voice_channel_members (
   PRIMARY KEY (channel_id, user_id),
   CHECK (role IN ('owner', 'member'))
 );
+
+CREATE TABLE IF NOT EXISTS server_channels (
+  id TEXT PRIMARY KEY,
+  server_id TEXT NOT NULL REFERENCES game_servers(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  type TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'VOICE CHANNELS',
+  position INTEGER NOT NULL DEFAULT 0,
+  max_participants INTEGER NOT NULL DEFAULT 16,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (type IN ('voice', 'text'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_server_channels_server_pos
+  ON server_channels (server_id, position ASC, created_at ASC);
+
+CREATE TABLE IF NOT EXISTS server_channel_messages (
+  id TEXT PRIMARY KEY,
+  channel_id TEXT NOT NULL REFERENCES server_channels(id) ON DELETE CASCADE,
+  server_id TEXT NOT NULL REFERENCES game_servers(id) ON DELETE CASCADE,
+  sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_server_channel_messages_channel_created
+  ON server_channel_messages (channel_id, created_at DESC);

@@ -320,6 +320,12 @@ export function createAppServer() {
       getConfig: getAuthConfig,
       presence: voicePresence,
       emitVoiceUpdated,
+      emitServerChannelChatEvent: (serverId, event, payload) => {
+        (io.to(`server:${serverId}`) as unknown as { emit: (ev: string, data: unknown) => void }).emit(
+          event,
+          payload
+        );
+      },
     })
   );
 
@@ -706,23 +712,36 @@ export function createAppServer() {
         cb?.({ ok: false });
         return;
       }
-      const [user, channel] = await Promise.all([
+      const [user, standalone, serverCh] = await Promise.all([
         dataStore.getUserById(identity.userId),
         dataStore.getVoiceChannelById(channelId),
+        dataStore.getServerChannelById(channelId),
       ]);
-      if (!user || user.isDisabled || !channel) {
+      if (!user || user.isDisabled || (!standalone && !serverCh)) {
         cb?.({ ok: false });
         return;
       }
-      if (channel.visibility === "private" && channel.ownerId !== user.id) {
-        const isMember = await dataStore.isVoiceChannelMember(channel.id, user.id);
+      if (standalone && standalone.visibility === "private" && standalone.ownerId !== user.id) {
+        const isMember = await dataStore.isVoiceChannelMember(standalone.id, user.id);
         if (!isMember) {
           cb?.({ ok: false });
           return;
         }
       }
-      voicePresence.join(channel.id, user, socket.id);
-      emitVoiceUpdated(channel.id);
+      if (serverCh) {
+        if (serverCh.type !== "voice") {
+          cb?.({ ok: false });
+          return;
+        }
+        const srv = await dataStore.getGameServerById(serverCh.serverId);
+        const isMember = srv && (srv.ownerId === user.id || (await dataStore.isGameServerMember(srv.id, user.id)));
+        if (!isMember) {
+          cb?.({ ok: false });
+          return;
+        }
+      }
+      voicePresence.join(channelId, user, socket.id);
+      emitVoiceUpdated(channelId);
       cb?.({ ok: true });
     });
 

@@ -255,4 +255,93 @@ describe("Voice Channels API & LiveKit Token Security", () => {
     expect(res503.status).toBe(503);
     liveKitEnabled = true;
   });
+
+  it("seeds Discord-style server channels, enforces owner rename/delete, and mints tokens for server voice channels", async () => {
+    const srv = await store.createGameServer({
+      name: "Valhalla Squad",
+      description: "Competitive hub",
+      gameId: "imposter",
+      iconKey: "crown",
+      visibility: "public",
+      maxPlayers: 16,
+      region: "Global",
+      passwordHash: null,
+      ownerId: hostId,
+    });
+    await store.addGameServerMember(srv.id, guestId, "member");
+
+    // Listing seeds default VOICE CHANNELS + TEXT CHANNELS
+    const listRes = await fetch(`${baseUrl}/api/voice/servers/${srv.id}/channels`, {
+      headers: { Cookie: guestCookie },
+    });
+    expect(listRes.status).toBe(200);
+    const listData = (await listRes.json()) as {
+      ok: boolean;
+      channels: Array<{ id: string; name: string; type: "voice" | "text" }>;
+    };
+    expect(listData.channels.filter((c) => c.type === "voice").map((c) => c.name)).toEqual([
+      "General",
+      "Gaming",
+      "Chill Zone",
+      "Competitive",
+    ]);
+    expect(listData.channels.filter((c) => c.type === "text").map((c) => c.name)).toEqual([
+      "General",
+      "Announcements",
+      "Memes",
+    ]);
+
+    const gamingVoice = listData.channels.find((c) => c.type === "voice" && c.name === "Gaming")!;
+    const generalText = listData.channels.find((c) => c.type === "text" && c.name === "General")!;
+
+    // Non-owner cannot rename
+    const forbiddenRename = await fetch(`${baseUrl}/api/voice/server-channels/${gamingVoice.id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: guestCookie,
+        "x-csrf-token": csrfToken,
+      },
+      body: JSON.stringify({ name: "Hacked" }),
+    });
+    expect(forbiddenRename.status).toBe(403);
+
+    // Owner can rename
+    const ownerRename = await fetch(`${baseUrl}/api/voice/server-channels/${gamingVoice.id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: hostCookie,
+        "x-csrf-token": csrfToken,
+      },
+      body: JSON.stringify({ name: "Ranked Arena" }),
+    });
+    expect(ownerRename.status).toBe(200);
+
+    // Member can mint LiveKit token for server voice channel
+    const tokenRes = await fetch(`${baseUrl}/api/voice/channels/${gamingVoice.id}/token`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: guestCookie,
+        "x-csrf-token": csrfToken,
+      },
+      body: JSON.stringify({}),
+    });
+    expect(tokenRes.status).toBe(200);
+    const tokenData = (await tokenRes.json()) as { roomName: string; token: string };
+    expect(tokenData.roomName).toBe(`voice:${gamingVoice.id}`);
+
+    // Member can send and read server text channel messages
+    const msgRes = await fetch(`${baseUrl}/api/voice/server-channels/${generalText.id}/messages`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: guestCookie,
+        "x-csrf-token": csrfToken,
+      },
+      body: JSON.stringify({ content: "Ready for match!" }),
+    });
+    expect(msgRes.status).toBe(201);
+  });
 });

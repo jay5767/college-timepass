@@ -28,6 +28,9 @@ import type {
   MatchRecord,
   ServerVisibility,
   ServerMessageViewRecord,
+  ServerChannelMessageViewRecord,
+  ServerChannelRecord,
+  ServerChannelType,
   SessionRecord,
   UserRecord,
   UserRecordStat,
@@ -81,6 +84,15 @@ export class MemoryDataStore implements IDataStore {
   }> = [];
   private voiceChannels = new Map<string, VoiceChannelRecord>();
   private voiceChannelMembers = new Map<string, { channelId: string; userId: string; role: GroupRole; joinedAt: string }>();
+  private serverChannels = new Map<string, ServerChannelRecord>();
+  private serverChannelMessages: Array<{
+    id: string;
+    channelId: string;
+    serverId: string;
+    senderId: string;
+    content: string;
+    createdAt: string;
+  }> = [];
 
   async init(): Promise<void> {}
 
@@ -1444,5 +1456,110 @@ export class MemoryDataStore implements IDataStore {
       if (a.role !== b.role) return a.role === "owner" ? -1 : 1;
       return a.displayName.localeCompare(b.displayName);
     });
+  }
+
+  async listServerChannels(serverId: string): Promise<ServerChannelRecord[]> {
+    return Array.from(this.serverChannels.values())
+      .filter((c) => c.serverId === serverId)
+      .sort((a, b) => a.position - b.position || a.createdAt.localeCompare(b.createdAt));
+  }
+
+  async getServerChannelById(channelId: string): Promise<ServerChannelRecord | null> {
+    return this.serverChannels.get(channelId) ?? null;
+  }
+
+  async createServerChannel(input: {
+    serverId: string;
+    name: string;
+    description: string;
+    type: ServerChannelType;
+    category: string;
+    position: number;
+    maxParticipants?: number;
+  }): Promise<ServerChannelRecord> {
+    const ch: ServerChannelRecord = {
+      id: randomUUID(),
+      serverId: input.serverId,
+      name: input.name,
+      description: input.description,
+      type: input.type,
+      category: input.category,
+      position: input.position,
+      maxParticipants: input.maxParticipants ?? 16,
+      createdAt: new Date().toISOString(),
+    };
+    this.serverChannels.set(ch.id, ch);
+    return ch;
+  }
+
+  async updateServerChannel(
+    channelId: string,
+    patch: Partial<Pick<ServerChannelRecord, "name" | "description" | "maxParticipants">>
+  ): Promise<ServerChannelRecord | null> {
+    const ch = this.serverChannels.get(channelId);
+    if (!ch) return null;
+    Object.assign(ch, patch);
+    return ch;
+  }
+
+  async deleteServerChannel(channelId: string): Promise<boolean> {
+    const deleted = this.serverChannels.delete(channelId);
+    if (deleted) {
+      this.serverChannelMessages = this.serverChannelMessages.filter((m) => m.channelId !== channelId);
+    }
+    return deleted;
+  }
+
+  async listServerChannelMessages(channelId: string, limit = 50): Promise<ServerChannelMessageViewRecord[]> {
+    const lim = Math.min(Math.max(limit, 1), 100);
+    return this.serverChannelMessages
+      .filter((m) => m.channelId === channelId)
+      .slice(-lim)
+      .map((m) => {
+        const u = this.users.get(m.senderId);
+        const mem = this.gameServerMembers.get(this.serverMemberKey(m.serverId, m.senderId));
+        return {
+          id: m.id,
+          channelId: m.channelId,
+          serverId: m.serverId,
+          senderId: m.senderId,
+          senderDisplayName: u?.displayName ?? "Player",
+          senderAvatarKey: u?.avatarKey ?? "pixel-1",
+          senderRole: mem?.role ?? "member",
+          content: m.content,
+          createdAt: m.createdAt,
+        };
+      });
+  }
+
+  async createServerChannelMessage(
+    channelId: string,
+    serverId: string,
+    senderId: string,
+    content: string
+  ): Promise<ServerChannelMessageViewRecord> {
+    const rec = {
+      id: randomUUID(),
+      channelId,
+      serverId,
+      senderId,
+      content,
+      createdAt: new Date().toISOString(),
+    };
+    this.serverChannelMessages.push(rec);
+    await this.touchGameServerActivity(serverId);
+    const u = this.users.get(senderId);
+    const mem = this.gameServerMembers.get(this.serverMemberKey(serverId, senderId));
+    return {
+      id: rec.id,
+      channelId: rec.channelId,
+      serverId: rec.serverId,
+      senderId: rec.senderId,
+      senderDisplayName: u?.displayName ?? "Player",
+      senderAvatarKey: u?.avatarKey ?? "pixel-1",
+      senderRole: mem?.role ?? "member",
+      content: rec.content,
+      createdAt: rec.createdAt,
+    };
   }
 }

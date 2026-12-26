@@ -291,6 +291,31 @@ export interface ServerMessageViewRecord {
 }
 
 export type VoiceChannelVisibility = "public" | "private";
+export type ServerChannelType = "voice" | "text";
+
+export interface ServerChannelRecord {
+  id: string;
+  serverId: string;
+  name: string;
+  description: string;
+  type: ServerChannelType;
+  category: string;
+  position: number;
+  maxParticipants: number;
+  createdAt: string;
+}
+
+export interface ServerChannelMessageViewRecord {
+  id: string;
+  channelId: string;
+  serverId: string;
+  senderId: string;
+  senderDisplayName: string;
+  senderAvatarKey: string;
+  senderRole: GroupRole;
+  content: string;
+  createdAt: string;
+}
 
 export interface VoiceChannelRecord {
   id: string;
@@ -518,6 +543,31 @@ export interface IDataStore {
   addVoiceChannelMember(channelId: string, userId: string, role?: GroupRole): Promise<boolean>;
   removeVoiceChannelMember(channelId: string, userId: string): Promise<boolean>;
   listVoiceChannelMembers(channelId: string): Promise<GroupMemberViewRecord[]>;
+
+  // Server Channels (Discord-style Voice & Text channels per server)
+  listServerChannels(serverId: string): Promise<ServerChannelRecord[]>;
+  getServerChannelById(channelId: string): Promise<ServerChannelRecord | null>;
+  createServerChannel(input: {
+    serverId: string;
+    name: string;
+    description: string;
+    type: ServerChannelType;
+    category: string;
+    position: number;
+    maxParticipants?: number;
+  }): Promise<ServerChannelRecord>;
+  updateServerChannel(
+    channelId: string,
+    patch: Partial<Pick<ServerChannelRecord, "name" | "description" | "maxParticipants">>
+  ): Promise<ServerChannelRecord | null>;
+  deleteServerChannel(channelId: string): Promise<boolean>;
+  listServerChannelMessages(channelId: string, limit?: number): Promise<ServerChannelMessageViewRecord[]>;
+  createServerChannelMessage(
+    channelId: string,
+    serverId: string,
+    senderId: string,
+    content: string
+  ): Promise<ServerChannelMessageViewRecord>;
 
   // Guests
   upsertGuestActivity(input: {
