@@ -36,6 +36,7 @@ import { getAuthConfig } from "./auth/config.js";
 import { USER_COOKIE_NAME, maskIp, sha256WithSecret } from "./auth/crypto.js";
 import { createAuthRouter, verifyAdminFromRequest } from "./auth/routes.js";
 import { createAdminRouter } from "./admin/routes.js";
+import { createFriendsRouter } from "./friends/routes.js";
 import { emitAdminUpdate } from "./admin/events.js";
 
 export function createAppServer() {
@@ -221,6 +222,18 @@ export function createAppServer() {
   });
 
   app.use(createAuthRouter({ store: dataStore, getConfig: getAuthConfig }));
+  app.use(
+    createFriendsRouter({
+      store: dataStore,
+      getConfig: getAuthConfig,
+      isUserOnline: (uid) => {
+        for (const meta of socketMeta.values()) {
+          if (meta.userId === uid) return true;
+        }
+        return false;
+      },
+    })
+  );
   app.use(
     createAdminRouter({
       store: dataStore,

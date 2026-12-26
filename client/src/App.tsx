@@ -20,6 +20,7 @@ import { RouteSeoSync } from "./utils/useSeoMeta";
 const CreateRoomPage = lazy(() => import("./pages/CreateRoomPage").then((m) => ({ default: m.CreateRoomPage })));
 const JoinRoomPage = lazy(() => import("./pages/JoinRoomPage").then((m) => ({ default: m.JoinRoomPage })));
 const AboutPage = lazy(() => import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })));
+const FriendsPage = lazy(() => import("./pages/FriendsPage").then((m) => ({ default: m.FriendsPage })));
 const GameDetailPage = lazy(() => import("./pages/GameDetailPage").then((m) => ({ default: m.GameDetailPage })));
 
 const ProfilePage = lazy(() => import("./auth/ProfilePage").then((m) => ({ default: m.ProfilePage })));
@@ -84,6 +85,7 @@ function AppShell() {
               <Route path="/join" element={<JoinRoomPage />} />
               <Route path="/r/:code" element={<JoinRoomPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/friends" element={<FriendsPage />} />
               <Route path="/games/:gameId" element={<GameDetailPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/privacy" element={<PrivacyPage />} />

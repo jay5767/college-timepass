@@ -10,6 +10,10 @@ import type {
   AppDownloadRecord,
   FeedbackRecord,
   FeedbackStatus,
+  FriendProfileRecord,
+  FriendRequestRecord,
+  FriendRequestStatus,
+  FriendRequestViewRecord,
   GuestRecord,
   IDataStore,
   JoinEventRecord,
@@ -620,6 +624,171 @@ export class PgDataStore implements IDataStore {
 
   async deleteGuest(id: string): Promise<boolean> {
     const res = await this.pool.query(`DELETE FROM guests WHERE id = $1`, [id]);
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async findUserByExactUsername(username: string): Promise<UserRecord | null> {
+    const trimmed = username.trim();
+    if (!trimmed) return null;
+    const res = await this.pool.query(
+      `SELECT * FROM users WHERE LOWER(display_name) = LOWER($1) AND is_disabled = FALSE ORDER BY created_at ASC LIMIT 1`,
+      [trimmed]
+    );
+    return res.rows[0] ? mapUser(res.rows[0]) : null;
+  }
+
+  async areFriends(userA: string, userB: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `SELECT 1 FROM friendships WHERE user_id = $1 AND friend_id = $2 LIMIT 1`,
+      [userA, userB]
+    );
+    return res.rows.length > 0;
+  }
+
+  async listFriends(userId: string): Promise<FriendProfileRecord[]> {
+    const res = await this.pool.query(
+      `SELECT u.id AS user_id, u.display_name, u.avatar_key, u.last_seen_at, f.created_at AS friends_since
+       FROM friendships f
+       JOIN users u ON u.id = f.friend_id
+       WHERE f.user_id = $1 AND u.is_disabled = FALSE
+       ORDER BY u.display_name ASC`,
+      [userId]
+    );
+    return res.rows.map((r) => ({
+      userId: String(r.user_id),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      friendsSince: new Date(String(r.friends_since)).toISOString(),
+    }));
+  }
+
+  async removeFriendship(userA: string, userB: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `DELETE FROM friendships WHERE (user_id = $1 AND friend_id = $2) OR (user_id = $2 AND friend_id = $1)`,
+      [userA, userB]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  private mapFriendRequest(r: Record<string, unknown>): FriendRequestRecord {
+    return {
+      id: String(r.id),
+      senderId: String(r.sender_id),
+      receiverId: String(r.receiver_id),
+      status: String(r.status) as FriendRequestStatus,
+      createdAt: new Date(String(r.created_at)).toISOString(),
+      updatedAt: new Date(String(r.updated_at)).toISOString(),
+    };
+  }
+
+  async getPendingFriendRequestBetween(userA: string, userB: string): Promise<FriendRequestRecord | null> {
+    const res = await this.pool.query(
+      `SELECT * FROM friend_requests
+       WHERE status = 'pending' AND ((sender_id = $1 AND receiver_id = $2) OR (sender_id = $2 AND receiver_id = $1))
+       LIMIT 1`,
+      [userA, userB]
+    );
+    return res.rows[0] ? this.mapFriendRequest(res.rows[0]) : null;
+  }
+
+  async createFriendRequest(senderId: string, receiverId: string): Promise<FriendRequestRecord> {
+    const id = randomUUID();
+    const res = await this.pool.query(
+      `INSERT INTO friend_requests (id, sender_id, receiver_id, status)
+       VALUES ($1, $2, $3, 'pending') RETURNING *`,
+      [id, senderId, receiverId]
+    );
+    return this.mapFriendRequest(res.rows[0]);
+  }
+
+  async listIncomingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT fr.id, fr.created_at, u.id AS user_id, u.display_name, u.avatar_key, u.last_seen_at
+       FROM friend_requests fr
+       JOIN users u ON u.id = fr.sender_id
+       WHERE fr.receiver_id = $1 AND fr.status = 'pending' AND u.is_disabled = FALSE
+       ORDER BY fr.created_at DESC`,
+      [userId]
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      userId: String(r.user_id),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async listOutgoingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]> {
+    const res = await this.pool.query(
+      `SELECT fr.id, fr.created_at, u.id AS user_id, u.display_name, u.avatar_key, u.last_seen_at
+       FROM friend_requests fr
+       JOIN users u ON u.id = fr.receiver_id
+       WHERE fr.sender_id = $1 AND fr.status = 'pending' AND u.is_disabled = FALSE
+       ORDER BY fr.created_at DESC`,
+      [userId]
+    );
+    return res.rows.map((r) => ({
+      id: String(r.id),
+      userId: String(r.user_id),
+      displayName: String(r.display_name),
+      avatarKey: String(r.avatar_key ?? "pixel-1"),
+      lastSeenAt: new Date(String(r.last_seen_at)).toISOString(),
+      createdAt: new Date(String(r.created_at)).toISOString(),
+    }));
+  }
+
+  async getFriendRequestById(id: string): Promise<FriendRequestRecord | null> {
+    const res = await this.pool.query(`SELECT * FROM friend_requests WHERE id = $1`, [id]);
+    return res.rows[0] ? this.mapFriendRequest(res.rows[0]) : null;
+  }
+
+  async acceptFriendRequest(id: string, receiverId: string): Promise<boolean> {
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const upd = await client.query(
+        `UPDATE friend_requests SET status = 'accepted', updated_at = NOW()
+         WHERE id = $1 AND receiver_id = $2 AND status = 'pending'
+         RETURNING sender_id, receiver_id`,
+        [id, receiverId]
+      );
+      if (upd.rows.length === 0) {
+        await client.query("ROLLBACK");
+        return false;
+      }
+      const senderId = String(upd.rows[0].sender_id);
+      await client.query(
+        `INSERT INTO friendships (user_id, friend_id) VALUES ($1, $2), ($2, $1) ON CONFLICT DO NOTHING`,
+        [senderId, receiverId]
+      );
+      await client.query("COMMIT");
+      return true;
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async declineFriendRequest(id: string, receiverId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE friend_requests SET status = 'declined', updated_at = NOW()
+       WHERE id = $1 AND receiver_id = $2 AND status = 'pending'`,
+      [id, receiverId]
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
+  async cancelFriendRequest(id: string, senderId: string): Promise<boolean> {
+    const res = await this.pool.query(
+      `UPDATE friend_requests SET status = 'cancelled', updated_at = NOW()
+       WHERE id = $1 AND sender_id = $2 AND status = 'pending'`,
+      [id, senderId]
+    );
     return (res.rowCount ?? 0) > 0;
   }
 }

@@ -5,6 +5,9 @@ import type {
   AppDownloadRecord,
   FeedbackRecord,
   FeedbackStatus,
+  FriendProfileRecord,
+  FriendRequestRecord,
+  FriendRequestViewRecord,
   GuestRecord,
   IDataStore,
   JoinEventRecord,
@@ -31,6 +34,8 @@ export class MemoryDataStore implements IDataStore {
   private adminAudit: AdminAuditRecord[] = [];
   private appDownloads: AppDownloadRecord[] = [];
   private guests = new Map<string, GuestRecord>();
+  private friendships = new Map<string, { userId: string; friendId: string; createdAt: string }>();
+  private friendRequests = new Map<string, FriendRequestRecord>();
 
   async init(): Promise<void> {}
 
@@ -466,5 +471,149 @@ export class MemoryDataStore implements IDataStore {
 
   async deleteGuest(id: string): Promise<boolean> {
     return this.guests.delete(id);
+  }
+
+  async findUserByExactUsername(username: string): Promise<UserRecord | null> {
+    const target = username.trim().toLowerCase();
+    if (!target) return null;
+    for (const u of this.users.values()) {
+      if (!u.isDisabled && u.displayName.toLowerCase() === target) {
+        return u;
+      }
+    }
+    return null;
+  }
+
+  private friendshipKey(userA: string, userB: string): string {
+    return `${userA}::${userB}`;
+  }
+
+  async areFriends(userA: string, userB: string): Promise<boolean> {
+    return this.friendships.has(this.friendshipKey(userA, userB));
+  }
+
+  async listFriends(userId: string): Promise<FriendProfileRecord[]> {
+    const out: FriendProfileRecord[] = [];
+    for (const f of this.friendships.values()) {
+      if (f.userId !== userId) continue;
+      const u = this.users.get(f.friendId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        userId: u.id,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        lastSeenAt: u.lastSeenAt,
+        friendsSince: f.createdAt,
+      });
+    }
+    return out.sort((a, b) => a.displayName.localeCompare(b.displayName));
+  }
+
+  async removeFriendship(userA: string, userB: string): Promise<boolean> {
+    const a = this.friendships.delete(this.friendshipKey(userA, userB));
+    const b = this.friendships.delete(this.friendshipKey(userB, userA));
+    return a || b;
+  }
+
+  async getPendingFriendRequestBetween(userA: string, userB: string): Promise<FriendRequestRecord | null> {
+    for (const r of this.friendRequests.values()) {
+      if (r.status !== "pending") continue;
+      if (
+        (r.senderId === userA && r.receiverId === userB) ||
+        (r.senderId === userB && r.receiverId === userA)
+      ) {
+        return r;
+      }
+    }
+    return null;
+  }
+
+  async createFriendRequest(senderId: string, receiverId: string): Promise<FriendRequestRecord> {
+    const now = new Date().toISOString();
+    const rec: FriendRequestRecord = {
+      id: randomUUID(),
+      senderId,
+      receiverId,
+      status: "pending",
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.friendRequests.set(rec.id, rec);
+    return rec;
+  }
+
+  async listIncomingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]> {
+    const out: FriendRequestViewRecord[] = [];
+    for (const r of this.friendRequests.values()) {
+      if (r.receiverId !== userId || r.status !== "pending") continue;
+      const u = this.users.get(r.senderId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        id: r.id,
+        userId: u.id,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        lastSeenAt: u.lastSeenAt,
+        createdAt: r.createdAt,
+      });
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async listOutgoingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]> {
+    const out: FriendRequestViewRecord[] = [];
+    for (const r of this.friendRequests.values()) {
+      if (r.senderId !== userId || r.status !== "pending") continue;
+      const u = this.users.get(r.receiverId);
+      if (!u || u.isDisabled) continue;
+      out.push({
+        id: r.id,
+        userId: u.id,
+        displayName: u.displayName,
+        avatarKey: u.avatarKey,
+        lastSeenAt: u.lastSeenAt,
+        createdAt: r.createdAt,
+      });
+    }
+    return out.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  }
+
+  async getFriendRequestById(id: string): Promise<FriendRequestRecord | null> {
+    return this.friendRequests.get(id) ?? null;
+  }
+
+  async acceptFriendRequest(id: string, receiverId: string): Promise<boolean> {
+    const req = this.friendRequests.get(id);
+    if (!req || req.receiverId !== receiverId || req.status !== "pending") return false;
+    const now = new Date().toISOString();
+    req.status = "accepted";
+    req.updatedAt = now;
+    this.friendships.set(this.friendshipKey(req.senderId, req.receiverId), {
+      userId: req.senderId,
+      friendId: req.receiverId,
+      createdAt: now,
+    });
+    this.friendships.set(this.friendshipKey(req.receiverId, req.senderId), {
+      userId: req.receiverId,
+      friendId: req.senderId,
+      createdAt: now,
+    });
+    return true;
+  }
+
+  async declineFriendRequest(id: string, receiverId: string): Promise<boolean> {
+    const req = this.friendRequests.get(id);
+    if (!req || req.receiverId !== receiverId || req.status !== "pending") return false;
+    req.status = "declined";
+    req.updatedAt = new Date().toISOString();
+    return true;
+  }
+
+  async cancelFriendRequest(id: string, senderId: string): Promise<boolean> {
+    const req = this.friendRequests.get(id);
+    if (!req || req.senderId !== senderId || req.status !== "pending") return false;
+    req.status = "cancelled";
+    req.updatedAt = new Date().toISOString();
+    return true;
   }
 }

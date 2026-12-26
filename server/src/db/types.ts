@@ -118,6 +118,34 @@ export interface AppDownloadRecord {
   createdAt: string;
 }
 
+export type FriendRequestStatus = "pending" | "accepted" | "declined" | "cancelled";
+
+export interface FriendProfileRecord {
+  userId: string;
+  displayName: string;
+  avatarKey: string;
+  lastSeenAt: string;
+  friendsSince: string;
+}
+
+export interface FriendRequestRecord {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  status: FriendRequestStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FriendRequestViewRecord {
+  id: string;
+  userId: string;
+  displayName: string;
+  avatarKey: string;
+  lastSeenAt: string;
+  createdAt: string;
+}
+
 export interface GuestRecord {
   id: string;
   guestName: string;
@@ -202,6 +230,20 @@ export interface IDataStore {
   // App downloads
   recordAppDownload(input: Omit<AppDownloadRecord, "id" | "createdAt">): Promise<AppDownloadRecord>;
   listAppDownloads(filters?: { platform?: string }): Promise<AppDownloadRecord[]>;
+
+  // Friends & Friend Requests
+  findUserByExactUsername(username: string): Promise<UserRecord | null>;
+  areFriends(userA: string, userB: string): Promise<boolean>;
+  listFriends(userId: string): Promise<FriendProfileRecord[]>;
+  removeFriendship(userA: string, userB: string): Promise<boolean>;
+  getPendingFriendRequestBetween(userA: string, userB: string): Promise<FriendRequestRecord | null>;
+  createFriendRequest(senderId: string, receiverId: string): Promise<FriendRequestRecord>;
+  listIncomingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]>;
+  listOutgoingFriendRequests(userId: string): Promise<FriendRequestViewRecord[]>;
+  getFriendRequestById(id: string): Promise<FriendRequestRecord | null>;
+  acceptFriendRequest(id: string, receiverId: string): Promise<boolean>;
+  declineFriendRequest(id: string, receiverId: string): Promise<boolean>;
+  cancelFriendRequest(id: string, senderId: string): Promise<boolean>;
 
   // Guests
   upsertGuestActivity(input: {

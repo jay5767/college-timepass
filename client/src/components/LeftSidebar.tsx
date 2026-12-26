@@ -93,11 +93,13 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       ? homeActiveSection === "discover"
         ? "discover"
         : "home"
-      : location.pathname.startsWith("/profile")
-        ? "profile"
-        : location.pathname.startsWith("/about")
-          ? "about"
-          : null;
+      : location.pathname.startsWith("/friends")
+        ? "community"
+        : location.pathname.startsWith("/profile")
+          ? "profile"
+          : location.pathname.startsWith("/about")
+            ? "about"
+            : null;
 
   const handleNavClick = (id: NavItemId) => {
     onCloseMobile();
@@ -129,7 +131,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
       return;
     }
     if (id === "community") {
-      showToast("Friends & Community is coming in the next update!", "info");
+      navigate("/friends");
       return;
     }
     if (id === "voice") {
@@ -148,7 +150,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
   const items: Array<{ id: NavItemId; label: string; Icon: typeof Home; badge?: string }> = [
     { id: "home", label: "Home", Icon: Home },
     { id: "discover", label: "Discover Games", Icon: Compass },
-    { id: "community", label: "Friends & Community", Icon: Users, badge: "Soon" },
+    { id: "community", label: "Friends & Community", Icon: Users },
     { id: "voice", label: "Voice Channels", Icon: Mic, badge: "Soon" },
     { id: "leaderboard", label: "Leaderboard", Icon: Trophy, badge: "Soon" },
     { id: "profile", label: "Profile", Icon: User },
@@ -165,10 +167,20 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
             key={id}
             type="button"
             onClick={() => handleNavClick(id)}
+            onPointerEnter={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--edge-x", `${e.clientX - r.left}px`);
+              e.currentTarget.style.setProperty("--edge-y", `${e.clientY - r.top}px`);
+            }}
+            onPointerLeave={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--edge-x", `${e.clientX - r.left}px`);
+              e.currentTarget.style.setProperty("--edge-y", `${e.clientY - r.top}px`);
+            }}
             title={isCollapsed ? label : undefined}
             aria-label={label}
             aria-current={isActive ? "page" : undefined}
-            className={`group relative w-full flex items-center ${
+            className={`group relative direction-btn w-full flex items-center ${
               isCollapsed ? "justify-center px-0" : "justify-between px-3"
             } min-h-[42px] rounded-xl text-xs font-semibold border transition-all ${
               isActive
@@ -176,7 +188,8 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
                 : "border-transparent text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] hover:border-[var(--border)]"
             }`}
           >
-            <span className="flex items-center gap-3 min-w-0">
+            <i aria-hidden="true" />
+            <span className="relative z-10 flex items-center gap-3 min-w-0">
               <Icon
                 className={`w-4 h-4 shrink-0 ${
                   isActive ? "text-violet-500 dark:text-violet-400" : ""
@@ -186,7 +199,7 @@ export function LeftSidebar({ mobileOpen, onCloseMobile }: LeftSidebarProps) {
               {!isCollapsed && <span className="truncate">{label}</span>}
             </span>
             {!isCollapsed && badge && (
-              <span className="text-[10px] font-mono-tabular px-1.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] shrink-0">
+              <span className="relative z-10 text-[10px] font-mono-tabular px-1.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] shrink-0">
                 {badge}
               </span>
             )}
