@@ -264,13 +264,13 @@ export function LeaderboardPage() {
                     setPeriod(p.id);
                     setPage(1);
                   }}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                  className={`btn fx-93 !min-h-[34px] !px-3.5 !py-1.5 !rounded-full !text-xs !normal-case !tracking-normal font-bold ${
                     active
-                      ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm"
-                      : "text-[var(--muted)] hover:text-[var(--text)]"
+                      ? "!border-amber-500/80 bg-gradient-to-r from-amber-500 to-orange-600 !text-white shadow-sm"
+                      : "!border-transparent bg-transparent !text-[var(--muted)] hover:!text-[var(--text)]"
                   }`}
                 >
-                  {p.label}
+                  <span className="btn-label">{p.label}</span>
                 </button>
               );
             })}
@@ -302,21 +302,23 @@ export function LeaderboardPage() {
         </div>
 
         {/* Game Switcher Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <button
             type="button"
             onClick={() => {
               setGameType("all");
               setPage(1);
             }}
-            className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors ${
+            className={`btn fx-13 !min-h-[38px] !px-3.5 !py-2 !rounded-xl !text-xs !normal-case !tracking-normal font-bold ${
               gameType === "all"
-                ? "border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]"
+                ? "!border-amber-500 bg-amber-500/15 !text-amber-700 dark:!text-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.2)]"
+                : "!border-[var(--border)] bg-[var(--bg)] !text-[var(--muted)] hover:!text-[var(--text)] hover:!border-amber-400/60"
             }`}
           >
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Global (All)</span>
+            <span className="btn-label inline-flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-amber-500" />
+              <span>Global (All)</span>
+            </span>
           </button>
           {GAME_HELP_ENTRIES.map((g) => {
             const active = gameType === g.id;
@@ -329,17 +331,19 @@ export function LeaderboardPage() {
                   setGameType(g.id);
                   setPage(1);
                 }}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors ${
+                className={`btn fx-13 !min-h-[38px] !px-3.5 !py-2 !rounded-xl !text-xs !normal-case !tracking-normal font-bold ${
                   active
-                    ? "border-violet-500 bg-violet-500/15 text-violet-700 dark:text-violet-300"
-                    : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]"
+                    ? "!border-violet-500 bg-violet-500/15 !text-violet-700 dark:!text-violet-300 shadow-[0_0_16px_rgba(139,92,246,0.22)]"
+                    : "!border-[var(--border)] bg-[var(--bg)] !text-[var(--muted)] hover:!text-[var(--text)] hover:!border-violet-400/60"
                 }`}
               >
-                <Gamepad2 className="w-3.5 h-3.5" />
-                <span>{g.aliases[0] ?? g.id}</span>
-                {cnt > 0 && (
-                  <span className="font-mono-tabular text-[10px] opacity-75">({cnt})</span>
-                )}
+                <span className="btn-label inline-flex items-center gap-1.5 capitalize">
+                  <Gamepad2 className="w-3.5 h-3.5" />
+                  <span>{g.aliases[0] ?? g.id}</span>
+                  {cnt > 0 && (
+                    <span className="font-mono-tabular text-[10px] opacity-75">({cnt})</span>
+                  )}
+                </span>
               </button>
             );
           })}
