@@ -195,6 +195,21 @@ function buildImposterMeta(): GameMeta {
     },
     settingsSchema: [
       {
+        key: "voiceMode",
+        label: "Voice Mode (Oral Clues)",
+        type: "boolean",
+        description: "Players say their clue orally on their timed turn and pass the turn instead of typing.",
+      },
+      {
+        key: "voiceSpeakScope",
+        label: "Voice Speaking Rules",
+        type: "select",
+        options: [
+          { value: "full_round", label: "Full Round (Everyone hears & speaks)" },
+          { value: "discussion_only", label: "Discussion Round Only (+ Turn Speaker)" },
+        ],
+      },
+      {
         key: "categories",
         label: "Word Categories",
         type: "multiselect",
@@ -284,21 +299,6 @@ function buildImposterMeta(): GameMeta {
         key: "allowDuplicateClues",
         label: "Allow Duplicate Clues",
         type: "boolean",
-      },
-      {
-        key: "voiceMode",
-        label: "Voice Mode (Oral Clues)",
-        type: "boolean",
-        description: "Players say their clue orally on their timed turn and pass the turn instead of typing.",
-      },
-      {
-        key: "voiceSpeakScope",
-        label: "Voice Speaking Rules",
-        type: "select",
-        options: [
-          { value: "full_round", label: "Full Round (Everyone hears & speaks)" },
-          { value: "discussion_only", label: "Discussion Round Only (+ Turn Speaker)" },
-        ],
       },
     ],
   };
