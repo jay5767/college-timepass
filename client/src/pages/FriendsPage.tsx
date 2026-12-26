@@ -460,11 +460,11 @@ export function FriendsPage() {
       ) : (
         <>
           {/* Friends Sub-Tabs + Search Row */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-violet-500/20 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-violet-200 dark:border-violet-500/20 pb-4">
         <div
           role="tablist"
           aria-label="Friends sections"
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-violet-500/25 bg-[#0e0a1a]/90 p-1.5"
+          className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-violet-200 dark:border-violet-500/25 bg-white/95 dark:bg-[#0e0a1a]/90 p-1.5 shadow-sm dark:shadow-none"
         >
           {(
             [
@@ -482,24 +482,25 @@ export function FriendsPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(t.id)}
-                onPointerEnter={setDirectionEdge}
-                onPointerLeave={setDirectionEdge}
-                className={`btn fx-50 direction-btn !min-h-[38px] !px-4 !py-1.5 !rounded-full !text-xs sm:!text-sm !normal-case !tracking-normal font-bold ${
+                className={`inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-colors ${
                   active
-                    ? "!border-violet-400/75 bg-gradient-to-r from-violet-600/40 via-fuchsia-600/20 to-indigo-600/35 !text-white shadow-[0_0_20px_rgba(139,92,246,0.42)]"
-                    : "!border-transparent bg-transparent !text-violet-200/75 hover:!text-white"
+                    ? "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-[0_0_16px_rgba(139,92,246,0.35)]"
+                    : "text-slate-600 dark:text-violet-200/75 hover:text-slate-900 dark:hover:text-white hover:bg-violet-50 dark:hover:bg-white/5"
                 }`}
               >
-                <i aria-hidden="true" />
-                <span className="btn-label">
-                  <TabIcon className="w-3.5 h-3.5" />
-                  <span>{t.label}</span>
-                  {typeof t.count === "number" && (
-                    <span className="font-mono-tabular text-[11px] px-1.5 py-0.5 rounded-full bg-[#1a1230] border border-violet-400/30 text-violet-200">
-                      {t.count}
-                    </span>
-                  )}
-                </span>
+                <TabIcon className="w-3.5 h-3.5" />
+                <span>{t.label}</span>
+                {typeof t.count === "number" && (
+                  <span
+                    className={`font-mono-tabular text-[11px] px-1.5 py-0.5 rounded-full border ${
+                      active
+                        ? "bg-white/20 border-white/25 text-white"
+                        : "bg-violet-100 border-violet-200 text-violet-700 dark:bg-[#1a1230] dark:border-violet-400/30 dark:text-violet-200"
+                    }`}
+                  >
+                    {t.count}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -508,20 +509,20 @@ export function FriendsPage() {
         {tab === "all" && (
           <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
             <div className="inline-flex items-center gap-2 text-xs font-mono-tabular shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 font-bold text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 font-bold text-emerald-700 dark:text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 {onlineCount} Online
               </span>
             </div>
             <label className="relative flex items-center w-full sm:w-64">
-              <Search className="w-4 h-4 text-violet-300/70 absolute left-3.5 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-400 dark:text-violet-300/70 absolute left-3.5 pointer-events-none" />
               <input
                 type="search"
                 value={friendSearch}
                 onChange={(e) => setFriendSearch(e.target.value)}
                 placeholder="Search friends..."
                 aria-label="Search friends by name or Player ID"
-                className="w-full rounded-full border border-violet-500/25 bg-[#0e0a1a]/90 pl-10 pr-4 py-2 text-sm text-white placeholder:text-violet-300/50 focus:outline-none focus:border-violet-400/70 focus:shadow-[0_0_16px_rgba(139,92,246,0.28)] transition"
+                className="w-full rounded-full border border-violet-200 dark:border-violet-500/25 bg-white dark:bg-[#0e0a1a]/90 pl-10 pr-4 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-violet-300/50 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400/70 focus:shadow-[0_0_16px_rgba(139,92,246,0.22)] transition"
               />
             </label>
           </div>
@@ -559,21 +560,21 @@ export function FriendsPage() {
       {tab === "all" && (
         <div className="space-y-4">
           {loading ? (
-            <div className="rounded-3xl border border-violet-500/25 bg-[#0c0818] p-10 text-center text-sm text-violet-200/70 animate-pulse">
+            <div className="rounded-3xl border border-violet-200 dark:border-violet-500/25 bg-white dark:bg-[#0c0818] p-10 text-center text-sm text-slate-600 dark:text-violet-200/70 animate-pulse">
               Loading your friends list...
             </div>
           ) : filteredFriends.length === 0 ? (
-            <div className="relative overflow-hidden rounded-3xl border border-violet-500/30 bg-gradient-to-b from-[#0d091a] via-[#0a0715] to-[#150c2b] px-6 py-12 text-center shadow-[0_0_40px_rgba(139,92,246,0.14)]">
+            <div className="relative overflow-hidden rounded-3xl border border-violet-200 dark:border-violet-500/30 bg-gradient-to-b from-violet-50 via-white to-violet-100/80 dark:from-[#0d091a] dark:via-[#0a0715] dark:to-[#150c2b] px-6 py-12 text-center shadow-[0_0_40px_rgba(139,92,246,0.14)]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 opacity-75"
                 style={{
                   background:
-                    "radial-gradient(ellipse 80% 90% at 50% 100%, rgba(139,92,246,0.34), transparent 70%)",
+                    "radial-gradient(ellipse 80% 90% at 50% 100%, rgba(139,92,246,0.28), transparent 70%)",
                 }}
               />
               <div className="relative z-10 flex flex-col items-center space-y-4">
-                <div className="relative w-44 h-36 sm:w-52 sm:h-40 rounded-2xl overflow-hidden">
+                <div className="relative w-44 h-36 sm:w-52 sm:h-40 rounded-2xl overflow-hidden bg-[#0b0716]">
                   <img
                     src="/friends-empty-chibi.jpg"
                     alt="No friends yet illustration"
@@ -589,10 +590,10 @@ export function FriendsPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
                     {friends.length === 0 ? "No friends yet" : "No matching friends"}
                   </h2>
-                  <p className="text-xs sm:text-sm text-violet-200/70 max-w-md mx-auto">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-violet-200/70 max-w-md mx-auto">
                     {friends.length === 0
                       ? "Find your friends on RAGNAROK and start your gaming journey together!"
                       : "Try a different username or Player ID filter."}
@@ -602,10 +603,10 @@ export function FriendsPage() {
                   <button
                     type="button"
                     onClick={() => setTab("add")}
-                    className="btn fx-50 !min-h-[42px] !rounded-full !px-6 !border-violet-400/65 bg-[#150d2a]/90 !text-white shadow-[0_0_24px_rgba(139,92,246,0.35)] hover:!border-violet-300"
+                    className="btn fx-50 !min-h-[42px] !rounded-full !px-6 !border-violet-500/65 bg-violet-600 dark:bg-[#150d2a]/90 !text-white shadow-[0_0_24px_rgba(139,92,246,0.3)] hover:!border-violet-400"
                   >
                     <span className="btn-label">
-                      <Search className="w-4 h-4 text-violet-300" />
+                      <Search className="w-4 h-4 text-violet-100 dark:text-violet-300" />
                       <span>Find Friends</span>
                     </span>
                   </button>
@@ -616,7 +617,7 @@ export function FriendsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {filteredFriends.map((f) => (
                 <div key={f.userId} className="beam">
-                  <div className="beam-inner bg-[#0f0b1d] p-4 flex items-center justify-between gap-3">
+                  <div className="beam-inner bg-white dark:bg-[#0f0b1d] p-4 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative shrink-0">
                         <PixelAvatarBadge avatarKey={f.avatarKey} size={44} />
@@ -631,7 +632,7 @@ export function FriendsPage() {
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="font-bold text-sm truncate">{f.displayName}</span>
                           {f.playerId && (
-                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-700 dark:text-violet-300">
                               ID: {f.playerId}
                             </span>
                           )}
@@ -709,7 +710,7 @@ export function FriendsPage() {
 
       {/* TAB 2: Add Friend */}
       {tab === "add" && (
-        <div className="rounded-3xl border border-violet-500/25 bg-[#0e0a1b]/95 p-5 sm:p-6 space-y-5 shadow-[0_0_32px_rgba(139,92,246,0.12)]">
+        <div className="rounded-3xl border border-violet-200 dark:border-violet-500/25 bg-white dark:bg-[#0e0a1b]/95 p-5 sm:p-6 space-y-5 shadow-sm dark:shadow-[0_0_32px_rgba(139,92,246,0.12)]">
           <div>
             <h2 className="text-lg font-bold">Find a Player by ID or Username</h2>
             <p className="text-xs text-[var(--muted)] mt-0.5">
@@ -770,7 +771,7 @@ export function FriendsPage() {
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="font-bold text-sm truncate">{r.displayName}</span>
                           {r.playerId && (
-                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-700 dark:text-violet-300">
                               ID: {r.playerId}
                             </span>
                           )}
@@ -829,7 +830,7 @@ export function FriendsPage() {
       {tab === "requests" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Incoming */}
-          <div className="rounded-3xl border border-violet-500/25 bg-[#0e0a1b]/95 p-5 space-y-4 shadow-[0_0_28px_rgba(139,92,246,0.1)]">
+          <div className="rounded-3xl border border-violet-200 dark:border-violet-500/25 bg-white dark:bg-[#0e0a1b]/95 p-5 space-y-4 shadow-sm dark:shadow-[0_0_28px_rgba(139,92,246,0.1)]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold">Incoming Requests</h2>
               <span className="font-mono-tabular text-xs text-[var(--muted)]">{incoming.length}</span>
@@ -852,7 +853,7 @@ export function FriendsPage() {
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="font-bold text-sm truncate">{r.displayName}</span>
                           {r.playerId && (
-                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-700 dark:text-violet-300">
                               ID: {r.playerId}
                             </span>
                           )}
@@ -888,7 +889,7 @@ export function FriendsPage() {
           </div>
 
           {/* Outgoing */}
-          <div className="rounded-3xl border border-violet-500/25 bg-[#0e0a1b]/95 p-5 space-y-4 shadow-[0_0_28px_rgba(139,92,246,0.1)]">
+          <div className="rounded-3xl border border-violet-200 dark:border-violet-500/25 bg-white dark:bg-[#0e0a1b]/95 p-5 space-y-4 shadow-sm dark:shadow-[0_0_28px_rgba(139,92,246,0.1)]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold">Outgoing Requests</h2>
               <span className="font-mono-tabular text-xs text-[var(--muted)]">{outgoing.length}</span>
@@ -911,7 +912,7 @@ export function FriendsPage() {
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="font-bold text-sm truncate">{r.displayName}</span>
                           {r.playerId && (
-                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-300">
+                            <span className="shrink-0 rounded-md bg-violet-500/15 border border-violet-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-700 dark:text-violet-300">
                               ID: {r.playerId}
                             </span>
                           )}
